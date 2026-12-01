@@ -1,0 +1,21 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+<title>{{ site.title }}</title>
+<link>{{ site.url }}{{ site.baseurl }}/</link>
+<description>{{ site.description }}</description>
+<language>sv</language>
+{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'nyhetsbrev/'" | sort: "datum" | reverse %}
+{% for p in utgavor limit:30 %}<item>
+<title>AOF-Tracker {{ p.datum }}{% if p.sammanfattning %}: {{ p.sammanfattning | xml_escape }}{% endif %}</title>
+<link>{{ site.url }}{{ site.baseurl }}{{ p.url }}</link>
+<guid>{{ site.url }}{{ site.baseurl }}{{ p.url }}</guid>
+<pubDate>{{ p.datum | date_to_rfc822 }}</pubDate>
+<description>{{ p.content | markdownify | xml_escape }}</description>
+</item>
+{% endfor %}
+</channel>
+</rss>

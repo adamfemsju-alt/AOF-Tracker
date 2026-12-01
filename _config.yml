@@ -1,0 +1,19 @@
+title: AOF-Tracker
+description: Daglig sammanställning om agentiska offensiva ramverk från publika källor.
+lang: sv
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: true
+  hard_wrap: false
+defaults:
+  - scope:
+      path: "nyhetsbrev"
+    values:
+      layout: utgava
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md

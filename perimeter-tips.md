@@ -1,0 +1,74 @@
+---
+title: Kontrollera din egen perimeter
+---
+# Kontrollera din egen perimeter
+
+Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
+
+Senast uppdaterad: 2026-12-01
+
+## 1. Inventera vad som ska kontrolleras
+- Egna publika IP-block och enskilda adresser.
+- Publika adresser i molnet (Azure, AWS, GCP) – de ändras oftare än de egna blocken.
+- Domäner och underdomäner, även gamla och "tillfälliga".
+- Egna GitHub-organisationer och containerregister (Docker Hub, GHCR, Azure Container Registry, Harbor m.fl.).
+
+## 2. Gör bara passiva uppslag
+- **Shodan InternetDB** (gratis, en adress i taget): ger öppna portar, värdnamn, CPE och taggar – inga sidtitlar eller certifikat. Hastighetsbegränsad; slå upp adresserna i lugn takt.
+- **Censys, Shodan eller ONYPHE med konto**: ger även sidtitlar, certifikat, favicon-hashar och programvara. Uppslag kostar ofta krediter – rotera genom adresserna över flera dagar.
+- Skanna aldrig själv mot adresser du inte ansvarar för.
+
+## 3. Jämför mot ramverkens kännetecken
+
+**Standardportar**
+
+| Port | Ramverk |
+|---|---|
+| 8787, 8788 (proxy) | ARTEX och forkar (AntiFox, ScopeWeaver, Pojun/Qisha, RedDragon, VulnHunter m.fl.), LuaN1aoAgent |
+| 8790, 8890 | ARTEX-relaterat (Sub2API på ARTEX-servrar, bakdörrade avbilder) |
+| 8799 | artex-droid (modellbrygga) |
+| 8000 | Cairn |
+| 8443, 8666, 8765 | PentAGI |
+| 8888 | HexStrike (oautentiserad MCP) |
+| 8080 | CyberStrikeAI, Strix, DesRedTeam |
+| 5080, 50080 | Agent Zero |
+| 9137 | Xalgorix |
+| 3333 | T3MP3ST |
+| 9119, 8878 | Hermes Agent |
+| 8090 | RedAmon (API) |
+
+En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 8080, 8443 och 8888 är vanliga för helt vanliga tjänster.
+
+**Sidtitlar och sidtext**
+- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG".
+- Undvik generiska ord som "Login" eller "Dashboard".
+
+**Favicon-hash (mmh3)**
+- ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
+
+**Certifikat**
+- Utfärdare "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX-certifikat för `artex.local`.
+
+**Konsoler bakom Basic auth**
+- Realm som börjar på "ARTEX" (t.ex. "ARTEX Gateway", "ARTEX Console"), "Cairn" eller "CyberStrikeAI", eller svarshuvudet `X-Artex-Auth`. Titel- och faviconsökningar ser inte sådana konsoler. "Artex" är också ett företagsnamn, så realm-träffar är troliga, inte säkra.
+
+**Färdiga sökfrågor**
+- ThreatDefence `exposure/shodan-queries.csv` (github.com/ThreatDefence/agentic-attack-detections).
+- GitGuardian "Beyond ARTEX: 45 Agentic Attack Frameworks" (Shodan-frågor per ramverk).
+
+## 4. Kontrollera även värdarna
+Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och nya versioner byter namn (VulnHunter). Sök därför också på egna Linux- och Docker-värdar efter:
+- processen `/app/artex`, skal som barn till den, lyssnande 8787/8788/8790/8890
+- containrar och avbilder som börjar på `artex-` (t.ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` i ARTEX v0.7.1), kontot `artex-exec`
+- `/opt/pojun`, `pojun-hostd`, miljövariabler `POJUN_*`, `ARTEX_*` och `VH_TARGET_USER_AGENT`
+- mappar `artex-exec-*`, filen `__artex-exec-drop`
+
+## 5. Tolka träffarna rätt
+- Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.
+- Fingeravtryck på egen adress: behandla det som en incident tills motsatsen är visad – isolera, säkra loggar och ta reda på vem som startade konsolen.
+- Konsoler på internet kan vara honeypots (t.ex. honey-artex). Det gäller främst när du räknar andras konsoler, inte dina egna.
+
+## 6. Gör det regelbundet
+- Kör kontrollen dagligen eller veckovis och rotera genom adresserna.
+- Spara en logg per körning så att du ser vad som är nytt.
+- Uppdatera listan ovan när nya ramverk och fingeravtryck publiceras – se den dagliga utgåvans avsnitt "Nytt att lägga till i din kontroll i dag".

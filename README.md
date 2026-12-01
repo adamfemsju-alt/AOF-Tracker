@@ -1,0 +1,21 @@
+# AOF-Tracker
+
+Daglig sammanställning (på svenska) om **agentiska offensiva ramverk** (Agentic Offensive Frameworks, AOF): ARTEX med forkar och utgåvor och närliggande ramverk som Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent och Strix.
+
+Varje utgåva innehåller nya rapporter, nya varianter och misstänkta lockbetesrepon, nya och ändrade detektionsregler, beteendetrösklar, exponeringssiffror och nya indikatorer.
+
+## Innehåll
+
+| Fil | Innehåll |
+|---|---|
+| [`nyhetsbrev/`](nyhetsbrev/) | En utgåva per dag (`ÅÅÅÅ-MM-DD.md`) |
+| [`perimeter-tips.md`](perimeter-tips.md) | Checklista för att hitta ramverkens konsoler på adresser du själv ansvarar för |
+
+Utgåvorna publiceras dagligen till och med 2026-12-18 och därefter veckovis på måndagar. Dagar utan nyheter ges ingen utgåva ut.
+
+## Bra att veta
+
+- **Automatiskt sammanställt.** Utgåvorna sammanställs med AI från publika källor och granskas innan de publiceras, men kan innehålla fel. Kontrollera mot källan innan du agerar.
+- **Bara publika källor (TLP:CLEAR).** Varje uppgift har en källa. Uppgifter märkta "sekundär" kommer bara från nyhetssajter eller bloggar.
+- **Indikatorer.** IP-adresser och domäner är defangade (`[.]`). Repon som nämns som lockbeten eller misstänkta anges som text och ska inte laddas ner eller köras.
+- **Erkännanden.** ThreatDefence agentic-attack-detections (MIT), Secuwall DefSec artex-indicators (CC BY 4.0), GitGuardian, Wiz, Microsoft Threat Intelligence, Unit 42, Talos m.fl. – se källorna i varje utgåva.
