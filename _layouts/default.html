@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'sv' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+</head>
+<body>
+<main class="spalt">
+<nav class="topp"><a href="{{ '/' | relative_url }}">AOF-Tracker</a><span><a href="{{ '/perimeter-tips.html' | relative_url }}">Perimeterchecklista</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span></nav>
+{{ content }}
+<footer class="fot">
+<p>Sammanställd automatiskt med AI från publika källor och granskad före publicering – kan innehålla fel; kontrollera mot källan innan du agerar. TLP:CLEAR.</p>
+<p>Indikatorer är defangade. Repon som nämns som lockbeten eller misstänkta ska inte laddas ner eller köras.</p>
+</footer>
+</main>
+</body>
+</html>

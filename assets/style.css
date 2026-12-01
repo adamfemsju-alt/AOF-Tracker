@@ -1,0 +1,54 @@
+/* AOF-Tracker – layout A (läsbar spalt), neutrala färger */
+:root{
+  --bakgrund:#F7F7F4; --yta:#FFFFFF; --ram:#E3E3DE; --linje:#DADAD4; --rad:#EBEBE6;
+  --text:#1C1C1A; --brod:#3B3B37; --dampad:#5C5C57; --accent:#3E5468; --accent-hover:#26394A;
+  --platta:#EEEEEA; --kod:#F0F0EC;
+}
+*{box-sizing:border-box}
+html{background:var(--bakgrund)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);font-size:16px;line-height:1.6}
+a{color:var(--accent)} a:hover{color:var(--accent-hover)}
+.spalt{max-width:880px;margin:0 auto;padding:40px 80px 72px}
+.topp{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dampad);margin-bottom:32px}
+.topp a{text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dampad)}
+.topp span a{text-transform:none;letter-spacing:0;font-weight:500;color:var(--accent)}
+.utgava-huvud{display:flex;flex-direction:column;gap:14px;padding-bottom:28px;border-bottom:1px solid var(--linje)}
+.utgava-huvud .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dampad)}
+.utgava-huvud .meta span:first-child{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:0;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.ingress{margin:0;font-size:15px;color:#4F4F4A;max-width:640px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:40px 0 14px}
+h3{font-size:17px;font-weight:600;margin:24px 0 10px}
+p,li{color:var(--brod)} strong{color:var(--text)}
+ul,ol{padding-left:22px} li{margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--kod);border:1px solid var(--ram);border-radius:4px;padding:1px 5px}
+pre{background:var(--kod);border:1px solid var(--ram);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;background:none}
+/* Viktigast först: vitt kort med numrerade punkter */
+.viktigast{margin-top:36px;background:var(--yta);border:1px solid var(--ram);border-radius:10px;padding:28px 32px}
+.viktigast h2{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.viktigast ol{list-style:none;counter-reset:p;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+.viktigast ol>li{counter-increment:p;position:relative;padding-left:46px;margin:0}
+.viktigast ol>li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:14px;background:#ECECE8;color:var(--text);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.viktigast ul{margin-top:8px}
+/* Tabeller */
+.tabell{overflow-x:auto;border:1px solid var(--ram);border-radius:10px;background:var(--yta)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--kod);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4F4F4A;padding:10px 14px}
+td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:var(--brod)}
+/* Perimeter: grå platta */
+.perimeter{margin-top:40px;background:var(--platta);border-radius:10px;padding:28px 32px}
+.perimeter h2{margin-top:0;font-size:20px}
+/* Källor och fot */
+.kallor{font-size:14px}
+.fot{margin-top:48px;padding-top:20px;border-top:1px solid var(--linje);font-size:13px;color:var(--dampad)}
+.fot p{margin:0 0 6px;color:var(--dampad)}
+/* Arkiv */
+.arkiv{list-style:none;padding:0;border-top:1px solid var(--linje)}
+.arkiv li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--rad);margin:0}
+.arkiv .datum{font-size:13px;color:var(--dampad);font-variant-numeric:tabular-nums}
+@media (max-width:720px){
+  .spalt{padding:28px 20px 48px} h1{font-size:28px}
+  .viktigast,.perimeter{padding:20px}
+  .arkiv li{grid-template-columns:1fr;gap:2px}
+}
