@@ -1,7 +1,7 @@
 ---
 title: Detektionstäckning mot MITRE ATT&CK
 ---
-<header class="utgava-huvud">
+<header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>Uppdateras dagligen · TLP:CLEAR</span></div>
 <h1>Detektionstäckning mot MITRE ATT&amp;CK</h1>
 <p class="ingress">Hur väl publika detektionsregler (Sigma, Splunk, Elastic, Panther, Anvilogic och ThreatDefence) täcker detektionsstrategierna och analyserna i ATT&amp;CK Enterprise, per taktik, plattform och SIEM. Datan byggs om varje morgon kl. 06.00 från <a href="https://github.com/adamfemsju-alt/mitreattckdetection">mitreattckdetection</a>.</p>
