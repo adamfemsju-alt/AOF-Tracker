@@ -9,6 +9,7 @@ Varje utgåva innehåller nya rapporter, nya varianter och misstänkta lockbetes
 | Fil | Innehåll |
 |---|---|
 | [`nyhetsbrev/`](nyhetsbrev/) | En utgåva per dag (`ÅÅÅÅ-MM-DD.md`) |
+| [`ioc.md`](ioc.md), [`regelandringar.md`](regelandringar.md), [`atgarder.md`](atgarder.md) | Undersidor som samlar IOC:er, regeländringar och föreslagna åtgärder ur alla utgåvor (byggs automatiskt av Jekyll från `nyhetsbrev/`) |
 | [`detektionstackning.md`](detektionstackning.md) | Dashboard över detektionstäckning mot MITRE ATT&CK (inbäddad från [mitreattckdetection](https://adamfemsju-alt.github.io/mitreattckdetection/)) |
 | [`perimeter-tips.md`](perimeter-tips.md) | Checklista för att hitta ramverkens konsoler på adresser du själv ansvarar för |
 

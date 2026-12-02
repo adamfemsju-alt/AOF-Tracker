@@ -1,0 +1,11 @@
+{%- comment -%}
+Sets `sektion` to the markdown under heading `include.rubrik` (for example "## Nya IOC:er")
+in the raw issue text `include.text`, up to the next "## " heading. Empty when missing.
+{%- endcomment -%}
+{%- assign sektion = "" -%}
+{%- assign delar = include.text | split: include.rubrik -%}
+{%- if delar.size > 1 -%}
+  {%- assign efter = delar[1] -%}
+  {%- assign sektion = efter | split: "
+## " | first -%}
+{%- endif -%}

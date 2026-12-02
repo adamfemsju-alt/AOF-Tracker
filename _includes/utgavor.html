@@ -1,0 +1,4 @@
+{%- comment -%}
+Sets `utgavor`: all issues in nyhetsbrev/, newest first.
+{%- endcomment -%}
+{%- assign utgavor = site.pages | where_exp: "p", "p.path contains 'nyhetsbrev/'" | sort: "datum" | reverse -%}
