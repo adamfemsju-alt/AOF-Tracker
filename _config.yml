@@ -17,3 +17,5 @@ defaults:
       layout: default
 exclude:
   - README.md
+  - leverantorsenkat/README.md
+  - leverantorsenkat/tools

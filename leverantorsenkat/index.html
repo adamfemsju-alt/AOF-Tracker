@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leverantörsenkät informationssäkerhet</title>
+<meta name="description" content="Självskattning av informationssäkerhet för leverantörer vid upphandling av IT-tjänster, baserad på CIS Controls v8.1.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233E5468'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23FFFFFF' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#fragor">Hoppa till frågorna</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <nav class="topp" aria-label="AOF-Tracker"><a href="../">AOF-Tracker</a><span><a href="../ioc.html">IOC:er</a> · <a href="../regelandringar.html">Regeländringar</a> · <a href="../atgarder.html">Åtgärder</a> · <a href="../detektionstackning.html">Detektionstäckning</a> · <a href="../perimeter-tips.html">Perimeterchecklista</a> · <a href="./" aria-current="page">Leverantörsenkät</a> · <a href="../feed.xml">RSS</a></span></nav>
+    <div class="huvud">
+      <div class="meta"><span id="buyerLine"></span><span>CIS Controls v8.1 · TLP:CLEAR</span></div>
+      <h1>Självskattning av informationssäkerhet för leverantörer</h1>
+      <p class="lede">Frågeformulär för leverantörer vid upphandling av IT-tjänster, baserat på CIS Critical Security Controls v8.1 och kopplat till ENISA Threat Landscape 2026 och MITRE ATT&amp;CK. Under varje fråga finns vägledning om god praxis och teknikval.</p>
+      <p class="proc" id="procLine"></p>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" role="region" aria-label="Förlopp och åtgärder">
+  <div class="wrap toolbar-inner">
+    <div class="progress">
+      <div class="progress-text"><strong id="progCount">0 av 33</strong> frågor besvarade <span id="saveState" class="save-state" aria-live="polite"></span></div>
+      <div class="bar" aria-hidden="true"><span id="progBar"></span></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btnJson">Exportera svar (JSON)</button>
+      <button type="button" class="btn" id="btnCsv">Exportera tabell (CSV)</button>
+      <button type="button" class="btn" id="btnPrint">Skriv ut / PDF</button>
+      <label class="btn btn-ghost" for="fileImport">Importera svar</label>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+
+  <section class="card intro" aria-labelledby="h-intro">
+    <h2 id="h-intro">Så fyller ni i</h2>
+    <div id="introText"></div>
+    <div class="privacy">
+      <strong>Era svar stannar hos er.</strong> Sidan skickar inga uppgifter någonstans. Svaren sparas bara lokalt i den här webbläsaren tills ni exporterar dem. Använd <em>Exportera svar (JSON)</em> och skicka filen enligt upphandlingsdokumenten. Med <em>Importera svar</em> fortsätter ni på en annan dator.
+    </div>
+    <dl class="legend">
+      <div><dt>Ja</dt><dd>Fullt infört för alla system som omfattas, och underlag kan lämnas.</dd></div>
+      <div><dt>Delvis</dt><dd>Infört för vissa system eller endast delvis. Beskriv bristen och åtgärdsplanen.</dd></div>
+      <div><dt>Nej</dt><dd>Inte infört.</dd></div>
+      <div><dt>Ej tillämpligt</dt><dd>Gäller inte de tjänster som omfattas. Förklara varför i kommentaren.</dd></div>
+    </dl>
+    <p class="crit-note"><span class="badge badge-crit">Kritisk</span> Frågor märkta kritisk är minimikrav. Svaret <strong>Nej</strong> på någon av dem innebär att anbudet inte godtas, oavsett resultat i övrigt.</p>
+    <details class="guide">
+      <summary>Vägledning: principer och svenska krav</summary>
+      <div id="guideText"></div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-supp">
+    <h2 id="h-supp">Leverantörsuppgifter</h2>
+    <div class="grid" id="supplierFields"></div>
+    <h3>Certifieringar och intyg</h3>
+    <div id="certFields" class="certs"></div>
+  </section>
+
+  <section id="fragor" aria-labelledby="h-q">
+    <div class="q-head">
+      <h2 id="h-q">Frågor</h2>
+      <div class="filters" role="group" aria-label="Visa">
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">Alla</button>
+        <button type="button" class="chip" data-filter="open" aria-pressed="false">Obesvarade</button>
+        <button type="button" class="chip" data-filter="crit" aria-pressed="false">Kritiska</button>
+      </div>
+    </div>
+    <div id="questions"></div>
+    <p class="empty" id="emptyMsg" hidden>Inga frågor matchar filtret.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-sum" id="sammanfattning">
+    <h2 id="h-sum">Kontroll innan ni skickar</h2>
+    <div id="summary"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-decl">
+    <h2 id="h-decl">Försäkran</h2>
+    <p id="declText"></p>
+    <div class="grid" id="declFields"></div>
+    <label class="check"><input type="checkbox" id="declConfirm"> Jag intygar ovanstående och är behörig att företräda leverantören.</label>
+    <div class="final-actions">
+      <button type="button" class="btn btn-primary" id="btnJson2">Exportera svar (JSON)</button>
+      <button type="button" class="btn" id="btnPrint2">Skriv ut / PDF</button>
+      <button type="button" class="btn btn-danger" id="btnClear">Rensa alla svar</button>
+    </div>
+    <p class="submit" id="submitLine"></p>
+  </section>
+
+  <section class="downloads" aria-labelledby="h-dl">
+    <h2 id="h-dl">Ladda ner</h2>
+    <ul>
+      <li><a href="downloads/Leverantorsenkat_informationssakerhet_CIS_v8.1.pdf">Frågeformulär med Bilaga 1 (PDF, ifyllbar)</a></li>
+      <li><a href="downloads/Leverantorsenkat_informationssakerhet_CIS_v8.1_Bilaga1.pdf">Bilaga 1 – Implementationsexempel, teknikval och god praxis (PDF)</a></li>
+      <li><a href="downloads/Supplier_Security_Self_Assessment_CIS_v8.1.pdf">Supplier questionnaire in English (PDF, fillable)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Baserad på CIS Critical Security Controls v8.1. Hotkopplingar enligt ENISA Threat Landscape 2026 och MITRE ATT&amp;CK. Produktnamn i vägledningen är endast exempel; likvärdiga lösningar godtas.</p>
+    <p id="versionLine"></p>
+  </div>
+</footer>
+
+<div id="printView" class="print-only" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

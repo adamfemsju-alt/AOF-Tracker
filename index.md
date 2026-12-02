@@ -25,6 +25,16 @@ Daglig bevakning av Microsoft Threat Intelligence, CISA (KEV, ICS, advisories) o
 {% endfor %}
 </ul>
 
+<section class="perimeter">
+
+## Leverantörsenkät för IT-tjänster
+
+Ett frågeformulär för leverantörer vid upphandling av IT-tjänster. Det har 33 frågor enligt CIS Controls v8.1, varav 7 är minimikrav, och de är kopplade till ENISA Threat Landscape 2026 och MITRE ATT&CK. Under varje fråga finns vägledning om god praxis och teknikval. Leverantören fyller i formuläret i webbläsaren och exporterar svaren som JSON, CSV eller PDF.
+
+[Öppna leverantörsenkäten]({{ '/leverantorsenkat/' | relative_url }})
+
+</section>
+
 ## Detektera i din miljö
 
 Färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor för Sentinel, Defender och Linux: [detektionsregler]({{ '/detektionsregler.html' | relative_url }}).
