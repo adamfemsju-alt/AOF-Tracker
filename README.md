@@ -12,6 +12,7 @@ Varje utgåva innehåller nya rapporter, nya varianter och misstänkta lockbetes
 | [`ioc.md`](ioc.md), [`regelandringar.md`](regelandringar.md), [`atgarder.md`](atgarder.md) | Undersidor som samlar IOC:er, regeländringar och föreslagna åtgärder ur alla utgåvor (byggs automatiskt av Jekyll från `nyhetsbrev/`) |
 | [`detektionstackning.md`](detektionstackning.md) | Dashboard över detektionstäckning mot MITRE ATT&CK (inbäddad från [mitreattckdetection](https://adamfemsju-alt.github.io/mitreattckdetection/)) |
 | [`perimeter-tips.md`](perimeter-tips.md) | Checklista för att hitta ramverkens konsoler på adresser du själv ansvarar för |
+| [`leverantorsenkat/`](leverantorsenkat/) | Leverantörsenkät om informationssäkerhet vid upphandling av IT-tjänster (CIS Controls v8.1): fristående webbformulär med vägledning, se [`leverantorsenkat/README.md`](leverantorsenkat/README.md) |
 
 Utgåvorna publiceras dagligen till och med 2026-12-18 och därefter veckovis på måndagar. Dagar utan nyheter ges ingen utgåva ut.
 
