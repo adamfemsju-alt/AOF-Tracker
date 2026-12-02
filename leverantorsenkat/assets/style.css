@@ -97,6 +97,10 @@ textarea { min-height: 88px; resize: vertical; }
 .chip { font: inherit; font-size: var(--fs-caption); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
 .chip.is-on { background: var(--color-accent); color: var(--color-accent-fg); border-color: var(--color-accent); }
 
+.module { margin: 36px 0 0; padding: 16px 18px; background: var(--color-subtle); border: 1px solid var(--color-border-line); border-radius: var(--radius); }
+.module-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.module-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--color-accent); flex: none; }
+.module-note { display: block; font-size: var(--fs-caption); color: var(--color-fg-muted); margin-top: 4px; }
 .section-title { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 36px 0 12px; }
 .q { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; }
 .q-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--color-border-line); flex-wrap: wrap; }

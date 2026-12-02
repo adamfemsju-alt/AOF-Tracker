@@ -50,8 +50,21 @@
   function rich(s) {
     return esc(s).replace(/&lt;(\/?)(b|i)&gt;/g, "<$1$2>").replace(/&amp;amp;/g, "&amp;");
   }
+  function cisMeta(q) {
+    var m = /^[0-9]/.test(q.safeguards || "") ? "CIS " + q.safeguards : (q.safeguards || "");
+    if (q.ig && q.ig !== "–") m += " · " + q.ig;
+    return m;
+  }
   function withBuyer(html) { return String(html).split("[Upphandlande organisation]").join(esc(BUYER)); }
-  function blank() { return { supplier: {}, certs: {}, answers: {}, decl: {}, confirmed: false }; }
+  function blank() { return { supplier: {}, certs: {}, answers: {}, decl: {}, confirmed: false, includeSoc: socFromUrl() }; }
+  // Del D (SOC och MDR) besvaras bara när upphandlingen avser en sådan tjänst.
+  function socFromUrl() {
+    try { if (/^(soc|d|mdr)$/i.test(new URLSearchParams(location.search).get("del") || "")) return true; } catch (e) { /* ignoreras */ }
+    return !!CFG.includeSoc;
+  }
+  function isD(q) { return q.ref.charAt(0) === "D"; }
+  function active() { return Q.filter(function (q) { return !isD(q) || state.includeSoc; }); }
+  function sectionLabel(sec) { return sec.replace(/^([A-D]) –/, "Del $1 –"); }
 
   function load() {
     try {
@@ -77,6 +90,7 @@
       if (o[k] && typeof o[k] === "object") s[k] = o[k];
     });
     s.confirmed = !!o.confirmed;
+    s.includeSoc = (typeof o.includeSoc === "boolean") ? o.includeSoc : s.includeSoc;
     // Behåll bara kända frågor och giltiga svar
     var a = {};
     Q.forEach(function (q) {
@@ -127,7 +141,8 @@
 
     $("#introText").innerHTML =
       "<p>" + esc(BUYER) + " använder detta frågeformulär för att bedöma grundläggande informationssäkerhet hos leverantörer som lämnar anbud på IT-tjänster. Svaren ingår i utvärderingen av anbudet, kan komma att verifieras och kan bli en del av avtalet.</p>" +
-      "<p>Besvara frågorna för de system, personer och platser som kommer att användas för att leverera tjänsterna, inklusive eventuella underleverantörer. Välj ett svar per fråga, beskriv nuvarande arbetssätt och ange vilka dokument ni bifogar som underlag. Vid <strong>Delvis</strong> eller <strong>Nej</strong>, beskriv bristen och planerade åtgärder med datum. Under varje fråga finns vägledning om god praxis och teknikval.</p>";
+      "<p>Besvara frågorna för de system, personer och platser som kommer att användas för att leverera tjänsterna, inklusive eventuella underleverantörer. Välj ett svar per fråga, beskriv nuvarande arbetssätt och ange vilka dokument ni bifogar som underlag. Vid <strong>Delvis</strong> eller <strong>Nej</strong>, beskriv bristen och planerade åtgärder med datum. Under varje fråga finns vägledning om god praxis och teknikval.</p>" +
+      "<p><strong>Del D</strong> om SOC- och MDR-tjänster besvaras bara när upphandlingen avser en sådan tjänst. Markera i så fall rutan före del D.</p>";
 
     var G = D.guidance;
     $("#guideText").innerHTML =
@@ -170,7 +185,12 @@
     Q.forEach(function (q) {
       if (q.section !== cur) {
         cur = q.section;
-        html += '<h3 class="section-title" data-section="' + esc(q.section) + '">' + esc(q.section.replace(/^([ABC]) –/, "Del $1 –")) + "</h3>";
+        if (isD(q)) {
+          html += '<div class="module" id="socModule"><label class="module-check"><input type="checkbox" id="socToggle"> ' +
+            '<span><strong>Upphandlingen avser en SOC- eller MDR-tjänst – besvara del D</strong>' +
+            '<span class="module-note">Del D har ' + Q.filter(isD).length + " frågor om säkerhetsövervakning, detektering och respons. Lämna rutan omarkerad om upphandlingen inte avser en sådan tjänst; frågorna räknas då inte med.</span></span></label></div>";
+        }
+        html += '<h3 class="section-title" data-section="' + esc(q.section) + '">' + esc(sectionLabel(q.section)) + "</h3>";
       }
       var g = q.guidance;
       var help =
@@ -184,7 +204,7 @@
         '<article class="q' + (q.critical ? " is-crit" : "") + '" id="q-' + q.ref + '" data-ref="' + q.ref + '">' +
           '<div class="q-top"><div class="q-title"><span class="q-ref">' + q.ref + "</span> " + esc(q.topic) +
             (q.critical ? ' <span class="badge badge-crit">Kritisk</span>' : "") + "</div>" +
-            '<div class="q-cis">CIS ' + esc(q.safeguards) + " · " + esc(q.ig) + "</div></div>" +
+            '<div class="q-cis">' + esc(cisMeta(q)) + "</div></div>" +
           '<div class="q-body"><fieldset><legend>' + esc(q.question) + "</legend>" +
             '<p class="q-meta"><strong>Efterfrågat underlag:</strong> ' + esc(q.evidence) + "</p>" +
             '<p class="q-meta q-threat"><strong>Därför frågar vi:</strong> ' + esc(q.threat) + "</p>" +
@@ -222,6 +242,8 @@
       updateQuestion(q);
     });
     $("#declConfirm").checked = !!state.confirmed;
+    var st = $("#socToggle"); if (st) st.checked = !!state.includeSoc;
+    applyFilter();
     update();
   }
 
@@ -243,7 +265,8 @@
   function applyFilter() {
     var shown = 0;
     Q.forEach(function (q) {
-      var show = filter === "all" || (filter === "open" && !answered(q)) || (filter === "crit" && q.critical);
+      var show = (!isD(q) || state.includeSoc) &&
+        (filter === "all" || (filter === "open" && !answered(q)) || (filter === "crit" && q.critical));
       $("#q-" + q.ref).classList.toggle("is-hidden", !show);
       if (show) shown++;
     });
@@ -255,19 +278,20 @@
   }
 
   function update() {
-    var n = Q.filter(answered).length;
-    $("#progCount").textContent = n + " av " + Q.length;
-    $("#progBar").style.width = (100 * n / Q.length) + "%";
+    var act = active(), n = act.filter(answered).length;
+    $("#progCount").textContent = n + " av " + act.length;
+    $("#progBar").style.width = (100 * n / act.length) + "%";
     renderSummary();
     if (filter === "open") applyFilter();
   }
 
   function renderSummary() {
     var c = { "Ja": 0, "Delvis": 0, "Nej": 0, "Ej tillämpligt": 0 };
-    Q.forEach(function (q) { var r = (state.answers[q.ref] || {}).resp; if (r) c[r]++; });
-    var open = Q.filter(function (q) { return !answered(q); });
-    var critNo = Q.filter(function (q) { return q.critical && (state.answers[q.ref] || {}).resp === "Nej"; });
-    var noComment = Q.filter(function (q) {
+    var act = active();
+    act.forEach(function (q) { var r = (state.answers[q.ref] || {}).resp; if (r) c[r]++; });
+    var open = act.filter(function (q) { return !answered(q); });
+    var critNo = act.filter(function (q) { return q.critical && (state.answers[q.ref] || {}).resp === "Nej"; });
+    var noComment = act.filter(function (q) {
       var a = state.answers[q.ref] || {};
       return (a.resp === "Delvis" || a.resp === "Nej" || a.resp === "Ej tillämpligt") && !(a.comment || "").trim();
     });
@@ -308,6 +332,9 @@
         update(); save();
       } else if (el.type === "radio" && el.dataset.cert) {
         var k = el.dataset.cert; state.certs[k] = state.certs[k] || {}; state.certs[k].held = el.value; save();
+      } else if (el.id === "socToggle") {
+        state.includeSoc = el.checked; applyFilter(); update(); save();
+        toast(el.checked ? "Del D ingår och visas nu." : "Del D ingår inte och är dold. Svar som redan lämnats sparas.");
       } else if (el.id === "declConfirm") {
         state.confirmed = el.checked; renderSummary(); save();
       }
@@ -340,9 +367,10 @@
       format: FORMAT, formatVersion: 1, questionnaire: D.version, buyer: BUYER,
       procurement: CFG.procurement || "", exported: new Date().toISOString(),
       supplier: state.supplier, certifications: state.certs, declaration: state.decl, confirmed: state.confirmed,
+      includeSoc: !!state.includeSoc,
       answers: Q.map(function (q) {
         var a = state.answers[q.ref] || {};
-        return { ref: q.ref, topic: q.topic, critical: q.critical, response: a.resp || "", comment: a.comment || "", evidence: a.evidence || "" };
+        return { ref: q.ref, topic: q.topic, critical: q.critical, included: !isD(q) || !!state.includeSoc, response: a.resp || "", comment: a.comment || "", evidence: a.evidence || "" };
       })
     };
     download(fileBase() + ".json", "application/json", JSON.stringify(out, null, 2));
@@ -355,10 +383,11 @@
     return '"' + v.replace(/"/g, '""') + '"';
   }
   function exportCsv() {
-    var rows = [["Ref", "Område", "Kritisk", "Svar", "Leverantörens kommentarer", "Hänvisning till underlag"]];
+    // Alla frågor i samma ordning som utvärderingsfilen, så att kolumnen Svar kan klistras in direkt.
+    var rows = [["Ref", "Område", "Kritisk", "Ingår", "Svar", "Leverantörens kommentarer", "Hänvisning till underlag"]];
     Q.forEach(function (q) {
-      var a = state.answers[q.ref] || {};
-      rows.push([q.ref, q.topic, q.critical ? "Ja" : "Nej", a.resp || "", a.comment || "", a.evidence || ""]);
+      var a = state.answers[q.ref] || {}, inc = !isD(q) || !!state.includeSoc;
+      rows.push([q.ref, q.topic, q.critical ? "Ja" : "Nej", inc ? "Ja" : "Nej", inc ? (a.resp || "") : "", inc ? (a.comment || "") : "", inc ? (a.evidence || "") : ""]);
     });
     var text = "﻿" + rows.map(function (r) { return r.map(csvCell).join(";"); }).join("\r\n");
     download(fileBase() + ".csv", "text/csv;charset=utf-8", text);
@@ -373,7 +402,7 @@
       try {
         var o = JSON.parse(reader.result);
         if (o.format !== FORMAT || !Array.isArray(o.answers)) throw new Error("fel format");
-        var s = { supplier: o.supplier, certs: o.certifications, decl: o.declaration, confirmed: o.confirmed, answers: {} };
+        var s = { supplier: o.supplier, certs: o.certifications, decl: o.declaration, confirmed: o.confirmed, includeSoc: o.includeSoc, answers: {} };
         o.answers.forEach(function (a) {
           if (a && typeof a.ref === "string") s.answers[a.ref] = { resp: a.response, comment: a.comment, evidence: a.evidence };
         });
@@ -408,8 +437,8 @@
       return "<tr><th>" + esc(c[1]) + "</th><td>" + esc(x.held || "–") + (x.scope ? " · " + esc(x.scope) : "") + "</td></tr>";
     }).join("") + "</table>";
     var cur = null;
-    Q.forEach(function (q) {
-      if (q.section !== cur) { cur = q.section; h += "<h2>" + esc(q.section.replace(/^([ABC]) –/, "Del $1 –")) + "</h2>"; }
+    active().forEach(function (q) {
+      if (q.section !== cur) { cur = q.section; h += "<h2>" + esc(sectionLabel(q.section)) + "</h2>"; }
       var a = s.answers[q.ref] || {};
       h += '<div class="p-q' + (q.critical ? " crit" : "") + '"><div class="p-qh">' + q.ref + " " + esc(q.topic) + (q.critical ? " [KRITISK]" : "") + "</div>" +
         '<div class="p-qb"><p>' + esc(q.question) + "</p>" +

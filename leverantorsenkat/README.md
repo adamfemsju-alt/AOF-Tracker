@@ -1,10 +1,11 @@
 # Leverantörsenkät – informationssäkerhet vid upphandling av IT-tjänster
 
-Webbformulär för leverantörers självskattning av informationssäkerhet, baserat på **CIS Critical Security Controls v8.1**. Det innehåller 33 frågor i tre delar:
+Webbformulär för leverantörers självskattning av informationssäkerhet, baserat på **CIS Critical Security Controls v8.1**. Det innehåller 33 frågor i tre delar och en tilläggsdel för SOC- och MDR-tjänster:
 
 - **Del A – Grundläggande cyberhygien:** 20 frågor.
 - **Del B – Tillägg för IT-tjänster:** 6 frågor.
 - **Del C – Hotbaserade tillägg:** 7 frågor, med koppling till ENISA Threat Landscape 2026 och MITRE ATT&CK.
+- **Del D – SOC- och MDR-tjänster:** 34 frågor, varav 9 minimikrav, baserade på SOC-CMM, MITRE:s 11 Strategies of a World-Class Cybersecurity Operations Center och cybersäkerhetslagen. Del D besvaras bara när upphandlingen avser en SOC- eller MDR-tjänst. Leverantören slår på den med en ruta i formuläret, eller så länkar ni direkt till `?del=soc`.
 
 Under varje fråga finns vägledning om god praxis, implementationsexempel och teknikval (Bilaga 1).
 
@@ -17,7 +18,7 @@ Formuläret är en statisk webbsida utan server och utan databas. **Inga svar sk
 - **Förlopp och kontroll:** förloppsindikator, filter (alla, obesvarade, kritiska) och en kontroll innan leverantören skickar.
 - **Export:**
   - **JSON:** fullständiga svar, och kan importeras igen.
-  - **CSV:** semikolonseparerad för svensk Excel. Raderna kommer i samma ordning som fliken *Frågeformulär* i utvärderingsfilen, så svaren kan klistras in i kolumnen *Svar*.
+  - **CSV:** semikolonseparerad för svensk Excel. Raderna kommer i samma ordning som fliken *Frågeformulär* i utvärderingsfilen, så svaren kan klistras in i kolumnen *Svar*. Filen har alltid alla 67 rader; frågor i del D är tomma om del D inte ingår.
   - **Utskrift eller PDF:** via webbläsarens utskriftsfunktion.
 - **Nedladdningar:** ifyllbara PDF-versioner på svenska och engelska.
 
@@ -44,28 +45,33 @@ Sidan fungerar också om ni öppnar `index.html` direkt från disken.
 
 ## Utvärdering
 
-Utvärderingen görs i `downloads/Leverantorsenkat_informationssakerhet_CIS_v8.1.xlsx`. Arbetsboken har vikter, poäng per del och per CIS-kontroll, kritiska krav och en samlad bedömning. Klistra in svaren från leverantörens CSV-fil i kolumnen *Svar* (K2:K34).
+Utvärderingen görs i `downloads/Leverantorsenkat_informationssakerhet_CIS_v8.1.xlsx`. Arbetsboken har vikter, poäng per del och per CIS-kontroll, kritiska krav och en samlad bedömning. Klistra in kolumnen *Svar* från leverantörens CSV-fil i kolumnen *Svar* (K2:K68). Välj på fliken *Sammanställning* om del D ingår; då räknas del D med i totalpoängen och får en egen delpoäng.
 
 ## Uppdatera innehållet
 
-Frågorna finns i `tools/build_vendor_sv.py` och vägledningen i `tools/appendix_sv.py`. Bygg om filerna så här:
+Frågorna finns i `tools/build_vendor_sv.py`, del D i `tools/soc_sv.py` och vägledningen i `tools/appendix_sv.py`. Bygg om filerna så här:
 
 Kör kommandona från mappen `leverantorsenkat/`:
 
 ```bash
 pip install openpyxl reportlab
 cd downloads
-python ../tools/build_vendor_sv.py     # svensk Excel
+PYTHONPATH=../tools python ../tools/build_vendor_sv.py     # svensk Excel
 python ../tools/build_vendor.py        # engelsk Excel
-cp ../tools/appendix_sv.py . && python ../tools/build_pdf.py && rm appendix_sv.py   # PDF:er
+cp ../tools/appendix_sv.py ../tools/soc_sv.py . && python ../tools/build_pdf.py && rm appendix_sv.py soc_sv.py   # PDF:er
 cd .. && python tools/make_web_data.py  # webbformulärets data (assets/data.js)
 ```
 
 `build_vendor*.py` skapar Excel-filerna utan beräknade värden. Om ni bygger om dem, öppna och spara dem i Excel eller LibreOffice innan ni kör `build_pdf.py` och `make_web_data.py`. Annars blir vissa celler tomma.
 
+## Engelska versionen
+
+Den engelska Excel-filen och PDF:en har delarna A–C men ännu inte del D.
+
 ## Källor och förbehåll
 
 - **Ramverk:** CIS Critical Security Controls v8.1 (Center for Internet Security).
+- **SOC:** SOC-CMM och SOC maturity report 2026, MITRE 11 Strategies of a World-Class Cybersecurity Operations Center.
 - **Hotbild:** ENISA Threat Landscape 2026, MITRE ATT&CK, Red Canary Threat Detection Report 2026, Picus Red Report 2026 och Mandiant M-Trends 2026.
 - **Svenska krav:**
   - Cybersäkerhetslagen (2025:1506).
