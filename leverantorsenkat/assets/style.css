@@ -35,6 +35,8 @@ h3 { font-size: var(--fs-body); font-weight: var(--fw-medium); margin: 20px 0 8p
 .topp span a[aria-current="page"] { color: var(--color-fg); font-weight: 600; }
 .huvud { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; }
 .huvud .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--color-fg-muted); }
+.huvud .meta a { color: var(--color-accent); text-decoration: none; font-weight: 600; }
+.huvud .meta a:hover { text-decoration: underline; }
 .huvud .meta span:first-child { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .huvud .proc { margin: 0; font-size: 13px; color: var(--color-fg-muted); }
 .huvud .proc:empty { display: none; }

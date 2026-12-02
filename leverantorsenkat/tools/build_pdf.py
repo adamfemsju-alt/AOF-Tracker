@@ -19,6 +19,12 @@ RED = colors.HexColor("#000000")    # kritisk = IMY svart
 L = {
 "en": dict(
   xlsx="Supplier_Security_Self_Assessment_CIS_v8.1.xlsx", sheet="Questionnaire",
+  ap=dict(mod="appendix_en", suffix="_Appendix1.pdf", footer="Appendix 1 – Implementation examples, technology choices and good practice",
+          principles="Common principles", reqs="Swedish and European requirements (October 2026)", question="Question:",
+          gp="Good practice", impl="Implementation examples", tech="Technology choices", cat="Category",
+          ex="Examples (or equivalent)", rv="Targets:", ref="References:", refs="References and guidance"),
+  soc_mod="soc_en",
+
   out="Supplier_Security_Self_Assessment_CIS_v8.1.pdf",
   title="Supplier Information Security Self-Assessment",
   subtitle="ICT services procurement · based on CIS Critical Security Controls v8.1",
@@ -39,7 +45,7 @@ L = {
   crit_head="Minimum requirements",
   crit_text="Questions marked <b>CRITICAL</b> (black header) are minimum requirements. Answering <b>No</b> to any of them means the submission will not be accepted, whatever the overall result.",
   sections_head="Structure",
-  sections_text="Section A covers core cyber hygiene; section B covers topics specific to ICT service delivery; section C covers controls against the threats most reported in the ENISA Threat Landscape 2026 and recent MITRE ATT&amp;CK prevalence reports. Safeguard references follow CIS Controls v8.1 (IG = Implementation Group; IG1 is the essential baseline).",
+  sections_text="Section A covers core cyber hygiene; section B covers topics specific to ICT service delivery; section C covers controls against the threats most reported in the ENISA Threat Landscape 2026 and recent MITRE ATT&amp;CK prevalence reports. Section D covers SOC and MDR services and is answered only when the procurement covers such a service. Safeguard references follow CIS Controls v8.1 (IG = Implementation Group; IG1 is the essential baseline). <b>Appendix 1</b> at the end of the document describes good practice, implementation examples and technology choices for each question.",
   supp_head="Supplier details",
   supp_fields=["Company legal name","Organisation / registration number","Service(s) in scope of this response",
                "Contact name","Contact title","Contact email","Contact phone","Date completed (YYYY-MM-DD)",
@@ -48,7 +54,7 @@ L = {
   cert_cols=["Certification","Held?","Scope, certifying body and expiry date"],
   certs=["ISO/IEC 27001","SOC 2 Type II","Cyber Essentials / Cyber Essentials Plus","Other (please specify)"],
   yes="Yes", no="No",
-  section_titles={"A":"Section A – Core cyber hygiene","B":"Section B – ICT service supplementary","C":"Section C – Threat-informed additions"},
+  section_titles={"A":"Section A – Core cyber hygiene","B":"Section B – ICT service supplementary","C":"Section C – Threat-informed additions","D":"Section D – SOC and MDR services"},
   critical="CRITICAL",
   evidence="Evidence requested",
   threat="Why we ask",
@@ -62,6 +68,12 @@ L = {
 ),
 "sv": dict(
   xlsx="Leverantorsenkat_informationssakerhet_CIS_v8.1.xlsx", sheet="Frågeformulär",
+  ap=dict(mod="appendix_sv", suffix="_Bilaga1.pdf", footer="Bilaga 1 – Implementationsexempel, teknikval och god praxis",
+          principles="Gemensamma principer", reqs="Koppling till svenska och europeiska krav (oktober 2026)", question="Fråga:",
+          gp="Så ser god praxis ut", impl="Implementationsexempel", tech="Teknikval", cat="Kategori",
+          ex="Exempel (eller likvärdigt)", rv="Riktvärden:", ref="Referenser:", refs="Referenser och vägledningar"),
+  soc_mod="soc_sv",
+
   out="Leverantorsenkat_informationssakerhet_CIS_v8.1.pdf",
   title="Självskattning av informationssäkerhet för leverantörer",
   subtitle="Upphandling av IT-tjänster · baserad på CIS Critical Security Controls v8.1",
@@ -158,7 +170,8 @@ class Radios(Flowable):
             x += 15 + c.stringWidth(lab, "Helvetica", 9.5) + 22
 
 def appendix_story(T, rows, CW):
-    import appendix_sv as A
+    import importlib
+    A = importlib.import_module(T["ap"]["mod"]); X = T["ap"]
     bullet = st("bul", leftIndent=12, bulletIndent=2, spaceAfter=2)
     sec_h = st("sech", fontName="Helvetica-Bold", fontSize=9.5, leading=12, textColor=NAVY, spaceBefore=5, spaceAfter=2)
     small = st("refs", fontSize=8, leading=10.5, textColor=GREY)
@@ -168,9 +181,9 @@ def appendix_story(T, rows, CW):
     for lab, txt in A.INTRO:
         s.append(Table([[Paragraph(esc(lab), S["label"]), Paragraph(txt, S["body"])]], colWidths=[42*mm, CW-42*mm],
                        style=[("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),0),("BOTTOMPADDING",(0,0),(-1,-1),6)]))
-    s.append(Paragraph("Gemensamma principer", S["h2"]))
+    s.append(Paragraph(esc(X["principles"]), S["h2"]))
     for t in A.PRINCIPLES: s.append(Paragraph(t, bullet, bulletText="•"))
-    s.append(Paragraph("Koppling till svenska och europeiska krav (oktober 2026)", S["h2"]))
+    s.append(Paragraph(esc(X["reqs"]), S["h2"]))
     for t in A.SWEDISH: s.append(Paragraph(t, bullet, bulletText="•"))
     s.append(PageBreak())
 
@@ -188,30 +201,30 @@ def appendix_story(T, rows, CW):
                      colWidths=[CW*0.6, CW*0.4],
                      style=[("BACKGROUND",(0,0),(-1,-1), RED if q["crit"] else NAVY),("VALIGN",(0,0),(-1,-1),"MIDDLE"),
                             ("LEFTPADDING",(0,0),(-1,-1),7),("RIGHTPADDING",(0,0),(-1,-1),7),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)])
-        qline = Table([[Paragraph(f"<i>Fråga:</i> {esc(q['q'])}", st('aq', fontSize=8.5, leading=11, textColor=GREY))]], colWidths=[CW],
+        qline = Table([[Paragraph(f"<i>{esc(X['question'])}</i> {esc(q['q'])}", st('aq', fontSize=8.5, leading=11, textColor=GREY))]], colWidths=[CW],
                       style=[("BACKGROUND",(0,0),(-1,-1),PALE),("LEFTPADDING",(0,0),(-1,-1),7),("RIGHTPADDING",(0,0),(-1,-1),7),("TOPPADDING",(0,0),(-1,-1),4),("BOTTOMPADDING",(0,0),(-1,-1),5)])
-        gp = [Paragraph("Så ser god praxis ut", sec_h)] + [Paragraph(esc(t), bullet, bulletText="•") for t in d["gp"]]
+        gp = [Paragraph(esc(X["gp"]), sec_h)] + [Paragraph(esc(t), bullet, bulletText="•") for t in d["gp"]]
         s.append(KeepTogether(lead + [head, qline] + gp[:3]))
         s += gp[3:]
-        s.append(Paragraph("Implementationsexempel", sec_h))
+        s.append(Paragraph(esc(X["impl"]), sec_h))
         s += [Paragraph(esc(t), bullet, bulletText="•") for t in d["impl"]]
-        tech = [[Paragraph("<b>Kategori</b>", st('th1', fontSize=8.5, leading=11, textColor=colors.white, fontName='Helvetica-Bold')),
-                 Paragraph("<b>Exempel (eller likvärdigt)</b>", st('th2', fontSize=8.5, leading=11, textColor=colors.white, fontName='Helvetica-Bold'))]]
+        tech = [[Paragraph(f"<b>{esc(X['cat'])}</b>", st('th1', fontSize=8.5, leading=11, textColor=colors.white, fontName='Helvetica-Bold')),
+                 Paragraph(f"<b>{esc(X['ex'])}</b>", st('th2', fontSize=8.5, leading=11, textColor=colors.white, fontName='Helvetica-Bold'))]]
         tech += [[Paragraph(esc(k), st('tk', fontSize=8.5, leading=11, fontName='Helvetica-Bold')), Paragraph(esc(v), st('tv', fontSize=8.5, leading=11))] for k,v in d["tech"]]
         tt = Table(tech, colWidths=[45*mm, CW-45*mm], repeatRows=1,
                    style=[("BACKGROUND",(0,0),(-1,0),NAVY),("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,1),(-1,-1),0.5,LINE),
                           ("LEFTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)])
-        s.append(KeepTogether([Paragraph("Teknikval", sec_h), tt]))
+        s.append(KeepTogether([Paragraph(esc(X["tech"]), sec_h), tt]))
         if d.get("rv"):
             s.append(Spacer(1,5))
-            s.append(Table([[Paragraph(f"<b>Riktvärden:</b> {esc(d['rv'])}", st('rv', fontSize=8.5, leading=11))]], colWidths=[CW],
+            s.append(Table([[Paragraph(f"<b>{esc(X['rv'])}</b> {esc(d['rv'])}", st('rv', fontSize=8.5, leading=11))]], colWidths=[CW],
                            style=[("BACKGROUND",(0,0),(-1,-1),FIELD),("LINEBEFORE",(0,0),(0,-1),2,NAVY),
                                   ("LEFTPADDING",(0,0),(-1,-1),7),("TOPPADDING",(0,0),(-1,-1),4),("BOTTOMPADDING",(0,0),(-1,-1),4)]))
         s.append(Spacer(1,4))
-        s.append(Paragraph(f"<b>Referenser:</b> {esc(d['ref'])}", small))
+        s.append(Paragraph(f"<b>{esc(X['ref'])}</b> {esc(d['ref'])}", small))
         s.append(Spacer(1,14))
 
-    s.append(KeepTogether([Paragraph("Referenser och vägledningar", S["h1"]),
+    s.append(KeepTogether([Paragraph(esc(X["refs"]), S["h1"]),
         Table([[Paragraph(esc(n), st('rn', fontSize=8.5, leading=11)), Paragraph(esc(u), st('ru', fontSize=8.5, leading=11, textColor=GREY))] for n,u in A.REFS],
               colWidths=[CW*0.6, CW*0.4], style=[("LINEBELOW",(0,0),(-1,-1),0.5,LINE),("LEFTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)])]))
     return s
@@ -242,8 +255,8 @@ def build(lang, appendix_only=False):
 
     out = T["out"]
     if appendix_only:
-        out = out.replace(".pdf", "_Bilaga1.pdf")
-        T = dict(T, footer="Bilaga 1 – Implementationsexempel, teknikval och god praxis")
+        out = out.replace(".pdf", T["ap"]["suffix"])
+        T = dict(T, footer=T["ap"]["footer"])
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=M, rightMargin=M, topMargin=16*mm, bottomMargin=20*mm,
                           title=T["title"], author=T["buyer"], subject=T["subtitle"])
     doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(M, 20*mm, CW, H-36*mm, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)], onPage=on_page)])
@@ -288,8 +301,8 @@ def build(lang, appendix_only=False):
             if cur is not None: s.append(Spacer(1,6))
             block.append(Paragraph(esc(T["section_titles"][sec]), S["h1"])); cur = sec
             if sec == "D":
-                from soc_sv import INTRO_D
-                block += [Paragraph(esc(INTRO_D), S["body"]), Spacer(1,8)]
+                import importlib
+                block += [Paragraph(esc(importlib.import_module(T["soc_mod"]).INTRO_D), S["body"]), Spacer(1,8)]
         left = f"{esc(q['ref'])}&nbsp;&nbsp;{esc(q['topic'])}"
         if q["crit"]: left += f"&nbsp;&nbsp;<font color='#E1CAB2' size='8'>[{T['critical']}]</font>"
         meta = cis_meta(q)
@@ -321,7 +334,7 @@ def build(lang, appendix_only=False):
         Table([[Paragraph(esc(lab), S["label"]), TextField(f"sign_{i}", CW-lw-6, 20 if i!=2 else 34, tooltip=lab)] for i,lab in enumerate(T["sign_fields"])],
               colWidths=[lw, CW-lw], style=[("VALIGN",(0,0),(-1,-1),"MIDDLE"),("LEFTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)])
     ]))
-    if lang == "sv":
+    if True:   # bilaga 1 på båda språken
         s.append(PageBreak())
         s += appendix_story(T, rows, CW)
     doc.build(s)
@@ -329,5 +342,4 @@ def build(lang, appendix_only=False):
 
 for lang in sys.argv[1:] or ["en","sv"]:
     build(lang)
-    if lang == "sv":
-        build(lang, appendix_only=True)
+    build(lang, appendix_only=True)

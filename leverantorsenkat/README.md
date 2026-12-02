@@ -57,16 +57,16 @@ Kör kommandona från mappen `leverantorsenkat/`:
 pip install openpyxl reportlab
 cd downloads
 PYTHONPATH=../tools python ../tools/build_vendor_sv.py     # svensk Excel
-python ../tools/build_vendor.py        # engelsk Excel
-cp ../tools/appendix_sv.py ../tools/soc_sv.py . && python ../tools/build_pdf.py && rm appendix_sv.py soc_sv.py   # PDF:er
-cd .. && python tools/make_web_data.py  # webbformulärets data (assets/data.js)
+PYTHONPATH=../tools python ../tools/build_vendor.py        # engelsk Excel
+cp ../tools/appendix_*.py ../tools/soc_*.py . && python ../tools/build_pdf.py && rm appendix_*.py soc_*.py   # PDF:er (båda språken)
+cd .. && python tools/make_web_data.py  # webbformulärets data (assets/data.js och assets/data.en.js)
 ```
 
 `build_vendor*.py` skapar Excel-filerna utan beräknade värden. Om ni bygger om dem, öppna och spara dem i Excel eller LibreOffice innan ni kör `build_pdf.py` och `make_web_data.py`. Annars blir vissa celler tomma.
 
 ## Engelska versionen
 
-Den engelska Excel-filen och PDF:en har delarna A–C men ännu inte del D.
+Hela enkäten finns på engelska på undersidan `en/` (`leverantorsenkat/en/index.html`), med del A–D, vägledning, export och import. Svaren matchar den engelska utvärderingsfilen (`Supplier_Security_Self_Assessment_CIS_v8.1.xlsx`), och en sparad fil från den svenska versionen kan importeras i den engelska och tvärtom. Del D slås på med rutan eller adressen `en/?section=soc`. Översättningarna finns i `tools/soc_en.py` och `tools/appendix_en.py` och ska hållas i takt med de svenska filerna. Beställarens namn på engelska anges med `buyerEn` i `assets/config.js`.
 
 ## Källor och förbehåll
 
