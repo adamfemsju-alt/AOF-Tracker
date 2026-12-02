@@ -1,0 +1,122 @@
+---
+title: Detektionsregler
+---
+# Detektera agentiska angrepp i din miljö
+
+Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
+
+Senast uppdaterad: 2026-12-01
+
+> Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
+
+## 1. Börja med färdiga regelpaket
+
+| Paket | Innehåll | Plattform |
+|---|---|---|
+| ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
+| Microsoft "What defenders need to know about ARTEX" (2026-11-25) | Sex jaktfrågor och inbyggda larm, bl.a. Defender Antivirus `Behavior:Win64/ArtexAI`, "Multiple Service Principal Sign-ins from Single IP", "Application self-assigned Global Administrator role", "Possible service principal account secret leak" | Defender XDR, Sentinel, Defender for Cloud |
+| Microsoft "Defending against ARTEX with Microsoft Perception" (2026-11-29) | Tre detektionstyper bedömda som driftklara: webbserver som startar skal, körbara filer i webbrot, lösenordssprejning följd av lyckad inloggning | Defender XDR |
+| SOC Prime "ARTEX Unmasked" (2026-11-17) | 23 regler, bl.a. kommandokörning via Azure Guest Agent, rekognosering i Graph-loggar, skal från webbtjänst på Linux och persistens via auditd | Flera |
+| Cisco Talos (2026-11-13) | Snort 3 7:76–7:78, Snort 2 1:67494–1:67496 (7:78 och 1:67496 är POLICY, av som standard) | Snort |
+| Sophos X-Ops | ATK/Artex-A/-B/-C, IPS 2313257–2313266 | Sophos |
+| Elastic Security Labs (2026-11-13) | ES\|QL för blandade user-agent-familjer, "AWS EC2 Bulk User Data Enumeration", "AWS STS GetCallerIdentity Bulk Account Enumeration" | Elastic |
+
+## 2. Beteende före indikatorer
+
+Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare att dölja än en adress eller en user-agent. Kombinera gärna flera av signalerna nedan – hastighet, bredd (många endpoints, identiteter eller resurser) och en hög andel nekade anrop.
+
+| Område | Beteende | Tröskel / mönster | Loggkälla |
+|---|---|---|---|
+| Identitet | Lösenordssprejning | ≥200 misslyckade inloggningar per IP och user-agent och timme mot ≥20 användare, median ≤2 s mellan försök; toppar på upp till 2 900 per minut har setts | SigninLogs, AADNonInteractiveUserSignInLogs |
+| Identitet | Sprejning följd av lyckad inloggning | ≥100 misslyckade mot ≥20 användare, sedan lyckad inloggning från samma IP | SigninLogs |
+| Identitet | Tjänsteobjekt från en IP | ≥3 tjänsteobjekt från samma IP med både lyckat och misslyckat (AADSTS7000215/7000222) per timme | AADServicePrincipalSignInLogs |
+| Identitet | Token för många resurser | ett tjänsteobjekt som hämtar token för ≥3 resurser (ARM, Key Vault, Storage, Graph) inom 15 min och inte gjort det tidigare | AADServicePrincipalSignInLogs |
+| Identitet | Credential + roll | ny klienthemlighet eller certifikat och rolltilldelning för samma identitet inom 1 h | AuditLogs |
+| Identitet | MFA-relä | skript- eller headless-klient får MFA-avbrott (50074, 50076, 50079, 500121) och lyckas sedan för samma användare och IP efter 1–15 min | SigninLogs |
+| Azure | Key Vault | `SecretGet` ≥20 gånger över ≥3 valv inom 15 min per identitet | AzureDiagnostics (Key Vault) |
+| Azure | Behörighetstest | `deployments/validate` ≥5 per anropare och minut; blob skriven och raderad av samma anropare inom 2 s; misslyckat ARM-anrop som lyckas 28–80 s senare med annan api-version | AzureActivity, StorageBlobLogs |
+| AWS | Behörighetstest | `DryRunOperation`/`UnauthorizedOperation` ≥10 anrop och ≥5 åtgärder per identitet, IP och 5 min; hundratals nekade List/Get/Describe på ca 30 min | CloudTrail |
+| Webb | Bred sondering | ≥100 distinkta sökvägar och ≥50 4xx per klient-IP och minut | W3CIISLog, AppServiceHTTPLogs, AGWAccessLogs |
+| Webb | Blandade verktyg | ≥20 anrop med ≥3 user-agent-familjer (aws-sdk/aws-cli, python, curl, Go, webbläsare) från samma IP inom 1 min | webb-, proxy- och molnloggar |
+| Webb | Kontoregistrering + sondering | ≥2 registreringar och ≥50 distinkta sökvägar per källa, värd och dygn | webbloggar |
+| Värd | Webbprocess startar skal | webb- eller databastjänst startar skal, nedladdnings- eller upptäcktsverktyg; ≥5 distinkta kommandon på 10 min | DeviceProcessEvents, auditd |
+| Värd | Skript i webbrot | .jsp/.php/.aspx/.ashx skapade i webbrot av en process som inte är driftsättning; databasprocess som skriver filer i webbrot | DeviceFileEvents, auditd |
+| Värd | Utgående callbacks | curl/wget/nc mot webhook.site, OAST-domäner (dnslog.cn, oast.me), ngrok, trycloudflare eller råa publika IP | DeviceNetworkEvents, proxy |
+| AD | Kerberoasting och DCSync | 4769 med RC4 mot ≥10 tjänster per konto och 10 min; 4662 med replikerings-GUID från konton som inte är datorkonton | SecurityEvent |
+| AI-trafik | Modellanrop från servrar | servrar som anropar modell-API:er (api.deepseek.com, open.bigmodel.cn, api.x.ai, openrouter.ai m.fl.), ofta med keep-alive ungefär var 5:e sekund | proxy, DNS, brandvägg |
+
+## 3. Exempel på jaktfrågor (KQL)
+
+**Lösenordssprejning följd av lyckad inloggning**
+```kql
+SigninLogs
+| where TimeGenerated > ago(1d)
+| summarize Misslyckade = countif(ResultType != "0"),
+            Anvandare = dcountif(UserPrincipalName, ResultType != "0"),
+            Lyckade = countif(ResultType == "0"),
+            LyckadeKonton = make_set_if(UserPrincipalName, ResultType == "0", 20)
+    by IPAddress, bin(TimeGenerated, 1h)
+| where Misslyckade >= 100 and Anvandare >= 20 and Lyckade > 0
+```
+
+**Flera tjänsteobjekt från en IP med blandat utfall**
+```kql
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(1d)
+| summarize Tjansteobjekt = dcount(ServicePrincipalId),
+            FelHemlighet = countif(ResultType in ("7000215", "7000222")),
+            Lyckade = countif(ResultType == "0")
+    by IPAddress, bin(TimeGenerated, 1h)
+| where Tjansteobjekt >= 3 and FelHemlighet > 0 and Lyckade > 0
+```
+
+**Webbserver som startar skal (Defender for Endpoint)**
+```kql
+DeviceProcessEvents
+| where Timestamp > ago(1d)
+| where InitiatingProcessFileName in~ ("w3wp.exe", "httpd", "apache2", "nginx", "java", "node")
+    or InitiatingProcessFileName startswith "php"
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "sh", "bash", "dash", "curl", "wget", "whoami", "id", "uname")
+| summarize Kommandon = dcount(ProcessCommandLine), Exempel = make_set(ProcessCommandLine, 10)
+    by DeviceName, InitiatingProcessFileName, bin(Timestamp, 10m)
+| where Kommandon >= 5
+```
+
+**Massläsning av Key Vault-hemligheter**
+```kql
+AzureDiagnostics
+| where TimeGenerated > ago(1d)
+| where ResourceProvider == "MICROSOFT.KEYVAULT" and OperationName == "SecretGet"
+| extend Anropare = coalesce(identity_claim_upn_s, tostring(identity_claim_appid_g))
+| summarize Lasningar = count(), Valv = dcount(Resource) by Anropare, bin(TimeGenerated, 15m)
+| where Lasningar >= 20 and Valv >= 3
+```
+
+**Bred sondering mot IIS**
+```kql
+W3CIISLog
+| where TimeGenerated > ago(1d)
+| summarize Sokvagar = dcount(csUriStem), Fel4xx = countif(tostring(scStatus) startswith "4")
+    by cIP, bin(TimeGenerated, 1m)
+| where Sokvagar >= 100 and Fel4xx >= 50
+```
+
+**Linux (auditd).** Regler som fångar samma beteenden på Linux-servrar: process med webbtjänstens användare (t.ex. `apache`, `nginx`, `tomcat`) som kör `sh`/`bash`, `curl` eller `wget`; nya skriptfiler i webbroten; nya cron-jobb eller systemd-tjänster skapade av webbtjänstens användare. Sigma-regler för detta finns i ThreatDefence- och SOC Prime-paketen ovan.
+
+## 4. Värdartefakter om ramverket körs hos dig
+
+Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värdar:
+- processen `/app/artex` och skal som barn till den; lyssnande 8787/8788/8790/8890
+- containrar och avbilder som börjar på `artex-` (`artex-runner`, `artex-worker`, `artex-egress-proxy`), kontot `artex-exec`
+- mappar `artex-exec-*`, filen `__artex-exec-drop`, miljövariabler `ARTEX_*`, `POJUN_*` och `VH_TARGET_USER_AGENT`
+- användaragenten `norma/0.4` (ARTEX:s agentramverk) i utgående trafik
+
+## 5. Kända luckor
+
+- **Konfigurerbar user-agent.** BaaRai/ARTEX v0.7.0 och senare (och forkar som VulnHunter) låter operatören sätta mål-UA. Regler som bara bygger på user-agent missar dem.
+- **Low-and-slow.** "Bullerprofilerna" i v0.7.0 sänker takten till 1–2 anrop per sekund med slumpad paus. Tidströsklar bör kombineras med bredd och systematik.
+- **Egen DNS-resolver.** v0.7.1 använder systemets resolver i stället för publika resolvrar; larm på "många publika resolvrar från en värd" fångar bara äldre installationer.
+- **Dold konsol.** Forken Qisha visar varken titel eller favicon före inloggning; titel- och faviconjakt missar den.
+- **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
+
+Källor: ThreatDefence (MIT), Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
