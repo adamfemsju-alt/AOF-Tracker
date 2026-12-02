@@ -65,3 +65,6 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 .bred table{font-size:13px}
 .bred td:first-child{white-space:nowrap}
 
+
+/* IOC:er vars giltighetstid passerat (ioc.md) */
+#ioc-tabell tr.utgangen td{opacity:.55}
