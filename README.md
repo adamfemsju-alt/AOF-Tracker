@@ -21,4 +21,5 @@ Utgåvorna publiceras dagligen till och med 2026-12-18 och därefter veckovis p�
 - **Automatiskt sammanställt.** Utgåvorna sammanställs med AI från publika källor och granskas innan de publiceras, men kan innehålla fel. Kontrollera mot källan innan du agerar.
 - **Bara publika källor (TLP:CLEAR).** Varje uppgift har en källa. Uppgifter märkta "sekundär" kommer bara från nyhetssajter eller bloggar.
 - **Indikatorer.** IP-adresser och domäner är defangade (`[.]`). Repon som nämns som lockbeten eller misstänkta anges som text och ska inte laddas ner eller köras.
+- **Giltighetstid.** På IOC-sidan får nätverksindikatorer en giltighetstid räknat från utgåvan: IP-adress 30 dagar, URL och repo 90 dagar, domän 180 dagar. Därefter visas de som utgångna (logga, blockera inte). Strängar, konton, avbilder och hashar har ingen fast giltighetstid. Använd typerna `ip`, `url`, `github-repo` och `domän` i IOC-tabellerna så att giltighetstiden räknas ut.
 - **Erkännanden.** ThreatDefence agentic-attack-detections (MIT), Secuwall DefSec artex-indicators (CC BY 4.0), GitGuardian, Wiz, Microsoft Threat Intelligence, Unit 42, Talos m.fl. – se källorna i varje utgåva.
