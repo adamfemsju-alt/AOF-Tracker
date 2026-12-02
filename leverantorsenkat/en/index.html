@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier security questionnaire</title>
+<meta name="description" content="Information security self-assessment for suppliers in ICT services procurement, based on CIS Controls v8.1.">
+<link rel="alternate" hreflang="sv" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233E5468'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23FFFFFF' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#questions-section">Skip to the questions</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <nav class="topp" aria-label="AOF-Tracker"><a href="../../">AOF-Tracker</a><span><a href="../../ioc.html" hreflang="sv">IOCs</a> · <a href="../../regelandringar.html" hreflang="sv">Rule changes</a> · <a href="../../atgarder.html" hreflang="sv">Actions</a> · <a href="../../detektionstackning.html" hreflang="sv">Detection coverage</a> · <a href="../../perimeter-tips.html" hreflang="sv">Perimeter checklist</a> · <a href="./" aria-current="page">Supplier questionnaire</a> · <a href="../../feed.xml">RSS</a></span></nav>
+    <div class="huvud">
+      <div class="meta"><span id="buyerLine"></span><span>CIS Controls v8.1 · TLP:CLEAR · <a href="../" lang="sv" hreflang="sv">Svenska</a></span></div>
+      <h1>Supplier information security self-assessment</h1>
+      <p class="lede">A questionnaire for suppliers in ICT services procurement, based on CIS Critical Security Controls v8.1 and linked to the ENISA Threat Landscape 2026 and MITRE ATT&amp;CK. Each question has guidance on good practice and technology choices.</p>
+      <p class="proc" id="procLine"></p>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" role="region" aria-label="Progress and actions">
+  <div class="wrap toolbar-inner">
+    <div class="progress">
+      <div class="progress-text"><strong id="progCount">0 of 33</strong> questions answered <span id="saveState" class="save-state" aria-live="polite"></span></div>
+      <div class="bar" aria-hidden="true"><span id="progBar"></span></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btnJson">Export answers (JSON)</button>
+      <button type="button" class="btn" id="btnCsv">Export table (CSV)</button>
+      <button type="button" class="btn" id="btnPrint">Print / PDF</button>
+      <label class="btn btn-ghost" for="fileImport">Import answers</label>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+
+  <section class="card intro" aria-labelledby="h-intro">
+    <h2 id="h-intro">How to complete</h2>
+    <div id="introText"></div>
+    <div class="privacy">
+      <strong>Your answers stay with you.</strong> This page sends no data anywhere. Answers are stored only in this browser until you export them. Use <em>Export answers (JSON)</em> and send the file as set out in the procurement documents. Use <em>Import answers</em> to continue on another computer.
+    </div>
+    <dl class="legend">
+      <div><dt>Yes</dt><dd>Fully implemented for all systems in scope, and evidence can be provided.</dd></div>
+      <div><dt>Partially</dt><dd>Implemented for some systems or only partly. Describe the gap and the remediation plan.</dd></div>
+      <div><dt>No</dt><dd>Not implemented.</dd></div>
+      <div><dt>N/A</dt><dd>Does not apply to the services in scope. Explain why in the comments.</dd></div>
+    </dl>
+    <p class="crit-note"><span class="badge badge-crit">Critical</span> Questions marked critical are minimum requirements. Answering <strong>No</strong> to any of them means the submission will not be accepted, whatever the overall result.</p>
+    <details class="guide">
+      <summary>Guidance: principles and Swedish requirements</summary>
+      <div id="guideText"></div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-supp">
+    <h2 id="h-supp">Supplier details</h2>
+    <div class="grid" id="supplierFields"></div>
+    <h3>Certifications and attestations</h3>
+    <div id="certFields" class="certs"></div>
+  </section>
+
+  <section id="questions-section" aria-labelledby="h-q">
+    <div class="q-head">
+      <h2 id="h-q">Questions</h2>
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="open" aria-pressed="false">Unanswered</button>
+        <button type="button" class="chip" data-filter="crit" aria-pressed="false">Critical</button>
+      </div>
+    </div>
+    <div id="questions"></div>
+    <p class="empty" id="emptyMsg" hidden>No questions match the filter.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-sum" id="summary-section">
+    <h2 id="h-sum">Check before you send</h2>
+    <div id="summary"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-decl">
+    <h2 id="h-decl">Declaration</h2>
+    <p id="declText"></p>
+    <div class="grid" id="declFields"></div>
+    <label class="check"><input type="checkbox" id="declConfirm"> I confirm the above and am authorised to represent the supplier.</label>
+    <div class="final-actions">
+      <button type="button" class="btn btn-primary" id="btnJson2">Export answers (JSON)</button>
+      <button type="button" class="btn" id="btnPrint2">Print / PDF</button>
+      <button type="button" class="btn btn-danger" id="btnClear">Clear all answers</button>
+    </div>
+    <p class="submit" id="submitLine"></p>
+  </section>
+
+  <section class="downloads" aria-labelledby="h-dl">
+    <h2 id="h-dl">Downloads</h2>
+    <ul>
+      <li><a href="../downloads/Supplier_Security_Self_Assessment_CIS_v8.1.pdf">Questionnaire with Appendix 1 (PDF, fillable)</a></li>
+      <li><a href="../downloads/Supplier_Security_Self_Assessment_CIS_v8.1_Appendix1.pdf">Appendix 1 – Implementation examples, technology choices and good practice (PDF)</a></li>
+      <li><a href="../downloads/Leverantorsenkat_informationssakerhet_CIS_v8.1.pdf" hreflang="sv">Swedish version (PDF, fillable)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Based on CIS Critical Security Controls v8.1. Threat links per the ENISA Threat Landscape 2026 and MITRE ATT&amp;CK. Product names in the guidance are examples only; equivalent solutions are accepted.</p>
+    <p id="versionLine"></p>
+  </div>
+</footer>
+
+<div id="printView" class="print-only" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/data.en.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

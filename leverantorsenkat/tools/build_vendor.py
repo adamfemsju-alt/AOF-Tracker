@@ -184,6 +184,12 @@ THREAT = {
 }
 SUBC = PatternFill("solid", fgColor="E2EFDA")
 
+from soc_en import SD, Q_D, THREAT_D
+Q += Q_D
+THREAT.update(THREAT_D)
+SUBD = PatternFill("solid", fgColor="FCE4D6")
+INC = "Summary!$C$8"   # Section D included (Yes/No)
+
 wb = Workbook()
 
 # ---------------- Instructions ----------------
@@ -247,7 +253,8 @@ r += 1
 ins.cell(r,2,"Evaluation (buyer)").font = f(True, BLUE, 12); r += 1
 para("Scoring", "Yes = 1, Partially = 0.5, No = 0; N/A is excluded. Each question has a weight of 1–5. The overall score is achieved weighted points as a share of the maximum for answered questions.")
 para("Critical questions", "Questions marked Critical = Yes are minimum requirements. A 'No' on any of them rates the submission as not acceptable, whatever the overall score.")
-para("Framework note", "Safeguard references follow CIS Controls v8.1. IG = Implementation Group (IG1 is the essential baseline, IG2/IG3 are more advanced). Section A covers core cyber hygiene; section B adds topics specific to ICT service delivery.")
+para("Framework note", "Safeguard references follow CIS Controls v8.1. IG = Implementation Group (IG1 is the essential baseline, IG2/IG3 are more advanced). Section A covers core cyber hygiene; section B adds topics specific to ICT service delivery; section C adds controls against the threats most reported in the ENISA Threat Landscape 2026 and recent MITRE ATT&CK prevalence reports (Red Canary, Picus, Mandiant M-Trends 2026). The Threat relevance column on the Questionnaire sheet shows the threat each question addresses.")
+para("Section D – SOC and MDR", "Section D is answered only when the procurement covers a SOC or MDR service. It measures the ability to detect and handle attacks in the buyer's environment and is based on SOC-CMM, MITRE's 11 Strategies of a World-Class Cybersecurity Operations Center and the requirements of the Swedish Cybersecurity Act. On the Summary sheet, choose whether section D is included in the evaluation.")
 
 # ---------------- Supplier details ----------------
 sd = wb.create_sheet("Supplier details")
@@ -296,8 +303,8 @@ for lab in ["Authorised signatory name","Title","Signature","Date"]:
 qs = wb.create_sheet("Questionnaire")
 headers = ["Ref","Section","CIS Control","CIS v8.1 safeguard(s)","IG","Topic","Question","Evidence requested",
            "Critical","Weight","Response","Supplier comments","Evidence reference",
-           "Score","Weighted score","Max weighted","Evaluator verdict","Evaluator notes"]
-widths = [6,16,26,16,6,20,55,40,9,8,13,45,30,8,10,10,18,35]
+           "Score","Weighted score","Max weighted","Evaluator verdict","Evaluator notes","Threat relevance (ENISA ETL 2026 / MITRE ATT&CK / SOC-CMM)","Included in evaluation"]
+widths = [6,16,26,16,6,20,55,40,9,8,13,45,30,8,10,10,18,35,50,11]
 for i,(h,w) in enumerate(zip(headers,widths),1):
     c = qs.cell(1,i,h); c.font = f(True,"FFFFFF"); c.alignment = Alignment(wrap_text=True, vertical="center")
     c.border = BOX
@@ -305,6 +312,8 @@ for i,(h,w) in enumerate(zip(headers,widths),1):
     qs.column_dimensions[c.column_letter].width = w
 for col in (11,12,13): qs.cell(1,col).fill = PatternFill("solid", fgColor="BF8F00")
 for col in (17,18): qs.cell(1,col).fill = PatternFill("solid", fgColor="595959")
+qs.cell(1,19).fill = PatternFill("solid", fgColor="375623")
+qs.cell(1,20).fill = PatternFill("solid", fgColor="595959")
 qs.row_dimensions[1].height = 32
 
 first = 2
@@ -319,8 +328,9 @@ for i,q in enumerate(Q):
     for col in (11,12,13):
         c = qs.cell(rr,col); c.fill = INPUT; c.border = BOX; c.font = f(); c.alignment = WRAP
     qs.cell(rr,14,f'=IF(K{rr}="Yes",1,IF(K{rr}="Partially",0.5,IF(K{rr}="No",0,"")))')
-    qs.cell(rr,15,f'=IF(N{rr}="","",N{rr}*J{rr})')
-    qs.cell(rr,16,f'=IF(N{rr}="","",J{rr})')
+    qs.cell(rr,20,f'=IF(OR(LEFT($A{rr},1)<>"D",{INC}="Yes"),1,0)')
+    qs.cell(rr,15,f'=IF(OR(N{rr}="",T{rr}=0),"",N{rr}*J{rr})')
+    qs.cell(rr,16,f'=IF(OR(N{rr}="",T{rr}=0),"",J{rr})')
     for col in (14,15,16):
         c = qs.cell(rr,col); c.font = f(); c.border = BOX; c.alignment = Alignment(vertical="top", horizontal="center")
         c.number_format = "0.0"
@@ -328,6 +338,10 @@ for i,q in enumerate(Q):
         c = qs.cell(rr,col); c.fill = BUYER; c.border = BOX; c.font = f(); c.alignment = WRAP
     if sec == SB:
         qs.cell(rr,1).fill = SUB
+    if sec == SC: qs.cell(rr,1).fill = SUBC
+    if sec == SD: qs.cell(rr,1).fill = SUBD
+    c = qs.cell(rr,19,THREAT[ref]); c.font = f(size=9, color="404040"); c.alignment = WRAP; c.border = BOX
+    c = qs.cell(rr,20); c.font = f(); c.border = BOX; c.alignment = Alignment(vertical="top", horizontal="center")
 last = first + len(Q) - 1
 
 dv_resp = DataValidation(type="list", formula1='"Yes,Partially,No,N/A"', allow_blank=True,
@@ -350,7 +364,7 @@ qs.conditional_formatting.add(f"A{first}:A{last}", FormulaRule(formula=[f'AND($I
 qs.cell(1,9).comment = Comment("Buyer setting: Yes = minimum requirement. A 'No' makes the submission not acceptable.", "Buyer")
 qs.cell(1,10).comment = Comment("Buyer setting: importance 1 (low) to 5 (high). Adjust before sending if needed.", "Buyer")
 qs.freeze_panes = "H2"
-qs.auto_filter.ref = f"A1:R{last}"
+qs.auto_filter.ref = f"A1:T{last}"
 qs.sheet_view.zoomScale = 90
 
 # ---------------- Summary ----------------
@@ -368,6 +382,7 @@ O = f"Questionnaire!$O${first}:$O${last}"
 P = f"Questionnaire!$P${first}:$P${last}"
 Cc = f"Questionnaire!$C${first}:$C${last}"
 Ss = f"Questionnaire!$B${first}:$B${last}"
+T = f"Questionnaire!$T${first}:$T${last}"
 r = 2
 sm.cell(r,2,"Evaluation summary (buyer use)").font = f(True, BLUE, 14); r += 1
 sm.cell(r,2,"Calculated from the Questionnaire sheet. Thresholds below can be adjusted.").font = f(color="7F7F7F", italic=True); r += 2
@@ -384,19 +399,26 @@ def kv(label, val, fmt=None, bold=False, inp=False):
 sm.cell(r,2,"Rating thresholds").font = f(True, BLUE, 12); r += 1
 hi = kv("Acceptable – minimum overall score", 0.80, "0%", inp=True)
 lo = kv("Conditional – minimum overall score (remediation plan required)", 0.55, "0%", inp=True)
+inc = kv("Section D (SOC and MDR) included in the evaluation", "No", inp=True)
+assert inc == 8, inc
+dv_inc = DataValidation(type="list", formula1='"Yes,No"', allow_blank=False)
+sm.add_data_validation(dv_inc); dv_inc.add(f"C{inc}")
+sm.cell(inc,4,"Choose Yes when the procurement covers a SOC or MDR service.").font = f(color="7F7F7F", italic=True)
 r += 1
 sm.cell(r,2,"Results").font = f(True, BLUE, 12); r += 1
-tot = kv("Questions", f"=COUNTA(Questionnaire!$A${first}:$A${last})")
-ny = kv("Yes", f'=COUNTIF({K},"Yes")')
-npar = kv("Partially", f'=COUNTIF({K},"Partially")')
-nno = kv("No", f'=COUNTIF({K},"No")')
-nna = kv("N/A", f'=COUNTIF({K},"N/A")')
+tot = kv("Questions included", f"=SUM({T})")
+ny = kv("Yes", f'=COUNTIFS({K},"Yes",{T},1)')
+npar = kv("Partially", f'=COUNTIFS({K},"Partially",{T},1)')
+nno = kv("No", f'=COUNTIFS({K},"No",{T},1)')
+nna = kv("N/A", f'=COUNTIFS({K},"N/A",{T},1)')
 nun = kv("Unanswered", f"=C{tot}-C{ny}-C{npar}-C{nno}-C{nna}")
-cno = kv("Critical questions answered No", f'=COUNTIFS({I},"Yes",{K},"No")')
-cpa = kv("Critical questions answered Partially", f'=COUNTIFS({I},"Yes",{K},"Partially")')
+cno = kv("Critical questions answered No", f'=COUNTIFS({I},"Yes",{K},"No",{T},1)')
+cpa = kv("Critical questions answered Partially", f'=COUNTIFS({I},"Yes",{K},"Partially",{T},1)')
 sc = kv("Overall weighted score", f'=IFERROR(SUM({O})/SUM({P}),0)', "0%", bold=True)
 sa = kv("Section A score – core cyber hygiene", f'=IFERROR(SUMIFS({O},{Ss},"{SA}")/SUMIFS({P},{Ss},"{SA}"),0)', "0%")
 sb = kv("Section B score – ICT service supplementary", f'=IFERROR(SUMIFS({O},{Ss},"{SB}")/SUMIFS({P},{Ss},"{SB}"),0)', "0%")
+kv("Section C score – threat-informed additions", f'=IFERROR(SUMIFS({O},{Ss},"{SC}")/SUMIFS({P},{Ss},"{SC}"),0)', "0%")
+kv("Section D score – SOC and MDR", f'=IF(C{inc}="Yes",IFERROR(SUMIFS({O},{Ss},"{SD}")/SUMIFS({P},{Ss},"{SD}"),0),"Not included")', "0%")
 rt = kv("Rating", f'=IF(C{nun}>0,"Incomplete – unanswered questions",IF(C{cno}>0,"Not acceptable – critical requirement not met",IF(C{sc}>=C{hi},"Acceptable",IF(C{sc}>=C{lo},"Conditional – remediation plan required","Not acceptable"))))', bold=True)
 sm.cell(rt,3).alignment = Alignment(horizontal="left", wrap_text=True)
 sm.merge_cells(start_row=rt,start_column=3,end_row=rt,end_column=6)
@@ -411,7 +433,7 @@ for i,h in enumerate(["CIS Control","Questions","Achieved","Maximum","Score"]):
 r += 1
 for k in sorted(C):
     sm.cell(r,2,C[k])
-    sm.cell(r,3,f'=COUNTIF({Cc},B{r})')
+    sm.cell(r,3,f'=COUNTIFS({Cc},B{r},{T},1)')
     sm.cell(r,4,f'=SUMIFS({O},{Cc},B{r})')
     sm.cell(r,5,f'=SUMIFS({P},{Cc},B{r})')
     sm.cell(r,6,f'=IF(E{r}=0,"–",D{r}/E{r})')

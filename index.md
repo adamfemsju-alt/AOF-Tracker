@@ -31,7 +31,7 @@ Daglig bevakning av Microsoft Threat Intelligence, CISA (KEV, ICS, advisories) o
 
 Ett frågeformulär för leverantörer vid upphandling av IT-tjänster. Det har 33 frågor enligt CIS Controls v8.1, varav 7 är minimikrav, och de är kopplade till ENISA Threat Landscape 2026 och MITRE ATT&CK. Avser upphandlingen en SOC- eller MDR-tjänst besvarar leverantören även del D, med 34 frågor om säkerhetsövervakning, detektering och respons. Under varje fråga finns vägledning om god praxis och teknikval. Leverantören fyller i formuläret i webbläsaren och exporterar svaren som JSON, CSV eller PDF.
 
-[Öppna leverantörsenkäten]({{ '/leverantorsenkat/' | relative_url }})
+[Öppna leverantörsenkäten]({{ '/leverantorsenkat/' | relative_url }}) · [English version]({{ '/leverantorsenkat/en/' | relative_url }})
 
 </section>
 

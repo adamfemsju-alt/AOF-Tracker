@@ -1,6 +1,7 @@
 // Genereras av tools/make_web_data.py – redigera inte för hand.
 window.ENKAT_DATA = {
  "version": "CIS Controls v8.1 · 2026-12",
+ "language": "sv",
  "questions": [
   {
    "ref": "A01",
