@@ -7,5 +7,7 @@ window.ENKAT_CONFIG = {
   // Valfritt: sista dag för svar, t.ex. "2027-01-31".
   deadline: "",
   // Valfritt: e-postadress dit leverantören skickar den exporterade filen.
-  submitEmail: ""
+  submitEmail: "",
+  // Visa och räkna med del D (SOC och MDR) från början. Kan också styras med adressen ?del=soc.
+  includeSoc: false
 };

@@ -186,6 +186,12 @@ THREAT = {
 }
 SUBC = PatternFill("solid", fgColor="E2EFDA")
 
+from soc_sv import SD, Q_D, THREAT_D
+Q += Q_D
+THREAT.update(THREAT_D)
+SUBD = PatternFill("solid", fgColor="FCE4D6")
+INC = "'Sammanställning'!$C$8"   # Del D ingår (Ja/Nej)
+
 wb = Workbook()
 
 # ---------------- Instruktioner ----------------
@@ -247,7 +253,8 @@ r += 1
 ins.cell(r,2,"Utvärdering (beställare)").font = f(True, BLUE, 12); r += 1
 para("Poängsättning", f"{YES} = 1, {PART} = 0,5, {NO} = 0; {NA} räknas inte. Varje fråga har en vikt 1–5. Totalpoängen är uppnådda viktade poäng i förhållande till maximal poäng för besvarade frågor.")
 para("Kritiska frågor", f"Frågor markerade Kritisk = {YES} är minimikrav. Svaret {NO} på någon av dem innebär att anbudet bedöms som ej godtagbart, oavsett totalpoäng.")
-para("Om ramverket", "Hänvisningarna följer CIS Controls v8.1. IG = Implementation Group (IG1 är den grundläggande nivån, IG2/IG3 är mer avancerade). Del A omfattar grundläggande cyberhygien; del B lägger till områden som är särskilt viktiga vid leverans av IT-tjänster.")
+para("Om ramverket", "Hänvisningarna följer CIS Controls v8.1. IG = Implementation Group (IG1 är den grundläggande nivån, IG2/IG3 är mer avancerade). Del A omfattar grundläggande cyberhygien; del B lägger till områden som är särskilt viktiga vid leverans av IT-tjänster; del C lägger till skydd mot de hot som rapporteras mest i ENISA Threat Landscape 2026 och aktuella rapporter om MITRE ATT&CK-tekniker (Red Canary, Picus, Mandiant M-Trends 2026). Kolumnen Hotkoppling på fliken Frågeformulär visar vilket hot varje fråga adresserar.")
+para("Del D – SOC och MDR", "Del D besvaras bara när upphandlingen avser en SOC- eller MDR-tjänst. Den mäter förmågan att upptäcka och hantera angrepp i beställarens miljö och bygger på SOC-CMM, MITRE:s 11 Strategies of a World-Class Cybersecurity Operations Center och kraven i cybersäkerhetslagen. Välj på fliken Sammanställning om del D ingår i utvärderingen.")
 
 # ---------------- Leverantörsuppgifter ----------------
 sd = wb.create_sheet("Leverantörsuppgifter")
@@ -296,14 +303,16 @@ QN = "Frågeformulär"
 qs = wb.create_sheet(QN)
 headers = ["Ref","Del","CIS-kontroll","CIS v8.1-skyddsåtgärd(er)","IG","Område","Fråga","Efterfrågat underlag",
            "Kritisk","Vikt","Svar","Leverantörens kommentarer","Hänvisning till underlag",
-           "Poäng","Viktad poäng","Max viktad","Utvärderarens bedömning","Utvärderarens anteckningar"]
-widths = [6,16,28,16,6,20,55,40,9,8,14,45,30,8,10,10,20,35]
+           "Poäng","Viktad poäng","Max viktad","Utvärderarens bedömning","Utvärderarens anteckningar","Hotkoppling (ENISA ETL 2026 / MITRE ATT&CK / SOC-CMM)","Ingår i utvärderingen"]
+widths = [6,16,28,16,6,20,55,40,9,8,14,45,30,8,10,10,20,35,50,11]
 for i,(h,w) in enumerate(zip(headers,widths),1):
     c = qs.cell(1,i,h); c.font = f(True,"FFFFFF"); c.alignment = Alignment(wrap_text=True, vertical="center")
     c.border = BOX; c.fill = HEAD
     qs.column_dimensions[c.column_letter].width = w
 for col in (11,12,13): qs.cell(1,col).fill = PatternFill("solid", fgColor="BF8F00")
 for col in (17,18): qs.cell(1,col).fill = PatternFill("solid", fgColor="595959")
+qs.cell(1,19).fill = PatternFill("solid", fgColor="375623")
+qs.cell(1,20).fill = PatternFill("solid", fgColor="595959")
 qs.row_dimensions[1].height = 32
 
 first = 2
@@ -317,14 +326,19 @@ for i,q in enumerate(Q):
     for col in (11,12,13):
         c = qs.cell(rr,col); c.fill = INPUT; c.border = BOX; c.font = f(); c.alignment = WRAP
     qs.cell(rr,14,f'=IF(K{rr}="{YES}",1,IF(K{rr}="{PART}",0.5,IF(K{rr}="{NO}",0,"")))')
-    qs.cell(rr,15,f'=IF(N{rr}="","",N{rr}*J{rr})')
-    qs.cell(rr,16,f'=IF(N{rr}="","",J{rr})')
+    qs.cell(rr,20,f'=IF(OR(LEFT($A{rr},1)<>"D",{INC}="{YES}"),1,0)')
+    qs.cell(rr,15,f'=IF(OR(N{rr}="",T{rr}=0),"",N{rr}*J{rr})')
+    qs.cell(rr,16,f'=IF(OR(N{rr}="",T{rr}=0),"",J{rr})')
     for col in (14,15,16):
         c = qs.cell(rr,col); c.font = f(); c.border = BOX; c.alignment = Alignment(vertical="top", horizontal="center")
         c.number_format = "0.0"
     for col in (17,18):
         c = qs.cell(rr,col); c.fill = BUYER; c.border = BOX; c.font = f(); c.alignment = WRAP
     if sec == SB: qs.cell(rr,1).fill = SUB
+    if sec == SC: qs.cell(rr,1).fill = SUBC
+    if sec == SD: qs.cell(rr,1).fill = SUBD
+    c = qs.cell(rr,19,THREAT[ref]); c.font = f(size=9, color="404040"); c.alignment = WRAP; c.border = BOX
+    c = qs.cell(rr,20); c.font = f(); c.border = BOX; c.alignment = Alignment(vertical="top", horizontal="center")
 last = first + len(Q) - 1
 
 dv_resp = DataValidation(type="list", formula1=f'"{YES},{PART},{NO},{NA}"', allow_blank=True,
@@ -343,9 +357,10 @@ for val,col in [(YES,"C6EFCE"),(PART,"FFEB9C"),(NO,"FFC7CE"),(NA,"EDEDED")]:
 qs.conditional_formatting.add(f"A{first}:A{last}", FormulaRule(formula=[f'AND($I{first}="{YES}",$K{first}="{NO}")'],
                               fill=PatternFill("solid", fgColor="FF0000"), font=Font(name=F, color="FFFFFF", bold=True)))
 qs.cell(1,9).comment = Comment(f"Beställarens inställning: {YES} = minimikrav. Svaret {NO} gör anbudet ej godtagbart.", "Beställare")
+qs.cell(1,20).comment = Comment("Beräknas: 1 om frågan ingår i utvärderingen. Del D ingår bara om du väljer Ja på fliken Sammanställning.", "Beställare")
 qs.cell(1,10).comment = Comment("Beställarens inställning: betydelse 1 (låg) till 5 (hög). Justera vid behov innan utskick.", "Beställare")
 qs.freeze_panes = "H2"
-qs.auto_filter.ref = f"A1:R{last}"
+qs.auto_filter.ref = f"A1:T{last}"
 qs.sheet_view.zoomScale = 90
 
 # ---------------- Sammanställning ----------------
@@ -355,7 +370,7 @@ sm.column_dimensions["A"].width = 3
 sm.column_dimensions["B"].width = 56
 for col,w in zip("CDEF",[18,14,14,14]): sm.column_dimensions[col].width = w
 ref = lambda col: f"'{QN}'!${col}${first}:${col}${last}"
-K, I, O, P, Cc, Ss = ref("K"), ref("I"), ref("O"), ref("P"), ref("C"), ref("B")
+K, I, O, P, Cc, Ss, T = ref("K"), ref("I"), ref("O"), ref("P"), ref("C"), ref("B"), ref("T")
 r = 2
 sm.cell(r,2,"Sammanställning av utvärdering (beställare)").font = f(True, BLUE, 14); r += 1
 sm.cell(r,2,"Beräknas från fliken Frågeformulär. Gränsvärdena nedan kan justeras.").font = f(color="7F7F7F", italic=True); r += 2
@@ -372,19 +387,26 @@ def kv(label, val, fmt=None, bold=False, inp=False):
 sm.cell(r,2,"Gränsvärden för bedömning").font = f(True, BLUE, 12); r += 1
 hi = kv("Godtagbar – lägsta totalpoäng", 0.80, "0%", inp=True)
 lo = kv("Villkorad – lägsta totalpoäng (åtgärdsplan krävs)", 0.55, "0%", inp=True)
+inc = kv("Del D (SOC och MDR) ingår i utvärderingen", NO, inp=True)
+assert inc == 8, inc
+dv_inc = DataValidation(type="list", formula1=f'"{YES},{NO}"', allow_blank=False)
+sm.add_data_validation(dv_inc); dv_inc.add(f"C{inc}")
+sm.cell(inc,4,"Välj Ja när upphandlingen avser en SOC- eller MDR-tjänst.").font = f(color="7F7F7F", italic=True)
 r += 1
 sm.cell(r,2,"Resultat").font = f(True, BLUE, 12); r += 1
-tot = kv("Antal frågor", f"=COUNTA('{QN}'!$A${first}:$A${last})")
-ny = kv(YES, f'=COUNTIF({K},"{YES}")')
-npar = kv(PART, f'=COUNTIF({K},"{PART}")')
-nno = kv(NO, f'=COUNTIF({K},"{NO}")')
-nna = kv(NA, f'=COUNTIF({K},"{NA}")')
+tot = kv("Antal frågor som ingår", f"=SUM({T})")
+ny = kv(YES, f'=COUNTIFS({K},"{YES}",{T},1)')
+npar = kv(PART, f'=COUNTIFS({K},"{PART}",{T},1)')
+nno = kv(NO, f'=COUNTIFS({K},"{NO}",{T},1)')
+nna = kv(NA, f'=COUNTIFS({K},"{NA}",{T},1)')
 nun = kv("Obesvarade", f"=C{tot}-C{ny}-C{npar}-C{nno}-C{nna}")
-cno = kv(f"Kritiska frågor besvarade {NO}", f'=COUNTIFS({I},"{YES}",{K},"{NO}")')
-cpa = kv(f"Kritiska frågor besvarade {PART}", f'=COUNTIFS({I},"{YES}",{K},"{PART}")')
+cno = kv(f"Kritiska frågor besvarade {NO}", f'=COUNTIFS({I},"{YES}",{K},"{NO}",{T},1)')
+cpa = kv(f"Kritiska frågor besvarade {PART}", f'=COUNTIFS({I},"{YES}",{K},"{PART}",{T},1)')
 sc = kv("Total viktad poäng", f'=IFERROR(SUM({O})/SUM({P}),0)', "0%", bold=True)
 kv("Poäng del A – grundläggande cyberhygien", f'=IFERROR(SUMIFS({O},{Ss},"{SA}")/SUMIFS({P},{Ss},"{SA}"),0)', "0%")
 kv("Poäng del B – tillägg för IT-tjänster", f'=IFERROR(SUMIFS({O},{Ss},"{SB}")/SUMIFS({P},{Ss},"{SB}"),0)', "0%")
+kv("Poäng del C – hotbaserade tillägg", f'=IFERROR(SUMIFS({O},{Ss},"{SC}")/SUMIFS({P},{Ss},"{SC}"),0)', "0%")
+kv("Poäng del D – SOC och MDR", f'=IF(C{inc}="{YES}",IFERROR(SUMIFS({O},{Ss},"{SD}")/SUMIFS({P},{Ss},"{SD}"),0),"Ingår ej")', "0%")
 rt = kv("Bedömning", f'=IF(C{nun}>0,"Ofullständig – obesvarade frågor",IF(C{cno}>0,"Ej godtagbar – kritiskt krav ej uppfyllt",IF(C{sc}>=C{hi},"Godtagbar",IF(C{sc}>=C{lo},"Villkorad – åtgärdsplan krävs","Ej godtagbar"))))', bold=True)
 sm.cell(rt,3).alignment = Alignment(horizontal="left", wrap_text=True)
 sm.merge_cells(start_row=rt,start_column=3,end_row=rt,end_column=6)
@@ -398,7 +420,7 @@ for i,h in enumerate(["CIS-kontroll","Frågor","Uppnått","Max","Poäng"]):
 r += 1
 for k in sorted(C):
     sm.cell(r,2,C[k])
-    sm.cell(r,3,f'=COUNTIF({Cc},B{r})')
+    sm.cell(r,3,f'=COUNTIFS({Cc},B{r},{T},1)')
     sm.cell(r,4,f'=SUMIFS({O},{Cc},B{r})')
     sm.cell(r,5,f'=SUMIFS({P},{Cc},B{r})')
     sm.cell(r,6,f'=IF(E{r}=0,"–",D{r}/E{r})')

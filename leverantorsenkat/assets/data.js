@@ -1399,6 +1399,1114 @@ window.ENKAT_DATA = {
     "targets": "",
     "refs": "CIS 16.4–16.5 · NIST SP 800-218 · Cyberresiliensförordningen (EU) 2024/2847 · SLSA"
    }
+  },
+  {
+   "ref": "D01",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "15.4 · SOC-CMM Tjänster",
+   "ig": "–",
+   "topic": "Tjänstemodell och omfattning",
+   "question": "Vilken tjänstemodell erbjuds (MDR, fullständig SOC, co-managed eller enbart övervakning), och vad ingår i grundtjänsten respektive som tillval (t.ex. respons, forensik, threat hunting, sårbarhetshantering)?",
+   "evidence": "Tjänstebeskrivning; lista över vad som ingår och vad som kostar extra.",
+   "critical": false,
+   "threat": "Oklar omfattning leder till luckor vid incident – SOC-CMM 2026: tjänstedomänen har lägst mognad (snitt 2,2)",
+   "guidance": {
+    "practice": [
+     "Tjänstebeskrivningen anger tydligt vad som ingår: vilka källor som övervakas, vilka åtgärder leverantören vidtar och vad som kräver tillval.",
+     "MDR innebär normalt att leverantören både upptäcker och agerar; ren övervakning innebär att kunden själv måste agera på larm.",
+     "Gränsen mot kundens egen IT-drift och andra leverantörer är beskriven, så att ingen del faller mellan stolarna."
+    ],
+    "examples": [
+     "Tjänstekatalog med grundnivå och tillval (t.ex. forensik, threat hunting, sårbarhetshantering) och pris per tillval.",
+     "Bilaga till avtalet som listar övervakade system och källor."
+    ],
+    "tech": [
+     [
+      "Tjänstemodeller",
+      "MDR, fullständig SOC (SOC as a Service), co-managed SIEM/SOC, MSSP-övervakning"
+     ],
+     [
+      "Exempel på leverantörstyper",
+      "Globala MDR-leverantörer, nordiska och svenska SOC-leverantörer, plattformsleverantörers egna tjänster (t.ex. Microsoft Defender Experts, CrowdStrike Falcon Complete)"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Tjänster) · MITRE 11 Strategies, strategi 1–2 · CIS 15.4"
+   }
+  },
+  {
+   "ref": "D02",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "15.4 · SOC-CMM Verksamhet",
+   "ig": "–",
+   "topic": "Ansvarsfördelning och styrning",
+   "question": "Finns en dokumenterad ansvarsfördelning (RACI) mellan er och kunden för detektering, beslut om åtgärder och kommunikation, och hur sker styrning och rapportering till kundens ledning?",
+   "evidence": "RACI-matris; mall för månadsrapport och styrmöten.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: effektiv styrning är det svåraste förbättringsområdet (39 %)",
+   "guidance": {
+    "practice": [
+     "En RACI-matris anger vem som upptäcker, beslutar, agerar och kommunicerar vid varje typ av händelse.",
+     "Regelbundna driftmöten (t.ex. månadsvis) och styrmöten (t.ex. kvartalsvis) med kundens säkerhetsansvarige.",
+     "Rapporter till ledningen är begripliga för icke-tekniker och visar risk, trender och förbättringar."
+    ],
+    "examples": [
+     "Gemensam ärendekö eller portal där kunden ser alla ärenden och deras status.",
+     "Kvartalsvis genomgång av täckning, nyckeltal och förbättringsplan."
+    ],
+    "tech": [
+     [
+      "Ärendehantering",
+      "ServiceNow SecOps, Jira Service Management, leverantörens kundportal"
+     ],
+     [
+      "Styrning",
+      "SOC-CMM:s domän Verksamhet som checklista"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Verksamhet) · MITRE 11 Strategies, strategi 1 · ISO/IEC 27001:2022 A.5.19–A.5.22"
+   }
+  },
+  {
+   "ref": "D03",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "15.7",
+   "ig": "IG2",
+   "topic": "Exit och portabilitet",
+   "question": "Lämnas detektionsregler, larmhistorik, ärenden och loggar ut till kunden i öppet, maskinläsbart format när avtalet upphör, och inom vilken tid?",
+   "evidence": "Exitplan; format för utlämnande (t.ex. Sigma, JSON, CSV); utlovad tid.",
+   "critical": true,
+   "threat": "Inlåsning – regler och historik behövs för att byta leverantör utan att tappa förmåga",
+   "guidance": {
+    "practice": [
+     "Regler, larmhistorik, ärenden och loggar lämnas ut i öppna format när avtalet upphör.",
+     "Regler som tagits fram för kunden tillhör kunden eller får användas av kunden fritt efter avtalets slut.",
+     "Exitplanen anger tider, format och leverantörens stöd vid övergång till ny leverantör."
+    ],
+    "examples": [
+     "Regler exporteras som Sigma eller i plattformens exportformat; ärenden och larm som JSON eller CSV.",
+     "Om SIEM-miljön ligger i kundens egen molntenant behåller kunden data och regler automatiskt."
+    ],
+    "tech": [
+     [
+      "Öppna format",
+      "Sigma (regler), STIX/TAXII (hotinformation), JSON/CSV (ärenden och larm)"
+     ],
+     [
+      "Arkitektur",
+      "SIEM i kundens egen tenant (t.ex. Microsoft Sentinel, Google SecOps) med leverantörsåtkomst"
+     ]
+    ],
+    "targets": "Förslag: allt material överlämnat inom 30 dagar efter avtalets slut, utan extra kostnad.",
+    "refs": "CIS 15.7 · ISO/IEC 27001:2022 A.5.20, A.5.23"
+   }
+  },
+  {
+   "ref": "D04",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "8.11, 17.2 · SOC-CMM Människor",
+   "ig": "IG2",
+   "topic": "Bevakning dygnet runt",
+   "question": "Bevakas och hanteras larm dygnet runt, alla dagar, av analytiker som kan agera? Anlitas underleverantörer för delar av dygnet, och i så fall vilka och var?",
+   "evidence": "Bemanningsmodell per tid på dygnet; eventuella underleverantörer.",
+   "critical": true,
+   "threat": "M-Trends 2026: åtkomst lämnas vidare till nästa hotaktör på i median 22 sekunder",
+   "guidance": {
+    "practice": [
+     "Larm bevakas och hanteras dygnet runt, alla dagar, av analytiker som har mandat att agera enligt avtalade handlingsplaner.",
+     "\"Dygnet runt\" betyder bemannad bevakning, inte bara en jourtelefon eller automatisk e-post.",
+     "Om skift läggs ut på underleverantör eller i andra tidszoner (follow the sun) är det redovisat och godkänt av kunden."
+    ],
+    "examples": [
+     "Tre skift med minst två analytiker per skift samt jourhavande incidentledare.",
+     "Larm som inte kvitterats inom tidsgränsen eskaleras automatiskt."
+    ],
+    "tech": [
+     [
+      "Bevakning och eskalering",
+      "SOAR med eskaleringsregler; PagerDuty, Opsgenie eller motsvarande för jour"
+     ]
+    ],
+    "targets": "Förslag: bemannad bevakning 24/7/365 som minimikrav.",
+    "refs": "MITRE 11 Strategies, strategi 3 · CIS 8.11, 17.2"
+   }
+  },
+  {
+   "ref": "D05",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "15.4",
+   "ig": "–",
+   "topic": "Analytikernas placering och språk",
+   "question": "I vilka länder arbetar de analytiker och den personal som har åtkomst till kundens miljö och data, och kan de kommunicera på svenska vid incidenter?",
+   "evidence": "Lista över SOC-platser och länder; språk per skift.",
+   "critical": false,
+   "threat": "Dataskydd och tillgång till personal som förstår svenska förhållanden vid kris",
+   "guidance": {
+    "practice": [
+     "Leverantören redovisar i vilka länder personal med åtkomst till kundens miljö och data arbetar.",
+     "Vid allvarliga incidenter kan kunden kommunicera på svenska med incidentledning och analytiker.",
+     "Åtkomst från tredje land är bedömd utifrån GDPR och eventuella krav på säkerhetsskydd."
+    ],
+    "examples": [
+     "Svensktalande incidentledare i beredskap dygnet runt, även om första triage sker på engelska.",
+     "Personal i tredje land har bara åtkomst till pseudonymiserad data eller ingen åtkomst alls."
+    ],
+    "tech": [
+     [
+      "Begränsning av åtkomst",
+      "Villkorad åtkomst per land, pseudonymisering av loggar, rollbaserad åtkomst i SIEM"
+     ]
+    ],
+    "targets": "",
+    "refs": "GDPR kap. V · säkerhetsskyddslagen (2018:585) · CIS 15.4"
+   }
+  },
+  {
+   "ref": "D06",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "15.4",
+   "ig": "–",
+   "topic": "Säkerhetsprövning av personal",
+   "question": "Genomförs bakgrundskontroll av personal med åtkomst till kundmiljöer, och kan ni teckna säkerhetsskyddsavtal och använda säkerhetsprövad personal om verksamheten kräver det?",
+   "evidence": "Rutin för bakgrundskontroll; erfarenhet av säkerhetsskyddsavtal.",
+   "critical": false,
+   "threat": "T1078 Valid Accounts via insider eller komprometterad personal hos leverantören",
+   "guidance": {
+    "practice": [
+     "Bakgrundskontroll vid anställning för all personal med åtkomst till kundmiljöer, i den mån lagen tillåter.",
+     "Leverantören kan teckna säkerhetsskyddsavtal och använda säkerhetsprövad personal när kunden bedriver säkerhetskänslig verksamhet.",
+     "Behörigheter tas bort samma dag som personal slutar."
+    ],
+    "examples": [
+     "Kontroll av referenser, utbildning och, där det är tillåtet, belastningsregister.",
+     "Särskild grupp med säkerhetsprövad personal för kunder med krav på säkerhetsskydd."
+    ],
+    "tech": [
+     [
+      "Underlag",
+      "Säkerhetspolisens vägledningar om säkerhetsskyddad upphandling och säkerhetsprövning"
+     ]
+    ],
+    "targets": "",
+    "refs": "Säkerhetsskyddslagen (2018:585) · ISO/IEC 27001:2022 A.6.1, A.6.5"
+   }
+  },
+  {
+   "ref": "D07",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "14 – Säkerhetsmedvetenhet och kompetensutbildning",
+   "safeguards": "14.9 · SOC-CMM Människor",
+   "ig": "IG2",
+   "topic": "Roller, bemanning och kompetens",
+   "question": "Hur är SOC:en bemannad (nivå 1–3, detection engineering, hotunderrättelser, incidentledning), hur många analytiker hanterar kundens ärenden, och hur hanteras beroendet av nyckelpersoner?",
+   "evidence": "Organisationsbild; antal analytiker per roll; kompetensplan och certifieringar.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: roller, utbildning och beroende av enskilda personer är svaga områden",
+   "guidance": {
+    "practice": [
+     "Tydliga roller: nivå 1 (triage), nivå 2–3 (utredning och respons), detection engineering, hotunderrättelser och incidentledning.",
+     "Tillräcklig bemanning för kundens storlek, med namngivna kontaktpersoner och ersättare.",
+     "Kompetensplan med regelbunden utbildning och övning; kunskap dokumenteras så att den inte sitter hos enskilda."
+    ],
+    "examples": [
+     "Namngiven teknisk ansvarig och ersättare per kund.",
+     "Kunskapsbas med kundspecifika anteckningar om miljö, kritiska system och kontaktvägar."
+    ],
+    "tech": [
+     [
+      "Certifieringar",
+      "GIAC (GCIH, GCFA, GCTI, GCDA), CompTIA CySA+, plattformscertifieringar (t.ex. Microsoft SC-200)"
+     ],
+     [
+      "Kunskapsbas",
+      "Confluence, wiki eller leverantörens kundportal"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Människor) · MITRE 11 Strategies, strategi 4 · CIS 14.9"
+   }
+  },
+  {
+   "ref": "D08",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "8 – Hantering av granskningsloggar",
+   "safeguards": "8.2, 8.5, 8.12",
+   "ig": "IG2",
+   "topic": "Loggkällor som ingår",
+   "question": "Vilka loggkällor ingår som standard (t.ex. EDR, Entra ID, Microsoft 365, molnplattformar, brandvägg, DNS, proxy, VPN, OT), och hur lång tid tar det att ansluta en ny källa?",
+   "evidence": "Lista över stödda källor; anslutningstid; kostnad för nya källor.",
+   "critical": false,
+   "threat": "T1078.004 Cloud Accounts, T1114.003 Email Forwarding Rule – kräver identitets- och molnloggar",
+   "guidance": {
+    "practice": [
+     "Identitet, e-post och molnplattformar ingår som standard; där sker många av dagens angrepp.",
+     "EDR från alla servrar och klienter, samt DNS, proxy eller SSE, VPN och brandvägg.",
+     "OT-miljöer, SaaS-tjänster och egenutvecklade system kan anslutas med dokumenterad metod och tid."
+    ],
+    "examples": [
+     "Standardpaket: EDR, Entra ID, Microsoft 365, Azure/AWS, brandvägg, DNS; tillval för OT och egna applikationer.",
+     "Ny källa ansluts inom 10 arbetsdagar med standardregler aktiverade."
+    ],
+    "tech": [
+     [
+      "SIEM",
+      "Microsoft Sentinel, Splunk, Elastic Security, Google SecOps, LogPoint, IBM QRadar; Wazuh (öppen källkod)"
+     ],
+     [
+      "Insamling",
+      "Microsoft Defender XDR, Cribl, Fluent Bit, Logstash, Windows Event Forwarding"
+     ],
+     [
+      "OT",
+      "Nozomi Networks, Claroty, Microsoft Defender for IoT"
+     ]
+    ],
+    "targets": "",
+    "refs": "CIS 8.2, 8.5, 8.12 · MCFFS 2026:11 kap. 4 (säkerhetsloggning)"
+   }
+  },
+  {
+   "ref": "D09",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "8 – Hantering av granskningsloggar",
+   "safeguards": "8.2, 8.9",
+   "ig": "IG2",
+   "topic": "Hälsoövervakning av loggflöden",
+   "question": "Övervakas loggflödenas hälsa, så att en källa som slutar skicka data eller skickar onormalt lite ger larm och åtgärdas inom avtalad tid?",
+   "evidence": "Beskrivning av övervakningen; larmgränser; exempel på rapport.",
+   "critical": true,
+   "threat": "T1562.002/.008 Disable Windows Event Logging / Disable Cloud Logs (Impair Defenses, Picus 2026 topp 10)",
+   "guidance": {
+    "practice": [
+     "Varje loggkälla har en förväntad volym; avvikelser och tysta källor ger larm automatiskt.",
+     "Att en källa slutar skicka data behandlas som en möjlig säkerhetshändelse, eftersom angripare ofta stänger av loggning (MITRE T1562).",
+     "Kunden får löpande rapport om loggkällornas tillgänglighet."
+    ],
+    "examples": [
+     "Larm om en källa inte rapporterat på 1 timme (kritiska källor) respektive 24 timmar (övriga).",
+     "Månadsrapport med tillgänglighet per källa."
+    ],
+    "tech": [
+     [
+      "Hälsoövervakning",
+      "Inbyggda funktioner i SIEM (t.ex. Sentinel Data Collection Health, Splunk Monitoring Console), Cribl, egna regler"
+     ]
+    ],
+    "targets": "Förslag: tyst kritisk källa ger larm inom 1 timme; tillgänglighet minst 99 % per månad.",
+    "refs": "CIS 8.2, 8.9 · MITRE ATT&CK T1562.002, T1562.008 · MCFFS 2026:11 kap. 4"
+   }
+  },
+  {
+   "ref": "D10",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "8 – Hantering av granskningsloggar",
+   "safeguards": "8.10",
+   "ig": "IG2",
+   "topic": "Lagringstid och ägarskap",
+   "question": "Hur länge är loggar sökbara respektive arkiverade, vem äger loggarna och analysresultaten, och hur hanteras personuppgifter i loggarna enligt GDPR?",
+   "evidence": "Lagringstider; personuppgiftsbiträdesavtal; rutin för radering.",
+   "critical": false,
+   "threat": "M-Trends 2026: mediantid för oupptäckt intrång 14 dagar – utredning kräver historik",
+   "guidance": {
+    "practice": [
+     "Loggar är sökbara minst 90 dagar och arkiverade minst 12 månader, eller enligt kundens krav.",
+     "Kunden äger sina loggar och analysresultat; leverantören behandlar dem som personuppgiftsbiträde.",
+     "Personuppgiftsbiträdesavtal finns, och loggar raderas enligt avtal."
+    ],
+    "examples": [
+     "Varm lagring i 90 dagar i SIEM och kall lagring i 12 månader i oföränderlig objektlagring.",
+     "Loggar ligger i kundens egen molntenant, vilket förenklar ägarskap och exit."
+    ],
+    "tech": [
+     [
+      "Lagring",
+      "SIEM-plattformens arkivfunktion, Azure Data Explorer, S3/Blob med Object Lock"
+     ]
+    ],
+    "targets": "Förslag: 90 dagar sökbart och 12 månader arkiverat.",
+    "refs": "CIS 8.10 · GDPR art. 5, 28 · MCFFS 2026:11 kap. 4"
+   }
+  },
+  {
+   "ref": "D11",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "3 – Dataskydd",
+   "safeguards": "3.7 · GDPR kap. V",
+   "ig": "IG2",
+   "topic": "Lagringsplats och tredje land",
+   "question": "Var lagras och behandlas kundens loggar och larm (inklusive säkerhetskopior och supportåtkomst)? Sker allt inom EU/EES, och hur hanteras risken för utlämnande till myndigheter i tredje land?",
+   "evidence": "Datacenter och regioner; lista över underbiträden; överföringsanalys (TIA).",
+   "critical": true,
+   "threat": "GDPR kap. V och utlämnande till tredje land – loggar innehåller stora mängder personuppgifter",
+   "guidance": {
+    "practice": [
+     "Loggar, larm, säkerhetskopior och supportåtkomst finns inom EU/EES, eller så är överföringen till tredje land bedömd och laglig.",
+     "Risken för utlämnande till myndigheter i tredje land (t.ex. via amerikanska moderbolag) är bedömd i en överföringsanalys.",
+     "Kunden informeras i förväg om nya underbiträden och nya lagringsplatser."
+    ],
+    "examples": [
+     "SIEM i EU-region, med EU-baserad support och nyckelhantering under kundens kontroll.",
+     "Överföringsanalys (TIA) och förteckning över underbiträden bifogas anbudet."
+    ],
+    "tech": [
+     [
+      "EU-lagring",
+      "EU Data Boundary (Microsoft), EU-regioner hos AWS och Google Cloud, europeiska SIEM- och SOC-leverantörer"
+     ],
+     [
+      "Kundkontroll",
+      "Kundhanterade nycklar (BYOK/HYOK), pseudonymisering"
+     ]
+    ],
+    "targets": "",
+    "refs": "GDPR kap. V · EDPB rekommendationer 01/2020 · CIS 3.7"
+   }
+  },
+  {
+   "ref": "D12",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "13 – Nätverksövervakning och nätverksskydd",
+   "safeguards": "13.1 · SOC-CMM Teknik",
+   "ig": "IG2",
+   "topic": "Täckning mot MITRE ATT&CK",
+   "question": "Redovisa er detektionstäckning mot MITRE ATT&CK per taktik och plattform för en miljö som motsvarar kundens, och hur täckningen mäts och hålls aktuell.",
+   "evidence": "Täckningsmatris (t.ex. ATT&CK Navigator-lager); metod för mätning.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: rapporterad ATT&CK-täckning i snitt 60 % – kan granskas mot dashboarden Detektionstäckning",
+   "guidance": {
+    "practice": [
+     "Täckningen redovisas per ATT&CK-taktik och plattform, inte som ett enda procenttal.",
+     "Det framgår vilka datakällor varje regel kräver, så att kunden ser vilken täckning som faktiskt gäller i den egna miljön.",
+     "Täckningen hålls aktuell och kan granskas, t.ex. mot publika regelsamlingar som i dashboarden Detektionstäckning på AOF-Tracker."
+    ],
+    "examples": [
+     "ATT&CK Navigator-lager som visar regler per teknik, uppdaterat kvartalsvis.",
+     "Jämförelse mellan leverantörens täckning och publika regelkällor för samma SIEM."
+    ],
+    "tech": [
+     [
+      "Visualisering",
+      "MITRE ATT&CK Navigator, DeTT&CT (öppen källkod)"
+     ],
+     [
+      "Granskning",
+      "Dashboarden Detektionstäckning på AOF-Tracker, publika regelsamlingar (Sigma, Elastic, Splunk)"
+     ]
+    ],
+    "targets": "",
+    "refs": "MITRE ATT&CK · MITRE 11 Strategies, strategi 7 · SOC-CMM (domänen Teknik)"
+   }
+  },
+  {
+   "ref": "D13",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "13 – Nätverksövervakning och nätverksskydd",
+   "safeguards": "13.1",
+   "ig": "IG2",
+   "topic": "Prioriterade angreppstekniker",
+   "question": "Hur upptäcks de vanligaste angreppsteknikerna: kapade molnkonton (T1078.004), skript (T1059), inkorgsregler (T1114.003, T1564.008), ClickFix (T1204.004), processinjektion (T1055) och att skyddet stängs av (T1562)?",
+   "evidence": "Regel- eller användningsfall per teknik; datakällor som krävs.",
+   "critical": false,
+   "threat": "Red Canary 2026 och Picus 2026: de vanligaste teknikerna",
+   "guidance": {
+    "practice": [
+     "Det finns regler eller användningsfall för de tekniker som oftast ses i verkliga incidenter.",
+     "Kapade molnkonton upptäcks med riskbaserad inloggningsanalys, omöjliga resor och misstänkt användning av token.",
+     "Inkorgsregler som vidarebefordrar, raderar eller döljer e-post, ClickFix-mönster (PowerShell eller mshta som startas från webbläsare) och avstängt skydd ger larm med hög prioritet."
+    ],
+    "examples": [
+     "Larm när en ny inkorgsregel skickar e-post externt eller flyttar e-post till arkiv eller RSS-mappar.",
+     "Larm när EDR, loggning eller Defender-skydd stängs av eller avinstalleras."
+    ],
+    "tech": [
+     [
+      "Regelkällor",
+      "Sigma, Microsoft Sentinel Content Hub, Elastic detection rules, Splunk Security Content, Red Canary-rapportens rekommendationer"
+     ]
+    ],
+    "targets": "",
+    "refs": "Red Canary Threat Detection Report 2026 · Picus Red Report 2026 · MITRE ATT&CK"
+   }
+  },
+  {
+   "ref": "D14",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "13 – Nätverksövervakning och nätverksskydd",
+   "safeguards": "13.1",
+   "ig": "IG3",
+   "topic": "AI-drivna och agentiska angrepp",
+   "question": "Hur upptäcker och hanterar ni snabba, automatiserade angreppskedjor och verktyg från agentiska offensiva ramverk (t.ex. ARTEX, PentAGI, HexStrike)?",
+   "evidence": "Exempel på regler, beteendetrösklar och svarstider för automatiserade angrepp.",
+   "critical": false,
+   "threat": "AOF-Tracker: agentiska offensiva ramverk (ARTEX m.fl.) automatiserar hela angreppskedjor",
+   "guidance": {
+    "practice": [
+     "Detektering bygger på beteenden och tidsmönster, inte bara på signaturer, eftersom agentiska ramverk varierar verktyg och kod.",
+     "Trösklar för onormalt snabba kedjor: rekognosering, exploatering och lateral förflyttning inom minuter.",
+     "Leverantören följer utvecklingen av agentiska offensiva ramverk och omsätter den i regler."
+    ],
+    "examples": [
+     "Korrelationsregel för många olika tekniker från samma källa inom kort tid.",
+     "Bevakning av publicerade indikatorer och regler för ramverk som ARTEX, PentAGI och HexStrike, t.ex. via AOF-Tracker."
+    ],
+    "tech": [
+     [
+      "Underlag",
+      "AOF-Tracker (dagliga utgåvor med regler, trösklar och indikatorer), ThreatDefence agentic-attack-detections"
+     ],
+     [
+      "Teknik",
+      "UEBA, korrelationsregler i SIEM, EDR med beteendeanalys"
+     ]
+    ],
+    "targets": "",
+    "refs": "AOF-Tracker · M-Trends 2026 · MITRE ATT&CK"
+   }
+  },
+  {
+   "ref": "D15",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "8 – Hantering av granskningsloggar",
+   "safeguards": "8.11 · SOC-CMM Process",
+   "ig": "IG2",
+   "topic": "Detection engineering",
+   "question": "Hanteras detektionsregler som kod, med versionshantering, kodgranskning, test före driftsättning och regelbunden validering mot simulerade angrepp (t.ex. Atomic Red Team)?",
+   "evidence": "Beskrivning av regelns livscykel; exempel på testresultat.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: detection engineering är det mest efterfrågade området (64 %), mognaden är polariserad",
+   "guidance": {
+    "practice": [
+     "Regler hanteras som kod i versionshantering, med kodgranskning före driftsättning.",
+     "Varje regel testas mot simulerade angrepp innan den sätts i drift och valideras regelbundet därefter.",
+     "Regler har metadata: ATT&CK-teknik, datakälla, förväntad falsklarmsnivå och ägare."
+    ],
+    "examples": [
+     "Git-repo med regler i Sigma eller plattformsformat, CI/CD som testar syntax och kör testfall.",
+     "Månatlig körning av Atomic Red Team-tester som verifierar att larm utlöses."
+    ],
+    "tech": [
+     [
+      "Regler som kod",
+      "Sigma, pySigma, Git, CI/CD (GitHub Actions, GitLab CI)"
+     ],
+     [
+      "Validering",
+      "Atomic Red Team, MITRE Caldera (öppen källkod), plattformar för angreppssimulering (BAS)"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM 2026 (detection engineering) · MITRE 11 Strategies, strategi 7"
+   }
+  },
+  {
+   "ref": "D16",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "13 – Nätverksövervakning och nätverksskydd",
+   "safeguards": "7.2, 13.1",
+   "ig": "IG2",
+   "topic": "Från ny hotbild till regel",
+   "question": "Hur lång tid tar det från att en ny angreppsteknik eller en aktivt utnyttjad sårbarhet (CISA KEV) blir känd till att en regel eller jakt är i drift hos kunden?",
+   "evidence": "Process och mål för tid till ny regel; exempel från senaste kvartalet.",
+   "critical": false,
+   "threat": "T1190 Exploit Public-Facing Application – ENISA ETL 2026: utnyttjande ~60 % av kända intrångsvägar",
+   "guidance": {
+    "practice": [
+     "En process finns för att bevaka nya tekniker och aktivt utnyttjade sårbarheter och snabbt ta fram regler eller jakter.",
+     "Kritiska hot (t.ex. ny KEV i system som kunden har) hanteras inom dagar, inte veckor.",
+     "Kunden informeras om vad som gjorts med anledning av ett nytt hot."
+    ],
+    "examples": [
+     "Daglig genomgång av CISA KEV, CERT-SE och leverantörernas säkerhetsbulletiner.",
+     "Riktad jakt i kundens miljö inom 24 timmar efter ett kritiskt larm från CERT-SE."
+    ],
+    "tech": [
+     [
+      "Källor",
+      "CISA KEV, CERT-SE, NCSC, FIRST EPSS, AOF-Tracker CTI-bevakning"
+     ]
+    ],
+    "targets": "Förslag: regel eller riktad jakt inom 72 timmar för aktivt utnyttjade sårbarheter i kundens miljö.",
+    "refs": "ENISA Threat Landscape 2026 · CISA KEV · CIS 7.2"
+   }
+  },
+  {
+   "ref": "D17",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "8 – Hantering av granskningsloggar",
+   "safeguards": "8.11",
+   "ig": "IG2",
+   "topic": "Användning av insamlad data",
+   "question": "Hur stor andel av de insamlade loggkällorna används aktivt i detektionsregler, och hur identifieras källor som samlas in utan att användas?",
+   "evidence": "Andel källor med aktiva regler; senaste genomgång.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: globalt används bara omkring hälften av insamlad telemetri för detektering",
+   "guidance": {
+    "practice": [
+     "Varje insamlad källa används av minst en regel, jakt eller utredningsrutin, eller så är skälet till insamling dokumenterat.",
+     "Insamling utan användning ses över, eftersom den kostar utan att ge skydd."
+    ],
+    "examples": [
+     "Kvartalsvis rapport över källor och antal aktiva regler per källa."
+    ],
+    "tech": [
+     [
+      "Analys",
+      "SIEM-plattformens användningsstatistik, DeTT&CT för datakällor"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM 2026 · CIS 8.11"
+   }
+  },
+  {
+   "ref": "D18",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "17.2, 17.3",
+   "ig": "IG1",
+   "topic": "Svarstider för larm",
+   "question": "Vilka svarstider gäller för larm per allvarlighetsgrad (triage, kontakt med kunden, åtgärd), och hur följs de upp?",
+   "evidence": "Avtalsmall med svarstider; uppföljning senaste 6 månaderna.",
+   "critical": true,
+   "threat": "M-Trends 2026: åtkomst lämnas vidare på i median 22 sekunder – svarstid avgör skadan",
+   "guidance": {
+    "practice": [
+     "Svarstider anges per allvarlighetsgrad för triage, kontakt med kunden och första åtgärd.",
+     "Svarstiderna mäts och rapporteras, och avvikelser förklaras.",
+     "Svarstiderna gäller dygnet runt, inte bara kontorstid."
+    ],
+    "examples": [
+     "Kritiskt: triage inom 15 minuter, telefonkontakt inom 30 minuter. Högt: inom 1 timme. Medel: inom 4 timmar.",
+     "Månadsrapport med uppfyllnadsgrad per allvarlighetsgrad."
+    ],
+    "tech": [
+     [
+      "Mätning",
+      "SOAR- och ärendesystemens tidsstämplar"
+     ]
+    ],
+    "targets": "Förslag: kritiska larm triagerade inom 15 minuter och kunden kontaktad inom 30 minuter, dygnet runt.",
+    "refs": "MITRE 11 Strategies · CIS 17.2–17.3"
+   }
+  },
+  {
+   "ref": "D19",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "17.4",
+   "ig": "IG2",
+   "topic": "Befogenhet att agera",
+   "question": "Får era analytiker vidta åtgärder enligt avtalade handlingsplaner utan att först fråga kunden, t.ex. isolera enheter, spärra konton och återkalla sessioner? Hur dokumenteras och återställs åtgärderna?",
+   "evidence": "Handlingsplaner med beslutsmandat; exempel på åtgärdslogg.",
+   "critical": true,
+   "threat": "T1486 Data Encrypted for Impact – isolering i tid begränsar spridning",
+   "guidance": {
+    "practice": [
+     "Avtalade handlingsplaner anger vilka åtgärder leverantören får vidta direkt, t.ex. isolera klienter, spärra konton och återkalla sessioner.",
+     "Åtgärder mot kritiska servrar eller produktion kräver kundens godkännande, om inte annat avtalats.",
+     "Alla åtgärder loggas och kan återställas."
+    ],
+    "examples": [
+     "Isolering av klient via EDR och spärr av konto samt återkallade sessioner i Entra ID utan föregående kontakt; kunden informeras direkt därefter.",
+     "Lista över undantagna system där endast kunden beslutar."
+    ],
+    "tech": [
+     [
+      "Åtgärder",
+      "EDR-isolering (Defender, CrowdStrike, SentinelOne), Entra ID/Okta (spärr, återkallade sessioner), SOAR-flöden"
+     ]
+    ],
+    "targets": "",
+    "refs": "CIS 17.4 · NIST SP 800-61 Rev. 3"
+   }
+  },
+  {
+   "ref": "D20",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "8 – Hantering av granskningsloggar",
+   "safeguards": "8.11",
+   "ig": "IG2",
+   "topic": "Falsklarm och kalibrering",
+   "question": "Hur mäts och minskas andelen falsklarm, hur ofta kalibreras reglerna mot kundens miljö, och hur stäms detta av med kunden?",
+   "evidence": "Andel falsklarm senaste kvartalet; rutin för kalibrering.",
+   "critical": false,
+   "threat": "Larmtrötthet gör att verkliga larm missas",
+   "guidance": {
+    "practice": [
+     "Andelen falsklarm mäts per regel och följs upp.",
+     "Regler kalibreras mot kundens miljö under införandet och därefter löpande.",
+     "Undantag dokumenteras med motivering och omprövas regelbundet."
+    ],
+    "examples": [
+     "Införandefas på 4–8 veckor med kalibrering innan full drift.",
+     "Kvartalsvis genomgång av de regler som ger flest falsklarm."
+    ],
+    "tech": [
+     [
+      "Mätning",
+      "SIEM- och SOAR-statistik, ärendeklassning (sant/falskt positivt)"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Process) · CIS 8.11"
+   }
+  },
+  {
+   "ref": "D21",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "17.4",
+   "ig": "IG2",
+   "topic": "Handlingsplaner",
+   "question": "Finns dokumenterade handlingsplaner för minst ransomware, kontokapning, dataläckage, insiderhot och DDoS, och anpassas de till kundens miljö?",
+   "evidence": "Förteckning över handlingsplaner; exempel på en anpassad plan.",
+   "critical": false,
+   "threat": "ENISA ETL 2026: ransomware, dataläckage och DDoS dominerar",
+   "guidance": {
+    "practice": [
+     "Handlingsplaner finns för de vanligaste scenarierna och anpassas till kundens miljö och kontaktvägar.",
+     "Planerna anger roller, beslutsmandat, kommunikation och återställning.",
+     "Planerna övas och uppdateras efter övningar och verkliga incidenter."
+    ],
+    "examples": [
+     "Handlingsplan för kontokapning: spärra konto, återkalla sessioner, återställ MFA, granska inkorgsregler och OAuth-appar, sök efter liknande inloggningar.",
+     "Handlingsplan för ransomware: isolera, säkra bevis, skydda säkerhetskopior, informera kunden enligt eskaleringslista."
+    ],
+    "tech": [
+     [
+      "Mallar",
+      "NIST SP 800-61 Rev. 3, CISA playbooks, SOAR-plattformarnas mallar"
+     ]
+    ],
+    "targets": "",
+    "refs": "CIS 17.4 · NIST SP 800-61 Rev. 3"
+   }
+  },
+  {
+   "ref": "D22",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "17.2, 17.3",
+   "ig": "IG1",
+   "topic": "Underrättelse och incidentrapportering",
+   "question": "Underrättas kunden snabbt nog för att kunna lämna upplysning inom 24 timmar och incidentanmälan inom 72 timmar enligt cybersäkerhetslagen samt anmäla personuppgiftsincidenter till IMY inom 72 timmar? Får kunden underlag till slutrapporten?",
+   "evidence": "Utlovad tid för underrättelse; mall för incidentrapport.",
+   "critical": true,
+   "threat": "Cybersäkerhetslagen: upplysning 24 h, incidentanmälan 72 h, slutrapport en månad; GDPR art. 33: 72 h",
+   "guidance": {
+    "practice": [
+     "Kunden underrättas om misstänkt betydande incident så snabbt att kunden hinner lämna upplysning till NCSC inom 24 timmar.",
+     "Leverantören tar fram underlag till incidentanmälan (72 timmar) och slutrapport (en månad) enligt cybersäkerhetslagen.",
+     "Personuppgiftsincidenter rapporteras så att kunden hinner anmäla till IMY inom 72 timmar."
+    ],
+    "examples": [
+     "Telefon och e-post till kundens kontaktlista inom 1 timme vid misstänkt betydande incident.",
+     "Mall för incidentrapport som följer NCSC:s rapporteringsformulär."
+    ],
+    "tech": [
+     [
+      "Rapportering",
+      "NCSC:s rapporteringstjänst, IMY:s e-tjänst för personuppgiftsincidenter"
+     ]
+    ],
+    "targets": "Förslag: kunden underrättas inom 1 timme vid misstänkt betydande incident.",
+    "refs": "Cybersäkerhetslagen (2025:1506) · GDPR art. 33 · CIS 17.2–17.3"
+   }
+  },
+  {
+   "ref": "D23",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "17.8 · SOC-CMM Tjänster",
+   "ig": "IG2",
+   "topic": "Forensik och bevissäkring",
+   "question": "Kan ni säkra bevis och genomföra forensisk analys vid allvarliga incidenter? Ingår det i tjänsten eller krävs en separat incidentberedskap (retainer)?",
+   "evidence": "Forensisk förmåga och verktyg; villkor för retainer.",
+   "critical": false,
+   "threat": "T1070 Indicator Removal – bevis måste säkras innan de försvinner",
+   "guidance": {
+    "practice": [
+     "Leverantören kan säkra minnesdumpar, diskavbilder och loggar på ett sätt som håller som bevis.",
+     "Forensisk analys ingår eller kan avropas snabbt via en incidentberedskap (retainer) med avtalade svarstider.",
+     "Kedjan för bevishantering (chain of custody) är dokumenterad."
+    ],
+    "examples": [
+     "Insamling via EDR (live response) eller verktyg som Velociraptor inom timmar.",
+     "Retainer med svarstid på 4 timmar för fältinsats eller fjärranalys."
+    ],
+    "tech": [
+     [
+      "Forensik",
+      "Velociraptor, KAPE, EDR live response, Magnet AXIOM, X-Ways"
+     ]
+    ],
+    "targets": "",
+    "refs": "CIS 17.8 · SOC-CMM (domänen Tjänster) · NIST SP 800-86"
+   }
+  },
+  {
+   "ref": "D24",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "17.7",
+   "ig": "IG2",
+   "topic": "Gemensamma övningar",
+   "question": "Genomförs gemensamma övningar med kunden (t.ex. skrivbordsövningar och tekniska övningar), och hur ofta?",
+   "evidence": "Övningsplan; exempel på utvärdering efter övning.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: kontinuerlig förbättring är ett av de svåraste områdena (35 %)",
+   "guidance": {
+    "practice": [
+     "Gemensamma skrivbordsövningar minst årligen, gärna med kundens ledning.",
+     "Tekniska övningar (purple team) där angrepp simuleras och detektering och respons testas.",
+     "Lärdomar dokumenteras och leder till åtgärder hos både kund och leverantör."
+    ],
+    "examples": [
+     "Årlig skrivbordsövning med ett ransomware-scenario, inklusive rapportering enligt cybersäkerhetslagen.",
+     "Halvårsvis purple team-övning med ett urval ATT&CK-tekniker."
+    ],
+    "tech": [
+     [
+      "Övningar",
+      "MSB/NCSC:s övningsmaterial, Atomic Red Team, MITRE Caldera"
+     ]
+    ],
+    "targets": "",
+    "refs": "CIS 17.7 · SOC-CMM 2026"
+   }
+  },
+  {
+   "ref": "D25",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "13 – Nätverksövervakning och nätverksskydd",
+   "safeguards": "SOC-CMM Tjänster",
+   "ig": "–",
+   "topic": "Hotunderrättelser",
+   "question": "Vilka källor för hotunderrättelser används, ingår sektorsspecifik och svensk bevakning (t.ex. CERT-SE, NCSC), och hur omsätts underrättelserna i regler och jakt?",
+   "evidence": "Källförteckning; exempel på hotrapport till kund.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: hotunderrättelser är ett av de minst mogna områdena",
+   "guidance": {
+    "practice": [
+     "Hotunderrättelser från flera källor, inklusive sektorsspecifika och svenska (CERT-SE, NCSC).",
+     "Underrättelserna omsätts i regler, jakter och rapporter till kunden, inte bara i listor över indikatorer.",
+     "Leverantören delar information med CERT-SE och relevanta nätverk."
+    ],
+    "examples": [
+     "Månatlig hotrapport anpassad efter kundens sektor.",
+     "Indikatorer importeras automatiskt till SIEM och EDR."
+    ],
+    "tech": [
+     [
+      "Plattformar",
+      "MISP och OpenCTI (öppen källkod), Recorded Future, Mandiant Threat Intelligence, Microsoft Defender Threat Intelligence"
+     ],
+     [
+      "Svenska källor",
+      "CERT-SE, NCSC, AOF-Tracker CTI-bevakning"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Tjänster) · MITRE 11 Strategies, strategi 8"
+   }
+  },
+  {
+   "ref": "D26",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "13 – Nätverksövervakning och nätverksskydd",
+   "safeguards": "SOC-CMM Tjänster",
+   "ig": "–",
+   "topic": "Threat hunting",
+   "question": "Genomförs hypotesbaserad threat hunting i kundens miljö, hur ofta, och hur rapporteras resultat och nya regler som jakten leder till?",
+   "evidence": "Jaktplan och frekvens; exempel på jaktrapport.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: threat hunting är ett av de minst mogna områdena",
+   "guidance": {
+    "practice": [
+     "Jakt utgår från hypoteser baserade på hotbild, inte bara på slumpmässig sökning.",
+     "Jakt genomförs regelbundet, t.ex. månadsvis, och efter större hotförändringar.",
+     "Resultat rapporteras till kunden, och fynd leder till nya regler."
+    ],
+    "examples": [
+     "Månatlig jakt med 2–3 hypoteser baserade på aktuell hotbild.",
+     "Jaktrapport med hypotes, metod, resultat och nya regler."
+    ],
+    "tech": [
+     [
+      "Ramverk",
+      "PEAK, TaHiTI"
+     ],
+     [
+      "Verktyg",
+      "KQL/SPL i SIEM, Velociraptor, Jupyter-notebooks"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Tjänster) · MITRE 11 Strategies, strategi 9"
+   }
+  },
+  {
+   "ref": "D27",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "SOC-CMM Teknik",
+   "ig": "–",
+   "topic": "Automation och mänsklig kontroll",
+   "question": "Vilka steg är automatiserade (berikning, triage, respons), och var finns en mänsklig kontrollpunkt innan åtgärder som påverkar kundens verksamhet?",
+   "evidence": "Beskrivning av SOAR-flöden; kontrollpunkter.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: SOAR (70 %) har gått om SIEM (45 %) som främsta automationsverktyg",
+   "guidance": {
+    "practice": [
+     "Berikning och triage automatiseras där det är säkert, så att analytikerna kan fokusera på utredning.",
+     "Åtgärder som påverkar kundens verksamhet har en mänsklig kontrollpunkt, om inte kunden godkänt automatisk respons.",
+     "Automationsflöden versionshanteras och testas."
+    ],
+    "examples": [
+     "Automatisk berikning med hotinformation, tillgångsdata och användarinformation.",
+     "Automatisk isolering endast för fördefinierade, högsäkra scenarier."
+    ],
+    "tech": [
+     [
+      "SOAR",
+      "Microsoft Sentinel Playbooks/Logic Apps, Splunk SOAR, Tines, Torq, Palo Alto Cortex XSOAR; Shuffle (öppen källkod)"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM 2026 (automation) · MITRE 11 Strategies, strategi 10"
+   }
+  },
+  {
+   "ref": "D28",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "SOC-CMM Teknik",
+   "ig": "–",
+   "topic": "AI i analysen",
+   "question": "Hur används AI och språkmodeller i analysen, hur kvalitetssäkras resultatet, och finns en dokumenterad strategi och riskbedömning för AI-användningen?",
+   "evidence": "AI-policy; beskrivning av användningsfall och kontroller.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: 57 % saknar strategi för AI-användning",
+   "guidance": {
+    "practice": [
+     "AI-användningen är dokumenterad: vilka uppgifter, vilka modeller och vilka kontroller.",
+     "Resultat från AI kvalitetssäkras av analytiker innan de ligger till grund för beslut.",
+     "Riskbedömning finns för felaktiga slutsatser, promptinjektion via loggdata och dataläckage."
+    ],
+    "examples": [
+     "AI sammanfattar ärenden och föreslår åtgärder; analytiker godkänner.",
+     "Loggar som skickas till språkmodeller pseudonymiseras."
+    ],
+    "tech": [
+     [
+      "AI i SOC",
+      "Microsoft Security Copilot, Google Gemini i SecOps, CrowdStrike Charlotte AI, egna lösningar"
+     ],
+     [
+      "Ramverk",
+      "NIST AI RMF, ISO/IEC 42001, EU:s AI-förordning"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM 2026 (AI) · NIST AI RMF · ISO/IEC 42001"
+   }
+  },
+  {
+   "ref": "D29",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "3 – Dataskydd",
+   "safeguards": "3.3 · GDPR art. 28",
+   "ig": "IG1",
+   "topic": "Kunddata och AI-träning",
+   "question": "Används kundens loggar, larm eller ärenden för att träna eller förbättra AI-modeller, egna eller tredje parts? Det ska inte ske utan kundens uttryckliga medgivande.",
+   "evidence": "Avtalsvillkor om dataanvändning; lista över AI-leverantörer som får del av data.",
+   "critical": true,
+   "threat": "Dataskydd och sekretess – kunddata som träningsdata kan läcka mellan kunder",
+   "guidance": {
+    "practice": [
+     "Kundens loggar, larm och ärenden används inte för att träna eller förbättra AI-modeller utan kundens uttryckliga medgivande.",
+     "AI-leverantörer som får del av kunddata är listade som underbiträden.",
+     "Avtalet förbjuder att kunddata delas mellan kunder via gemensamma modeller."
+    ],
+    "examples": [
+     "Avtalsvillkor om att kunddata inte används för träning, med revisionsrätt.",
+     "Enterprise-avtal med språkmodelleverantörer som utesluter träning på data."
+    ],
+    "tech": [
+     [
+      "Avtal",
+      "Personuppgiftsbiträdesavtal, villkor för AI-tjänster (enterprise-nivå)"
+     ]
+    ],
+    "targets": "",
+    "refs": "GDPR art. 28 · EU:s AI-förordning · CIS 3.3"
+   }
+  },
+  {
+   "ref": "D30",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "6 – Hantering av åtkomstkontroll",
+   "safeguards": "6.5, 5.4",
+   "ig": "IG1",
+   "topic": "SOC-personalens åtkomst till kunden",
+   "question": "Kräver SOC-personalens åtkomst till kundens miljö nätfiskeresistent MFA och tidsbegränsad, personlig behörighet, och loggas åtkomsten så att kunden kan granska den?",
+   "evidence": "Åtkomstmodell (t.ex. Azure Lighthouse, GDAP, PAM); exempel på åtkomstlogg.",
+   "critical": true,
+   "threat": "T1199 Trusted Relationship – leverantörens åtkomst är en angreppsväg till kunden",
+   "guidance": {
+    "practice": [
+     "SOC-personalens åtkomst kräver nätfiskeresistent MFA (FIDO2, passkeys eller certifikat).",
+     "Åtkomsten är personlig, tidsbegränsad och begränsad till de behörigheter som krävs.",
+     "Kunden kan se och granska all åtkomst i egna loggar och kan återkalla den."
+    ],
+    "examples": [
+     "Åtkomst via Azure Lighthouse eller GDAP med tidsbegränsade roller och FIDO2.",
+     "Inga delade konton; varje analytiker har personlig identitet."
+    ],
+    "tech": [
+     [
+      "Åtkomstmodeller",
+      "Azure Lighthouse, Microsoft GDAP, AWS IAM Identity Center med cross-account roles, PAM (CyberArk, BeyondTrust, Delinea)"
+     ],
+     [
+      "MFA",
+      "FIDO2-nycklar, Windows Hello for Business, passkeys"
+     ]
+    ],
+    "targets": "Förslag: 100 % av åtkomsten med nätfiskeresistent MFA; ingen stående administratörsbehörighet.",
+    "refs": "CIS 5.4, 6.5 · MITRE ATT&CK T1199 · CISA: Phishing-Resistant MFA"
+   }
+  },
+  {
+   "ref": "D31",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "3 – Dataskydd",
+   "safeguards": "3.12, 12.2",
+   "ig": "IG2",
+   "topic": "Separation mellan kunder",
+   "question": "Hur hålls kunderna åtskilda i SIEM, SOAR, ärendehantering och behörigheter, så att ett intrång hos eller via en kund inte når andra kunder?",
+   "evidence": "Arkitekturbeskrivning; resultat från senaste test av separationen.",
+   "critical": false,
+   "threat": "T1199 Trusted Relationship – en komprometterad SOC-plattform når alla kunder",
+   "guidance": {
+    "practice": [
+     "Kunderna är åtskilda i SIEM, SOAR, ärendehantering och behörigheter.",
+     "Leverantörens egen plattform är härdad och övervakad som ett system med högsta skyddsvärde.",
+     "Separationen testas regelbundet, t.ex. vid penetrationstest."
+    ],
+    "examples": [
+     "En SIEM-instans eller tenant per kund, eller strikt rollbaserad separation med egna data-arbetsytor.",
+     "Automationsflöden har behörighet bara i den kunds miljö de körs för."
+    ],
+    "tech": [
+     [
+      "Separation",
+      "Per-kund-tenant (t.ex. Sentinel-arbetsytor), rollbaserad åtkomst, separata servicekonton"
+     ]
+    ],
+    "targets": "",
+    "refs": "CIS 3.12, 12.2 · MITRE ATT&CK T1199"
+   }
+  },
+  {
+   "ref": "D32",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "15.4",
+   "ig": "–",
+   "topic": "SOC-tjänstens certifieringar",
+   "question": "Vilka certifieringar och intyg omfattar själva SOC-tjänsten (t.ex. ISO/IEC 27001, SOC 2 Type II), och när granskades den senast av oberoende part?",
+   "evidence": "Certifikat med omfattning; senaste revisionsrapport eller intyg.",
+   "critical": false,
+   "threat": "ENISA ETL 2026: incidenter via tredje part och leveranskedja",
+   "guidance": {
+    "practice": [
+     "SOC-tjänsten omfattas av certifiering eller oberoende granskning, inte bara leverantörens övriga verksamhet.",
+     "Certifikatets omfattning och giltighetstid framgår.",
+     "Eventuella avvikelser i revisionsrapporter är åtgärdade."
+    ],
+    "examples": [
+     "ISO/IEC 27001-certifikat där SOC-tjänsten ingår i omfattningen.",
+     "SOC 2 Type II-rapport för de kontroller som rör SOC-plattformen."
+    ],
+    "tech": [
+     [
+      "Certifieringar",
+      "ISO/IEC 27001, SOC 2 Type II, CREST (SOC-ackreditering)"
+     ]
+    ],
+    "targets": "",
+    "refs": "ISO/IEC 27001:2022 · CREST · CIS 15.4"
+   }
+  },
+  {
+   "ref": "D33",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "17 – Incidenthantering",
+   "safeguards": "SOC-CMM Process",
+   "ig": "–",
+   "topic": "Nyckeltal och rapportering",
+   "question": "Vilka nyckeltal rapporteras regelbundet till kunden, t.ex. tid till upptäckt (MTTD), tid till åtgärd (MTTR), detektionstäckning, loggkällornas tillgänglighet och andel falsklarm?",
+   "evidence": "Exempel på månadsrapport med nyckeltal.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: rapportering och nyckeltal är ett av de svåraste områdena (33 %)",
+   "guidance": {
+    "practice": [
+     "Nyckeltal rapporteras regelbundet och mäts på samma sätt över tid.",
+     "Nyckeltalen visar både förmåga (täckning, tillgänglighet) och resultat (tid till upptäckt och åtgärd).",
+     "Trender och förbättringsåtgärder kommenteras i rapporten."
+    ],
+    "examples": [
+     "Månadsrapport med MTTD, MTTR, antal larm per allvarlighetsgrad, andel falsklarm, loggkällornas tillgänglighet och ATT&CK-täckning.",
+     "Kvartalsvis trendanalys med förbättringsplan."
+    ],
+    "tech": [
+     [
+      "Rapportering",
+      "SIEM-arbetsböcker och dashboards, Power BI, leverantörens kundportal"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Process) · MITRE 11 Strategies, strategi 11"
+   }
+  },
+  {
+   "ref": "D34",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "15 – Hantering av tjänsteleverantörer",
+   "safeguards": "SOC-CMM",
+   "ig": "–",
+   "topic": "Oberoende mognadsbedömning",
+   "question": "Har SOC:en bedömts mot SOC-CMM eller motsvarande mognadsmodell, och var bedömningen en självskattning eller gjord av oberoende part?",
+   "evidence": "Sammanfattning av senaste mognadsbedömning; vem som gjorde den.",
+   "critical": false,
+   "threat": "SOC-CMM 2026: självskattade värden ligger i snitt 0,6 nivåer över oberoende bedömningar",
+   "guidance": {
+    "practice": [
+     "SOC:en bedöms regelbundet mot en mognadsmodell, gärna av oberoende part.",
+     "Resultatet leder till en förbättringsplan som kunden kan ta del av.",
+     "Självskattningar redovisas som sådana; oberoende bedömningar väger tyngre."
+    ],
+    "examples": [
+     "Årlig SOC-CMM-bedömning, vartannat år av oberoende part.",
+     "Sammanfattning av resultat och förbättringsplan delas med kunden."
+    ],
+    "tech": [
+     [
+      "Mognadsmodeller",
+      "SOC-CMM, MITRE 11 Strategies, NIST CSF 2.0 (funktionerna Detect och Respond)"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM · SOC maturity report 2026"
+   }
   }
  ],
  "guidance": {
@@ -1487,6 +2595,18 @@ window.ENKAT_DATA = {
    [
     "IMY – personuppgiftsincidenter",
     "imy.se"
+   ],
+   [
+    "SOC-CMM – mognadsmodell och SOC maturity report 2026",
+    "soc-cmm.com"
+   ],
+   [
+    "MITRE – 11 Strategies of a World-Class Cybersecurity Operations Center",
+    "mitre.org"
+   ],
+   [
+    "NCSC – rapportera en betydande incident",
+    "ncsc.se"
    ]
   ]
  }

@@ -535,3 +535,12 @@ REFS = [
  ("ISO/IEC 27001:2022 och 27002:2022", "iso.org"),
  ("IMY – personuppgiftsincidenter", "imy.se"),
 ]
+
+# Del D – SOC- och MDR-tjänster (se soc_sv.py)
+from soc_sv import GUIDE_D as _GUIDE_D
+D.update(_GUIDE_D)
+REFS += [
+ ("SOC-CMM – mognadsmodell och SOC maturity report 2026", "soc-cmm.com"),
+ ("MITRE – 11 Strategies of a World-Class Cybersecurity Operations Center", "mitre.org"),
+ ("NCSC – rapportera en betydande incident", "ncsc.se"),
+]
