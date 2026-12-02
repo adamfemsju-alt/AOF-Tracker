@@ -22,3 +22,11 @@ title: Alla utgåvor
 En checklista för att hitta ramverkens konsoler på adresser du själv ansvarar för: [perimeter-tips]({{ '/perimeter-tips.html' | relative_url }}).
 
 </section>
+
+<section class="perimeter">
+
+## Detektionstäckning mot MITRE ATT&CK
+
+Hur väl publika detektionsregler täcker ATT&CK Enterprise, per taktik, plattform och SIEM, uppdaterat varje dag: [detektionstäckning]({{ '/detektionstackning.html' | relative_url }}).
+
+</section>
