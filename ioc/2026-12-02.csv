@@ -1,0 +1,2 @@
+typ,värde,roll,aktör,först_sedd,senast_nämnd,källa,status,anmärkning
+docker-avbild,jmencius/artex,Docker Hub-namnrymd som publicerar en avbild med namnet artex (ogranskad),okänd,2026-12-02,2026-12-02,https://hub.docker.com/r/jmencius/artex,overifierad,"Docker Hub-avbild med namnet artex, ogranskad. Leta efter avbilden i egna register och på container-värdar (docker images, containerd); ladda inte ner."

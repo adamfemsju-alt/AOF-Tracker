@@ -4,7 +4,7 @@ title: Alla utgåvor
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span></div>
 <h1>Agentiska offensiva ramverk</h1>
-<p class="ingress">Daglig sammanställning om ARTEX med forkar och närliggande ramverk som Cairn, PentAGI, HexStrike, CyberStrikeAI och Hermes Agent: nya rapporter, varianter, detektionsregler, beteendetrösklar och indikatorer. Dagligen till och med 2026-12-18, därefter veckovis på måndagar.</p>
+<p class="ingress">Daglig sammanställning om ARTEX med forkar och närliggande ramverk som Cairn, PentAGI, HexStrike, CyberStrikeAI och Hermes Agent: nya rapporter, varianter, detektionsregler, beteendetrösklar och indikatorer. Dessutom daglig CTI-bevakning av CISA (KEV, ICS) och nya detektionsregler. Ges ut dagligen.</p>
 </header>
 
 ## Utgåvor
@@ -14,6 +14,20 @@ title: Alla utgåvor
 {% for p in utgavor %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
+
+## CTI-bevakning
+
+Daglig bevakning av Microsoft Threat Intelligence, CISA (KEV, ICS, advisories) och nya detektionsregler för Command and Control.
+
+{% assign cti = site.pages | where_exp: "p", "p.path contains 'cti/'" | sort: "datum" | reverse %}
+<ul class="arkiv">
+{% for p in cti %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% endfor %}
+</ul>
+
+## Detektera i din miljö
+
+Färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor för Sentinel, Defender och Linux: [detektionsregler]({{ '/detektionsregler.html' | relative_url }}).
 
 <section class="perimeter">
 
