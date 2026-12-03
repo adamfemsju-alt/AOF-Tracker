@@ -2508,6 +2508,121 @@ window.ENKAT_DATA = {
     "targets": "",
     "refs": "SOC-CMM · SOC maturity report 2026"
    }
+  },
+  {
+   "ref": "D35",
+   "section": "D – SOC and MDR services",
+   "control": "14 – Security Awareness and Skills Training",
+   "safeguards": "14.9 · SOC-CMM People",
+   "ig": "IG2",
+   "topic": "Continuous skills development",
+   "question": "How are the SOC staff's skills maintained and developed on an ongoing basis, e.g. dedicated time for training and certifications, internal exercises, CTFs and knowledge exchange, and how are skills followed up per person?",
+   "evidence": "Skills plan; dedicated training time per analyst and year; examples of training and exercises completed in the past year.",
+   "critical": false,
+   "threat": "Attack techniques change quickly (e.g. agentic offensive frameworks) – skills that are not maintained lead to detection gaps",
+   "guidance": {
+    "practice": [
+     "Each analyst has an individual development plan that is followed up at least annually.",
+     "Time for training and exercises is set aside in the schedule, not something done when there is time between alerts.",
+     "Skills keep pace with the threat landscape: new attack techniques, new log sources and the customer's platforms.",
+     "Lessons from incidents and exercises are shared across the team, e.g. through post-incident reviews."
+    ],
+    "examples": [
+     "At least 5–10 working days per analyst and year for training, certification and conferences.",
+     "Quarterly internal exercises (tabletop or technical) and participation in CTFs or cyber ranges.",
+     "A skills matrix per role showing coverage and gaps in the team."
+    ],
+    "tech": [
+     [
+      "Training and exercises",
+      "SANS/GIAC, Microsoft Learn (SC-200), TryHackMe, Hack The Box, Blue Team Labs Online, LetsDefend"
+     ],
+     [
+      "Cyber ranges and exercises",
+      "Splunk Boss of the SOC, MITRE Caldera, Atomic Red Team, CCDCOE Locked Shields"
+     ],
+     [
+      "Skills frameworks",
+      "NICE Framework (NIST SP 800-181), ENISA European Cybersecurity Skills Framework (ECSF)"
+     ]
+    ],
+    "targets": "Suggested: dedicated training time per analyst and year is reported and followed up in the quarterly report.",
+    "refs": "SOC-CMM (People domain: training and knowledge management) · MITRE 11 Strategies, strategy 4 · CIS 14.9 · NICE Framework · ENISA ECSF"
+   }
+  },
+  {
+   "ref": "D36",
+   "section": "D – SOC and MDR services",
+   "control": "14 – Security Awareness and Skills Training",
+   "safeguards": "SOC-CMM People",
+   "ig": "–",
+   "topic": "Varied tasks and rotation",
+   "question": "How are the analysts' tasks varied, e.g. through rotation between alert handling, threat hunting, detection engineering, purple team exercises, customer meetings and knowledge sharing, and what share of working time is spent outside the alert queue?",
+   "evidence": "Rotation schedule; split of working time per activity and role; examples of rules or hunts produced by tier 1–2 analysts.",
+   "critical": false,
+   "threat": "One-sided alert work leads to alert fatigue and staff turnover; rotation into threat hunting and detection engineering builds capability (cf. D15, D26)",
+   "guidance": {
+    "practice": [
+     "Analysts rotate between alert handling and other tasks, e.g. threat hunting, detection engineering, threat intelligence, automation and customer contact.",
+     "A fixed share of working time is spent outside the alert queue on development and improvement work.",
+     "Tier 1 analysts can contribute to new rules, hunts and playbooks, so that experience from the alert queue leads to better detection.",
+     "Tasks away from the screen are included, e.g. customer workshops, exercises, mentoring and knowledge sharing."
+    ],
+    "examples": [
+     "A rotation schedule where each analyst spends e.g. 20–30% of their time on projects, hunting or detection engineering.",
+     "Purple team exercises where analysts follow a simulated attack and then improve rules.",
+     "Internal talks and mentoring where senior analysts coach junior ones."
+    ],
+    "tech": [
+     [
+      "Ways of working",
+      "Rotation schedule, project sprints, purple teaming, mentoring programme"
+     ],
+     [
+      "Support",
+      "Detection-as-code repo, hunting platform, knowledge base (e.g. Confluence or wiki)"
+     ]
+    ],
+    "targets": "Suggested: at least 20% of analysts' working time set aside for tasks outside the alert queue.",
+    "refs": "SOC-CMM (People domain) · MITRE 11 Strategies, strategies 4 and 7"
+   }
+  },
+  {
+   "ref": "D37",
+   "section": "D – SOC and MDR services",
+   "control": "14 – Security Awareness and Skills Training",
+   "safeguards": "SOC-CMM People",
+   "ig": "–",
+   "topic": "Workload and screen time",
+   "question": "How are alert fatigue and burnout among SOC staff prevented, e.g. through shift length, breaks away from the screen, limited time in the alert queue per shift and follow-up of workload, and what has staff turnover been over the past 12 months?",
+   "evidence": "Shift schedule and break routine; staff turnover over the past 12 months; summary of the latest work environment review.",
+   "critical": false,
+   "threat": "Burnout and high staff turnover mean that experience and customer knowledge are lost (cf. D07)",
+   "guidance": {
+    "practice": [
+     "Shift length, breaks and time in the alert queue per shift are planned so that analysts do not sit at a screen handling alerts for the whole shift.",
+     "Workload and alert volume per analyst are followed up, and action is taken when they become too high.",
+     "Alert fatigue is also reduced technically, by fixing false positives and automating routine steps.",
+     "Staff turnover and sick leave are followed up and reported to the customer at an aggregate level."
+    ],
+    "examples": [
+     "At most e.g. 2–3 consecutive hours in the alert queue, followed by another task or a break away from the screen.",
+     "Regular staff surveys and conversations about workload, with an action plan.",
+     "A routine for relief and debriefing after major or stressful incidents."
+    ],
+    "tech": [
+     [
+      "Follow-up",
+      "Alerts per analyst and shift in the SIEM/SOAR, staff surveys, HR statistics on turnover"
+     ],
+     [
+      "Reducing load",
+      "SOAR for routine steps, regular tuning of rules with high false positive rates"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (People domain) · Swedish Work Environment Authority AFS 2023:2 (organisational and social work environment) and AFS 2023:12 (display screen work)"
+   }
   }
  ],
  "guidance": {

@@ -115,6 +115,15 @@ Q_D = [
 ("D34", SD, 15, "SOC-CMM", "–", "Oberoende mognadsbedömning",
  "Har SOC:en bedömts mot SOC-CMM eller motsvarande mognadsmodell, och var bedömningen en självskattning eller gjord av oberoende part?",
  "Sammanfattning av senaste mognadsbedömning; vem som gjorde den.", N, 2),
+("D35", SD, 14, "14.9 · SOC-CMM Människor", "IG2", "Kontinuerlig kompetensutveckling",
+ "Hur bibehålls och utvecklas SOC-personalens kompetens löpande, t.ex. avsatt tid för utbildning och certifieringar, interna övningar, CTF och erfarenhetsutbyte, och hur följs kompetensen upp per person?",
+ "Kompetensplan; avsatt utbildningstid per analytiker och år; exempel på genomförda utbildningar och övningar det senaste året.", N, 3),
+("D36", SD, 14, "SOC-CMM Människor", "–", "Varierade arbetsuppgifter och rotation",
+ "Hur varieras analytikernas arbetsuppgifter, t.ex. genom rotation mellan larmhantering, threat hunting, detection engineering, purple team-övningar, kundmöten och kunskapsdelning, och hur stor andel av arbetstiden ligger utanför larmkön?",
+ "Rotationsschema; fördelning av arbetstid per aktivitet och roll; exempel på regler eller hunts som tagits fram av analytiker på nivå 1–2.", N, 3),
+("D37", SD, 14, "SOC-CMM Människor", "–", "Arbetsbelastning och skärmtid",
+ "Hur förebyggs larmtrötthet och utbrändhet hos SOC-personalen, t.ex. genom skiftlängd, pauser bort från skärmen, begränsad tid i larmkön per pass och uppföljning av arbetsbelastning, och hur stor har personalomsättningen varit de senaste 12 månaderna?",
+ "Skiftschema och rutin för pauser; personalomsättning senaste 12 månaderna; sammanfattning av senaste uppföljning av arbetsmiljön.", N, 3),
 ]
 
 THREAT_D = {
@@ -152,6 +161,9 @@ THREAT_D = {
 "D32": "ENISA ETL 2026: incidenter via tredje part och leveranskedja",
 "D33": "SOC-CMM 2026: rapportering och nyckeltal är ett av de svåraste områdena (33 %)",
 "D34": "SOC-CMM 2026: självskattade värden ligger i snitt 0,6 nivåer över oberoende bedömningar",
+"D35": "Angreppstekniker förändras snabbt (t.ex. agentiska offensiva ramverk) – kompetens som inte underhålls ger detekteringsluckor",
+"D36": "Ensidigt larmarbete leder till larmtrötthet och personalomsättning; rotation till threat hunting och detection engineering bygger förmåga (jfr D15, D26)",
+"D37": "Utbrändhet och hög personalomsättning gör att erfarenhet och kundkännedom försvinner (jfr D07)",
 }
 
 GUIDE_D = {
@@ -447,6 +459,42 @@ GUIDE_D = {
        "Sammanfattning av resultat och förbättringsplan delas med kunden."],
  tech=[("Mognadsmodeller","SOC-CMM, MITRE 11 Strategies, NIST CSF 2.0 (funktionerna Detect och Respond)")],
  ref="SOC-CMM · SOC maturity report 2026"),
+"D35": dict(
+ gp=["Varje analytiker har en individuell utvecklingsplan som följs upp minst årligen.",
+     "Tid för utbildning och övning är avsatt i schemat, inte något som görs i mån av tid mellan larm.",
+     "Kompetensen hålls i takt med hotbilden: nya angreppstekniker, nya loggkällor och kundens plattformar.",
+     "Lärdomar från incidenter och övningar sprids i hela teamet, t.ex. genom genomgångar efter incidenter."],
+ impl=["Minst 5–10 arbetsdagar per analytiker och år för utbildning, certifiering och konferenser.",
+       "Kvartalsvisa interna övningar (tabletop eller tekniska) och deltagande i CTF eller cyber ranges.",
+       "Kompetensmatris per roll som visar täckning och luckor i teamet."],
+ tech=[("Utbildning och övning","SANS/GIAC, Microsoft Learn (SC-200), TryHackMe, Hack The Box, Blue Team Labs Online, LetsDefend"),
+       ("Cyber ranges och övningar","Splunk Boss of the SOC, MITRE Caldera, Atomic Red Team, CCDCOE Locked Shields"),
+       ("Kompetensramverk","NICE Framework (NIST SP 800-181), ENISA European Cybersecurity Skills Framework (ECSF)")],
+ rv="Förslag: avsatt utbildningstid per analytiker och år redovisas och följs upp i kvartalsrapporten.",
+ ref="SOC-CMM (domänen Människor: utbildning och kunskapshantering) · MITRE 11 Strategies, strategi 4 · CIS 14.9 · NICE Framework · ENISA ECSF"),
+"D36": dict(
+ gp=["Analytiker roterar mellan larmhantering och andra uppgifter, t.ex. threat hunting, detection engineering, hotunderrättelser, automation och kundkontakt.",
+     "En fast andel av arbetstiden ligger utanför larmkön och används för utveckling och förbättringsarbete.",
+     "Analytiker på nivå 1 får bidra till nya regler, hunts och playbooks, så att erfarenheter från larmkön leder till bättre detektering.",
+     "Uppgifter bort från skärmen ingår, t.ex. workshops med kunder, övningar, mentorskap och kunskapsdelning."],
+ impl=["Rotationsschema där varje analytiker ägnar t.ex. 20–30 % av tiden åt projekt, hunting eller detection engineering.",
+       "Purple team-övningar där analytiker följer en simulerad attack och sedan förbättrar regler.",
+       "Interna dragningar och mentorskap där seniora analytiker handleder juniora."],
+ tech=[("Arbetsformer","Rotationsschema, projektsprintar, purple teaming, mentorprogram"),
+       ("Stöd","Detection-as-code-repo, hunting-plattform, kunskapsbas (t.ex. Confluence eller wiki)")],
+ rv="Förslag: minst 20 % av analytikernas arbetstid avsatt för uppgifter utanför larmkön.",
+ ref="SOC-CMM (domänen Människor) · MITRE 11 Strategies, strategi 4 och 7"),
+"D37": dict(
+ gp=["Skiftlängd, pauser och tid i larmkön per pass är planerade så att analytiker inte sitter framför skärm och hanterar larm hela passet.",
+     "Arbetsbelastning och larmvolym per analytiker följs upp, och åtgärder vidtas när den blir för hög.",
+     "Larmtrötthet motverkas också tekniskt, genom att falsklarm åtgärdas och rutinsteg automatiseras.",
+     "Personalomsättning och sjukfrånvaro följs upp och redovisas för kunden på övergripande nivå."],
+ impl=["Max t.ex. 2–3 timmar i följd i larmkön, följt av annan uppgift eller paus bort från skärmen.",
+       "Regelbunden medarbetarenkät och samtal om arbetsbelastning, med åtgärdsplan.",
+       "Rutin för avlastning och debriefing efter stora eller påfrestande incidenter."],
+ tech=[("Uppföljning","Larm per analytiker och skift i SIEM/SOAR, medarbetarenkäter, HR-statistik för personalomsättning"),
+       ("Minskad belastning","SOAR för rutinsteg, regelbunden tuning av regler med hög falsklarmsnivå")],
+ ref="SOC-CMM (domänen Människor) · Arbetsmiljöverket AFS 2023:2 (organisatorisk och social arbetsmiljö) och AFS 2023:12 (bildskärmsarbete)"),
 }
 
 INTRO_D = ("Del D besvaras bara när upphandlingen avser en SOC- eller MDR-tjänst. Den mäter förmågan att upptäcka "
