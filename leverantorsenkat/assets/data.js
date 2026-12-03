@@ -2508,6 +2508,121 @@ window.ENKAT_DATA = {
     "targets": "",
     "refs": "SOC-CMM · SOC maturity report 2026"
    }
+  },
+  {
+   "ref": "D35",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "14 – Säkerhetsmedvetenhet och kompetensutbildning",
+   "safeguards": "14.9 · SOC-CMM Människor",
+   "ig": "IG2",
+   "topic": "Kontinuerlig kompetensutveckling",
+   "question": "Hur bibehålls och utvecklas SOC-personalens kompetens löpande, t.ex. avsatt tid för utbildning och certifieringar, interna övningar, CTF och erfarenhetsutbyte, och hur följs kompetensen upp per person?",
+   "evidence": "Kompetensplan; avsatt utbildningstid per analytiker och år; exempel på genomförda utbildningar och övningar det senaste året.",
+   "critical": false,
+   "threat": "Angreppstekniker förändras snabbt (t.ex. agentiska offensiva ramverk) – kompetens som inte underhålls ger detekteringsluckor",
+   "guidance": {
+    "practice": [
+     "Varje analytiker har en individuell utvecklingsplan som följs upp minst årligen.",
+     "Tid för utbildning och övning är avsatt i schemat, inte något som görs i mån av tid mellan larm.",
+     "Kompetensen hålls i takt med hotbilden: nya angreppstekniker, nya loggkällor och kundens plattformar.",
+     "Lärdomar från incidenter och övningar sprids i hela teamet, t.ex. genom genomgångar efter incidenter."
+    ],
+    "examples": [
+     "Minst 5–10 arbetsdagar per analytiker och år för utbildning, certifiering och konferenser.",
+     "Kvartalsvisa interna övningar (tabletop eller tekniska) och deltagande i CTF eller cyber ranges.",
+     "Kompetensmatris per roll som visar täckning och luckor i teamet."
+    ],
+    "tech": [
+     [
+      "Utbildning och övning",
+      "SANS/GIAC, Microsoft Learn (SC-200), TryHackMe, Hack The Box, Blue Team Labs Online, LetsDefend"
+     ],
+     [
+      "Cyber ranges och övningar",
+      "Splunk Boss of the SOC, MITRE Caldera, Atomic Red Team, CCDCOE Locked Shields"
+     ],
+     [
+      "Kompetensramverk",
+      "NICE Framework (NIST SP 800-181), ENISA European Cybersecurity Skills Framework (ECSF)"
+     ]
+    ],
+    "targets": "Förslag: avsatt utbildningstid per analytiker och år redovisas och följs upp i kvartalsrapporten.",
+    "refs": "SOC-CMM (domänen Människor: utbildning och kunskapshantering) · MITRE 11 Strategies, strategi 4 · CIS 14.9 · NICE Framework · ENISA ECSF"
+   }
+  },
+  {
+   "ref": "D36",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "14 – Säkerhetsmedvetenhet och kompetensutbildning",
+   "safeguards": "SOC-CMM Människor",
+   "ig": "–",
+   "topic": "Varierade arbetsuppgifter och rotation",
+   "question": "Hur varieras analytikernas arbetsuppgifter, t.ex. genom rotation mellan larmhantering, threat hunting, detection engineering, purple team-övningar, kundmöten och kunskapsdelning, och hur stor andel av arbetstiden ligger utanför larmkön?",
+   "evidence": "Rotationsschema; fördelning av arbetstid per aktivitet och roll; exempel på regler eller hunts som tagits fram av analytiker på nivå 1–2.",
+   "critical": false,
+   "threat": "Ensidigt larmarbete leder till larmtrötthet och personalomsättning; rotation till threat hunting och detection engineering bygger förmåga (jfr D15, D26)",
+   "guidance": {
+    "practice": [
+     "Analytiker roterar mellan larmhantering och andra uppgifter, t.ex. threat hunting, detection engineering, hotunderrättelser, automation och kundkontakt.",
+     "En fast andel av arbetstiden ligger utanför larmkön och används för utveckling och förbättringsarbete.",
+     "Analytiker på nivå 1 får bidra till nya regler, hunts och playbooks, så att erfarenheter från larmkön leder till bättre detektering.",
+     "Uppgifter bort från skärmen ingår, t.ex. workshops med kunder, övningar, mentorskap och kunskapsdelning."
+    ],
+    "examples": [
+     "Rotationsschema där varje analytiker ägnar t.ex. 20–30 % av tiden åt projekt, hunting eller detection engineering.",
+     "Purple team-övningar där analytiker följer en simulerad attack och sedan förbättrar regler.",
+     "Interna dragningar och mentorskap där seniora analytiker handleder juniora."
+    ],
+    "tech": [
+     [
+      "Arbetsformer",
+      "Rotationsschema, projektsprintar, purple teaming, mentorprogram"
+     ],
+     [
+      "Stöd",
+      "Detection-as-code-repo, hunting-plattform, kunskapsbas (t.ex. Confluence eller wiki)"
+     ]
+    ],
+    "targets": "Förslag: minst 20 % av analytikernas arbetstid avsatt för uppgifter utanför larmkön.",
+    "refs": "SOC-CMM (domänen Människor) · MITRE 11 Strategies, strategi 4 och 7"
+   }
+  },
+  {
+   "ref": "D37",
+   "section": "D – SOC- och MDR-tjänster",
+   "control": "14 – Säkerhetsmedvetenhet och kompetensutbildning",
+   "safeguards": "SOC-CMM Människor",
+   "ig": "–",
+   "topic": "Arbetsbelastning och skärmtid",
+   "question": "Hur förebyggs larmtrötthet och utbrändhet hos SOC-personalen, t.ex. genom skiftlängd, pauser bort från skärmen, begränsad tid i larmkön per pass och uppföljning av arbetsbelastning, och hur stor har personalomsättningen varit de senaste 12 månaderna?",
+   "evidence": "Skiftschema och rutin för pauser; personalomsättning senaste 12 månaderna; sammanfattning av senaste uppföljning av arbetsmiljön.",
+   "critical": false,
+   "threat": "Utbrändhet och hög personalomsättning gör att erfarenhet och kundkännedom försvinner (jfr D07)",
+   "guidance": {
+    "practice": [
+     "Skiftlängd, pauser och tid i larmkön per pass är planerade så att analytiker inte sitter framför skärm och hanterar larm hela passet.",
+     "Arbetsbelastning och larmvolym per analytiker följs upp, och åtgärder vidtas när den blir för hög.",
+     "Larmtrötthet motverkas också tekniskt, genom att falsklarm åtgärdas och rutinsteg automatiseras.",
+     "Personalomsättning och sjukfrånvaro följs upp och redovisas för kunden på övergripande nivå."
+    ],
+    "examples": [
+     "Max t.ex. 2–3 timmar i följd i larmkön, följt av annan uppgift eller paus bort från skärmen.",
+     "Regelbunden medarbetarenkät och samtal om arbetsbelastning, med åtgärdsplan.",
+     "Rutin för avlastning och debriefing efter stora eller påfrestande incidenter."
+    ],
+    "tech": [
+     [
+      "Uppföljning",
+      "Larm per analytiker och skift i SIEM/SOAR, medarbetarenkäter, HR-statistik för personalomsättning"
+     ],
+     [
+      "Minskad belastning",
+      "SOAR för rutinsteg, regelbunden tuning av regler med hög falsklarmsnivå"
+     ]
+    ],
+    "targets": "",
+    "refs": "SOC-CMM (domänen Människor) · Arbetsmiljöverket AFS 2023:2 (organisatorisk och social arbetsmiljö) och AFS 2023:12 (bildskärmsarbete)"
+   }
   }
  ],
  "guidance": {
