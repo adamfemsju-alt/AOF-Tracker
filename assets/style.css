@@ -68,3 +68,4 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 
 /* IOC:er vars giltighetstid passerat (ioc.md) */
 #ioc-tabell tr.utgangen td{opacity:.55}
+#sammanfattning .varning{border-left:4px solid #9b1c1c;padding:6px 10px;background:rgba(155,28,28,.08)}
