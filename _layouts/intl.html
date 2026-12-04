@@ -4,19 +4,19 @@ Layout for translated pages (page.lang: en or fr). Swedish pages keep using defa
 {%- assign l = page.lang | default: "en" -%}
 {%- if l == "fr" -%}
   {%- assign t_home = "Accueil" -%}
-  {%- assign t_sv = "Sous-pages en suédois :" -%}
   {%- assign t_ioc = "IOC" -%}
-  {%- assign t_rules = "Règles de détection" -%}
-  {%- assign t_perim = "Liste de contrôle du périmètre" -%}
+  {%- assign t_changes = "Modifications des règles" -%}
+  {%- assign t_perim = "Contrôle du périmètre" -%}
+  {%- assign t_rules = "Règles de détection (en suédois)" -%}
   {%- assign t_foot1 = "Compilé automatiquement par IA à partir de sources publiques et relu avant publication – peut contenir des erreurs ; vérifiez la source avant d'agir. TLP:CLEAR." -%}
   {%- assign t_foot2 = "Les indicateurs sont neutralisés (defanged). Ne téléchargez ni n'exécutez les dépôts présentés comme leurres ou suspects." -%}
   {%- assign t_trans = "Traduction de l'édition suédoise, qui fait foi." -%}
 {%- else -%}
   {%- assign t_home = "Home" -%}
-  {%- assign t_sv = "Swedish-only pages:" -%}
   {%- assign t_ioc = "IOCs" -%}
-  {%- assign t_rules = "Detection rules" -%}
+  {%- assign t_changes = "Rule changes" -%}
   {%- assign t_perim = "Perimeter checklist" -%}
+  {%- assign t_rules = "Detection rules (in Swedish)" -%}
   {%- assign t_foot1 = "Compiled automatically with AI from public sources and reviewed before publication – may contain errors; check the source before you act. TLP:CLEAR." -%}
   {%- assign t_foot2 = "Indicators are defanged. Repositories described as lures or suspicious must not be downloaded or run." -%}
   {%- assign t_trans = "Translated from the Swedish edition, which is authoritative." -%}
@@ -34,7 +34,13 @@ Layout for translated pages (page.lang: en or fr). Swedish pages keep using defa
 </head>
 <body>
 <main class="spalt">
-<nav class="topp"><a href="{{ '/' | append: l | append: '/' | relative_url }}">AOF-Tracker · {{ t_home }}</a><span>{{ t_sv }} <a href="{{ '/ioc.html' | relative_url }}">{{ t_ioc }}</a> · <a href="{{ '/detektionsregler.html' | relative_url }}">{{ t_rules }}</a> · <a href="{{ '/perimeter-tips.html' | relative_url }}">{{ t_perim }}</a> · <a href="{{ '/' | relative_url }}">Svenska</a>{% if l == "fr" %} · <a href="{{ '/en/' | relative_url }}">English</a>{% else %} · <a href="{{ '/fr/' | relative_url }}">Français</a>{% endif %}</span></nav>
+{%- assign sv_sida = site.pages | where: "path", page.original | first -%}
+{%- if page.original -%}{%- assign syskon = site.pages | where: "original", page.original -%}{%- endif -%}
+{%- assign annat = "fr" -%}{%- if l == "fr" -%}{%- assign annat = "en" -%}{%- endif -%}
+{%- assign annan_url = "/" | append: annat | append: "/" | relative_url -%}
+{%- for p in syskon -%}{%- if p.lang == annat -%}{%- assign annan_url = p.url | relative_url -%}{%- endif -%}{%- endfor -%}
+{%- if page.other_url -%}{%- assign annan_url = page.other_url | relative_url -%}{%- endif -%}
+<nav class="topp"><a href="{{ '/' | append: l | append: '/' | relative_url }}">AOF-Tracker · {{ t_home }}</a><span><a href="{{ '/' | append: l | append: '/ioc.html' | relative_url }}">{{ t_ioc }}</a> · <a href="{{ '/' | append: l | append: '/rule-changes.html' | relative_url }}">{{ t_changes }}</a> · <a href="{{ '/' | append: l | append: '/perimeter.html' | relative_url }}">{{ t_perim }}</a> · <a href="{{ '/detektionsregler.html' | relative_url }}">{{ t_rules }}</a> · <a href="{% if sv_sida %}{{ sv_sida.url | relative_url }}{% elsif page.sv_url %}{{ page.sv_url | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" hreflang="sv">Svenska</a> · <a href="{{ annan_url }}" hreflang="{{ annat }}">{% if annat == "fr" %}Français{% else %}English{% endif %}</a></span></nav>
 {{ content }}
 <footer class="fot">
 <p>{{ t_foot1 }}</p>

@@ -17,4 +17,14 @@ lang: fr
 {% endfor %}
 </ul>
 
-Les éditions plus anciennes, la veille CTI et les pages de synthèse (IOC, modifications de règles, actions proposées) sont disponibles en suédois sur la [page d'accueil suédoise]({{ '/' | relative_url }}).
+<section class="perimeter">
+
+## Rassemblé depuis toutes les éditions
+
+- [IOC]({{ '/fr/ioc.html' | relative_url }}) : tous les indicateurs dans un seul tableau, avec leur durée de validité.
+- [Modifications des règles de détection]({{ '/fr/rule-changes.html' | relative_url }}) : règles nouvelles et modifiées, édition par édition.
+- [Contrôlez votre propre périmètre]({{ '/fr/perimeter.html' | relative_url }}) : une liste de contrôle pour repérer les consoles des frameworks sur des adresses dont vous êtes responsable.
+
+</section>
+
+La veille CTI, les actions proposées, la couverture de détection par rapport à MITRE ATT&CK et les paquets de règles de détection sont disponibles en suédois sur la [page d'accueil suédoise]({{ '/' | relative_url }}).
