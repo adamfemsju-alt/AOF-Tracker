@@ -11,6 +11,7 @@ Layout for translated pages (page.lang: en or fr). Swedish pages keep using defa
   {%- assign t_foot1 = "Compilé automatiquement par IA à partir de sources publiques et relu avant publication – peut contenir des erreurs ; vérifiez la source avant d'agir. TLP:CLEAR." -%}
   {%- assign t_foot2 = "Les indicateurs sont neutralisés (defanged). Ne téléchargez ni n'exécutez les dépôts présentés comme leurres ou suspects." -%}
   {%- assign t_trans = "Traduction de l'édition suédoise, qui fait foi." -%}
+  {%- assign t_desc = "Synthèse quotidienne sur les frameworks offensifs agentiques, à partir de sources publiques." -%}
 {%- else -%}
   {%- assign t_home = "Home" -%}
   {%- assign t_ioc = "IOCs" -%}
@@ -20,6 +21,7 @@ Layout for translated pages (page.lang: en or fr). Swedish pages keep using defa
   {%- assign t_foot1 = "Compiled automatically with AI from public sources and reviewed before publication – may contain errors; check the source before you act. TLP:CLEAR." -%}
   {%- assign t_foot2 = "Indicators are defanged. Repositories described as lures or suspicious must not be downloaded or run." -%}
   {%- assign t_trans = "Translated from the Swedish edition, which is authoritative." -%}
+  {%- assign t_desc = "Daily summary of agentic offensive frameworks from public sources." -%}
 {%- endif -%}
 <!doctype html>
 <html lang="{{ l }}">
@@ -27,7 +29,7 @@ Layout for translated pages (page.lang: en or fr). Swedish pages keep using defa
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ page.sammanfattning | default: site.description }}">
+<meta name="description" content="{{ page.sammanfattning | default: t_desc }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
