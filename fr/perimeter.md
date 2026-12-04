@@ -1,0 +1,79 @@
+---
+title: Contrôlez votre propre périmètre
+layout: intl
+lang: fr
+original: perimeter-tips.md
+---
+# Contrôlez votre propre périmètre
+
+Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
+
+Dernière mise à jour : 2026-12-03 (traduction de la liste de contrôle suédoise, qui fait foi)
+
+## 1. Inventorier ce qu'il faut contrôler
+- Vos propres plages d'adresses IP publiques et adresses individuelles.
+- Les adresses publiques dans le cloud (Azure, AWS, GCP) – elles changent plus souvent que vos propres plages.
+- Domaines et sous-domaines, y compris anciens et « temporaires ».
+- Vos propres organisations GitHub et registres de conteneurs (Docker Hub, GHCR, Azure Container Registry, Harbor, etc.).
+
+## 2. Se limiter aux recherches passives
+- **Shodan InternetDB** (gratuit, une adresse à la fois) : fournit les ports ouverts, noms d'hôte, CPE et étiquettes – ni titres de page ni certificats. Débit limité ; interrogez les adresses à un rythme modéré.
+- **Censys, Shodan ou ONYPHE avec un compte** : fournissent aussi titres de page, certificats, hachages de favicon et logiciels. Les recherches coûtent souvent des crédits – faites tourner les adresses sur plusieurs jours.
+- Ne balayez jamais vous-même des adresses dont vous n'êtes pas responsable.
+
+## 3. Comparer avec les empreintes des frameworks
+
+**Ports par défaut**
+
+| Port | Framework |
+|---|---|
+| 8787, 8788 (proxy) | ARTEX et ses forks (AntiFox, ScopeWeaver, Pojun/Qisha, RedDragon, VulnHunter, etc.), LuaN1aoAgent |
+| 8790, 8890 | Lié à ARTEX (Sub2API sur des serveurs ARTEX, images piégées) |
+| 8799 | artex-droid (passerelle de modèle) |
+| 8000 | Cairn |
+| 8443, 8666, 8765 | PentAGI |
+| 8888 | HexStrike (MCP sans authentification) |
+| 8080 | CyberStrikeAI, Strix, DesRedTeam |
+| 5080, 50080 | Agent Zero |
+| 9137 | Xalgorix |
+| 3333 | T3MP3ST |
+| 9119, 8878 | Hermes Agent |
+| 8090 | RedAmon (API) |
+
+Un port ouvert sans empreinte est un point à vérifier – pas une découverte. 8080, 8443 et 8888 sont courants pour des services tout à fait ordinaires.
+
+**Titres et texte de page**
+- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG ».
+- Texte de page qui survit à un changement de nom : la description de page ARTEX `LLM 驱动的自主渗透测试系统控制台` (conservée dans les consoles renommées), l'animation CSS de la page Cairn `reasonBeaconPulse` et les scripts `/static/vendor/cytoscape-elk.js` et `alpine.min.js` servis par uvicorn, ainsi que la version de Cairn intitulée `衍迹`.
+- Évitez les mots génériques comme « Login » ou « Dashboard ».
+
+**Hachage de favicon (mmh3)**
+- ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
+
+**Certificats**
+- Émetteur « PentAGI CA », `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, certificats ARTEX pour `artex.local`.
+
+**Consoles derrière une authentification Basic**
+- Un realm commençant par « ARTEX » (p. ex. « ARTEX Gateway », « ARTEX Console »), « Cairn » ou « CyberStrikeAI », ou l'en-tête de réponse `X-Artex-Auth`. Les recherches par titre et favicon ne voient pas ces consoles. « Artex » est aussi un nom d'entreprise : les correspondances de realm sont probables, pas certaines.
+
+**Requêtes de recherche prêtes à l'emploi**
+- ThreatDefence `exposure/shodan-queries.csv` (github.com/ThreatDefence/agentic-attack-detections).
+- GitGuardian « Beyond ARTEX: 45 Agentic Attack Frameworks » (requêtes Shodan par framework).
+- ThreatDefence `exposure/nuclei/` : un modèle nuclei par console (ARTEX, Cairn, CyberStrikeAI, PentAGI, Pentest Swarm AI, HexStrike, Hermes Agent, Agent Zero) pour vos propres noms d'hôte, ports inhabituels et réseaux internes que les moteurs de recherche ne voient pas. Ne les exécutez que contre des adresses dont vous êtes responsable.
+
+## 4. Contrôler aussi les hôtes
+Certains forks masquent entièrement le titre et la favicon avant la connexion (p. ex. Qisha), et les nouvelles versions changent de nom (VulnHunter). Cherchez donc aussi sur vos propres hôtes Linux et Docker :
+- le processus `/app/artex`, des shells lancés par lui, l'écoute sur 8787/8788/8790/8890
+- des conteneurs et images commençant par `artex-` (p. ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` dans ARTEX v0.7.1), le compte `artex-exec`
+- `/opt/pojun`, `pojun-hostd`, les variables d'environnement `POJUN_*`, `ARTEX_*` et `VH_TARGET_USER_AGENT`
+- des dossiers `artex-exec-*`, le fichier `__artex-exec-drop`
+
+## 5. Bien interpréter les résultats
+- Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.
+- Empreinte sur votre propre adresse : traitez-la comme un incident jusqu'à preuve du contraire – isolez, sécurisez les journaux et déterminez qui a lancé la console.
+- Des consoles sur Internet peuvent être des honeypots (p. ex. honey-artex). Cela compte surtout quand vous dénombrez les consoles des autres, pas les vôtres.
+
+## 6. Le faire régulièrement
+- Effectuez le contrôle chaque jour ou chaque semaine et faites tourner les adresses.
+- Tenez un journal par exécution pour voir ce qui est nouveau.
+- Mettez à jour la liste ci-dessus quand de nouveaux frameworks et empreintes sont publiés – voir la rubrique « Nouveautés à ajouter à votre contrôle aujourd'hui » de l'édition du jour.

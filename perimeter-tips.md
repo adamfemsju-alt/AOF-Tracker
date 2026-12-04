@@ -3,6 +3,8 @@ title: Kontrollera din egen perimeter
 ---
 # Kontrollera din egen perimeter
 
+[In English]({{ '/en/perimeter.html' | relative_url }}) · [En français]({{ '/fr/perimeter.html' | relative_url }})
+
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
 Senast uppdaterad: 2026-12-03

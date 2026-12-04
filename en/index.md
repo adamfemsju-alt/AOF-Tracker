@@ -17,4 +17,14 @@ lang: en
 {% endfor %}
 </ul>
 
-Older issues, the CTI watch and the collected pages (IOCs, rule changes, suggested actions) are available in Swedish on the [Swedish home page]({{ '/' | relative_url }}).
+<section class="perimeter">
+
+## Collected from all issues
+
+- [IOCs]({{ '/en/ioc.html' | relative_url }}): all indicators in one table, with validity periods.
+- [Changes in detection rules]({{ '/en/rule-changes.html' | relative_url }}): new and changed rules per issue.
+- [Check your own perimeter]({{ '/en/perimeter.html' | relative_url }}): a checklist for finding the frameworks' consoles on addresses you are responsible for.
+
+</section>
+
+The CTI watch, suggested actions, detection coverage against MITRE ATT&CK and the detection rule packs are available in Swedish on the [Swedish home page]({{ '/' | relative_url }}).
