@@ -5,5 +5,7 @@ layout: default
 <div class="meta"><span>AOF-Tracker</span><span>Utgåva {{ page.datum }} · TLP:CLEAR</span></div>
 <h1>{{ page.title | default: "Agentiska offensiva ramverk – dagens läge" }}</h1>
 <p class="ingress">Daglig sammanställning från publika källor. Sammanställd automatiskt med AI och granskad före publicering – kontrollera mot källan innan du agerar.</p>
+{%- assign oversattningar = site.pages | where: "original", page.path | sort: "lang" %}
+{% if oversattningar.size > 0 %}<p class="ingress">Även på: {% for p in oversattningar %}{% unless forloop.first %} · {% endunless %}<a href="{{ p.url | relative_url }}" hreflang="{{ p.lang }}">{% if p.lang == "fr" %}Français{% else %}English{% endif %}</a>{% endfor %}</p>{% endif %}
 </header>
 {{ content }}
