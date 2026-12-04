@@ -5,7 +5,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-01
+Senast uppdaterad: 2026-12-03
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -41,6 +41,7 @@ En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 
 
 **Sidtitlar och sidtext**
 - `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG".
+- Sidtext som överlever ett namnbyte: ARTEX-sidbeskrivningen `LLM 驱动的自主渗透测试系统控制台` (finns kvar i omdöpta konsoler), Cairn-sidans CSS-animation `reasonBeaconPulse` och skripten `/static/vendor/cytoscape-elk.js` och `alpine.min.js` serverade av uvicorn, samt Cairn-bygget med titeln `衍迹`.
 - Undvik generiska ord som "Login" eller "Dashboard".
 
 **Favicon-hash (mmh3)**
@@ -55,6 +56,7 @@ En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 
 **Färdiga sökfrågor**
 - ThreatDefence `exposure/shodan-queries.csv` (github.com/ThreatDefence/agentic-attack-detections).
 - GitGuardian "Beyond ARTEX: 45 Agentic Attack Frameworks" (Shodan-frågor per ramverk).
+- ThreatDefence `exposure/nuclei/`: en nuclei-mall per konsol (ARTEX, Cairn, CyberStrikeAI, PentAGI, Pentest Swarm AI, HexStrike, Hermes Agent, Agent Zero) för egna värdnamn, ovanliga portar och interna nät som söktjänsterna inte ser. Kör dem bara mot adresser du själv ansvarar för.
 
 ## 4. Kontrollera även värdarna
 Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och nya versioner byter namn (VulnHunter). Sök därför också på egna Linux- och Docker-värdar efter:
