@@ -5,6 +5,7 @@ title: Alla utgåvor
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span></div>
 <h1>Agentiska offensiva ramverk</h1>
 <p class="ingress">Daglig sammanställning om ARTEX med forkar och närliggande ramverk som Cairn, PentAGI, HexStrike, CyberStrikeAI och Hermes Agent: nya rapporter, varianter, detektionsregler, beteendetrösklar och indikatorer. Dessutom daglig CTI-bevakning av CISA (KEV, ICS) och nya detektionsregler. Ges ut dagligen.</p>
+<p class="ingress"><a href="{{ '/en/' | relative_url }}" hreflang="en">In English</a> · <a href="{{ '/fr/' | relative_url }}" hreflang="fr">En français</a></p>
 </header>
 
 ## Utgåvor

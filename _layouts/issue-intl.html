@@ -1,0 +1,24 @@
+---
+layout: intl
+---
+{%- assign l = page.lang | default: "en" -%}
+{%- if l == "fr" -%}
+  {%- assign t_issue = "Édition" -%}
+  {%- assign t_title = "Frameworks offensifs agentiques – la situation du jour" -%}
+  {%- assign t_ingress = "Synthèse quotidienne à partir de sources publiques. Compilée automatiquement par IA et relue avant publication – vérifiez la source avant d'agir." -%}
+  {%- assign t_other = "Autres langues :" -%}
+{%- else -%}
+  {%- assign t_issue = "Issue" -%}
+  {%- assign t_title = "Agentic offensive frameworks – today's situation" -%}
+  {%- assign t_ingress = "Daily summary from public sources. Compiled automatically with AI and reviewed before publication – check the source before you act." -%}
+  {%- assign t_other = "Other languages:" -%}
+{%- endif -%}
+{%- assign original = site.pages | where: "path", page.original | first -%}
+{%- assign syskon = site.pages | where: "original", page.original -%}
+<header class="utgava-huvud">
+<div class="meta"><span>AOF-Tracker</span><span>{{ t_issue }} {{ page.datum }} · TLP:CLEAR</span></div>
+<h1>{{ page.title | default: t_title }}</h1>
+<p class="ingress">{{ t_ingress }}</p>
+<p class="ingress">{{ t_other }} {% if original %}<a href="{{ original.url | relative_url }}">Svenska</a>{% endif %}{% for p in syskon %}{% if p.lang != l %} · <a href="{{ p.url | relative_url }}">{% if p.lang == "fr" %}Français{% else %}English{% endif %}</a>{% endif %}{% endfor %}</p>
+</header>
+{{ content }}

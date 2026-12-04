@@ -1,0 +1,46 @@
+{%- comment -%}
+Layout for translated pages (page.lang: en or fr). Swedish pages keep using default.html.
+{%- endcomment -%}
+{%- assign l = page.lang | default: "en" -%}
+{%- if l == "fr" -%}
+  {%- assign t_home = "Accueil" -%}
+  {%- assign t_sv = "Sous-pages en suédois :" -%}
+  {%- assign t_ioc = "IOC" -%}
+  {%- assign t_rules = "Règles de détection" -%}
+  {%- assign t_perim = "Liste de contrôle du périmètre" -%}
+  {%- assign t_foot1 = "Compilé automatiquement par IA à partir de sources publiques et relu avant publication – peut contenir des erreurs ; vérifiez la source avant d'agir. TLP:CLEAR." -%}
+  {%- assign t_foot2 = "Les indicateurs sont neutralisés (defanged). Ne téléchargez ni n'exécutez les dépôts présentés comme leurres ou suspects." -%}
+  {%- assign t_trans = "Traduction de l'édition suédoise, qui fait foi." -%}
+{%- else -%}
+  {%- assign t_home = "Home" -%}
+  {%- assign t_sv = "Swedish-only pages:" -%}
+  {%- assign t_ioc = "IOCs" -%}
+  {%- assign t_rules = "Detection rules" -%}
+  {%- assign t_perim = "Perimeter checklist" -%}
+  {%- assign t_foot1 = "Compiled automatically with AI from public sources and reviewed before publication – may contain errors; check the source before you act. TLP:CLEAR." -%}
+  {%- assign t_foot2 = "Indicators are defanged. Repositories described as lures or suspicious must not be downloaded or run." -%}
+  {%- assign t_trans = "Translated from the Swedish edition, which is authoritative." -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ l }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.sammanfattning | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<main class="spalt">
+<nav class="topp"><a href="{{ '/' | append: l | append: '/' | relative_url }}">AOF-Tracker · {{ t_home }}</a><span>{{ t_sv }} <a href="{{ '/ioc.html' | relative_url }}">{{ t_ioc }}</a> · <a href="{{ '/detektionsregler.html' | relative_url }}">{{ t_rules }}</a> · <a href="{{ '/perimeter-tips.html' | relative_url }}">{{ t_perim }}</a> · <a href="{{ '/' | relative_url }}">Svenska</a>{% if l == "fr" %} · <a href="{{ '/en/' | relative_url }}">English</a>{% else %} · <a href="{{ '/fr/' | relative_url }}">Français</a>{% endif %}</span></nav>
+{{ content }}
+<footer class="fot">
+<p>{{ t_foot1 }}</p>
+<p>{{ t_foot2 }}</p>
+{% if page.original %}<p>{{ t_trans }}</p>{% endif %}
+</footer>
+</main>
+</body>
+</html>
