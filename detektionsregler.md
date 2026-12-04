@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-03
+Senast uppdaterad: 2026-12-04
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -14,9 +14,11 @@ Senast uppdaterad: 2026-12-03
 | Paket | Innehåll | Plattform |
 |---|---|---|
 | ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
+| ThreatDefence (2026-12-03/04) | Splunk-sökningarna är nu Enterprise Security-korrelationssökningar med notable och riskåtgärd; Zeek-paketet (`zkg install`) laddar alla ramverksskript (ARTEX, Cairn, CyberStrikeAI, HexStrike, Hermes Agent, AutoCVE, LuaN1aoAgent) | Splunk ES, Zeek |
 | ThreatDefence 2.13.0 och senare (2026-12-02/03) | ARTEX labbvaliderat mot verklig trafik; `norma/0.4` som Suricata- och Sigma-regel; regel för omdöpta ARTEX-konsoler; Cairn-konsol under valfri titel; beteenderegler i Suricata (skanning, attacktyper, callback); "general"-regler och Sentinel-analysregler för AdaptixC2, VShell/SNOWLIGHT och FRP/NPS – verktyg som ofta finns på samma värdar som agentkonsolerna; nuclei-mallar per konsol för egen perimeter | Sentinel, Defender XDR, Suricata, Sigma, Zeek, nuclei |
 | Microsoft "What defenders need to know about ARTEX" (2026-11-25) | Sex jaktfrågor och inbyggda larm, bl.a. Defender Antivirus `Behavior:Win64/ArtexAI`, "Multiple Service Principal Sign-ins from Single IP", "Application self-assigned Global Administrator role", "Possible service principal account secret leak" | Defender XDR, Sentinel, Defender for Cloud |
 | Microsoft "Defending against ARTEX with Microsoft Perception" (2026-11-29) | Tre detektionstyper bedömda som driftklara: webbserver som startar skal, körbara filer i webbrot, lösenordssprejning följd av lyckad inloggning | Defender XDR |
+| SOC Prime "ARTEX Leads a New Wave of Agentic Offensive Frameworks" (2026-11-02, ändrad 2026-11-30) | 12 regler: ARTEX-rekognosering i Azure Activity Logs, AWS CloudTrail och webbkataloger; Kerberoasting (korrelation per 10 min) och DCSync via audit; misstänkta LDAP-filter; spik av 40*-svar från en IP; webhook- och tredjeparts-C2; AWS-användaruppräkning via felkoder | Flera |
 | SOC Prime "ARTEX Unmasked" (2026-11-17) | 23 regler, bl.a. kommandokörning via Azure Guest Agent, rekognosering i Graph-loggar, skal från webbtjänst på Linux och persistens via auditd | Flera |
 | Cisco Talos (2026-11-13) | Snort 3 7:76–7:78, Snort 2 1:67494–1:67496 (7:78 och 1:67496 är POLICY, av som standard) | Snort |
 | Sophos X-Ops | ATK/Artex-A/-B/-C, IPS 2313257–2313266 | Sophos |
@@ -39,6 +41,7 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | AWS | Behörighetstest | `DryRunOperation`/`UnauthorizedOperation` ≥10 anrop och ≥5 åtgärder per identitet, IP och 5 min; hundratals nekade List/Get/Describe på ca 30 min | CloudTrail |
 | Webb | Bred sondering | ≥100 distinkta sökvägar och ≥50 4xx per klient-IP och minut | W3CIISLog, AppServiceHTTPLogs, AGWAccessLogs |
 | Webb | Blandade verktyg | ≥20 anrop med ≥3 user-agent-familjer (aws-sdk/aws-cli, python, curl, Go, webbläsare) från samma IP inom 1 min | webb-, proxy- och molnloggar |
+| Identitet | Massregistrering och OAuth-sondering | tusentals falska registreringar över många tenanter med sondkonton `i<nn>probe<nummer>@`, delade brevlådeprefix (admin@, security@, billing@) och engångsdomäner; OAuth-förfrågningar med äkta `client_id`/`redirect_uri` följda av test av redirect-domän, scope, PKCE, DPoP och JWT-signatur; sprejning mot ROPC | identitetsplattformens audit- och inloggningsloggar |
 | Webb | Kontoregistrering + sondering | ≥2 registreringar och ≥50 distinkta sökvägar per källa, värd och dygn | webbloggar |
 | Värd | Webbprocess startar skal | webb- eller databastjänst startar skal, nedladdnings- eller upptäcktsverktyg; ≥5 distinkta kommandon på 10 min | DeviceProcessEvents, auditd |
 | Värd | Skript i webbrot | .jsp/.php/.aspx/.ashx skapade i webbrot av en process som inte är driftsättning; databasprocess som skriver filer i webbrot | DeviceFileEvents, auditd |
@@ -127,4 +130,4 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Dold konsol.** Forken Qisha visar varken titel eller favicon före inloggning; titel- och faviconjakt missar den.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 
-Källor: ThreatDefence (MIT), Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
+Källor: ThreatDefence (MIT), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
