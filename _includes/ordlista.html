@@ -1,0 +1,51 @@
+{%- comment -%}
+Renders the glossary from _data/ordlista.yml in one language.
+Usage: {% include ordlista.html lang="sv" %} (sv, en or fr).
+Each term gets the same anchor (#id) on all three pages.
+{%- endcomment -%}
+{%- assign l = include.lang | default: "sv" -%}
+{%- assign url_sv = "/ordlista.html" | relative_url -%}
+{%- assign url_en = "/en/glossary.html" | relative_url -%}
+{%- assign url_fr = "/fr/glossaire.html" | relative_url -%}
+{%- if l == "fr" -%}
+  {%- assign t_sok = "Filtrer les termes" -%}{%- assign t_mer = "En savoir plus" -%}{%- assign t_ingen = "Aucun terme ne correspond." -%}{%- assign t_kat = "Catégories" -%}
+{%- elsif l == "en" -%}
+  {%- assign t_sok = "Filter terms" -%}{%- assign t_mer = "Read more" -%}{%- assign t_ingen = "No matching terms." -%}{%- assign t_kat = "Categories" -%}
+{%- else -%}
+  {%- assign t_sok = "Filtrera termer" -%}{%- assign t_mer = "Läs mer" -%}{%- assign t_ingen = "Inga termer matchar." -%}{%- assign t_kat = "Kategorier" -%}
+{%- endif -%}
+<div class="ordlista" markdown="0">
+<nav class="ordlista-kat" aria-label="{{ t_kat }}">{% for k in site.data.ordlista.kategorier %}<a href="#kat-{{ k.id }}">{{ k[l] | escape }}</a>{% endfor %}</nav>
+<input type="search" class="ordlista-sok" id="ordlista-sok" placeholder="{{ t_sok }}" aria-label="{{ t_sok }}" autocomplete="off">
+<p class="ordlista-tom" id="ordlista-tom" hidden>{{ t_ingen }}</p>
+{% for k in site.data.ordlista.kategorier %}
+<section class="ordlista-grupp" id="kat-{{ k.id }}">
+<h2>{{ k[l] | escape }}</h2>
+<dl>
+{% for t in k.termer %}{% assign x = t[l] %}
+<div class="term" id="{{ t.id }}">
+<dt><a href="#{{ t.id }}">{{ x.term | escape }}</a></dt>
+<dd>
+<p>{{ x.def | escape }}</p>
+<p class="sprak">{% if l != "sv" %}<a href="{{ url_sv }}#{{ t.id }}" hreflang="sv" lang="sv"><span>SV</span> {{ t.sv.term | escape }}</a>{% endif %}{% if l != "en" %}<a href="{{ url_en }}#{{ t.id }}" hreflang="en" lang="en"><span>EN</span> {{ t.en.term | escape }}</a>{% endif %}{% if l != "fr" %}<a href="{{ url_fr }}#{{ t.id }}" hreflang="fr" lang="fr"><span>FR</span> {{ t.fr.term | escape }}</a>{% endif %}{% if t.lank %}<a href="{{ t.lank }}" class="extern" rel="noopener">{{ t_mer }} ↗</a>{% endif %}</p>
+</dd>
+</div>
+{% endfor %}
+</dl>
+</section>
+{% endfor %}
+</div>
+<script>
+(function(){
+  var sok=document.getElementById('ordlista-sok'); if(!sok) return;
+  var termer=[].slice.call(document.querySelectorAll('.ordlista .term'));
+  var grupper=[].slice.call(document.querySelectorAll('.ordlista-grupp'));
+  var tom=document.getElementById('ordlista-tom');
+  sok.addEventListener('input',function(){
+    var q=sok.value.trim().toLowerCase(), n=0;
+    termer.forEach(function(t){var ok=!q||t.textContent.toLowerCase().indexOf(q)>-1; t.hidden=!ok; if(ok) n++;});
+    grupper.forEach(function(g){g.hidden=!g.querySelector('.term:not([hidden])');});
+    tom.hidden=n>0;
+  });
+})();
+</script>

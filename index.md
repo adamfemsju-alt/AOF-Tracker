@@ -56,5 +56,6 @@ En checklista för att hitta ramverkens konsoler på adresser du själv ansvarar
 - [Ändringar i detektionsregler]({{ '/regelandringar.html' | relative_url }}): nya och ändrade regler per utgåva och en daglig ändringslogg för alla publika regelkällor.
 - [Föreslagna åtgärder]({{ '/atgarder.html' | relative_url }}): vad du kan jaga efter och kontrollera i din miljö.
 - [Detektionstäckning mot MITRE ATT&CK]({{ '/detektionstackning.html' | relative_url }}): hur väl publika regler täcker ATT&CK, per taktik, plattform och SIEM.
+- [Ordlista]({{ '/ordlista.html' | relative_url }}): termer och begrepp som återkommer på sajten, med motsvarigheter på engelska och franska.
 
 </section>

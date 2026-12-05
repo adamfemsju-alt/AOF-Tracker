@@ -69,3 +69,26 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 /* IOC:er vars giltighetstid passerat (ioc.md) */
 #ioc-tabell tr.utgangen td{opacity:.55}
 #sammanfattning .varning{border-left:4px solid #9b1c1c;padding:6px 10px;background:rgba(155,28,28,.08)}
+/* Ordlista / Glossary */
+.ordlista-kat{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 16px}
+.ordlista-kat a{font-size:13px;text-decoration:none;background:var(--yta);border:1px solid var(--ram);border-radius:999px;padding:4px 12px}
+.ordlista-sok{width:100%;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--ram);border-radius:8px;background:var(--yta);color:var(--text)}
+.ordlista-sok:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ordlista-tom{color:var(--dampad);margin-top:16px}
+.ordlista-grupp h2{scroll-margin-top:16px}
+.ordlista dl{margin:0;background:var(--yta);border:1px solid var(--ram);border-radius:10px}
+.ordlista .term{padding:16px 22px;border-top:1px solid var(--rad);scroll-margin-top:16px}
+.ordlista .term:first-child{border-top:0}
+.ordlista .term:target{background:#F3F5F7;box-shadow:inset 3px 0 0 var(--accent)}
+.ordlista dt{font-weight:600;font-size:16px}
+.ordlista dt a{color:var(--text);text-decoration:none}
+.ordlista dt a:hover{text-decoration:underline}
+.ordlista dd{margin:4px 0 0}
+.ordlista dd p{margin:0 0 6px}
+.ordlista .sprak{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0}
+.ordlista .sprak a{text-decoration:none;color:var(--dampad)}
+.ordlista .sprak a:hover{color:var(--accent)}
+.ordlista .sprak span{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent);margin-right:2px}
+.ordlista .sprak a.extern{color:var(--accent)}
+[hidden]{display:none!important}
+@media (max-width:720px){.ordlista .term{padding:14px 16px}}

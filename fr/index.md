@@ -24,6 +24,7 @@ lang: fr
 - [IOC]({{ '/fr/ioc.html' | relative_url }}) : tous les indicateurs dans un seul tableau, avec leur durée de validité.
 - [Modifications des règles de détection]({{ '/fr/rule-changes.html' | relative_url }}) : règles nouvelles et modifiées, édition par édition.
 - [Contrôlez votre propre périmètre]({{ '/fr/perimeter.html' | relative_url }}) : une liste de contrôle pour repérer les consoles des frameworks sur des adresses dont vous êtes responsable.
+- [Glossaire]({{ '/fr/glossaire.html' | relative_url }}) : termes et notions qui reviennent sur le site, avec leurs équivalents en suédois et en anglais.
 
 </section>
 
