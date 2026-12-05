@@ -53,6 +53,7 @@ En checklista för att hitta ramverkens konsoler på adresser du själv ansvarar
 ## Samlat från alla utgåvor
 
 - [IOC:er]({{ '/ioc.html' | relative_url }}): alla indikatorer i en tabell.
+- [IP-adresser att granska]({{ '/granska-ip.html' | relative_url }}): aktuella adresser från varningar och rapporter, med giltighetstid, CSV och en färdig Sentinel-fråga.
 - [Ändringar i detektionsregler]({{ '/regelandringar.html' | relative_url }}): nya och ändrade regler per utgåva och en daglig ändringslogg för alla publika regelkällor.
 - [Föreslagna åtgärder]({{ '/atgarder.html' | relative_url }}): vad du kan jaga efter och kontrollera i din miljö.
 - [Detektionstäckning mot MITRE ATT&CK]({{ '/detektionstackning.html' | relative_url }}): hur väl publika regler täcker ATT&CK, per taktik, plattform och SIEM.
