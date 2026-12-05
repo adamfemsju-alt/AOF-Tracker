@@ -24,6 +24,7 @@ lang: en
 - [IOCs]({{ '/en/ioc.html' | relative_url }}): all indicators in one table, with validity periods.
 - [Changes in detection rules]({{ '/en/rule-changes.html' | relative_url }}): new and changed rules per issue.
 - [Check your own perimeter]({{ '/en/perimeter.html' | relative_url }}): a checklist for finding the frameworks' consoles on addresses you are responsible for.
+- [Glossary]({{ '/en/glossary.html' | relative_url }}): terms and concepts that recur on the site, with their Swedish and French equivalents.
 
 </section>
 

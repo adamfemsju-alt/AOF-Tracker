@@ -1,0 +1,333 @@
+# Ordlista / Glossary / Glossaire
+# En gemensam källa för /ordlista.html, /en/glossary.html och /fr/glossaire.html.
+# Varje term har ett fast id som används som ankare på alla tre sidorna (#id).
+# Definitionerna förklarar begrepp – de beskriver inte hur man genomför angrepp.
+# Ny term: lägg till under rätt kategori med sv, en och fr. Länk (lank) är valfri.
+
+kategorier:
+
+  - id: ramverk
+    sv: "Agentiska ramverk och AI"
+    en: "Agentic frameworks and AI"
+    fr: "Frameworks agentiques et IA"
+    termer:
+      - id: aof
+        sv: { term: "Agentiskt offensivt ramverk (AOF)", def: "Programvara där en eller flera AI-agenter planerar och genomför stegen i ett intrång eller penetrationstest, som rekognosering, sårbarhetssökning och exploatering, med liten mänsklig styrning. Sajtens huvudämne." }
+        en: { term: "Agentic offensive framework (AOF)", def: "Software in which one or more AI agents plan and carry out the steps of an intrusion or penetration test, such as reconnaissance, vulnerability discovery and exploitation, with little human direction. The main subject of this site." }
+        fr: { term: "Framework offensif agentique (AOF)", def: "Logiciel dans lequel un ou plusieurs agents d'IA planifient et exécutent les étapes d'une intrusion ou d'un test d'intrusion – reconnaissance, recherche de vulnérabilités, exploitation – avec peu de pilotage humain. Sujet principal de ce site." }
+      - id: agent
+        sv: { term: "AI-agent", def: "Ett program där en språkmodell väljer nästa steg själv och anropar verktyg (till exempel en skanner eller ett skal) i en slinga tills uppgiften är klar." }
+        en: { term: "AI agent", def: "A program in which a language model chooses the next step itself and calls tools (a scanner or a shell, for example) in a loop until the task is done." }
+        fr: { term: "Agent d'IA", def: "Programme dans lequel un modèle de langage choisit lui-même l'étape suivante et appelle des outils (un scanner ou un shell, par exemple) en boucle jusqu'à ce que la tâche soit accomplie." }
+      - id: llm
+        sv: { term: "Språkmodell (LLM)", def: "Large language model: en AI-modell som tolkar och skriver text. I ramverken är det modellen som fattar besluten, medan verktygen utför dem." }
+        en: { term: "Large language model (LLM)", def: "An AI model that interprets and writes text. In the frameworks, the model makes the decisions and the tools carry them out." }
+        fr: { term: "Grand modèle de langage (LLM)", def: "Modèle d'IA qui interprète et rédige du texte. Dans les frameworks, le modèle prend les décisions et les outils les exécutent." }
+      - id: mcp
+        sv: { term: "MCP (Model Context Protocol)", def: "Ett öppet protokoll för att koppla verktyg och datakällor till AI-modeller. Flera ramverk exponerar sina angreppsverktyg som MCP-servrar så att valfri AI-klient kan använda dem." }
+        en: { term: "MCP (Model Context Protocol)", def: "An open protocol for connecting tools and data sources to AI models. Several frameworks expose their attack tools as MCP servers so that any AI client can use them." }
+        fr: { term: "MCP (Model Context Protocol)", def: "Protocole ouvert pour relier des outils et des sources de données à des modèles d'IA. Plusieurs frameworks exposent leurs outils d'attaque sous forme de serveurs MCP utilisables par n'importe quel client d'IA." }
+        lank: "https://modelcontextprotocol.io/"
+      - id: konsol
+        sv: { term: "Konsol", def: "Ramverkets webbgränssnitt där operatören startar uppdrag och följer agenternas arbete. En konsol som syns på internet är ofta det lättaste sättet att upptäcka ett ramverk." }
+        en: { term: "Console", def: "The framework's web interface, where the operator starts tasks and follows the agents' work. A console visible on the internet is often the easiest way to spot a framework." }
+        fr: { term: "Console", def: "Interface web du framework, où l'opérateur lance des missions et suit le travail des agents. Une console visible sur Internet est souvent le moyen le plus simple de repérer un framework." }
+      - id: fork
+        sv: { term: "Fork", def: "En kopia av ett kodrepo som utvecklas vidare separat. Populära ramverk har tusentals forkar, och några blir egna varianter med nya funktioner eller nytt namn." }
+        en: { term: "Fork", def: "A copy of a code repository that is developed separately. Popular frameworks have thousands of forks, and some become variants of their own with new features or a new name." }
+        fr: { term: "Fork", def: "Copie d'un dépôt de code développée séparément. Les frameworks populaires comptent des milliers de forks, dont certains deviennent des variantes à part entière, avec de nouvelles fonctions ou un nouveau nom." }
+      - id: variant
+        sv: { term: "Variant", def: "En fork eller ombyggnad som skiljer sig från originalet på ett sätt som spelar roll för försvaret, till exempel nytt konsolnamn, ny port eller inbyggd C2." }
+        en: { term: "Variant", def: "A fork or rebuild that differs from the original in a way that matters for defence, for example a new console name, a new port or built-in C2." }
+        fr: { term: "Variante", def: "Fork ou reconstruction qui diffère de l'original d'une manière qui compte pour la défense : nouveau nom de console, nouveau port ou C2 intégré, par exemple." }
+      - id: intent-id
+        sv: { term: "Intent-ID", def: "Löpnummer som vissa ramverk ger varje deluppgift (till exempel i<nummer>). Numren kan läcka ut i filnamn, resursnamn och repon och blir då ett spår." }
+        en: { term: "Intent ID", def: "A sequence number some frameworks give each subtask (for example i<number>). The numbers can leak into file names, resource names and repositories, where they become a trace." }
+        fr: { term: "Identifiant d'intention (intent ID)", def: "Numéro séquentiel que certains frameworks attribuent à chaque sous-tâche (par exemple i<numéro>). Ces numéros peuvent se retrouver dans des noms de fichiers, de ressources ou de dépôts et laisser une trace." }
+      - id: modellrela
+        sv: { term: "Modellrelä", def: "En mellanhand som vidarebefordrar anrop till en AI-tjänst, ofta med delade eller stulna konton. Gör det svårare för leverantören att se vem som använder modellen och att spärra nyckeln." }
+        en: { term: "Model relay", def: "An intermediary that forwards calls to an AI service, often using shared or stolen accounts. It makes it harder for the provider to see who is using the model and to block the key." }
+        fr: { term: "Relais de modèle", def: "Intermédiaire qui transmet les appels vers un service d'IA, souvent avec des comptes partagés ou volés. Il complique pour le fournisseur l'identification de l'utilisateur et le blocage de la clé." }
+
+  - id: angrepp
+    sv: "Angreppsteknik"
+    en: "Attack techniques"
+    fr: "Techniques d'attaque"
+    termer:
+      - id: c2
+        sv: { term: "C2 (command and control)", def: "Den kanal och infrastruktur en angripare använder för att styra komprometterade system och ta emot data från dem." }
+        en: { term: "C2 (command and control)", def: "The channel and infrastructure an attacker uses to control compromised systems and receive data from them." }
+        fr: { term: "C2 (commande et contrôle)", def: "Canal et infrastructure qu'un attaquant utilise pour piloter des systèmes compromis et en recevoir des données." }
+        lank: "https://attack.mitre.org/tactics/TA0011/"
+      - id: beacon
+        sv: { term: "Beacon", def: "Regelbundna anrop från ett implantat till C2-servern för att hämta nya kommandon. Jämna intervall mellan anropen är ett vanligt sätt att upptäcka dem." }
+        en: { term: "Beacon", def: "Regular calls from an implant to the C2 server to fetch new commands. Even intervals between the calls are a common way of detecting them." }
+        fr: { term: "Balise (beacon)", def: "Appels réguliers d'un implant vers le serveur C2 pour récupérer de nouvelles commandes. Des intervalles réguliers entre les appels sont un moyen courant de les détecter." }
+      - id: implantat
+        sv: { term: "Implantat", def: "Skadlig kod som angriparen placerat på ett komprometterat system för att behålla åtkomst och ta emot kommandon via C2." }
+        en: { term: "Implant", def: "Malicious code the attacker has placed on a compromised system to keep access and receive commands over C2." }
+        fr: { term: "Implant", def: "Code malveillant que l'attaquant a placé sur un système compromis pour conserver l'accès et recevoir des commandes via le C2." }
+      - id: stager
+        sv: { term: "Stager", def: "Ett litet första program eller anrop som hämtar och startar det egentliga implantatet." }
+        en: { term: "Stager", def: "A small first program or request that fetches and starts the actual implant." }
+        fr: { term: "Stager (chargeur)", def: "Petit programme ou première requête qui télécharge et lance l'implant proprement dit." }
+      - id: tunnel
+        sv: { term: "Tunnel (omvänd proxy)", def: "Verktyg som FRP och NPS som öppnar en förbindelse inifrån ett nät och ut, så att tjänster bakom brandväggen kan nås utifrån. Används både legitimt och av angripare." }
+        en: { term: "Tunnel (reverse proxy)", def: "Tools such as FRP and NPS that open a connection from inside a network outwards, so that services behind the firewall can be reached from outside. Used both legitimately and by attackers." }
+        fr: { term: "Tunnel (proxy inverse)", def: "Outils comme FRP et NPS qui ouvrent une connexion de l'intérieur d'un réseau vers l'extérieur, afin de rendre joignables des services situés derrière le pare-feu. Utilisés de façon légitime comme par des attaquants." }
+        lank: "https://attack.mitre.org/techniques/T1572/"
+      - id: webbskal
+        sv: { term: "Webbskal (webshell)", def: "Ett skript som angriparen lagt på en webbserver för att kunna köra kommandon på servern via vanliga webbförfrågningar." }
+        en: { term: "Web shell", def: "A script the attacker has placed on a web server in order to run commands on the server through ordinary web requests." }
+        fr: { term: "Webshell", def: "Script déposé par l'attaquant sur un serveur web pour exécuter des commandes sur ce serveur au moyen de requêtes web ordinaires." }
+        lank: "https://attack.mitre.org/techniques/T1505/003/"
+      - id: bakdorr
+        sv: { term: "Bakdörr", def: "En dold väg in i ett system eller en programvara som kringgår den vanliga inloggningen." }
+        en: { term: "Backdoor", def: "A hidden way into a system or piece of software that bypasses normal authentication." }
+        fr: { term: "Porte dérobée", def: "Accès caché à un système ou à un logiciel qui contourne l'authentification normale." }
+      - id: persistens
+        sv: { term: "Persistens", def: "Det angriparen gör för att behålla åtkomsten efter omstart eller byte av lösenord, till exempel en Run-nyckel i registret eller en schemalagd uppgift." }
+        en: { term: "Persistence", def: "What the attacker does to keep access after a restart or password change, for example a Run key in the registry or a scheduled task." }
+        fr: { term: "Persistance", def: "Ce que fait l'attaquant pour conserver l'accès après un redémarrage ou un changement de mot de passe, par exemple une clé Run dans le registre ou une tâche planifiée." }
+        lank: "https://attack.mitre.org/tactics/TA0003/"
+      - id: exfiltrering
+        sv: { term: "Exfiltrering", def: "När data förs ut från en organisations nät utan lov. Ovanligt stora utgående volymer jämfört med värdens baslinje är ett vanligt tecken." }
+        en: { term: "Exfiltration", def: "Unauthorised transfer of data out of an organisation's network. Unusually large outbound volumes compared with the host's baseline are a common sign." }
+        fr: { term: "Exfiltration", def: "Transfert non autorisé de données hors du réseau d'une organisation. Des volumes sortants anormalement élevés par rapport à la référence de l'hôte en sont un signe courant." }
+        lank: "https://attack.mitre.org/tactics/TA0010/"
+      - id: exploit
+        sv: { term: "Exploit", def: "Kod eller teknik som utnyttjar en sårbarhet för att få ett system att göra något det inte ska." }
+        en: { term: "Exploit", def: "Code or a technique that takes advantage of a vulnerability to make a system do something it should not." }
+        fr: { term: "Exploit", def: "Code ou technique qui tire parti d'une vulnérabilité pour amener un système à faire ce qu'il ne devrait pas." }
+      - id: rce
+        sv: { term: "RCE (fjärrkörning av kod)", def: "Remote code execution: en sårbarhet som låter en angripare köra egen kod på ett system över nätet. Bland de allvarligaste typerna." }
+        en: { term: "RCE (remote code execution)", def: "A vulnerability that lets an attacker run their own code on a system over the network. Among the most serious types." }
+        fr: { term: "RCE (exécution de code à distance)", def: "Vulnérabilité qui permet à un attaquant d'exécuter son propre code sur un système via le réseau. Parmi les types les plus graves." }
+      - id: losenordssprejning
+        sv: { term: "Lösenordssprejning", def: "Ett angrepp där några få vanliga lösenord prövas mot många konton, så att varje konto får få felförsök och inte låses." }
+        en: { term: "Password spraying", def: "An attack in which a few common passwords are tried against many accounts, so that each account sees few failed attempts and is not locked." }
+        fr: { term: "Pulvérisation de mots de passe", def: "Attaque consistant à essayer quelques mots de passe courants sur de nombreux comptes, afin que chaque compte ne subisse que peu d'échecs et ne soit pas verrouillé." }
+        lank: "https://attack.mitre.org/techniques/T1110/003/"
+      - id: memfd
+        sv: { term: "Filfri körning (memfd)", def: "När ett program på Linux körs direkt från minnet i stället för från en fil på disk. Lämnar färre spår för filbaserad skanning." }
+        en: { term: "Fileless execution (memfd)", def: "When a program on Linux runs directly from memory instead of from a file on disk. Leaves fewer traces for file-based scanning." }
+        fr: { term: "Exécution sans fichier (memfd)", def: "Exécution d'un programme sous Linux directement depuis la mémoire plutôt qu'à partir d'un fichier sur disque. Laisse moins de traces pour l'analyse fondée sur les fichiers." }
+      - id: nolldag
+        sv: { term: "Nolldagssårbarhet", def: "En sårbarhet som utnyttjas innan leverantören känner till den eller har hunnit släppa en rättning." }
+        en: { term: "Zero-day vulnerability", def: "A vulnerability that is exploited before the vendor knows about it or has released a fix." }
+        fr: { term: "Vulnérabilité zero-day (jour zéro)", def: "Vulnérabilité exploitée avant que l'éditeur n'en ait connaissance ou n'ait publié de correctif." }
+
+  - id: hotbild
+    sv: "Hotunderrättelser och källor"
+    en: "Threat intelligence and sources"
+    fr: "Renseignement sur les menaces et sources"
+    termer:
+      - id: cti
+        sv: { term: "CTI (hotunderrättelser)", def: "Cyber threat intelligence: bearbetad information om angripare, deras verktyg och metoder, som hjälper försvarare att prioritera." }
+        en: { term: "CTI (cyber threat intelligence)", def: "Processed information about attackers, their tools and methods that helps defenders prioritise." }
+        fr: { term: "CTI (renseignement sur les cybermenaces)", def: "Informations traitées sur les attaquants, leurs outils et leurs méthodes, qui aident les défenseurs à établir des priorités." }
+      - id: tlp
+        sv: { term: "TLP:CLEAR", def: "Traffic Light Protocol anger hur information får spridas. CLEAR betyder att den får spridas fritt. Allt på sajten är TLP:CLEAR." }
+        en: { term: "TLP:CLEAR", def: "The Traffic Light Protocol states how information may be shared. CLEAR means it may be shared freely. Everything on this site is TLP:CLEAR." }
+        fr: { term: "TLP:CLEAR", def: "Le Traffic Light Protocol indique comment une information peut être diffusée. CLEAR signifie qu'elle peut l'être librement. Tout le contenu de ce site est TLP:CLEAR." }
+        lank: "https://www.first.org/tlp/"
+      - id: ioc
+        sv: { term: "IOC (indikator)", def: "Indicator of compromise: ett konkret spår av angrepp, som en IP-adress, domän, fil-hash, user-agent eller ett repo, som går att söka efter i loggar." }
+        en: { term: "IOC (indicator of compromise)", def: "A concrete trace of an attack, such as an IP address, domain, file hash, user agent or repository, that can be searched for in logs." }
+        fr: { term: "IOC (indicateur de compromission)", def: "Trace concrète d'une attaque – adresse IP, domaine, empreinte de fichier, agent utilisateur ou dépôt – que l'on peut rechercher dans les journaux." }
+      - id: defangad
+        sv: { term: "Defangad", def: "En adress eller länk som skrivits om, till exempel example[.]com, så att den inte går att klicka på av misstag. Ta bort hakparenteserna innan du söker i loggar." }
+        en: { term: "Defanged", def: "An address or link that has been rewritten, for example example[.]com, so that it cannot be clicked by mistake. Remove the brackets before searching logs." }
+        fr: { term: "Neutralisé (defanged)", def: "Adresse ou lien réécrit, par exemple example[.]com, pour qu'on ne puisse pas cliquer dessus par erreur. Retirez les crochets avant de chercher dans les journaux." }
+      - id: giltighet
+        sv: { term: "Giltighetstid (utgången indikator)", def: "Nätverksindikatorer åldras eftersom adresser byter ägare. På sajten gäller en IP-adress i 30 dagar, en URL eller ett repo i 90 och en domän i 180. Därefter är den utgången: logga träffar, men blockera inte." }
+        en: { term: "Validity period (expired indicator)", def: "Network indicators age because addresses change hands. On this site an IP address is valid for 30 days, a URL or repository for 90 and a domain for 180. After that it has expired: log hits, but do not block." }
+        fr: { term: "Durée de validité (indicateur expiré)", def: "Les indicateurs réseau vieillissent car les adresses changent de détenteur. Sur ce site, une adresse IP est valable 30 jours, une URL ou un dépôt 90 jours et un domaine 180 jours. Ensuite, l'indicateur est expiré : journalisez les occurrences, mais ne bloquez pas." }
+      - id: konfidens
+        sv: { term: "Konfidens", def: "Hur säker källan är på att en uppgift eller indikator stämmer (låg, medel, hög). Låg konfidens passar för loggning och jakt men inte för blockering." }
+        en: { term: "Confidence", def: "How certain the source is that a claim or indicator is correct (low, medium, high). Low confidence suits logging and hunting but not blocking." }
+        fr: { term: "Niveau de confiance", def: "Degré de certitude de la source quant à l'exactitude d'une information ou d'un indicateur (faible, moyen, élevé). Une confiance faible convient à la journalisation et à la chasse, pas au blocage." }
+      - id: sekundar
+        sv: { term: "Sekundär källa", def: "En uppgift som bara kommer från en nyhetssajt eller blogg som återger något, inte från den som gjort analysen. Märks ”sekundär” i utgåvorna." }
+        en: { term: "Secondary source", def: "A claim that comes only from a news site or blog relaying it, not from whoever did the analysis. Marked “secondary” in the issues." }
+        fr: { term: "Source secondaire", def: "Information provenant uniquement d'un site d'actualité ou d'un blog qui la relaie, et non de l'auteur de l'analyse. Signalée « secondaire » dans les éditions." }
+      - id: aktor
+        sv: { term: "Aktör (hotaktör)", def: "En person eller grupp bakom angrepp. Säkerhetsföretag ger aktörer egna namn, till exempel Microsofts Storm-0940, så samma grupp kan ha flera namn." }
+        en: { term: "Threat actor", def: "A person or group behind attacks. Security companies give actors their own names, such as Microsoft's Storm-0940, so the same group can have several names." }
+        fr: { term: "Acteur (de la menace)", def: "Personne ou groupe à l'origine d'attaques. Les sociétés de sécurité leur attribuent leurs propres noms, comme Storm-0940 chez Microsoft ; un même groupe peut donc en porter plusieurs." }
+      - id: apt
+        sv: { term: "APT", def: "Advanced persistent threat: en resursstark aktör, ofta statligt knuten, som genomför långvariga och riktade intrång." }
+        en: { term: "APT", def: "Advanced persistent threat: a well-resourced actor, often state-linked, that carries out long-running, targeted intrusions." }
+        fr: { term: "APT", def: "Advanced persistent threat (menace persistante avancée) : acteur doté de moyens importants, souvent lié à un État, qui mène des intrusions ciblées sur la durée." }
+      - id: kampanj
+        sv: { term: "Kampanj", def: "En serie angrepp med samma mål, verktyg eller infrastruktur under en viss period, ofta tillskriven en aktör." }
+        en: { term: "Campaign", def: "A series of attacks with the same targets, tools or infrastructure over a period of time, often attributed to one actor." }
+        fr: { term: "Campagne", def: "Série d'attaques partageant cibles, outils ou infrastructure sur une période donnée, souvent attribuée à un acteur." }
+      - id: ttp
+        sv: { term: "TTP", def: "Tactics, techniques and procedures: hur en aktör brukar gå till väga. Svårare för angriparen att byta än enskilda IOC:er och därför mer hållbart att detektera." }
+        en: { term: "TTP", def: "Tactics, techniques and procedures: how an actor usually operates. Harder for the attacker to change than individual IOCs, and therefore more durable to detect." }
+        fr: { term: "TTP", def: "Tactiques, techniques et procédures : la manière dont un acteur opère habituellement. Plus difficiles à changer pour l'attaquant que des IOC isolés, donc plus durables à détecter." }
+      - id: attack
+        sv: { term: "MITRE ATT&CK", def: "En öppen kunskapsbas som delar in angripares beteende i taktiker (mål, som persistens) och tekniker (sätt, som T1110.003 lösenordssprejning). Används för att jämföra detektionstäckning." }
+        en: { term: "MITRE ATT&CK", def: "An open knowledge base that divides attacker behaviour into tactics (goals, such as persistence) and techniques (methods, such as T1110.003 password spraying). Used to compare detection coverage." }
+        fr: { term: "MITRE ATT&CK", def: "Base de connaissances ouverte qui classe le comportement des attaquants en tactiques (objectifs, comme la persistance) et techniques (moyens, comme T1110.003, pulvérisation de mots de passe). Sert à comparer la couverture de détection." }
+        lank: "https://attack.mitre.org/"
+      - id: lockbete
+        sv: { term: "Lockbete (lockbetesrepo)", def: "Ett repo som utger sig för att vara ett populärt verktyg men kan innehålla skadlig kod riktad mot den som laddar ner det. Ladda inte ner eller kör repon som anges som lockbeten." }
+        en: { term: "Lure (lure repository)", def: "A repository that poses as a popular tool but may contain malicious code aimed at whoever downloads it. Do not download or run repositories listed as lures." }
+        fr: { term: "Leurre (dépôt leurre)", def: "Dépôt qui se fait passer pour un outil populaire mais peut contenir du code malveillant visant quiconque le télécharge. Ne téléchargez ni n'exécutez les dépôts signalés comme leurres." }
+      - id: spegel
+        sv: { term: "Spegel", def: "En kopia av ett repo som påstås vara identisk med originalet, ofta efter att originalet tagits bort. Kan vara äkta eller ett lockbete." }
+        en: { term: "Mirror", def: "A copy of a repository claimed to be identical to the original, often after the original has been taken down. May be genuine or a lure." }
+        fr: { term: "Miroir", def: "Copie d'un dépôt présentée comme identique à l'original, souvent après la suppression de celui-ci. Peut être authentique ou un leurre." }
+      - id: hash
+        sv: { term: "Hash (kontrollsumma)", def: "Ett fingeravtryck av en fil, till exempel SHA-256. Samma fil ger alltid samma hash, men minsta ändring ger en helt ny." }
+        en: { term: "Hash", def: "A fingerprint of a file, for example SHA-256. The same file always gives the same hash, but the smallest change gives a completely new one." }
+        fr: { term: "Empreinte (hash)", def: "Empreinte d'un fichier, par exemple SHA-256. Un même fichier donne toujours la même empreinte, mais la moindre modification en produit une toute différente." }
+      - id: osint
+        sv: { term: "OSINT", def: "Open source intelligence: underrättelser från öppna källor, som rapporter, kodrepon, söktjänster och sociala medier." }
+        en: { term: "OSINT", def: "Open source intelligence: intelligence from open sources such as reports, code repositories, search services and social media." }
+        fr: { term: "OSINT", def: "Renseignement d'origine sources ouvertes : rapports, dépôts de code, services de recherche, réseaux sociaux." }
+
+  - id: sarbarheter
+    sv: "Sårbarheter"
+    en: "Vulnerabilities"
+    fr: "Vulnérabilités"
+    termer:
+      - id: cve
+        sv: { term: "CVE", def: "Common Vulnerabilities and Exposures: ett unikt id för en känd sårbarhet, till exempel CVE-2026-12345." }
+        en: { term: "CVE", def: "Common Vulnerabilities and Exposures: a unique ID for a known vulnerability, for example CVE-2026-12345." }
+        fr: { term: "CVE", def: "Common Vulnerabilities and Exposures : identifiant unique d'une vulnérabilité connue, par exemple CVE-2026-12345." }
+        lank: "https://www.cve.org/"
+      - id: cvss
+        sv: { term: "CVSS", def: "En poängskala från 0 till 10 för hur allvarlig en sårbarhet är. Säger inget om huruvida den faktiskt utnyttjas." }
+        en: { term: "CVSS", def: "A score from 0 to 10 for how severe a vulnerability is. It says nothing about whether it is actually being exploited." }
+        fr: { term: "CVSS", def: "Score de 0 à 10 indiquant la gravité d'une vulnérabilité. Il ne dit rien de son exploitation effective." }
+        lank: "https://www.first.org/cvss/"
+      - id: kev
+        sv: { term: "KEV", def: "Known Exploited Vulnerabilities: amerikanska CISA:s lista över sårbarheter som bevisligen utnyttjas. Bra underlag för vad som ska patchas först." }
+        en: { term: "KEV", def: "Known Exploited Vulnerabilities: the US CISA's list of vulnerabilities known to be exploited. A good basis for deciding what to patch first." }
+        fr: { term: "KEV", def: "Known Exploited Vulnerabilities : liste de la CISA américaine des vulnérabilités dont l'exploitation est avérée. Une bonne base pour décider quoi corriger en premier." }
+        lank: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      - id: ics
+        sv: { term: "ICS/OT", def: "Industriella styrsystem och operativ teknik: system som styr fysiska processer, som elnät, vatten och tillverkning. CISA publicerar egna ICS-meddelanden för dem." }
+        en: { term: "ICS/OT", def: "Industrial control systems and operational technology: systems that control physical processes such as power grids, water and manufacturing. CISA publishes separate ICS advisories for them." }
+        fr: { term: "ICS/OT", def: "Systèmes de contrôle industriels et technologies opérationnelles : systèmes qui pilotent des processus physiques (réseaux électriques, eau, production). La CISA publie pour eux des avis ICS distincts." }
+      - id: advisory
+        sv: { term: "Säkerhetsmeddelande (advisory)", def: "Ett meddelande från en myndighet eller leverantör om en sårbarhet eller ett hot, oftast med berörda versioner och åtgärder." }
+        en: { term: "Advisory", def: "A notice from an authority or vendor about a vulnerability or threat, usually with affected versions and remediation." }
+        fr: { term: "Avis de sécurité", def: "Publication d'une autorité ou d'un éditeur sur une vulnérabilité ou une menace, généralement avec les versions concernées et les mesures à prendre." }
+
+  - id: detektion
+    sv: "Detektion och övervakning"
+    en: "Detection and monitoring"
+    fr: "Détection et surveillance"
+    termer:
+      - id: detektionsregel
+        sv: { term: "Detektionsregel", def: "En regel som larmar när loggar eller nätverkstrafik matchar ett visst mönster. Regelpaket samlar många regler för en eller flera produkter." }
+        en: { term: "Detection rule", def: "A rule that raises an alert when logs or network traffic match a given pattern. Rule packs collect many rules for one or more products." }
+        fr: { term: "Règle de détection", def: "Règle qui déclenche une alerte lorsque des journaux ou du trafic réseau correspondent à un motif donné. Les paquets de règles en regroupent un grand nombre pour un ou plusieurs produits." }
+      - id: jakt
+        sv: { term: "Jakt (threat hunting)", def: "Att aktivt söka efter tecken på angrepp i loggar utifrån en hypotes, i stället för att vänta på larm. Jaktfrågor ger fler träffar än regler och kräver granskning." }
+        en: { term: "Threat hunting", def: "Actively searching logs for signs of attack based on a hypothesis, instead of waiting for alerts. Hunting queries return more hits than rules and need review." }
+        fr: { term: "Chasse aux menaces (threat hunting)", def: "Recherche active de signes d'attaque dans les journaux à partir d'une hypothèse, au lieu d'attendre les alertes. Les requêtes de chasse renvoient plus de résultats que les règles et demandent un examen." }
+      - id: beteendetroskel
+        sv: { term: "Beteendetröskel", def: "En gräns för när ett beteende blir misstänkt, till exempel antal anslutningar per minut. Fångar verktyg som byter namn och adresser, men kan ge falsklarm." }
+        en: { term: "Behavioural threshold", def: "A limit at which behaviour becomes suspicious, for example a number of connections per minute. It catches tools that change names and addresses, but can produce false positives." }
+        fr: { term: "Seuil comportemental", def: "Limite à partir de laquelle un comportement devient suspect, par exemple un nombre de connexions par minute. Repère les outils qui changent de nom et d'adresse, mais peut générer des faux positifs." }
+      - id: baslinje
+        sv: { term: "Baslinje", def: "Det normala beteendet för en värd eller ett konto under en period, som avvikelser jämförs mot." }
+        en: { term: "Baseline", def: "The normal behaviour of a host or account over a period, against which deviations are compared." }
+        fr: { term: "Référence (baseline)", def: "Comportement normal d'un hôte ou d'un compte sur une période, auquel on compare les écarts." }
+      - id: falsklarm
+        sv: { term: "Falsklarm", def: "Ett larm på något som inte är ett angrepp. Regler med många falsklarm tas ofta bort eller skärps." }
+        en: { term: "False positive", def: "An alert on something that is not an attack. Rules with many false positives are often removed or tightened." }
+        fr: { term: "Faux positif", def: "Alerte déclenchée par quelque chose qui n'est pas une attaque. Les règles qui en produisent beaucoup sont souvent supprimées ou resserrées." }
+      - id: sigma
+        sv: { term: "Sigma", def: "Ett öppet, leverantörsoberoende format för detektionsregler på loggdata. Sigma-regler översätts till frågor för olika SIEM." }
+        en: { term: "Sigma", def: "An open, vendor-neutral format for detection rules on log data. Sigma rules are converted into queries for different SIEMs." }
+        fr: { term: "Sigma", def: "Format ouvert et indépendant des éditeurs pour les règles de détection sur des journaux. Les règles Sigma sont converties en requêtes pour différents SIEM." }
+        lank: "https://sigmahq.io/"
+      - id: yara
+        sv: { term: "YARA", def: "Ett regelspråk för att känna igen filer, till exempel skadlig kod, utifrån strängar och byte-mönster." }
+        en: { term: "YARA", def: "A rule language for recognising files, such as malware, based on strings and byte patterns." }
+        fr: { term: "YARA", def: "Langage de règles permettant de reconnaître des fichiers, par exemple des logiciels malveillants, à partir de chaînes et de motifs d'octets." }
+        lank: "https://virustotal.github.io/yara/"
+      - id: suricata
+        sv: { term: "Suricata", def: "Ett öppet system för intrångsdetektering i nätverk (IDS) som granskar trafik mot regler. Larmen skrivs bland annat till filen eve.json." }
+        en: { term: "Suricata", def: "An open network intrusion detection system (IDS) that inspects traffic against rules. Alerts are written to the eve.json file, among other outputs." }
+        fr: { term: "Suricata", def: "Système ouvert de détection d'intrusion réseau (IDS) qui inspecte le trafic selon des règles. Les alertes sont notamment écrites dans le fichier eve.json." }
+        lank: "https://suricata.io/"
+      - id: zeek
+        sv: { term: "Zeek", def: "Ett öppet verktyg för nätverksövervakning som skriver detaljerade loggar över trafiken och kan utökas med skript och paket." }
+        en: { term: "Zeek", def: "An open network monitoring tool that writes detailed logs of traffic and can be extended with scripts and packages." }
+        fr: { term: "Zeek", def: "Outil ouvert de surveillance réseau qui produit des journaux détaillés du trafic et peut être étendu par des scripts et des paquets." }
+        lank: "https://zeek.org/"
+      - id: kql
+        sv: { term: "KQL", def: "Kusto Query Language: frågespråket i Microsoft Sentinel och Defender XDR. Sajtens jaktfrågor är skrivna i KQL." }
+        en: { term: "KQL", def: "Kusto Query Language: the query language of Microsoft Sentinel and Defender XDR. The site's hunting queries are written in KQL." }
+        fr: { term: "KQL", def: "Kusto Query Language : langage de requête de Microsoft Sentinel et de Defender XDR. Les requêtes de chasse du site sont écrites en KQL." }
+      - id: siem
+        sv: { term: "SIEM", def: "Security information and event management: ett system som samlar loggar från många källor, kör detektionsregler och visar larm. Microsoft Sentinel och Splunk är exempel." }
+        en: { term: "SIEM", def: "Security information and event management: a system that collects logs from many sources, runs detection rules and shows alerts. Microsoft Sentinel and Splunk are examples." }
+        fr: { term: "SIEM", def: "Security information and event management : système qui collecte les journaux de nombreuses sources, exécute des règles de détection et affiche les alertes. Microsoft Sentinel et Splunk en sont des exemples." }
+      - id: edr
+        sv: { term: "EDR/XDR", def: "Endpoint detection and response övervakar datorer och servrar och kan isolera dem. XDR (extended) lägger till fler källor, som e-post och identiteter. Microsoft Defender XDR är ett exempel." }
+        en: { term: "EDR/XDR", def: "Endpoint detection and response monitors computers and servers and can isolate them. XDR (extended) adds more sources, such as email and identities. Microsoft Defender XDR is an example." }
+        fr: { term: "EDR/XDR", def: "L'EDR (endpoint detection and response) surveille ordinateurs et serveurs et peut les isoler. L'XDR (extended) ajoute d'autres sources, comme la messagerie et les identités. Microsoft Defender XDR en est un exemple." }
+      - id: soc
+        sv: { term: "SOC och MDR", def: "Ett SOC (security operations center) övervakar och hanterar säkerhetslarm. MDR (managed detection and response) är samma sak som köpt tjänst." }
+        en: { term: "SOC and MDR", def: "A SOC (security operations center) monitors and handles security alerts. MDR (managed detection and response) is the same thing bought as a service." }
+        fr: { term: "SOC et MDR", def: "Un SOC (centre des opérations de sécurité) surveille et traite les alertes de sécurité. Le MDR (managed detection and response) est le même service acheté à un prestataire." }
+      - id: waf
+        sv: { term: "WAF", def: "Web application firewall: ett filter framför en webbapplikation som stoppar eller loggar förfrågningar som liknar angrepp." }
+        en: { term: "WAF", def: "Web application firewall: a filter in front of a web application that blocks or logs requests that look like attacks." }
+        fr: { term: "WAF", def: "Pare-feu applicatif web : filtre placé devant une application web qui bloque ou journalise les requêtes ressemblant à des attaques." }
+      - id: honeypot
+        sv: { term: "Honeypot", def: "En fälla för angripare: ett system som bara finns för att bli angripet, så att försvararen kan se verktyg och metoder." }
+        en: { term: "Honeypot", def: "A trap for attackers: a system that exists only to be attacked, so that defenders can observe tools and methods." }
+        fr: { term: "Pot de miel (honeypot)", def: "Piège tendu aux attaquants : système qui n'existe que pour être attaqué, afin d'observer leurs outils et méthodes." }
+
+  - id: exponering
+    sv: "Exponering och fingeravtryck"
+    en: "Exposure and fingerprints"
+    fr: "Exposition et empreintes"
+    termer:
+      - id: exponering
+        sv: { term: "Exponering", def: "Hur många av ett ramverks konsoler eller värdar som syns på internet enligt söktjänster som Shodan och Censys. Mätserier från olika källor räknar olika och går inte att jämföra rakt av." }
+        en: { term: "Exposure", def: "How many of a framework's consoles or hosts are visible on the internet according to search services such as Shodan and Censys. Measurement series from different sources count differently and cannot be compared directly." }
+        fr: { term: "Exposition", def: "Nombre de consoles ou d'hôtes d'un framework visibles sur Internet selon des services comme Shodan et Censys. Les séries de mesures de sources différentes ne comptent pas de la même façon et ne sont pas directement comparables." }
+      - id: perimeter
+        sv: { term: "Perimeter", def: "De adresser, domäner och tjänster som en organisation exponerar mot internet. Sajtens perimeterchecklista hjälper dig kontrollera din egen." }
+        en: { term: "Perimeter", def: "The addresses, domains and services an organisation exposes to the internet. The site's perimeter checklist helps you check your own." }
+        fr: { term: "Périmètre", def: "Adresses, domaines et services qu'une organisation expose sur Internet. La liste de contrôle du périmètre de ce site vous aide à vérifier le vôtre." }
+      - id: passiv
+        sv: { term: "Passiv uppslagning", def: "Att läsa vad söktjänster som Shodan, Censys och ONYPHE redan har samlat in om en adress, i stället för att själv skanna den." }
+        en: { term: "Passive lookup", def: "Reading what search services such as Shodan, Censys and ONYPHE have already collected about an address, instead of scanning it yourself." }
+        fr: { term: "Recherche passive", def: "Consultation de ce que des services comme Shodan, Censys et ONYPHE ont déjà collecté sur une adresse, au lieu de la balayer soi-même." }
+      - id: fingeravtryck
+        sv: { term: "Fingeravtryck", def: "Kännetecken som pekar ut en viss programvara, till exempel sidtitel, standardport, favicon-hash, certifikat eller en typisk sökväg." }
+        en: { term: "Fingerprint", def: "Characteristics that identify a particular piece of software, such as page title, default port, favicon hash, certificate or a typical path." }
+        fr: { term: "Empreinte", def: "Caractéristiques qui permettent d'identifier un logiciel donné : titre de page, port par défaut, empreinte du favicon, certificat ou chemin caractéristique." }
+      - id: favicon
+        sv: { term: "Favicon-hash", def: "En hash av webbplatsens lilla ikon. Söktjänster indexerar den, så samma konsol kan hittas även när titeln har bytts." }
+        en: { term: "Favicon hash", def: "A hash of the website's small icon. Search services index it, so the same console can be found even when the title has changed." }
+        fr: { term: "Empreinte de favicon", def: "Empreinte de la petite icône du site. Les services de recherche l'indexent : la même console peut donc être retrouvée même si son titre a changé." }
+      - id: user-agent
+        sv: { term: "User-agent", def: "Fältet i en webbförfrågan där klientprogrammet anger vad det heter. Verktyg som skickar ett eget, ovanligt värde kan kännas igen i proxy- och webbloggar." }
+        en: { term: "User agent", def: "The field in a web request where the client program states its name. Tools that send their own unusual value can be recognised in proxy and web logs." }
+        fr: { term: "Agent utilisateur (user-agent)", def: "Champ d'une requête web dans lequel le programme client indique son nom. Les outils qui envoient une valeur propre et inhabituelle sont repérables dans les journaux de proxy et web." }
+      - id: ja4
+        sv: { term: "JA3/JA4", def: "Fingeravtryck av hur en klient inleder en krypterad TLS-anslutning. De pekar oftast ut TLS-biblioteket snarare än verktyget och ger därför många falsklarm." }
+        en: { term: "JA3/JA4", def: "Fingerprints of how a client opens an encrypted TLS connection. They usually identify the TLS library rather than the tool, and so produce many false positives." }
+        fr: { term: "JA3/JA4", def: "Empreintes de la façon dont un client ouvre une connexion TLS chiffrée. Elles identifient généralement la bibliothèque TLS plutôt que l'outil, d'où de nombreux faux positifs." }
+        lank: "https://github.com/FoxIO-LLC/ja4"
+      - id: nuclei
+        sv: { term: "nuclei-mall", def: "En mall för det öppna verktyget nuclei som kontrollerar om en viss tjänst svarar på en adress. Kör bara mallar mot adresser du själv ansvarar för." }
+        en: { term: "nuclei template", def: "A template for the open tool nuclei that checks whether a given service answers at an address. Only run templates against addresses you are responsible for." }
+        fr: { term: "Modèle nuclei", def: "Modèle pour l'outil ouvert nuclei qui vérifie si un service donné répond à une adresse. N'exécutez les modèles que sur des adresses dont vous êtes responsable." }
+        lank: "https://github.com/projectdiscovery/nuclei"
+      - id: avbild
+        sv: { term: "Avbild (containeravbild)", def: "En paketerad programvara som körs som container, hämtad från register som Docker Hub eller GHCR. Ramverk sprids ofta som färdiga avbilder." }
+        en: { term: "Image (container image)", def: "Packaged software that runs as a container, pulled from registries such as Docker Hub or GHCR. Frameworks are often distributed as ready-made images." }
+        fr: { term: "Image (image de conteneur)", def: "Logiciel empaqueté qui s'exécute comme conteneur, récupéré depuis des registres comme Docker Hub ou GHCR. Les frameworks sont souvent distribués sous forme d'images prêtes à l'emploi." }
