@@ -18,6 +18,7 @@ Senast uppdaterad: 2026-12-03
 ## 2. Gör bara passiva uppslag
 - **Shodan InternetDB** (gratis, en adress i taget): ger öppna portar, värdnamn, CPE och taggar – inga sidtitlar eller certifikat. Hastighetsbegränsad; slå upp adresserna i lugn takt.
 - **Censys, Shodan eller ONYPHE med konto**: ger även sidtitlar, certifikat, favicon-hashar och programvara. Uppslag kostar ofta krediter – rotera genom adresserna över flera dagar.
+- Steg-för-steg-guide för Censys: [Perimeterkontroll med Censys]({{ '/perimeter/censys.html' | relative_url }}).
 - Skanna aldrig själv mot adresser du inte ansvarar för.
 
 ## 3. Jämför mot ramverkens kännetecken

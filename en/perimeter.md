@@ -19,6 +19,7 @@ Last updated: 2026-12-03 (translated from the Swedish checklist, which is author
 ## 2. Use passive lookups only
 - **Shodan InternetDB** (free, one address at a time): gives open ports, host names, CPE and tags – no page titles or certificates. Rate-limited; look up addresses at a calm pace.
 - **Censys, Shodan or ONYPHE with an account**: also give page titles, certificates, favicon hashes and software. Lookups often cost credits – rotate through the addresses over several days.
+- Step-by-step guide for Censys: [Perimeter check with Censys]({{ '/en/perimeter/censys.html' | relative_url }}).
 - Never scan addresses you are not responsible for yourself.
 
 ## 3. Compare against the frameworks' fingerprints

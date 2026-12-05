@@ -19,6 +19,7 @@ Dernière mise à jour : 2026-12-03 (traduction de la liste de contrôle suédoi
 ## 2. Se limiter aux recherches passives
 - **Shodan InternetDB** (gratuit, une adresse à la fois) : fournit les ports ouverts, noms d'hôte, CPE et étiquettes – ni titres de page ni certificats. Débit limité ; interrogez les adresses à un rythme modéré.
 - **Censys, Shodan ou ONYPHE avec un compte** : fournissent aussi titres de page, certificats, hachages de favicon et logiciels. Les recherches coûtent souvent des crédits – faites tourner les adresses sur plusieurs jours.
+- Guide pas à pas pour Censys : [Contrôle du périmètre avec Censys]({{ '/fr/perimeter/censys.html' | relative_url }}).
 - Ne balayez jamais vous-même des adresses dont vous n'êtes pas responsable.
 
 ## 3. Comparer avec les empreintes des frameworks
