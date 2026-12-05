@@ -1,0 +1,9 @@
+typ,värde,roll,aktör,först_sedd,senast_nämnd,källa,status,anmärkning
+user-agent,artex-verify-i,UA-mönster där ARTEX:s intent-ID läcker (artex-verify-i8920 … i8923),ARTEX (alla),,2026-11-27,https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn,aktiv,"UA-prefix; sök i webb-, proxy- och molnloggar efter user-agents som börjar så"
+sträng,artex-i37257,"Angriparartefakt med ARTEX intent-ID (Chainstack-fallet, Black October)",okänd (Black October),,2026-11-25,https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn,aktiv,"Intent-ID i resursnamn; sök i molnresursnamn, taggar och kommandorader"
+filnamn,i63c2d.py,Persistenspoller med intent-ID i namnet (Ardor-fallet),okänd (ARTEX),,2026-11-25,https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn,aktiv,Filnamn med intent-ID; sök i fil- och processhändelser på servrar
+github-repo,artex-global/artex-global,"Organisation som imiterar jiwoochris/artex-global, beskrivning börjar ""Install artex-global""",okänd,2026-12-04,2026-12-05,GitHub,overifierad,Misstänkt lockbete eller spegel – ladda inte ner
+github-repo,CameoMag/ARTEX,Kopia med BaaRai-beskrivningen ordagrant under orelaterat konto,okänd,2026-12-04,2026-12-05,GitHub,overifierad,Misstänkt lockbete eller spegel – ladda inte ner
+github-repo,techbobb/ARTEX,Påstådd ren spegel av originalet (commit e6ec569),okänd,2026-12-04,2026-12-05,GitHub,overifierad,Misstänkt lockbete eller spegel – ladda inte ner
+github-repo,littlepig12345/ARTEX,Påstådd källkodsbackup av v0.3.15,okänd,2026-12-04,2026-12-05,GitHub,overifierad,Misstänkt lockbete eller spegel – ladda inte ner
+github-repo,rbc33/ArtexClient,macOS-klient för ARTEX med Homebrew-tap (rbc33/homebrew-artexclient),okänd,2026-12-04,2026-12-05,GitHub,overifierad,Misstänkt lockbete eller spegel – ladda inte ner
