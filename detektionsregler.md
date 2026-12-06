@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-04
+Senast uppdaterad: 2026-12-06
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -14,6 +14,7 @@ Senast uppdaterad: 2026-12-04
 | Paket | Innehåll | Plattform |
 |---|---|---|
 | ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
+| ThreatDefence (2026-12-05/06) | Ny analysregel för Microsoft Sentinel som läser `SecurityAlert` och larmar när tre olika regler med tre olika ATT&CK-taktiker träffar samma värd, konto eller IP inom 15 minuter (motsvarighet i Splunk och Elastic); tre nya jakter byggda på Microsofts trösklar (≥3 sorters hemlighetsfiler på 10 min, kortlivade webbskal med löpnummer, ≥100 sökvägar och ≥50 4xx per minut); regler i Suricata, Sigma, Zeek, KQL och WAF för sonder efter AI-assistentfiler (`/.claude/.credentials.json`, `/.cursor/mcp.json`, `/.vscode/mcp.json`, `/.mcp.json` m.fl.), MCP-servrar och modellendpoints; Suricata/Zeek för MCP-servrar som erbjuder eller anropar attackverktyg (nmap/nuclei + sqlmap/hydra/certipy m.fl.) oavsett servernamn | Sentinel, Splunk, Elastic, Suricata, Zeek, Sigma, WAF |
 | ThreatDefence (2026-12-03/04) | Splunk-sökningarna är nu Enterprise Security-korrelationssökningar med notable och riskåtgärd; Zeek-paketet (`zkg install`) laddar alla ramverksskript (ARTEX, Cairn, CyberStrikeAI, HexStrike, Hermes Agent, AutoCVE, LuaN1aoAgent) | Splunk ES, Zeek |
 | ThreatDefence 2.13.0 och senare (2026-12-02/03) | ARTEX labbvaliderat mot verklig trafik; `norma/0.4` som Suricata- och Sigma-regel; regel för omdöpta ARTEX-konsoler; Cairn-konsol under valfri titel; beteenderegler i Suricata (skanning, attacktyper, callback); "general"-regler och Sentinel-analysregler för AdaptixC2, VShell/SNOWLIGHT och FRP/NPS – verktyg som ofta finns på samma värdar som agentkonsolerna; nuclei-mallar per konsol för egen perimeter | Sentinel, Defender XDR, Suricata, Sigma, Zeek, nuclei |
 | Microsoft "What defenders need to know about ARTEX" (2026-11-25) | Sex jaktfrågor och inbyggda larm, bl.a. Defender Antivirus `Behavior:Win64/ArtexAI`, "Multiple Service Principal Sign-ins from Single IP", "Application self-assigned Global Administrator role", "Possible service principal account secret leak" | Defender XDR, Sentinel, Defender for Cloud |
@@ -52,6 +53,9 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Nätverk | Intern skanning | ≥50 nekade anslutningar på 10 s, eller ≥30 nya anslutningar per minut till ovanliga externa portar <1024 | Suricata |
 | Webb | Tre attacktyper per minut | filläsning, SQLi, SSRF, kommando-, skript- eller mallinjektion, osignerade token – tre olika från samma adress inom 1 min | Suricata, WAF |
 | AI-trafik | Modellanrop från servrar | servrar som anropar modell-API:er (api.deepseek.com, open.bigmodel.cn, api.x.ai, openrouter.ai m.fl.), ofta med keep-alive ungefär var 5:e sekund | proxy, DNS, brandvägg |
+| Kedja | Tre taktiker på en entitet | larm från ≥3 olika regler med ≥3 olika ATT&CK-taktiker för samma värd, konto eller IP inom 15 min | SecurityAlert (Sentinel) |
+| Värd | Kortlivade webbskal med löpnummer | ≥3 skriptfiler i samma webbmapp som skapas (eller döps om dit) och raderas inom 10 min och vars namn bara skiljer sig i siffror (s1.php, s2.php, s3.php) | DeviceFileEvents |
+| Webb | Sonder efter AI-assistentfiler och MCP | en enda begäran efter `/.claude/.credentials.json`, `/.cursor/mcp.json`, `/.vscode/mcp.json` eller `/.mcp.json` räcker; för MCP- och modellsökvägar (`/mcp`, `/sse`, `/v1/models`, `/api/tags`) ≥3 olika från samma adress mot samma webbplats | W3CIISLog, AppServiceHTTPLogs, AGWAccessLogs |
 
 ## 3. Exempel på jaktfrågor (KQL)
 
