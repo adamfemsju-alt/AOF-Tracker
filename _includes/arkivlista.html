@@ -1,0 +1,24 @@
+{%- comment -%}
+Lists pages whose path contains include.mapp, newest first, grouped by month.
+include.manader: twelve month names, comma-separated. include.tag: heading tag (h2 or h3).
+{%- endcomment -%}
+{%- assign arkivsidor = site.pages | where_exp: "p", "p.path contains include.mapp" | sort: "datum" | reverse -%}
+{%- assign manadsnamn = include.manader | split: "," -%}
+{%- assign forra = "" -%}
+{%- for p in arkivsidor -%}
+{%- assign manad = p.datum | date: "%Y-%m" -%}
+{%- if manad != forra -%}
+{%- if forra != "" %}
+</ul>
+{% endif -%}
+{%- assign nr = p.datum | date: "%-m" | minus: 1 %}
+
+<{{ include.tag }}>{{ manadsnamn[nr] | capitalize }} {{ p.datum | date: "%Y" }}</{{ include.tag }}>
+<ul class="arkiv">
+{%- assign forra = manad -%}
+{%- endif %}
+<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{%- endfor -%}
+{%- if forra != "" %}
+</ul>
+{% endif %}

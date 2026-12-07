@@ -21,9 +21,11 @@ The advice from all issues in 16 points, in the order you should take them: [sta
 
 {% assign utgavor = site.pages | where_exp: "p", "p.path contains 'en/newsletter/'" | sort: "datum" | reverse %}
 <ul class="arkiv">
-{% for p in utgavor %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in utgavor limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
+
+[All issues by month in the archive]({{ '/en/archive.html' | relative_url }})
 
 <section class="perimeter">
 

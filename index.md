@@ -20,9 +20,11 @@ Råden från alla utgåvor i 16 punkter, i den ordning du bör ta dem: [börja h
 
 {% assign utgavor = site.pages | where_exp: "p", "p.path contains 'nyhetsbrev/'" | sort: "datum" | reverse %}
 <ul class="arkiv">
-{% for p in utgavor %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in utgavor limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
+
+[Alla utgåvor per månad i arkivet]({{ '/arkiv.html' | relative_url }})
 
 ## CTI-bevakning
 
@@ -30,9 +32,11 @@ Daglig bevakning av Microsoft Threat Intelligence, CISA (KEV, ICS, advisories) o
 
 {% assign cti = site.pages | where_exp: "p", "p.path contains 'cti/'" | sort: "datum" | reverse %}
 <ul class="arkiv">
-{% for p in cti %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in cti limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
+
+[Alla CTI-sidor per månad i arkivet]({{ '/arkiv.html' | relative_url }}#cti)
 
 <section class="perimeter">
 
