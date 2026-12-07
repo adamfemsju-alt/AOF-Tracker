@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-03 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-07 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -33,7 +33,8 @@ Dernière mise à jour : 2026-12-03 (traduction de la liste de contrôle suédoi
 | 8799 | artex-droid (passerelle de modèle) |
 | 8000 | Cairn |
 | 8443, 8666, 8765 | PentAGI |
-| 8888 | HexStrike (MCP sans authentification) |
+| 8888 | HexStrike (MCP sans authentification) ; la passerelle LLM « Azure AI Key Proxy » sur des serveurs ARTEX |
+| 9999 | Répertoire ouvert et écouteurs AdaptixC2 sur des serveurs ARTEX (Sophos) |
 | 8080 | CyberStrikeAI, Strix, DesRedTeam |
 | 5080, 50080 | Agent Zero |
 | 9137 | Xalgorix |
@@ -44,7 +45,7 @@ Dernière mise à jour : 2026-12-03 (traduction de la liste de contrôle suédoi
 Un port ouvert sans empreinte est un point à vérifier – pas une découverte. 8080, 8443 et 8888 sont courants pour des services tout à fait ordinaires.
 
 **Titres et texte de page**
-- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG ».
+- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG », « RedWolf » (ARTEX renommé – vérifiez la favicon).
 - Texte de page qui survit à un changement de nom : la description de page ARTEX `LLM 驱动的自主渗透测试系统控制台` (conservée dans les consoles renommées), l'animation CSS de la page Cairn `reasonBeaconPulse` et les scripts `/static/vendor/cytoscape-elk.js` et `alpine.min.js` servis par uvicorn, ainsi que la version de Cairn intitulée `衍迹`.
 - Évitez les mots génériques comme « Login » ou « Dashboard ».
 
@@ -52,7 +53,7 @@ Un port ouvert sans empreinte est un point à vérifier – pas une découverte.
 - ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
 
 **Certificats**
-- Émetteur « PentAGI CA », `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, certificats ARTEX pour `artex.local`.
+- Émetteur « PentAGI CA », `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, certificats ARTEX pour `artex.local`, `CN=dc-https-443` (AdaptixC2 sur un serveur ARTEX), `CN=oob` auto-signé sans SAN et valable 2 à 5 jours (écouteurs de rappel dans une campagne Cairn).
 
 **Consoles derrière une authentification Basic**
 - Un realm commençant par « ARTEX » (p. ex. « ARTEX Gateway », « ARTEX Console »), « Cairn » ou « CyberStrikeAI », ou l'en-tête de réponse `X-Artex-Auth`. Les recherches par titre et favicon ne voient pas ces consoles. « Artex » est aussi un nom d'entreprise : les correspondances de realm sont probables, pas certaines.
@@ -67,7 +68,7 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - le processus `/app/artex`, des shells lancés par lui, l'écoute sur 8787/8788/8790/8890
 - des conteneurs et images commençant par `artex-` (p. ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` dans ARTEX v0.7.1), le compte `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, les variables d'environnement `POJUN_*`, `ARTEX_*` et `VH_TARGET_USER_AGENT`
-- des dossiers `artex-exec-*`, le fichier `__artex-exec-drop`
+- des dossiers `artex-exec-*` et `/opt/artex/`, les fichiers `__artex-exec-drop` et `worker_count.txt`
 
 ## 5. Bien interpréter les résultats
 - Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.

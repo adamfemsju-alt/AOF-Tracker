@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-06
+Senast uppdaterad: 2026-12-07
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -23,6 +23,7 @@ Senast uppdaterad: 2026-12-06
 | SOC Prime "ARTEX Unmasked" (2026-11-17) | 23 regler, bl.a. kommandokörning via Azure Guest Agent, rekognosering i Graph-loggar, skal från webbtjänst på Linux och persistens via auditd | Flera |
 | Cisco Talos (2026-11-13) | Snort 3 7:76–7:78, Snort 2 1:67494–1:67496 (7:78 och 1:67496 är POLICY, av som standard) | Snort |
 | Sophos X-Ops | ATK/Artex-A/-B/-C, IPS 2313257–2313266 | Sophos |
+| Sophos CTU (2026-12-04) | AdaptixC2 i ARTEX-kampanjen mot finanssektorn: `ATK/AdaptixC2-U` och Taegis-regeln "AdaptixC2 Framework Communication - Outbound" | Sophos, Taegis |
 | Elastic Security Labs (2026-11-13) | ES\|QL för blandade user-agent-familjer, "AWS EC2 Bulk User Data Enumeration", "AWS STS GetCallerIdentity Bulk Account Enumeration" | Elastic |
 
 ## 2. Beteende före indikatorer
@@ -52,6 +53,11 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Nätverk | Exfiltrering över baslinje | ≥500 MB ut senaste dygnet och ≥5× värdens största dag de 14 dagarna innan | CommonSecurityLog |
 | Nätverk | Intern skanning | ≥50 nekade anslutningar på 10 s, eller ≥30 nya anslutningar per minut till ovanliga externa portar <1024 | Suricata |
 | Webb | Tre attacktyper per minut | filläsning, SQLi, SSRF, kommando-, skript- eller mallinjektion, osignerade token – tre olika från samma adress inom 1 min | Suricata, WAF |
+| Webb | SSRF mot molnmetadata | 169.254.169.254 eller 169.254.170.2 i parametrar till länkhämtare, även decimal- eller hexkodade, via omdirigering, rbndr.us, nip.io eller sslip.io; en träff räcker för att granska (ingen siffra i källan) | W3CIISLog, AppServiceHTTPLogs, WAF |
+| Webb | Volymskur med gissade rutter | ca 48 000 anrop på 13 min (toppar >200/s) och ca 28 000 gissade API-rutter i en Cairn-kampanj | webbloggar, WAF |
+| AWS | Gissade S3-nycklar | 3 681 misslyckade uppslag på 14 h, t.ex. `.env.production`, `.aws/credentials`, `state.tfstate` | CloudTrail (S3-datahändelser) |
+| Databas | SQL-injektion till kommandokörning | `WAITFOR DELAY`, `IS_SRVROLEMEMBER`, aktivering av `xp_cmdshell`, satser mot länkade servrar, nya MySQL-UDF (`sys_exec`/`sys_eval`), databasprocess som startar skal (ingen siffra i källan) | databasgranskning, DeviceProcessEvents |
+| Identitet | Sondering av federation och äldre protokoll | ADFS-endpoints, Azure AD/B2C-flöden och Exchange/EWS testas via proxyer (ingen siffra i källan) | ADFS-loggar, SigninLogs, Exchange-loggar |
 | AI-trafik | Modellanrop från servrar | servrar som anropar modell-API:er (api.deepseek.com, open.bigmodel.cn, api.x.ai, openrouter.ai m.fl.), ofta med keep-alive ungefär var 5:e sekund | proxy, DNS, brandvägg |
 | Kedja | Tre taktiker på en entitet | larm från ≥3 olika regler med ≥3 olika ATT&CK-taktiker för samma värd, konto eller IP inom 15 min | SecurityAlert (Sentinel) |
 | Värd | Kortlivade webbskal med löpnummer | ≥3 skriptfiler i samma webbmapp som skapas (eller döps om dit) och raderas inom 10 min och vars namn bara skiljer sig i siffror (s1.php, s2.php, s3.php) | DeviceFileEvents |
@@ -132,6 +138,7 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Low-and-slow.** "Bullerprofilerna" i v0.7.0 sänker takten till 1–2 anrop per sekund med slumpad paus. Tidströsklar bör kombineras med bredd och systematik.
 - **Egen DNS-resolver.** v0.7.1 använder systemets resolver i stället för publika resolvrar; larm på "många publika resolvrar från en värd" fångar bara äldre installationer.
 - **Dold konsol.** Forken Qisha visar varken titel eller favicon före inloggning; titel- och faviconjakt missar den.
+- **Honeypotigenkänning.** Forken ARTEX-ymh har signaturer för vanliga honeypots (Cowrie, OpenCanary, Kippo, Dionaea, HFish) och flaggar en värd som tarpit efter 40 hämtningar (CSA). Realistiska lockbeten och honeytokens håller bättre.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 
-Källor: ThreatDefence (MIT), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
+Källor: ThreatDefence (MIT), FBI/IC3, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.

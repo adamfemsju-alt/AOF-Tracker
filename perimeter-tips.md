@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-03
+Senast uppdaterad: 2026-12-07
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -32,7 +32,8 @@ Senast uppdaterad: 2026-12-03
 | 8799 | artex-droid (modellbrygga) |
 | 8000 | Cairn |
 | 8443, 8666, 8765 | PentAGI |
-| 8888 | HexStrike (oautentiserad MCP) |
+| 8888 | HexStrike (oautentiserad MCP); LLM-gatewayen "Azure AI Key Proxy" på ARTEX-servrar |
+| 9999 | Öppen kataloglistning och AdaptixC2-lyssnare på ARTEX-servrar (Sophos) |
 | 8080 | CyberStrikeAI, Strix, DesRedTeam |
 | 5080, 50080 | Agent Zero |
 | 9137 | Xalgorix |
@@ -43,7 +44,7 @@ Senast uppdaterad: 2026-12-03
 En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 8080, 8443 och 8888 är vanliga för helt vanliga tjänster.
 
 **Sidtitlar och sidtext**
-- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG".
+- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" (omdöpt ARTEX – kontrollera faviconen).
 - Sidtext som överlever ett namnbyte: ARTEX-sidbeskrivningen `LLM 驱动的自主渗透测试系统控制台` (finns kvar i omdöpta konsoler), Cairn-sidans CSS-animation `reasonBeaconPulse` och skripten `/static/vendor/cytoscape-elk.js` och `alpine.min.js` serverade av uvicorn, samt Cairn-bygget med titeln `衍迹`.
 - Undvik generiska ord som "Login" eller "Dashboard".
 
@@ -51,7 +52,7 @@ En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 
 - ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
 
 **Certifikat**
-- Utfärdare "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX-certifikat för `artex.local`.
+- Utfärdare "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX-certifikat för `artex.local`, `CN=dc-https-443` (AdaptixC2 på ARTEX-server), självsignerat `CN=oob` utan SAN med 2–5 dagars giltighet (callback-lyssnare i Cairn-kampanj).
 
 **Konsoler bakom Basic auth**
 - Realm som börjar på "ARTEX" (t.ex. "ARTEX Gateway", "ARTEX Console"), "Cairn" eller "CyberStrikeAI", eller svarshuvudet `X-Artex-Auth`. Titel- och faviconsökningar ser inte sådana konsoler. "Artex" är också ett företagsnamn, så realm-träffar är troliga, inte säkra.
@@ -66,7 +67,7 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - processen `/app/artex`, skal som barn till den, lyssnande 8787/8788/8790/8890
 - containrar och avbilder som börjar på `artex-` (t.ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` i ARTEX v0.7.1), kontot `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, miljövariabler `POJUN_*`, `ARTEX_*` och `VH_TARGET_USER_AGENT`
-- mappar `artex-exec-*`, filen `__artex-exec-drop`
+- mappar `artex-exec-*` och `/opt/artex/`, filerna `__artex-exec-drop` och `worker_count.txt`
 
 ## 5. Tolka träffarna rätt
 - Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.

@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-03 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-07 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -33,7 +33,8 @@ Last updated: 2026-12-03 (translated from the Swedish checklist, which is author
 | 8799 | artex-droid (model bridge) |
 | 8000 | Cairn |
 | 8443, 8666, 8765 | PentAGI |
-| 8888 | HexStrike (unauthenticated MCP) |
+| 8888 | HexStrike (unauthenticated MCP); the LLM gateway "Azure AI Key Proxy" on ARTEX servers |
+| 9999 | Open directory listing and AdaptixC2 listeners on ARTEX servers (Sophos) |
 | 8080 | CyberStrikeAI, Strix, DesRedTeam |
 | 5080, 50080 | Agent Zero |
 | 9137 | Xalgorix |
@@ -44,7 +45,7 @@ Last updated: 2026-12-03 (translated from the Swedish checklist, which is author
 An open port without a fingerprint is something to check – not a finding. 8080, 8443 and 8888 are common for perfectly ordinary services.
 
 **Page titles and page text**
-- `自主渗透测试控制台` (ARTEX and AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG".
+- `自主渗透测试控制台` (ARTEX and AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" (renamed ARTEX – check the favicon).
 - Page text that survives a rename: the ARTEX page description `LLM 驱动的自主渗透测试系统控制台` (remains in renamed consoles), the Cairn page's CSS animation `reasonBeaconPulse` and the scripts `/static/vendor/cytoscape-elk.js` and `alpine.min.js` served by uvicorn, and the Cairn build titled `衍迹`.
 - Avoid generic words such as "Login" or "Dashboard".
 
@@ -52,7 +53,7 @@ An open port without a fingerprint is something to check – not a finding. 8080
 - ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
 
 **Certificates**
-- Issuer "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX certificates for `artex.local`.
+- Issuer "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX certificates for `artex.local`, `CN=dc-https-443` (AdaptixC2 on an ARTEX server), self-signed `CN=oob` with no SAN and 2–5 days' validity (callback listeners in a Cairn campaign).
 
 **Consoles behind Basic auth**
 - A realm starting with "ARTEX" (e.g. "ARTEX Gateway", "ARTEX Console"), "Cairn" or "CyberStrikeAI", or the response header `X-Artex-Auth`. Title and favicon searches do not see such consoles. "Artex" is also a company name, so realm hits are probable, not certain.
@@ -67,7 +68,7 @@ Some forks hide the title and favicon entirely before sign-in (e.g. Qisha), and 
 - the process `/app/artex`, shells as its children, listening 8787/8788/8790/8890
 - containers and images starting with `artex-` (e.g. `artex-runner`, `artex-worker`, `artex-egress-proxy` in ARTEX v0.7.1), the account `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, environment variables `POJUN_*`, `ARTEX_*` and `VH_TARGET_USER_AGENT`
-- folders `artex-exec-*`, the file `__artex-exec-drop`
+- folders `artex-exec-*` and `/opt/artex/`, the files `__artex-exec-drop` and `worker_count.txt`
 
 ## 5. Interpret hits correctly
 - Port without a fingerprint: check which service it is and who owns it.
