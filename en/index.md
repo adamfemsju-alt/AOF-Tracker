@@ -9,6 +9,14 @@ lang: en
 <p class="ingress">Daily summary of ARTEX, its forks and related frameworks such as Cairn, PentAGI, HexStrike, CyberStrikeAI and Hermes Agent: new reports, variants, detection rules, behavioural thresholds and indicators. English translations of the Swedish edition, which is authoritative.</p>
 </header>
 
+<section class="perimeter">
+
+## New here? Catch up
+
+The advice from all issues in 16 points, in the order you should take them: [start here]({{ '/en/catch-up.html' | relative_url }}).
+
+</section>
+
 ## Issues
 
 {% assign utgavor = site.pages | where_exp: "p", "p.path contains 'en/newsletter/'" | sort: "datum" | reverse %}

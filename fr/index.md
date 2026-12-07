@@ -9,6 +9,14 @@ lang: fr
 <p class="ingress">Synthèse quotidienne sur ARTEX, ses forks et les frameworks apparentés comme Cairn, PentAGI, HexStrike, CyberStrikeAI et Hermes Agent : nouveaux rapports, variantes, règles de détection, seuils comportementaux et indicateurs. Traductions françaises de l'édition suédoise, qui fait foi.</p>
 </header>
 
+<section class="perimeter">
+
+## Nouveau ici ? Rattrapez votre retard
+
+Les conseils de toutes les éditions en 16 points, dans l'ordre où les traiter : [commencez ici]({{ '/fr/rattrapage.html' | relative_url }}).
+
+</section>
+
 ## Éditions
 
 {% assign utgavor = site.pages | where_exp: "p", "p.path contains 'fr/lettre/'" | sort: "datum" | reverse %}

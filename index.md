@@ -8,6 +8,14 @@ title: Alla utgåvor
 <p class="ingress"><a href="{{ '/en/' | relative_url }}" hreflang="en">In English</a> · <a href="{{ '/fr/' | relative_url }}" hreflang="fr">En français</a></p>
 </header>
 
+<section class="perimeter">
+
+## Ny här? Kom ikapp
+
+Råden från alla utgåvor i 16 punkter, i den ordning du bör ta dem: [börja här]({{ '/kom-ikapp.html' | relative_url }}).
+
+</section>
+
 ## Utgåvor
 
 {% assign utgavor = site.pages | where_exp: "p", "p.path contains 'nyhetsbrev/'" | sort: "datum" | reverse %}

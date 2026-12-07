@@ -1,0 +1,57 @@
+---
+title: "Ny här? Kom ikapp"
+---
+# Ny här? Kom ikapp
+
+[In English]({{ '/en/catch-up.html' | relative_url }}) · [En français]({{ '/fr/rattrapage.html' | relative_url }})
+
+Agentiska offensiva ramverk som ARTEX och Cairn låter AI-agenter sköta intrång i maskintakt. Teknikerna är mestadels kända, men det går fortare och träffar fler. Den här sidan sammanfattar råden från utgåvorna sedan 21 november 2026 i 16 punkter, så att du kan börja här i stället för att läsa allt.
+
+Senast uppdaterad: 2026-12-07
+
+> Åtgärderna kommer från källorna som länkas i varje punkt. Urvalet och prioriteringen är AOF-Trackerns. Hoppa över punkter som gäller teknik du inte använder, och kontrollera mot källan innan du agerar.
+
+## Dag 1: Är du redan drabbad?
+
+{:start="1"}
+1. **Sök bakåt i loggarna.** Leta efter aktivitetsskurar, avstängda säkerhetsverktyg och avvikande utgående trafik. Läs Entra-granskningsloggar från minst 1 oktober 2026. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/CSA/2026/261113.pdf))*
+2. **Granska tjänsteobjektens inloggningar.** Ett fel med `AADSTS7000215` eller `AADSTS7000222` följt av en lyckad inloggning från samma IP är brådskande. Kontrollera även ConnectWise-appar i tenanten. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/))*
+3. **Stäm av loggarna mot [IP-adresser att granska]({{ '/granska-ip.html' | relative_url }}).** Adresser återanvänds, så blockera inte i blindo. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
+
+## Vecka 1: Stäng de vanligaste vägarna in
+
+{:start="4"}
+4. **Minska det som nås från internet**, särskilt adminkonsoler, glömda testmiljöer och äldre system. [Perimeterchecklistan]({{ '/perimeter-tips.html' | relative_url }}) hjälper dig att hitta ramverkens egna konsoler. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/PSA/2026/PSA261205), [NCSC-UK](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks))*
+5. **Patcha högsta risk först.** Det är mest kända brister som utnyttjas, bara snabbare. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [NCSC-UK](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks))*
+6. **Hitta och rotera läckta hemligheter**, även i git-historik, konfigurationsfiler och säkerhetskopior. *([Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/))*
+7. **Inför phishing-resistent MFA**, först för administratörer, och blockera äldre inloggningsmetoder. Gå igenom vilande bot- och tjänstekonton. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Bitrise](https://bitrise.io/artex-incident-report))*
+8. **Azure:** begränsa Kudu/SCM och stäng basic auth för publicering, Shared Key och anonym blobläsning. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/))*
+9. **Databaser:** stäng av `xp_cmdshell`, skapande av MySQL-UDF och onödiga länkade servrar. Ta bort serveradminroller från applikationskonton. *([Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign))*
+
+## Inom 30 dagar: Upptäck och stoppa snabbt
+
+{:start="10"}
+10. **Börja med tre larm:** webbserver som startar skal, körbara filer som skrivs i webbroten och lösenordssprejning följd av lyckad inloggning. Färdiga regler och frågor finns under [detektionsregler]({{ '/detektionsregler.html' | relative_url }}). *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/))*
+11. **Begränsa servrarnas utgående trafik** och blockera metadataadresser i funktioner som hämtar länkar. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/))*
+12. **Skydda API:er.** Kontrollera behörighet på servern, inför rate limits och verifiera JWT-signaturer. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205), [Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/))*
+13. **Förbered inneslutning.** Återkalla både sessioner och token, eftersom en token annars kan gälla i 60–90 minuter. Bestäm i förväg vem som får agera direkt. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))*
+14. **Skicka loggar till ett separat system** som övervakas och är skyddat mot manipulation. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))*
+
+## Långsiktigt
+
+{:start="15"}
+15. **Begränsa skadan.** Segmentera nätet, ge minsta behörighet och ersätt långlivade nycklar med hanterade identiteter eller kortlivade token. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [GTIG](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
+16. **Använd lockbeten**, till exempel kanarienycklar. Kräv mänskligt godkännande när AI-verktyg som läser obetrodd data ska göra känsliga ändringar. *([CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-counter-exploitation-deception-20261/), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
+
+## Det här kan du hoppa över
+
+- **Gamla IP-listor.** Hälften av nya ARTEX-paneler är borta efter 12 dagar enligt [Recorded Future](https://www.recordedfuture.com/blog/ai-assisted-attack-infrastructure). Använd den aktuella listan.
+- **Jakt som bara bygger på namnet "artex", user-agent eller sidtitel.** Nya versioner döljer eller byter dem. Jaga på beteende i stället.
+
+## Nästa steg
+
+- Läs den senaste utgåvan på [startsidan]({{ '/' | relative_url }}).
+- Se [föreslagna åtgärder]({{ '/atgarder.html' | relative_url }}) dag för dag.
+- Slå upp begrepp i [ordlistan]({{ '/ordlista.html' | relative_url }}).
+
+CISA-larmet är läst via en fullständig återgivning, eftersom cisa.gov inte gick att hämta. CSA:s text om Cairn bygger på Perplexitys redogörelse, som inte är läst i original. Enstaka råd från CERT-EU, NCSC-UK och kanadensiska Cyber Centre kan saknas.
