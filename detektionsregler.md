@@ -150,4 +150,17 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Honeypotigenkänning.** Forken ARTEX-ymh har signaturer för vanliga honeypots (Cowrie, OpenCanary, Kippo, Dionaea, HFish) och flaggar en värd som tarpit efter 40 hämtningar (CSA). Realistiska lockbeten och honeytokens håller bättre.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 
-Källor: ThreatDefence (MIT), FBI/IC3, Shadowserver, Darktrace, Bitrise, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
+## 6. Jaga med en AI-agent – utan att lita blint på den
+
+Bloggen tresscross beskriver en jaktagent där modellen föreslår och utreder, medan vanlig kod fattar besluten. Principerna är användbara även vid manuell jakt:
+
+- **Börja i luckorna.** Prioritera ATT&CK-tekniker som nämns i aktuell hotinformation (30 dagar), saknar aktiv regel och inte har testats i en jakt på 90 dagar.
+- **Noll träffar räcker inte.** Kör om frågan utan det särskiljande villkoret och kontrollera att loggkällan hade händelser under hela perioden. Bedöm också om loggen alls kan besvara frågan – att data finns betyder inte att den täcker tekniken.
+- **Begränsa agenten.** Ge den bara läsrättigheter och en tidsgräns. Låt människor granska resultaten och pausa nya jakter när granskningskön är full.
+- **Låt jakten ge något bestående.** Ett regelförslag som en människa granskar och slår ihop, eller en notering om saknad loggning som någon äger och följer upp.
+
+**Begränsningar enligt författaren:** agenten bedömer själv sin täckning, och det testas inte om regelförslagen faktiskt larmar på tekniken. Kostnaden anges till cirka 2,47 dollar per jakt. Repot innehåller promptar, specifikationer och scheman, men ingen körbar kod.
+
+Läs mer: [Autonomous threat hunting – a closed-loop hunt agent you can adapt](https://tresscross.blog/blog/technical+blogs/autonomous+threat+hunting+-+a+closed-loop+hunt+agent+you+can+adapt) och [repot med promptar och scheman](https://github.com/tresscross/autonomous-threat-hunting) (Apache-2.0).
+
+Källor: ThreatDefence (MIT), FBI/IC3, Shadowserver, Darktrace, Bitrise, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs, tresscross (Apache-2.0, repot) och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
