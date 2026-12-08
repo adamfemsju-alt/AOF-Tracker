@@ -67,6 +67,9 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Värd | Kommandotakt | observerat: >270 kommandon på under en timme, varav 82 på 10 min (Huntress); median 1,4 s mellan kommandon, mot 23,9 s för människor (Unit 42) | DeviceProcessEvents, auditd |
 | Värd | Test- och avsnittsmarkörer | `Write-Output OKQUOTED`/`OKENC`, `echo ==EC2==`, `echo ==WEBCONFIG==`, rubriker som `===[Title]===`, filer med prefixen `artx` och `zz` (ingen siffra i källorna) | DeviceProcessEvents, DeviceFileEvents |
 | Databas | SQL Server startar skal och jobb | `sqlservr.exe` startar `cmd.exe` eller `powershell -NoProfile -EncodedCommand` som SYSTEM; SQL Server Agent-händelse 208 med jobbnamn som `zz201_136494` (ingen siffra i källan) | DeviceProcessEvents, Windows-händelseloggar |
+| Azure | Nycklar och hemligheter listas brett | en identitet listar nycklar och hemligheter i många tjänster (API Management, webb- och funktionsappar, Cognitive Services, Event Hubs, lagring, Kubernetes), följt av ändrade brandväggsregler och skript på virtuella maskiner (Darktrace; ingen siffra i källan) | AzureActivity |
+| Identitet | Enstaka försök mot flera maskinkonton | ett inloggningsförsök per konto mot flera bot- eller testkonton från samma adress (Bitrise; ingen siffra i källan) | SigninLogs |
+| Webb | Reläförsök och korta skurar | dussintals anrop på en minut som mest; ca sex av tio adresser försökte reläa trafik genom servern, ofta mot betal-, bank- och kryptotjänster (Shadowserver) | webb- och proxyloggar |
 | Värd | Många nyttolaster och webbskal | 40–100 unika Base64-nyttolaster per angreppssession; ASPX-webbskal på >40 platser inom 26 min (Unit 42) | DeviceProcessEvents, DeviceFileEvents |
 
 ## 3. Exempel på jaktfrågor (KQL)
@@ -147,4 +150,4 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Honeypotigenkänning.** Forken ARTEX-ymh har signaturer för vanliga honeypots (Cowrie, OpenCanary, Kippo, Dionaea, HFish) och flaggar en värd som tarpit efter 40 hämtningar (CSA). Realistiska lockbeten och honeytokens håller bättre.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 
-Källor: ThreatDefence (MIT), FBI/IC3, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
+Källor: ThreatDefence (MIT), FBI/IC3, Shadowserver, Darktrace, Bitrise, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
