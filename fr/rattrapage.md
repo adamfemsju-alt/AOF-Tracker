@@ -8,7 +8,7 @@ original: kom-ikapp.md
 
 Les frameworks offensifs agentiques comme ARTEX et Cairn permettent à des agents d'IA de mener des intrusions à la vitesse de la machine. Les techniques sont pour la plupart connues, mais elles vont plus vite et touchent davantage d'organisations. Cette page résume en 16 points les conseils des éditions parues depuis le 21 novembre 2026, pour que vous puissiez commencer ici au lieu de tout lire.
 
-Dernière mise à jour : 2026-12-07 (traduction de la page suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-08 (traduction de la page suédoise, qui fait foi)
 
 > Les actions proviennent des sources liées dans chaque point. La sélection et la priorisation sont celles d'AOF-Tracker. Ignorez les points qui concernent des technologies que vous n'utilisez pas, et vérifiez la source avant d'agir.
 
@@ -16,7 +16,7 @@ Dernière mise à jour : 2026-12-07 (traduction de la page suédoise, qui fait f
 
 {:start="1"}
 1. **Remontez dans vos journaux.** Cherchez des rafales d'activité, des outils de sécurité désactivés et du trafic sortant inhabituel. Lisez les journaux d'audit Entra depuis au moins le 1er octobre 2026. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/CSA/2026/261113.pdf))*
-2. **Examinez les connexions des principaux de service.** Une erreur `AADSTS7000215` ou `AADSTS7000222` suivie d'une connexion réussie depuis la même IP est urgente. Vérifiez aussi les applications ConnectWise dans votre tenant. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/))*
+2. **Examinez les connexions des principaux de service.** Une erreur `AADSTS7000215` ou `AADSTS7000222` suivie d'une connexion réussie depuis la même IP est urgente. Vérifiez aussi les applications ConnectWise dans votre tenant et celles qui créent des comptes ou détiennent le rôle Exchange `full_access_as_app`. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse))*
 3. **Comparez vos journaux aux [adresses IP à examiner]({{ '/granska-ip.html' | relative_url }}) (en suédois).** Les adresses sont réutilisées : ne bloquez pas à l'aveugle. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
 
 ## Semaine 1 : fermer les voies d'entrée les plus courantes
@@ -33,10 +33,10 @@ Dernière mise à jour : 2026-12-07 (traduction de la page suédoise, qui fait f
 
 {:start="10"}
 10. **Commencez par trois alertes :** un serveur web qui lance un shell, des fichiers exécutables écrits dans la racine web et une pulvérisation de mots de passe suivie d'une connexion réussie. Des règles et requêtes prêtes à l'emploi se trouvent sous [règles de détection]({{ '/detektionsregler.html' | relative_url }}) (en suédois). *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/))*
-11. **Limitez le trafic sortant des serveurs** et bloquez les adresses de métadonnées dans les fonctions qui récupèrent des liens. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/))*
+11. **Limitez le trafic sortant des serveurs** et bloquez les adresses de métadonnées dans les fonctions qui récupèrent des liens. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/), [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker))*
 12. **Protégez les API.** Contrôlez les autorisations côté serveur, mettez en place des limites de débit et vérifiez les signatures JWT. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205), [Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/))*
-13. **Préparez le confinement.** Révoquez à la fois les sessions et les jetons, car un jeton peut sinon rester valable 60 à 90 minutes. Décidez à l'avance qui peut agir immédiatement. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))*
-14. **Envoyez les journaux vers un système séparé**, surveillé et protégé contre la manipulation. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))*
+13. **Préparez le confinement.** Révoquez à la fois les sessions et les jetons, car un jeton peut sinon rester valable 60 à 90 minutes. Décidez à l'avance qui peut agir immédiatement, et vérifiez que vous pouvez renouveler n'importe quelle clé en 15 minutes. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Unit 42](https://unit42.paloaltonetworks.com/incident-response-tipping-point/))*
+14. **Envoyez les journaux vers un système séparé**, surveillé et protégé contre la manipulation. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Huntress](https://www.huntress.com/blog/detecting-artex-intrusions))*
 
 ## À long terme
 
@@ -55,4 +55,4 @@ Dernière mise à jour : 2026-12-07 (traduction de la page suédoise, qui fait f
 - Consultez les [actions proposées]({{ '/atgarder.html' | relative_url }}) jour par jour (en suédois).
 - Cherchez les termes dans le [glossaire]({{ '/fr/glossaire.html' | relative_url }}).
 
-L'alerte de la CISA a été lue dans une reproduction intégrale, car cisa.gov n'a pas pu être consulté. Le texte de la CSA sur Cairn s'appuie sur le récit de Perplexity, qui n'a pas été lu dans l'original. Certains conseils du CERT-EU, du NCSC britannique et du Centre canadien pour la cybersécurité peuvent manquer.
+L'alerte de la CISA a été lue dans une reproduction intégrale, car cisa.gov n'a pas pu être consulté. Certains conseils du CERT-EU, du NCSC britannique et du Centre canadien pour la cybersécurité peuvent manquer.

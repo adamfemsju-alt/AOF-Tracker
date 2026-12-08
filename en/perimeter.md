@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-07 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-08 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -69,6 +69,7 @@ Some forks hide the title and favicon entirely before sign-in (e.g. Qisha), and 
 - containers and images starting with `artex-` (e.g. `artex-runner`, `artex-worker`, `artex-egress-proxy` in ARTEX v0.7.1), the account `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, environment variables `POJUN_*`, `ARTEX_*` and `VH_TARGET_USER_AGENT`
 - folders `artex-exec-*` and `/opt/artex/`, the files `__artex-exec-drop` and `worker_count.txt`
+- traces of an agent having been inside: `/tmp/zz*.jsp` on Tomcat servers, `C:\Windows\Temp\artx_*` and `C:\Users\Public\artx*.ps1` on Windows (Huntress)
 
 ## 5. Interpret hits correctly
 - Port without a fingerprint: check which service it is and who owns it.

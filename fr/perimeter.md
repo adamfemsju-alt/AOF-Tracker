@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-07 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-08 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -69,6 +69,7 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - des conteneurs et images commençant par `artex-` (p. ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` dans ARTEX v0.7.1), le compte `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, les variables d'environnement `POJUN_*`, `ARTEX_*` et `VH_TARGET_USER_AGENT`
 - des dossiers `artex-exec-*` et `/opt/artex/`, les fichiers `__artex-exec-drop` et `worker_count.txt`
+- des traces du passage d'un agent : `/tmp/zz*.jsp` sur les serveurs Tomcat, `C:\Windows\Temp\artx_*` et `C:\Users\Public\artx*.ps1` sous Windows (Huntress)
 
 ## 5. Bien interpréter les résultats
 - Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.

@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-07
+Senast uppdaterad: 2026-12-08
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -62,6 +62,12 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Kedja | Tre taktiker på en entitet | larm från ≥3 olika regler med ≥3 olika ATT&CK-taktiker för samma värd, konto eller IP inom 15 min | SecurityAlert (Sentinel) |
 | Värd | Kortlivade webbskal med löpnummer | ≥3 skriptfiler i samma webbmapp som skapas (eller döps om dit) och raderas inom 10 min och vars namn bara skiljer sig i siffror (s1.php, s2.php, s3.php) | DeviceFileEvents |
 | Webb | Sonder efter AI-assistentfiler och MCP | en enda begäran efter `/.claude/.credentials.json`, `/.cursor/mcp.json`, `/.vscode/mcp.json` eller `/.mcp.json` räcker; för MCP- och modellsökvägar (`/mcp`, `/sse`, `/v1/models`, `/api/tags`) ≥3 olika från samma adress mot samma webbplats | W3CIISLog, AppServiceHTTPLogs, AGWAccessLogs |
+| Identitet | App skapar engångskonton | en app skapar en användare, användaren loggar in med ROPC efter 6–9 s och kontot stängs av efter ca 5 min; hela sekvensen inom ca 10 min (Abnormal) | AuditLogs, SigninLogs |
+| Identitet | Exchange-roll för alla postlådor | ny tilldelning av `full_access_as_app` eller liknande, särskilt ihop med nya uppgifter eller ägare på samma app (ingen siffra i källan) | AuditLogs |
+| Värd | Kommandotakt | observerat: >270 kommandon på under en timme, varav 82 på 10 min (Huntress); median 1,4 s mellan kommandon, mot 23,9 s för människor (Unit 42) | DeviceProcessEvents, auditd |
+| Värd | Test- och avsnittsmarkörer | `Write-Output OKQUOTED`/`OKENC`, `echo ==EC2==`, `echo ==WEBCONFIG==`, rubriker som `===[Title]===`, filer med prefixen `artx` och `zz` (ingen siffra i källorna) | DeviceProcessEvents, DeviceFileEvents |
+| Databas | SQL Server startar skal och jobb | `sqlservr.exe` startar `cmd.exe` eller `powershell -NoProfile -EncodedCommand` som SYSTEM; SQL Server Agent-händelse 208 med jobbnamn som `zz201_136494` (ingen siffra i källan) | DeviceProcessEvents, Windows-händelseloggar |
+| Värd | Många nyttolaster och webbskal | 40–100 unika Base64-nyttolaster per angreppssession; ASPX-webbskal på >40 platser inom 26 min (Unit 42) | DeviceProcessEvents, DeviceFileEvents |
 
 ## 3. Exempel på jaktfrågor (KQL)
 
@@ -141,4 +147,4 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Honeypotigenkänning.** Forken ARTEX-ymh har signaturer för vanliga honeypots (Cowrie, OpenCanary, Kippo, Dionaea, HFish) och flaggar en värd som tarpit efter 40 hämtningar (CSA). Realistiska lockbeten och honeytokens håller bättre.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 
-Källor: ThreatDefence (MIT), FBI/IC3, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
+Källor: ThreatDefence (MIT), FBI/IC3, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.

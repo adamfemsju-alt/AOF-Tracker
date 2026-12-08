@@ -8,7 +8,7 @@ original: kom-ikapp.md
 
 Agentic offensive frameworks such as ARTEX and Cairn let AI agents carry out intrusions at machine speed. The techniques are mostly known, but they are faster and hit more organisations. This page condenses the advice from the issues since 21 November 2026 into 16 points, so you can start here instead of reading everything.
 
-Last updated: 2026-12-07 (translated from the Swedish page, which is authoritative)
+Last updated: 2026-12-08 (translated from the Swedish page, which is authoritative)
 
 > The actions come from the sources linked in each point. The selection and prioritisation are AOF-Tracker's. Skip points about technology you do not use, and check the source before you act.
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-07 (translated from the Swedish page, which is authoritati
 
 {:start="1"}
 1. **Search back through your logs.** Look for bursts of activity, disabled security tools and unusual outbound traffic. Read Entra audit logs from at least 1 October 2026. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/CSA/2026/261113.pdf))*
-2. **Review service principal sign-ins.** An `AADSTS7000215` or `AADSTS7000222` error followed by a successful sign-in from the same IP is urgent. Also check ConnectWise apps in your tenant. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/))*
+2. **Review service principal sign-ins.** An `AADSTS7000215` or `AADSTS7000222` error followed by a successful sign-in from the same IP is urgent. Also check ConnectWise apps in your tenant and apps that create accounts or hold the Exchange role `full_access_as_app`. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse))*
 3. **Check your logs against [IP addresses to review]({{ '/granska-ip.html' | relative_url }}) (in Swedish).** Addresses are reused, so do not block blindly. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
 
 ## Week 1: Close the most common ways in
@@ -33,10 +33,10 @@ Last updated: 2026-12-07 (translated from the Swedish page, which is authoritati
 
 {:start="10"}
 10. **Start with three alerts:** a web server starting a shell, executable files written to the web root, and password spraying followed by a successful sign-in. Ready-made rules and queries are under [detection rules]({{ '/detektionsregler.html' | relative_url }}) (in Swedish). *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/))*
-11. **Restrict outbound traffic from servers** and block metadata addresses in features that fetch links. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/))*
+11. **Restrict outbound traffic from servers** and block metadata addresses in features that fetch links. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/), [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker))*
 12. **Protect APIs.** Check authorisation on the server, introduce rate limits and verify JWT signatures. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205), [Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/))*
-13. **Prepare containment.** Revoke both sessions and tokens, because a token can otherwise remain valid for 60–90 minutes. Decide in advance who may act immediately. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))*
-14. **Send logs to a separate system** that is monitored and protected against tampering. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))*
+13. **Prepare containment.** Revoke both sessions and tokens, because a token can otherwise remain valid for 60–90 minutes. Decide in advance who may act immediately, and test that you can rotate any key within 15 minutes. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Unit 42](https://unit42.paloaltonetworks.com/incident-response-tipping-point/))*
+14. **Send logs to a separate system** that is monitored and protected against tampering. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Huntress](https://www.huntress.com/blog/detecting-artex-intrusions))*
 
 ## Long term
 
@@ -55,4 +55,4 @@ Last updated: 2026-12-07 (translated from the Swedish page, which is authoritati
 - See [suggested actions]({{ '/atgarder.html' | relative_url }}) day by day (in Swedish).
 - Look up terms in the [glossary]({{ '/en/glossary.html' | relative_url }}).
 
-The CISA alert was read through a full reproduction, because cisa.gov could not be fetched. CSA's text on Cairn builds on Perplexity's account, which has not been read in the original. Individual pieces of advice from CERT-EU, NCSC-UK and the Canadian Cyber Centre may be missing.
+The CISA alert was read through a full reproduction, because cisa.gov could not be fetched. Individual pieces of advice from CERT-EU, NCSC-UK and the Canadian Cyber Centre may be missing.

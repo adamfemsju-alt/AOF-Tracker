@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-07
+datum: 2026-12-08
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-07</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-08</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-07
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 111 adresser från myndighetsvarningar, 346 från leverantörer och forskning, 40 i känd delad infrastruktur.
+- **I dag:** 111 adresser från myndighetsvarningar, 355 från leverantörer och forskning, 40 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -176,16 +176,20 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `149[.]255[.]35[.]138` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) +1 | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `85[.]202[.]161[.]25` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign) | Operativ värd: ARTEX-orkestrerare, LLM-gateway (8888), öppen katalog (9999) | Okänd ARTEX-operatör (Sophos, finanskampanjen) | 2026-12-04 | 2027-01-03 |
 | `45[.]249[.]89[.]172` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign) | Andra värden: samma LLM-gateway på 8888 och AdaptixC2-lyssnare (80, 443, 8443, 9999), SSH-banner på 54444 | Okänd ARTEX-operatör (Sophos, finanskampanjen) | 2026-12-04 | 2027-01-03 |
-| `2a11[:]3b80[:][:]3eec[:]efff[:]fe1e[:]5738` | overifierad | [piyolog.hatenadiary.jp](https://piyolog.hatenadiary.jp/entry/2026/12/05/032943) | Huvudsaklig källa för sondering av applikationen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `2a11[:]3b80[:][:]3eec[:]efff[:]fe1e[:]5738` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Huvudsaklig källa för sondering av applikationen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `185[.]87[.]121[.]140` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) +1 | Stulna uppgifter + bred sondering/lösenordssprejning | Okänd (Wiz) | 2026-12-02 | 2027-01-01 |
-| `159[.]86[.]136[.]5` | overifierad | [piyolog.hatenadiary.jp](https://piyolog.hatenadiary.jp/entry/2026/12/05/032943) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
-| `147[.]124[.]211[.]248` | overifierad | [piyolog.hatenadiary.jp](https://piyolog.hatenadiary.jp/entry/2026/12/05/032943) | Tidig sondering | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
-| `14[.]99[.]110[.]22` | overifierad | [piyolog.hatenadiary.jp](https://piyolog.hatenadiary.jp/entry/2026/12/05/032943) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `159[.]86[.]136[.]5` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `147[.]124[.]211[.]248` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Tidig sondering | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `14[.]99[.]110[.]22` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `78[.]47[.]123[.]137` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | Nedladdning av körbara filer, anslutningstester och relämål | Okänd operatör (Microsoft 2026-12-01, ISP-intrånget) | 2026-12-01 | 2026-12-31 |
 | `2[.]26[.]80[.]51` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | Konsolkontakt i intrånget; CyberStrikeAI-infrastruktur (senare ombyggd ARTEX "Hounded" på samma infrastruktur) | Okänd operatör (Microsoft 2026-12-01, ISP-intrånget) | 2026-12-01 | 2026-12-31 |
 | `177[.]104[.]169[.]18` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | Address active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `172[.]86[.]84[.]225` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | ftp.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `103[.]229[.]52[.]185` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | www.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
+| `38[.]253[.]224[.]12` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Relä för GSocket- och SSH-tunnlar | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
+| `206[.]123[.]152[.]217` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | C2 för omvänt skal | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
+| `204[.]194[.]54[.]240` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | C2 och nedladdningsserver; körde även CyberStrikeAI | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
+| `150[.]242[.]254[.]199` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Mål för omvänt skal | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
 | `85[.]193[.]69[.]250` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-11-23 | 2026-12-23 |
 | `82[.]29[.]53[.]185` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-11-23 | 2026-12-23 |
 | `82[.]29[.]131[.]60` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Stulna uppgifter + bred sondering/lösenordssprejning | Okänd (Wiz) | 2026-11-23 | 2026-12-23 |
@@ -431,10 +435,15 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `1[.]117[.]76[.]217` | overifierad | [theravenfile.com](https://theravenfile.com/2026/11/22/ai-agentic-pentest-framework-in-the-wild/) | AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | Okänd | 2026-11-22 | 2026-12-22 |
 | `95[.]133[.]168[.]226` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
 | `50[.]236[.]159[.]26` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
+| `47[.]79[.]236[.]115` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Lyckade inloggningar till konton som en kapad Entra-app skapat; senare försök till lösenordsåterställning | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
+| `45[.]204[.]71[.]168` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar mot ett integrationskonto; första försöket hade rätt lösenord | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
 | `36[.]50[.]135[.]20` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
+| `34[.]61[.]246[.]29` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar mot ett chefskonto | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
 | `204[.]194[.]54[.]78` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
 | `204[.]194[.]50[.]136` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
 | `203[.]160[.]86[.]12` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
+| `186[.]240[.]201[.]168` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar; även sedd mot två andra organisationer | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
+| `154[.]36[.]154[.]63` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar från ARTEX-värd; samma TLS-fingeravtryck som en av AntiFox-värdarna | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
 | `104[.]192[.]80[.]202` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
 | `89[.]117[.]145[.]158` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
 | `85[.]189[.]58[.]207` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
@@ -530,7 +539,7 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
-| `35[.]73[.]178[.]124` | falsklarmrisk | [piyolog.hatenadiary.jp](https://piyolog.hatenadiary.jp/entry/2026/12/05/032943) | Sondering efter första blockeringen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `35[.]73[.]178[.]124` | falsklarmrisk | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Sondering efter första blockeringen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `194[.]15[.]38[.]249` | falsklarmrisk | [intezer.com](https://intezer.com/blog/artex-self-sealing-security) | ARTEX-konsol (engelsk build), nåbar i 46 dagar | Okänd, Kina-baserad operatör (Intezer, medelhög säkerhet) | 2026-11-25 | 2026-12-25 |
 | `8[.]222[.]148[.]117` | falsklarmrisk | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-11-23 | 2026-12-23 |
 | `47[.]84[.]82[.]39` | falsklarmrisk | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-11-23 | 2026-12-23 |
