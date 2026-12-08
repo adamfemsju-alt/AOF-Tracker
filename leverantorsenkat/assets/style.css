@@ -16,7 +16,19 @@
   color-scheme: light;
 }
 @media screen and (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="light"]) {
+    --color-bg: #10161C; --color-fg: #E6EBEF; --color-body: #C9D2DA; --color-fg-secondary: #B4C0CA; --color-fg-muted: #A0AEBA; --color-panel: #18212A;
+    --color-border-line: #2C3945; --color-border: #3D4E5D; --color-row: #25313C; --color-subtle: #1E2933; --color-code: #1C2630;
+    --color-accent: #6CB8E6; --color-accent-hover: #9CD0F0; --color-accent-fg: #10161C; --color-accent-soft: #1D3140;
+    --color-bad: #F0948C; --color-warn: #E5B45C; --color-ok: #7CC9A0;
+    --color-bad-soft: #3A2022; --color-warn-soft: #352B18; --color-ok-soft: #1A3327;
+    --color-toolbar: rgba(16,22,28,.95);
+    color-scheme: dark;
+  }
+}
+/* Mörkt valt i temaväljaren (assets/tema.js) – samma värden som ovan */
+@media screen{
+  :root[data-tema="dark"]{
     --color-bg: #10161C; --color-fg: #E6EBEF; --color-body: #C9D2DA; --color-fg-secondary: #B4C0CA; --color-fg-muted: #A0AEBA; --color-panel: #18212A;
     --color-border-line: #2C3945; --color-border: #3D4E5D; --color-row: #25313C; --color-subtle: #1E2933; --color-code: #1C2630;
     --color-accent: #6CB8E6; --color-accent-hover: #9CD0F0; --color-accent-fg: #10161C; --color-accent-soft: #1D3140;
@@ -224,3 +236,7 @@ details.help summary { font-size: var(--fs-caption); }
   #printView .p-empty { color: #b42318; }
   #printView pre { white-space: pre-wrap; font: inherit; margin: 0; }
 }
+
+/* Temaväljare (assets/tema.js i repots rot) */
+.temaval { font: inherit; font-size: 13px; padding: 2px 6px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.temaval:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }

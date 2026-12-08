@@ -7,7 +7,16 @@
   --platta:#E6EEF3; --kod:#EBF1F5; --markering:#EAF3F8; --varning:#9B1C1C; --varning-yta:#F9E9E9;
 }
 @media screen and (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-tema="light"]){
+    color-scheme:dark;
+    --bakgrund:#10161C; --yta:#18212A; --ram:#2C3945; --linje:#33424F; --rad:#25313C;
+    --text:#E6EBEF; --brod:#C9D2DA; --sekundar:#B4C0CA; --dampad:#A0AEBA; --accent:#6CB8E6; --accent-hover:#9CD0F0;
+    --platta:#1E2933; --kod:#1C2630; --markering:#1D3140; --varning:#F0948C; --varning-yta:#3A2022;
+  }
+}
+/* Mörkt valt i temaväljaren (assets/tema.js) – samma värden som ovan */
+@media screen{
+  :root[data-tema="dark"]{
     color-scheme:dark;
     --bakgrund:#10161C; --yta:#18212A; --ram:#2C3945; --linje:#33424F; --rad:#25313C;
     --text:#E6EBEF; --brod:#C9D2DA; --sekundar:#B4C0CA; --dampad:#A0AEBA; --accent:#6CB8E6; --accent-hover:#9CD0F0;
@@ -102,3 +111,7 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 .ordlista .sprak a.extern{color:var(--accent)}
 [hidden]{display:none!important}
 @media (max-width:720px){.ordlista .term{padding:14px 16px}}
+/* Temaväljare (assets/tema.js) */
+.temaval{font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--ram);border-radius:6px;background:var(--yta);color:var(--text);cursor:pointer}
+.temaval:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media print{.temaval{display:none}}
