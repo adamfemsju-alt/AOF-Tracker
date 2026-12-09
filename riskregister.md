@@ -53,8 +53,8 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>Version {{ senaste.version }} · senast ändrat {{ datum_senaste }} · kontrollerat {{ datum_kontr }} · TLP:CLEAR</span></div>
 <h1>Riskregister – Cyberhotlandskapet 2026/2027</h1>
-<p class="ingress">De cyberhot som bedöms vara mest relevanta för svenska verksamheter under 2026 och 2027, bedömda och behandlade enligt ISO 27001:2022 (kap. 6.1.2–6.1.3). <strong>{{ h0 }} av {{ antal }}</strong> risker är höga före åtgärder. Om registrets åtgärder genomförs återstår <strong>{{ h1 }}</strong> höga, och med kompletterande CIS-safeguards <strong>{{ h2 }}</strong>.</p>
-<p class="ingress">Uppdateras automatiskt varje dag utifrån AOF-Trackerns bevakning av AI-drivna offensiva ramverk och CTI-bevakningen av utnyttjade sårbarheter (CISA KEV, ENISA EU KEV), sårbarheter i styrsystem (CISA ICS) och hotrapporter. Varje ändring redovisas i <a href="#andringslogg">ändringsloggen</a>. <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner registret som CSV</a> (semikolonseparerad, öppnas direkt i svenska Excel).</p>
+<p class="ingress">Ett riskregister över de cyberhot som bedöms vara mest relevanta för svenska verksamheter under 2026 och 2027, med bedömningar, föreslagna åtgärder och kvarvarande risk enligt ISO 27001:2022. Det är tänkt som en färdig utgångspunkt för er egen riskanalys och uppdateras automatiskt varje dag utifrån bevakningen på den här sajten.</p>
+<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel)</p>
 </header>
 
 <div class="rr-tal" markdown="0">
@@ -66,13 +66,13 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 
 <section class="viktigast" markdown="0">
 <h2>Om riskregistret</h2>
-<p>Riskregistret beskriver de cyberhot som bedöms vara mest relevanta för svenska verksamheter under 2026 och 2027. Det bygger på offentliga lägesbilder från NCSC, ENISA och Säkerhetspolisen, på internationella incidentrapporter (Verizon DBIR och Mandiant M-Trends) och på den dagliga omvärldsbevakning som publiceras på den här sajten.</p>
-<p>Registret innehåller {{ antal }} riskscenarier. För varje scenario anges vem som ligger bakom hotet, hur sannolikt och allvarligt det bedöms vara och vilka åtgärder som minskar risken. Varje åtgärd hänvisar till ISO 27001:2022 Annex A och till CIS Controls v8. Registret visar också hur stor risken bedöms vara när åtgärderna är på plats. Risken bedöms i en 5×5-matris där riskvärdet är sannolikhet gånger konsekvens.</p>
-<p>Registret hålls aktuellt automatiskt. Varje dag jämförs det med dagens fynd. Om ett nytt hot redan motsvaras av en risk kompletteras den risken. Om hotet saknar motsvarighet läggs en ny risk till. Ändrade bedömningar, nya åtgärder och nya källor redovisas med datum och underlag i ändringsloggen. Text som är <mark class="rr-ny">markerad</mark> är nytt i den senaste versionen.</p>
+<p>Underlaget är offentliga lägesbilder från NCSC, ENISA och Säkerhetspolisen, internationella incidentrapporter (Verizon DBIR och Mandiant M-Trends) och den dagliga omvärldsbevakningen på den här sajten.</p>
+<p>För vart och ett av de {{ antal }} scenarierna anges vem som ligger bakom hotet, hur sannolikt och allvarligt det är och vilka åtgärder som minskar risken, med hänvisningar till ISO 27001:2022 Annex A och CIS Controls v8. Risken bedöms i en 5×5-matris där riskvärdet är sannolikhet gånger konsekvens, först före åtgärder och sedan efter dem.</p>
+<p>Den dagliga uppdateringen jämför registret med dagens fynd om AI-drivna offensiva ramverk, utnyttjade sårbarheter (CISA KEV och ENISA EU KEV), sårbarheter i styrsystem och nya hotrapporter. Ett hot som redan motsvaras av en risk kompletterar den risken; ett hot utan motsvarighet blir en ny risk. Varje ändring redovisas med datum och underlag i <a href="#andringslogg">ändringsloggen</a>, och text som är <mark class="rr-ny">markerad</mark> är ny i den senaste versionen.</p>
 <p><strong>Registret är en generell utgångspunkt och inte en bedömning av någon enskild organisation.</strong> Värdena gäller en typisk svensk verksamhet. Hos er kan de vara högre eller lägre beroende på vad ni har, hur exponerade ni är och hur mycket risk ni är beredda att ta. Riskägarna i registret, till exempel IT-chef eller CISO, är exempel på roller.</p>
 </section>
 
-<section class="perimeter" markdown="0">
+<section class="perimeter" id="anvanda" markdown="0">
 <h2>Så använder du registret i din verksamhet</h2>
 <ol>
 <li><strong>Välj ut det som gäller er.</strong> Gå igenom scenarierna och stryk dem som inte är relevanta. Lägg till risker som är särskilda för er verksamhet.</li>
