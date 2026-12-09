@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-08
+datum: 2026-12-09
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-08</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-09</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-08
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 111 adresser från myndighetsvarningar, 358 från leverantörer och forskning, 40 i känd delad infrastruktur.
+- **I dag:** 111 adresser från myndighetsvarningar, 367 från leverantörer och forskning, 44 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -185,8 +185,17 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `159[.]86[.]136[.]5` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `147[.]124[.]211[.]248` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Tidig sondering | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `14[.]99[.]110[.]22` | aktiv | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `85[.]137[.]49[.]10` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Adress i skadliga UNC-filnamn | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `8[.]211[.]12[.]141` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
 | `78[.]47[.]123[.]137` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | Nedladdning av körbara filer, anslutningstester och relämål | Okänd operatör (Microsoft 2026-12-01, ISP-intrånget) | 2026-12-01 | 2026-12-31 |
+| `62[.]101[.]160[.]252` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Inloggning och lösenordsåterställning | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `2a09[:]2dc2[:]0[:]5e1c[:][:]` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Password grant, lösenordsbyte, inloggning och MFA-registrering | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `213[.]111[.]150[.]229` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Huvudsaklig källadress i intrånget; värd för ScopeWeaver-konsol på TCP/8787 (okt 2026) och Wartex-konsol (VirusTotal 2026-11-24) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
 | `2[.]26[.]80[.]51` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | Konsolkontakt i intrånget; CyberStrikeAI-infrastruktur (senare ombyggd ARTEX "Hounded" på samma infrastruktur) | Okänd operatör (Microsoft 2026-12-01, ISP-intrånget) | 2026-12-01 | 2026-12-31 |
+| `194[.]36[.]27[.]53` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Inloggning och lösenordsåterställning | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `185[.]65[.]133[.]46` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Skanning, Auth0-test, Nuclei, UNC-referenser i dokumenthantering, 57 POST mot HtmltoPdf | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `185[.]65[.]133[.]136` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Misslyckat client credentials-utbyte | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `185[.]254[.]196[.]141` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
 | `177[.]104[.]169[.]18` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | Address active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `172[.]86[.]84[.]225` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | ftp.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `103[.]229[.]52[.]185` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | www.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
@@ -544,6 +553,10 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 |---|---|---|---|---|---|---|
 | `185[.]197[.]251[.]16` | falsklarmrisk | [bitrise.io](https://bitrise.io/artex-incident-report) | 11 sonderingsregistreringar | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
 | `35[.]73[.]178[.]124` | falsklarmrisk | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Sondering efter första blockeringen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
+| `91[.]203[.]144[.]194` | falsklarmrisk | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Tor-utgång i intrånget | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `45[.]12[.]3[.]80` | falsklarmrisk | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Tor-utgång i intrånget | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
+| `4[.]152[.]9[.]111` | falsklarmrisk | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar (molnvärd) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
+| `20[.]44[.]210[.]140` | falsklarmrisk | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar (molnvärd) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
 | `194[.]15[.]38[.]249` | falsklarmrisk | [intezer.com](https://intezer.com/blog/artex-self-sealing-security) | ARTEX-konsol (engelsk build), nåbar i 46 dagar | Okänd, Kina-baserad operatör (Intezer, medelhög säkerhet) | 2026-11-25 | 2026-12-25 |
 | `8[.]222[.]148[.]117` | falsklarmrisk | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-11-23 | 2026-12-23 |
 | `47[.]84[.]82[.]39` | falsklarmrisk | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-11-23 | 2026-12-23 |

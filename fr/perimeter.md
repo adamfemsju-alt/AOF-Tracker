@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-08 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-09 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -45,7 +45,7 @@ Dernière mise à jour : 2026-12-08 (traduction de la liste de contrôle suédoi
 Un port ouvert sans empreinte est un point à vérifier – pas une découverte. 8080, 8443 et 8888 sont courants pour des services tout à fait ordinaires.
 
 **Titres et texte de page**
-- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG », « RedWolf » (ARTEX renommé – vérifiez la favicon).
+- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG », « RedWolf » et « Wartex » (ARTEX renommés – vérifiez la favicon).
 - Texte de page qui survit à un changement de nom : la description de page ARTEX `LLM 驱动的自主渗透测试系统控制台` (conservée dans les consoles renommées), l'animation CSS de la page Cairn `reasonBeaconPulse` et les scripts `/static/vendor/cytoscape-elk.js` et `alpine.min.js` servis par uvicorn, ainsi que la version de Cairn intitulée `衍迹`.
 - Évitez les mots génériques comme « Login » ou « Dashboard ».
 

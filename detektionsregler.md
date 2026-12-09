@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-08
+Senast uppdaterad: 2026-12-09
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -14,6 +14,8 @@ Senast uppdaterad: 2026-12-08
 | Paket | Innehåll | Plattform |
 |---|---|---|
 | ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
+| ThreatDefence 2.15.0 (2026-12-08) | Ny mapp `decoys/` med lockbeten för angripande agenter: tio analysregler för Microsoft Sentinel som larmar när honey-användare, honey-appar, kanariehemligheter, Key Vault, lagring, dokument, katalogobjekt, SQL-inloggningar eller AWS-nycklar rörs, en jaktfråga för läsningar av honey-användare och appar, samt motsvarande Splunk- och Elastic-paket (innehållet ej granskat av AOF-Tracker) | Sentinel, Splunk, Elastic |
+| Accenture APEX Labs (2026-12) | Detektionslogik från ett ARTEX-liknande intrång: återställning följd av övertagande, återställningar och sprejning per käll-IP, skrivning av aktivt innehåll till blobblagring (`StorageBlobLogs`) och en API Management-nyckel som används från många adresser (`ApiManagementGatewayLogs`); Suricata sid 9100001 (`artex-enrich/`) och 9100002 (utgående `artex-selfupdate`) | Sentinel, Suricata |
 | ThreatDefence (2026-12-05/06) | Ny analysregel för Microsoft Sentinel som läser `SecurityAlert` och larmar när tre olika regler med tre olika ATT&CK-taktiker träffar samma värd, konto eller IP inom 15 minuter (motsvarighet i Splunk och Elastic); tre nya jakter byggda på Microsofts trösklar (≥3 sorters hemlighetsfiler på 10 min, kortlivade webbskal med löpnummer, ≥100 sökvägar och ≥50 4xx per minut); regler i Suricata, Sigma, Zeek, KQL och WAF för sonder efter AI-assistentfiler (`/.claude/.credentials.json`, `/.cursor/mcp.json`, `/.vscode/mcp.json`, `/.mcp.json` m.fl.), MCP-servrar och modellendpoints; Suricata/Zeek för MCP-servrar som erbjuder eller anropar attackverktyg (nmap/nuclei + sqlmap/hydra/certipy m.fl.) oavsett servernamn | Sentinel, Splunk, Elastic, Suricata, Zeek, Sigma, WAF |
 | ThreatDefence (2026-12-03/04) | Splunk-sökningarna är nu Enterprise Security-korrelationssökningar med notable och riskåtgärd; Zeek-paketet (`zkg install`) laddar alla ramverksskript (ARTEX, Cairn, CyberStrikeAI, HexStrike, Hermes Agent, AutoCVE, LuaN1aoAgent) | Splunk ES, Zeek |
 | ThreatDefence 2.13.0 och senare (2026-12-02/03) | ARTEX labbvaliderat mot verklig trafik; `norma/0.4` som Suricata- och Sigma-regel; regel för omdöpta ARTEX-konsoler; Cairn-konsol under valfri titel; beteenderegler i Suricata (skanning, attacktyper, callback); "general"-regler och Sentinel-analysregler för AdaptixC2, VShell/SNOWLIGHT och FRP/NPS – verktyg som ofta finns på samma värdar som agentkonsolerna; nuclei-mallar per konsol för egen perimeter | Sentinel, Defender XDR, Suricata, Sigma, Zeek, nuclei |
@@ -71,6 +73,8 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Identitet | Enstaka försök mot flera maskinkonton | ett inloggningsförsök per konto mot flera bot- eller testkonton från samma adress (Bitrise; ingen siffra i källan) | SigninLogs |
 | Webb | Reläförsök och korta skurar | dussintals anrop på en minut som mest; ca sex av tio adresser försökte reläa trafik genom servern, ofta mot betal-, bank- och kryptotjänster (Shadowserver) | webb- och proxyloggar |
 | Värd | Många nyttolaster och webbskal | 40–100 unika Base64-nyttolaster per angreppssession; ASPX-webbskal på >40 platser inom 26 min (Unit 42) | DeviceProcessEvents, DeviceFileEvents |
+| Identitet | Återställning till övertagande | lösenordsåterställning → nytt lösenord inom 10 min → ny MFA-faktor → inloggning från källa som inte setts för användaren på 30 dagar, allt inom 15 min; återställningar för ≥3 användare inom 10 min per käll-IP; misslyckade inloggningar mot ≥20 användare inom 10 min per käll-IP | AuditLogs, SigninLogs |
+| Azure | API-nyckel och aktivt innehåll i lagring | >100 anrop eller >3 käll-IP per API Management-nyckel och 5 min; .aspx/.ashx/.jsp/.php/.html/.svg/.js skrivna till blobblagring med SAS, anonym åtkomst eller kontonyckel | ApiManagementGatewayLogs, StorageBlobLogs |
 
 ## 3. Exempel på jaktfrågor (KQL)
 
@@ -147,6 +151,7 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Low-and-slow.** "Bullerprofilerna" i v0.7.0 sänker takten till 1–2 anrop per sekund med slumpad paus. Tidströsklar bör kombineras med bredd och systematik.
 - **Egen DNS-resolver.** v0.7.1 använder systemets resolver i stället för publika resolvrar; larm på "många publika resolvrar från en värd" fångar bara äldre installationer.
 - **Dold konsol.** Forken Qisha visar varken titel eller favicon före inloggning; titel- och faviconjakt missar den.
+- **Omdöpta konsoler.** Konsoler med andra namn, t.ex. "Wartex - Autonomous Penetration Testing Console" (Accenture 2026-12) och "RedWolf", missas av titeljakt på "ARTEX" – kontrollera faviconen och sidbeskrivningen.
 - **Honeypotigenkänning.** Forken ARTEX-ymh har signaturer för vanliga honeypots (Cowrie, OpenCanary, Kippo, Dionaea, HFish) och flaggar en värd som tarpit efter 40 hämtningar (CSA). Realistiska lockbeten och honeytokens håller bättre.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 

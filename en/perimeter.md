@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-08 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-09 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -45,7 +45,7 @@ Last updated: 2026-12-08 (translated from the Swedish checklist, which is author
 An open port without a fingerprint is something to check – not a finding. 8080, 8443 and 8888 are common for perfectly ordinary services.
 
 **Page titles and page text**
-- `自主渗透测试控制台` (ARTEX and AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" (renamed ARTEX – check the favicon).
+- `自主渗透测试控制台` (ARTEX and AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" and "Wartex" (renamed ARTEX – check the favicon).
 - Page text that survives a rename: the ARTEX page description `LLM 驱动的自主渗透测试系统控制台` (remains in renamed consoles), the Cairn page's CSS animation `reasonBeaconPulse` and the scripts `/static/vendor/cytoscape-elk.js` and `alpine.min.js` served by uvicorn, and the Cairn build titled `衍迹`.
 - Avoid generic words such as "Login" or "Dashboard".
 

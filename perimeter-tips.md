@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-08
+Senast uppdaterad: 2026-12-09
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -44,7 +44,7 @@ Senast uppdaterad: 2026-12-08
 En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 8080, 8443 och 8888 är vanliga för helt vanliga tjänster.
 
 **Sidtitlar och sidtext**
-- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" (omdöpt ARTEX – kontrollera faviconen).
+- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" och "Wartex" (omdöpta ARTEX – kontrollera faviconen).
 - Sidtext som överlever ett namnbyte: ARTEX-sidbeskrivningen `LLM 驱动的自主渗透测试系统控制台` (finns kvar i omdöpta konsoler), Cairn-sidans CSS-animation `reasonBeaconPulse` och skripten `/static/vendor/cytoscape-elk.js` och `alpine.min.js` serverade av uvicorn, samt Cairn-bygget med titeln `衍迹`.
 - Undvik generiska ord som "Login" eller "Dashboard".
 
