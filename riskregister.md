@@ -53,7 +53,7 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>Version {{ senaste.version }} · senast ändrat {{ datum_senaste }} · kontrollerat {{ datum_kontr }} · TLP:CLEAR</span></div>
 <h1>Riskregister – Cyberhotlandskapet 2026/2027</h1>
-<p class="ingress">Ett riskregister över de cyberhot som bedöms vara mest relevanta för svenska verksamheter under 2026 och 2027, med bedömningar, föreslagna åtgärder och kvarvarande risk enligt ISO 27001:2022. Det är tänkt som en färdig utgångspunkt för er egen riskanalys och uppdateras automatiskt varje dag utifrån bevakningen på den här sajten. Med <a href="{{ '/riskregister/mognadsbedomning.html' | relative_url }}">mognadsbedömningen av ISO/IEC 27001:2022 Bilaga A</a> kan ni sedan bedöma hur långt era egna åtgärder har kommit.</p>
+<p class="ingress">Ett riskregister över de cyberhot som bedöms vara mest relevanta för svenska verksamheter under 2026 och 2027, med bedömningar, föreslagna åtgärder och kvarvarande risk enligt ISO 27001:2022. Det är tänkt som en färdig utgångspunkt för er egen riskanalys och uppdateras automatiskt varje dag utifrån bevakningen på den här sajten. Med <a href="{{ '/riskregister/mognadsbedomning.html' | relative_url }}">Mognadsbedömning</a> kan ni sedan bedöma hur långt era egna åtgärder i ISO/IEC 27001:2022 Bilaga A har kommit.</p>
 <p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel)</p>
 </header>
 
