@@ -4,7 +4,7 @@ title: Mognadsbedömning ISO/IEC 27001:2022 Bilaga A
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker · <a href="{{ '/riskregister.html' | relative_url }}">Riskregister</a></span><span>Verktyg · TLP:CLEAR</span></div>
 <h1>Mognadsbedömning ISO/IEC 27001:2022 Bilaga A</h1>
-<p class="ingress">Gapanalys av börläge mot nuläge på CMMI-skalan 0–5, viktad med risk och regelkrav, med de CIS Controls v8-skyddsåtgärder som CIS mappat mot varje åtgärd. Verktyget kompletterar <a href="{{ '/riskregister.html' | relative_url }}">riskregistret</a>: registret visar vilka hot som är relevanta, bedömningen visar hur långt era åtgärder i Bilaga A har kommit och vilka skyddsåtgärder som återstår.</p>
+<p class="ingress">Gapanalys av börläge mot nuläge på CMMI-skalan 0–5, viktad med risk och regelkrav. Verktyget kompletterar <a href="{{ '/riskregister.html' | relative_url }}">riskregistret</a>: registret visar vilka hot som är relevanta, bedömningen visar hur långt era åtgärder i Bilaga A har kommit mot ert börläge.</p>
 <p class="ingress"><strong>Era uppgifter stannar i er webbläsare.</strong> Inget skickas till AOF-Tracker eller någon annan. Data försvinner om webbläsarens lagring rensas, och den syns inte på andra datorer: ta en säkerhetskopia (JSON) för att spara, flytta eller dela en bedömning. Resultatet pekar ut svagheter, så hantera exporterade filer därefter.</p>
 </header>
 {% raw %}
@@ -142,11 +142,6 @@ nav.tabs a.on{color:var(--ink);border-color:var(--ink)}
 .res b{display:block;font:700 22px sans-serif}.res span{font-size:12px;opacity:.8}
 .lvl{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
 .warn{list-style:none;padding:0;margin:8px 0}.warn li{padding:6px 10px;border-left:3px solid var(--yel);background:color-mix(in srgb,var(--yel) 10%,transparent);margin-bottom:4px;font-size:14px}
-.cis{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}.cis li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
-.cis li.cs-i{border-left-color:var(--grn)}.cis li.cs-d{border-left-color:var(--yel)}.cis li.cs-e{border-left-color:var(--red)}.cis li.cs-n{opacity:.6}
-.cis .cm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}.cis select{min-height:34px;padding:3px 6px;font-size:14px}
-.ig{font:600 12px Inter,sans-serif;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px}
-button.mini{min-height:34px;padding:3px 10px;font-size:14px}
 .nav2{display:flex;gap:8px;justify-content:space-between;margin-top:16px}
 </style>
 <aside id="dr" aria-label="Åtgärdsdetaljer"></aside>
@@ -190,9 +185,6 @@ section.blk{margin:28px 0}
   <tr><td>R = 3 och automatisering eller realtidsdetektion ger tydlig riskreduktion</td><td class="n">5</td></tr>
   <tr><td>R = 1 och dokumenterat beslut om riskacceptans</td><td class="n">2 (undantag)</td></tr></tbody></table>
   <p>Riskvikt R: 1 låg, 2 medel (viktiga tillgångar eller processer), 3 hög (kritiska tillgångar eller risker över acceptansnivån). Regelkrav K = 1,5 vid uttryckligt krav i lag, föreskrift eller avtal, annars 1.</p>
-  <h3>CIS Controls v8</h3>
-  <p>Varje åtgärd i Bilaga A visar de CIS-skyddsåtgärder som CIS mappat mot motsvarande åtgärd i ISO/IEC 27002:2022. Numreringen i 27002 är densamma som i Bilaga A. 62 av 93 åtgärder har minst en mappning; övriga, främst fysiska och personella åtgärder, saknar CIS-motsvarighet. Status per skyddsåtgärd sätts en gång per bedömning och används i resultatet för att visa vilka skyddsåtgärder som återstår för att minska gapen.</p>
-  <p class="sm mute">Källa: CIS Controls v8 Mapping to ISO/IEC 27002:2022 (jan 2023), © Center for Internet Security, licens <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode">CC BY-NC-ND 4.0</a>, för icke-kommersiell användning. Aktuell version av CIS Controls: <a href="https://www.cisecurity.org/controls/">cisecurity.org/controls</a>.</p>
   <h3>Beräkningar</h3>
   <table class="stack"><thead><tr><th>Mått</th><th>Formel</th></tr></thead><tbody>
   <tr><td>Gap</td><td><code>max(0, B − N)</code></td></tr>
@@ -329,7 +321,7 @@ const DEF={t:true,o:'',r:2,k:1,b:3,bm:'',n:null,pv:false,ev:'',em:'',atg:'',dat:
 const LSK='mognad-a27001-v1';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-const S={store:null,list:[],aid:null,rows:{},sel:null,view:'bedomning',f:{t:'',s:'',q:'',w:false},dirty:new Set(),unsub:null,unsubC:null,dl:null,cis:{},cd:null,cdErr:false};
+const S={store:null,list:[],aid:null,rows:{},sel:null,view:'bedomning',f:{t:'',s:'',q:'',w:false},dirty:new Set(),unsub:null,dl:null};
 const row=id=>({...DEF,...(S.rows[id]||{})});
 const meta=()=>S.list.find(m=>m.aid===S.aid)||null;
 const locked=()=>!!meta()?.last;
@@ -354,28 +346,21 @@ function summ(get=row){const o={};for(const t of [...TK,'ALL'])o[t]={app:0,n:0,m
 const bsig=()=>CTRL.map(c=>{const r=row(c.id);return r.t?r.b:'-'}).join('');
 
 /* ---------- lagring ---------- */
-function LocalStore(){let d;try{d=JSON.parse(ls.get(LSK))||{}}catch(e){d={}}d.list=d.list||{};d.rows=d.rows||{};d.cis=d.cis||{};const w=()=>ls.set(LSK,JSON.stringify(d));let lcb=null;const rcb={};
+function LocalStore(){let d;try{d=JSON.parse(ls.get(LSK))||{}}catch(e){d={}}d.list=d.list||{};d.rows=d.rows||{};const w=()=>ls.set(LSK,JSON.stringify(d));let lcb=null;const rcb={};
  return{kind:'local',subList(cb){lcb=cb;cb(Object.values(d.list));return()=>{lcb=null}},
  subRows(aid,cb){rcb[aid]=cb;cb({...(d.rows[aid]||{})});return()=>{delete rcb[aid]}},
  async getRows(aid){return{...(d.rows[aid]||{})}},
  async setMeta(m){d.list[m.aid]=m;w();lcb&&lcb(Object.values(d.list))},
  async setRow(aid,cid,r){(d.rows[aid]=d.rows[aid]||{})[cid]={...r,cid};w()},
- subCis(aid,cb){cb({...(d.cis[aid]||{})});return()=>{}},
- async getCis(aid){return{...(d.cis[aid]||{})}},
- async setCis(aid,sid,v){(d.cis[aid]=d.cis[aid]||{})[sid]=v;w()},
- async del(aid){delete d.list[aid];delete d.rows[aid];delete d.cis[aid];w();lcb&&lcb(Object.values(d.list))}}}
+ async del(aid){delete d.list[aid];delete d.rows[aid];w();lcb&&lcb(Object.values(d.list))}}}
 function DbStore(db){const un=u=>typeof u==='function'?u:()=>u?.unsubscribe?.();
- const cisOf=s=>{const o={};for(const d of s.docs){const x=d.data();if(x&&x.sid)o[x.sid]=x.s||''}return o};
  const rowsOf=s=>{const o={};for(const d of s.docs){const x=d.data();if(x&&x.cid)o[x.cid]={...x}}return o};
  return{kind:'db',subList(cb,er){return un(db.collection('bedomningar').onSnapshot(s=>cb(s.docs.map(d=>({...d.data()})).filter(m=>m&&m.aid),s.metadata?.fromCache),er))},
  subRows(aid,cb,er){return un(db.collection('bedomningar/'+aid+'/rader').onSnapshot(s=>cb(rowsOf(s),s.metadata?.fromCache),er))},
  async getRows(aid){return rowsOf(await db.collection('bedomningar/'+aid+'/rader').get())},
  setMeta(m){return db.doc('bedomningar/'+m.aid).set(m)},
- subCis(aid,cb,er){return un(db.collection('bedomningar/'+aid+'/cis').onSnapshot(s=>cb(cisOf(s)),er))},
- async getCis(aid){return cisOf(await db.collection('bedomningar/'+aid+'/cis').get())},
- setCis(aid,sid,v){return db.doc('bedomningar/'+aid+'/cis/'+sid.replace('.','-')).set({sid,s:v})},
  setRow(aid,cid,r){return db.doc('bedomningar/'+aid+'/rader/'+cid).set({...r,cid})},
- async del(aid){const rs=await this.getRows(aid);for(const cid of Object.keys(rs))await db.doc('bedomningar/'+aid+'/rader/'+cid).delete();const cs=await this.getCis(aid);for(const sid of Object.keys(cs))await db.doc('bedomningar/'+aid+'/cis/'+sid.replace('.','-')).delete();await db.doc('bedomningar/'+aid).delete()}}}
+ async del(aid){const rs=await this.getRows(aid);for(const cid of Object.keys(rs))await db.doc('bedomningar/'+aid+'/rader/'+cid).delete();await db.doc('bedomningar/'+aid).delete()}}}
 
 const Q={};
 function setSave(t,err){const e=$('#save');e.textContent=t;e.classList.toggle('err',!!err)}
@@ -439,13 +424,12 @@ function renderDrawer(){const dr=$('#dr');if(!S.sel||!meta()){dr.classList.remov
  <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-d="pv"${r.pv?' checked':''}${d}> Delvis uppfyllt, på väg mot nästa nivå</label>
  <label class="f"><span>Evidens</span><textarea data-d="ev" placeholder="Hänvisning till styrdokument, loggar, protokoll eller mätdata"${d}>${esc(r.ev)}</textarea></label>
  ${r.r===3?`<label class="f"><span>Effektmått</span><input type="text" data-d="em" value="${esc(r.em)}" placeholder="T.ex. tid från upptäckt till begränsning"${d}></label>`:''}
- <div id="dCis"></div>
  <label class="f"><span>Planerad åtgärd</span><textarea data-d="atg" placeholder="Vad som ska göras för att nå nästa nivå"${d}>${esc(r.atg)}</textarea></label>
  <label class="f"><span>Klart senast</span><input type="date" data-d="dat" value="${esc(r.dat)}"${d}></label>
  <label class="f"><span>Kommentar</span><textarea data-d="kom" placeholder="T.ex. skillnader mellan delar av omfattningen"${d}>${esc(r.kom)}</textarea></label>
  <ul class="warn" id="dW"></ul></div>
  <div class="nav2"><button id="dP">← Föregående</button><button id="dN">Nästa →</button></div>`;
- dr.classList.add('open');refreshCalc();renderCis()}
+ dr.classList.add('open');refreshCalc()}
 function refreshCalc(){const r=row(S.sel),k=calc(r);const dr=$('#dRes');if(!dr)return;
  dr.innerHTML=k?`<div class="res"><div><b>${k.g}</b><span>Gap</span></div><div><b>${k.o}</b><span>Överskott</span></div><div><b>${k.vg}</b><span>VG</span></div><div><b>${nf(k.p)}</b><span>P</span></div><div><b><span class="chip s-${k.st}">${STN[k.st]}</span></b><span>${QD[k.q][0]}</span></div></div>`:'<p class="sm mute">Sätt nuläge för att räkna fram gap och prioritet.</p>';
  const lv=$('#dLv');if(lv){const n=r.n;lv.innerHTML=n==null?'':`<div class="lvl"><b>Nivå ${n} ${LV[n][0]}.</b> ${LV[n][1]}<br><span class="mute">Evidens: ${LV[n][2]}</span></div>`}
@@ -482,7 +466,6 @@ function renderRes(){const el=$('#res');if(!meta()){el.innerHTML='<p class="mute
  <div class="mx"><div class="ax ay">R = 3</div>${qbox('sec')}${qbox('hot')}<div class="ax ay">R = 1–2</div>${qbox('keep')}${qbox('plan')}<div></div><div class="ax">Gap 0–1</div><div class="ax">Gap 2 eller mer</div></div></section>
  <section class="blk"><h3>De tio åtgärderna med högst prioritetstal</h3><div class="scroll"><table class="stack"><thead><tr><th>Åtgärd</th><th class="n">B</th><th class="n">N</th><th class="n">R</th><th class="n">K</th><th class="n">Gap</th><th class="n">P</th><th>Status</th><th>Planerad åtgärd</th><th>Klart senast</th></tr></thead><tbody>
  ${top.map(x=>`<tr><td><span class="tag" data-go="${x.c.id}">${x.c.nr}</span> ${esc(x.c.nm)}</td><td class="n">${x.r.b}</td><td class="n">${x.r.n}</td><td class="n">${x.r.r}</td><td class="n">${nf(x.r.k)}</td><td class="n">${x.k.g}</td><td class="n"><b>${nf(x.k.p)}</b></td><td><span class="chip s-${x.k.st}">${STN[x.k.st]}</span></td><td>${esc(x.r.atg)}</td><td>${esc(x.r.dat)}</td></tr>`).join('')||'<tr><td colspan="10" class="mute">Inga gap.</td></tr>'}</tbody></table></div></section>
- ${cisRes(items)}
  <section class="blk"><h3>Att åtgärda i bedömningen</h3>${Object.keys(wl).length?Object.entries(wl).sort((a,b)=>b[1].length-a[1].length).map(([w,cs])=>`<p><b>${cs.length}</b> · ${esc(w)}<br>${cs.map(c=>`<span class="tag" data-go="${c.id}">${c.nr}</span>`).join('')}</p>`).join(''):'<p class="mute">Inga varningar.</p>'}</section>`;
  dumbbell(s)}
 
@@ -504,57 +487,18 @@ function renderTrend(){const el=$('#trd');const L=S.list.filter(m=>m.last&&m.sum
   for(const e of ends)h+=`<text x="${W-r+8}" y="${e.y+4}" font-size="12" font-weight="600" fill="${e.c}">${e.k==='ALL'?'Totalt':(W<520?e.k.replace('A',''):TN[e.k].split(' ')[0]+' '+TN[e.k].split(' ')[1].slice(0,5)+'.')}</text>`;
   sv.innerHTML=h};S.ro2?.disconnect();S.ro2=new ResizeObserver(draw);S.ro2.observe(sv)}
 
-/* ---------- CIS Controls ---------- */
-const CST={'':'Ej bedömd',i:'Införd',d:'Delvis införd',e:'Ej införd',n:'Ej relevant'};
-const REL={Subset:'CIS-skyddsåtgärden täcker en del av ISO-åtgärden',Superset:'CIS-skyddsåtgärden går längre än ISO-åtgärden',Equivalent:'Likvärdiga'};
-const sk=x=>x.split('.').map(Number);const bySid=(a,b)=>{const x=sk(a),y=sk(b);return x[0]-y[0]||x[1]-y[1]};
-const cisOfCtrl=id=>S.cd?.m[id]||[];
-const SRC='<p class="sm mute">Källa: CIS Controls v8 Mapping to ISO/IEC 27002:2022 (jan 2023), © Center for Internet Security, licens <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode">CC BY-NC-ND 4.0</a>. Texterna återges oförändrade på engelska. Aktuell version: <a href="https://www.cisecurity.org/controls/">cisecurity.org/controls</a>.</p>';
-function renderCis(){const el=$('#dCis');if(!el||!S.sel)return;if(!S.cd){el.innerHTML=S.cdErr?'<p class="sm mute">CIS-mappningen kunde inte läsas in.</p>':'';return}
- const L=locked(),list=[...cisOfCtrl(S.sel)].sort((a,b)=>bySid(a[0],b[0])),r=row(S.sel);
- if(!list.length){el.innerHTML=`<div class="f"><span>CIS Controls v8</span><p class="sm mute" style="margin:0">Ingen CIS-skyddsåtgärd är mappad mot ${BYID[S.sel].nr}. Risken hanteras med organisatoriska, personella eller fysiska åtgärder och belägg utanför CIS.</p></div>`;return}
- const done=list.filter(([x])=>S.cis[x]==='i'||S.cis[x]==='n').length;
- el.innerHTML=`<div class="f"><span>CIS Controls v8-skyddsåtgärder · ${done} av ${list.length} införda eller ej relevanta</span>
- <p class="sm mute" style="margin:0">Statusen gäller hela bedömningen och syns på alla ISO-åtgärder som mappar mot samma skyddsåtgärd.</p>
- <ul class="cis">${list.map(([sid,rel])=>{const g=S.cd.s[sid],st=S.cis[sid]||'',inP=(r.atg||'').includes('CIS '+sid+' ');return`<li class="cs-${st||'u'}"><div><b>${esc(sid)}</b> ${esc(g.t)}</div>
- <div class="cm"><span class="ig" title="Ingår från implementationsgrupp ${g.ig}">IG${g.ig}</span><span class="sm mute" title="${esc(REL[rel]||rel)}">${esc(rel)}</span>
- <select data-cs="${esc(sid)}" aria-label="Status ${esc(sid)}"${L?' disabled':''}>${Object.entries(CST).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select>
- <button class="mini" data-plan="${esc(sid)}"${L||inP?' disabled':''}>${inP?'I planen':'+ Planera'}</button></div>
- <details><summary class="sm">Beskrivning</summary><p class="sm" lang="en">${esc(g.d)}</p></details></li>`}).join('')}</ul>${SRC}</div>`}
-function setCis(sid,v){if(locked()||!S.aid)return;const aid=S.aid;S.cis={...S.cis,[sid]:v};S.cdirty.add(sid);
- queue('c:'+aid+':'+sid,async()=>{await S.store.setCis(aid,sid,S.cis[sid]||'');S.cdirty.delete(sid)});renderCis();if(S.view==='resultat')renderRes()}
-function cisRes(items){if(!S.cd)return'';const gap=items.filter(x=>x.k.g>0);
- const agg={};for(const x of gap)for(const[sid]of cisOfCtrl(x.c.id)){const a=agg[sid]=agg[sid]||{sid,p:0,cs:[]};a.p=Math.max(a.p,x.k.p);a.cs.push(x.c)}
- const open=Object.values(agg).filter(a=>!['i','n'].includes(S.cis[a.sid]||'')).sort((a,b)=>b.p-a.p||S.cd.s[a.sid].ig-S.cd.s[b.sid].ig||bySid(a.sid,b.sid));
- const noMap=gap.filter(x=>!cisOfCtrl(x.c.id).length).sort((a,b)=>b.k.p-a.k.p);
- const app=new Set();for(const c of CTRL)if(row(c.id).t)for(const[sid]of cisOfCtrl(c.id))app.add(sid);
- const ks=['i','d','e','n',''],cc={i:'var(--grn)',d:'var(--yel)',e:'var(--red)',n:'var(--mute)','':'var(--line)'};
- const cov=[1,2,3].map(ig=>{const ss=[...app].filter(x=>S.cd.s[x].ig===ig),c={i:0,d:0,e:0,n:0,'':0};for(const x of ss)c[S.cis[x]||'']++;return{ig,n:ss.length,c}});
- const th='<thead><tr><th>CIS-skyddsåtgärd</th><th>IG</th><th>Status</th><th>Stödjer ISO-åtgärd</th><th class="n">Högsta P</th></tr></thead>';
- const tr=a=>{const g=S.cd.s[a.sid];return`<tr><td><b>${a.sid}</b> <span lang="en">${esc(g.t)}</span></td><td>IG${g.ig}</td><td>${CST[S.cis[a.sid]||'']}</td><td>${a.cs.sort((x,y)=>bySid(x.nr,y.nr)).map(c=>`<span class="tag" data-go="${c.id}">${c.nr}</span>`).join('')}</td><td class="n">${nf(a.p)}</td></tr>`};
- return`<section class="blk"><h3>Kvarvarande risk: CIS-skyddsåtgärder som minskar gapen</h3>
- <p>${gap.length} bedömda åtgärder har gap. De mappar mot ${Object.keys(agg).length} CIS-skyddsåtgärder, och <b>${open.length}</b> av dem är inte markerade som införda eller ej relevanta. Listan är sorterad efter högsta prioritetstal bland de ISO-åtgärder skyddsåtgärden stödjer, sedan efter implementationsgrupp.</p>
- ${open.length?`<div class="scroll"><table class="stack">${th}<tbody>${open.slice(0,15).map(tr).join('')}</tbody></table></div>${open.length>15?`<details><summary>Visa övriga ${open.length-15}</summary><div class="scroll"><table class="stack">${th}<tbody>${open.slice(15).map(tr).join('')}</tbody></table></div></details>`:''}`:''}
- ${noMap.length?`<p><b>Gap utan CIS-motsvarighet: ${noMap.length}.</b> Här hanteras risken med organisatoriska, personella eller fysiska åtgärder.<br>${noMap.map(x=>`<span class="tag" data-go="${x.c.id}">${x.c.nr}</span>`).join('')}</p>`:''}
- <h3 style="margin-top:18px">Status för mappade CIS-skyddsåtgärder per implementationsgrupp</h3>
- <div class="dist">${cov.map(v=>`<div class="r"><span>IG${v.ig} · ${v.n} st</span><div class="bar">${ks.map(k=>v.c[k]?`<i style="width:${v.c[k]/v.n*100}%;background:${cc[k]};color:${k===''||k==='d'?'var(--ink)':'#fff'}" title="${CST[k]}: ${v.c[k]}">${v.c[k]}</i>`:'').join('')}</div></div>`).join('')}
- <div class="sm mute">${ks.map(k=>`<span style="display:inline-block;width:10px;height:10px;background:${cc[k]};border-radius:2px"></span> ${CST[k]}`).join(' &nbsp; ')}</div></div>
- <p class="sm mute">Mappningen visar vilka skyddsåtgärder som bidrar till en ISO-åtgärd, inte hur mycket risken minskar. Kvarvarande risk bedöms i riskbehandlingsplanen och accepteras av ledningen. Bara skyddsåtgärder som CIS mappat mot ISO/IEC 27002:2022 visas.</p>${SRC}</section>`}
-
 /* ---------- routing och val ---------- */
 function route(){const v=(location.hash||'#bedomning').slice(1);S.view=['bedomning','resultat','trend','modell'].includes(v)?v:'bedomning';
  for(const m of $$('.view'))m.hidden=m.id!=='v-'+S.view;for(const a of $$('#tabs a'))a.classList.toggle('on',a.dataset.v===S.view);
  if(S.view!=='bedomning')closeDr();renderAll()}
 function renderAll(){renderPick();renderStrip();renderMeta();if(S.view==='bedomning')renderList();if(S.view==='resultat')renderRes();if(S.view==='trend')renderTrend()}
 function closeDr(){S.sel=null;$('#dr').classList.remove('open');if(S.view==='bedomning')renderList()}
-function selectA(aid){if(S.unsub){S.unsub();S.unsub=null}if(S.unsubC){S.unsubC();S.unsubC=null}S.aid=aid;S.rows={};S.cis={};S.cdirty=new Set();S.dirty.clear();closeDr();ls.set(LSK+':sel',aid||'');renderAll();if(!aid)return;
+function selectA(aid){if(S.unsub){S.unsub();S.unsub=null}S.aid=aid;S.rows={};S.dirty.clear();closeDr();ls.set(LSK+':sel',aid||'');renderAll();if(!aid)return;
  S.unsub=S.store.subRows(aid,(rs)=>{if(aid!==S.aid)return;for(const id of S.dirty)if(S.rows[id])rs[id]=S.rows[id];S.rows=rs;renderStrip();if(S.view==='bedomning')renderList();if(S.view==='resultat')renderRes();
-  if(S.sel&&!$('#dr').contains(document.activeElement))renderDrawer()},e=>setSave('Kunde inte läsa raderna: '+(e?.message||e),true));
- S.unsubC=S.store.subCis(aid,cs=>{if(aid!==S.aid)return;for(const k of S.cdirty)if(k in S.cis)cs[k]=S.cis[k];S.cis=cs;if(S.view==='resultat')renderRes();if(S.sel)renderCis()},e=>setSave('Kunde inte läsa CIS-status: '+(e?.message||e),true))}
+  if(S.sel&&!$('#dr').contains(document.activeElement))renderDrawer()},e=>setSave('Kunde inte läsa raderna: '+(e?.message||e),true))}
 const newId=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-async function createA(m,rows,cis){const aid=newId();const mm={aid,namn:m.namn||'Ny bedömning',datum:m.datum||today(),omfattning:m.omfattning||'',bedomare:m.bedomare||'',last:false,skapad:Date.now(),uppdaterad:Date.now()};
+async function createA(m,rows){const aid=newId();const mm={aid,namn:m.namn||'Ny bedömning',datum:m.datum||today(),omfattning:m.omfattning||'',bedomare:m.bedomare||'',last:false,skapad:Date.now(),uppdaterad:Date.now()};
  setSave('Skapar…');S.list.push(mm);await S.store.setMeta(mm);for(const[cid,r]of Object.entries(rows||{}))if(BYID[cid])await S.store.setRow(aid,cid,{...DEF,...r});
- for(const[sid,v]of Object.entries(cis||{}))if(S.cd?.s[sid]&&CST[v])await S.store.setCis(aid,sid,v);
  const rs={};for(const[cid,r]of Object.entries(rows||{}))if(BYID[cid])rs[cid]={...DEF,...r};const sm=summ(id=>({...DEF,...(rs[id]||{})}));
  await S.store.setMeta({...mm,summering:pack(sm),bsig:CTRL.map(c=>{const r={...DEF,...(rs[c.id]||{})};return r.t?r.b:'-'}).join('')});
  setSave(S.store.kind==='db'?'Sparat i artefakten':'Sparat i denna webbläsare');selectA(aid);location.hash='#bedomning'}
@@ -573,11 +517,11 @@ function newDlg(){const opts=[...S.list].sort((a,b)=>(b.datum||'').localeCompare
 function example(){const ex={'8-8':[4,1,3,1.5],'5-15':[4,2,3,1.5],'5-24':[4,3,3,1.5],'6-3':[4,2,2,1],'8-13':[4,3,3,1],'7-7':[3,3,1,1],'8-23':[3,4,1,1]};const rows={};
  for(const c of CTRL){const e=ex[c.id];rows[c.id]=e?{t:true,b:e[0],n:e[1],r:e[2],k:e[3],bm:e[0]!==3?'Påhittat exempelvärde från modellen.':'',ev:e[1]>=3?'Påhittat exempel':''}:{t:false}}
  createA({namn:'Räkneexempel (påhittade värden)',datum:today(),omfattning:'Modellens sju exempelåtgärder'},rows)}
-function csv(){const m=meta();const h=['Åtgärd','Namn','Tema','Tillämplig','Ägare','R','K','B','Motivering B','N','På väg mot','Evidens','Effektmått','Gap','Ö','VG','P','Status','Kvadrant','Planerad åtgärd','Klart senast','Kommentar','Varningar','CIS-skyddsåtgärder (status)'];
+function csv(){const m=meta();const h=['Åtgärd','Namn','Tema','Tillämplig','Ägare','R','K','B','Motivering B','N','På väg mot','Evidens','Effektmått','Gap','Ö','VG','P','Status','Kvadrant','Planerad åtgärd','Klart senast','Kommentar','Varningar'];
  const q=v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const dn=v=>v==null?'':String(v).replace('.',',');
- const lines=[h.join(';')];for(const c of CTRL){const r=row(c.id),k=calc(r);lines.push([c.nr,c.nm,TN[c.t],r.t?'Ja':'Nej',r.o,r.r,dn(r.k),r.b,r.bm,r.n??'',r.pv?'Ja':'',r.ev,r.em,k?.g??'',k?.o??'',k?.vg??'',dn(k?.p),k?STN[k.st]:'',k?QD[k.q][0]:'',r.atg,r.dat,r.kom,warns(r).join(' '),cisOfCtrl(c.id).map(([sid])=>sid+' '+(CST[S.cis[sid]||'']||'ej bedömd')).join(', ')].map(q).join(';'))}
+ const lines=[h.join(';')];for(const c of CTRL){const r=row(c.id),k=calc(r);lines.push([c.nr,c.nm,TN[c.t],r.t?'Ja':'Nej',r.o,r.r,dn(r.k),r.b,r.bm,r.n??'',r.pv?'Ja':'',r.ev,r.em,k?.g??'',k?.o??'',k?.vg??'',dn(k?.p),k?STN[k.st]:'',k?QD[k.q][0]:'',r.atg,r.dat,r.kom,warns(r).join(' ')].map(q).join(';'))}
  return{name:`mognad-${(m.namn||'bedomning').replace(/[^\wåäöÅÄÖ-]+/g,'-')}-${m.datum||today()}.csv`,data:'﻿'+lines.join('\r\n'),mime:'text/csv'}}
-function json(){const m=meta();return{name:`mognad-${m.aid}.json`,data:JSON.stringify({format:'mognad-a27001-v1',meta:m,rows:S.rows,cis:S.cis},null,1),mime:'application/json'}}
+function json(){const m=meta();return{name:`mognad-${m.aid}.json`,data:JSON.stringify({format:'mognad-a27001-v1',meta:m,rows:S.rows},null,1),mime:'application/json'}}
 async function offer(f){if(S.dl){try{await S.dl.save({filename:f.name,data:f.data});return}catch(e){if(/cancel|declin|abort/i.test(String(e?.message||e)))return}}
  if(!window.claude){try{const u=URL.createObjectURL(new Blob([f.data],{type:f.mime+';charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);setSave('Filen laddades ned');return}catch(e){}}
  dlg(`<h2>Kopiera innehållet</h2><p class="sm mute">Nedladdning är inte tillgänglig här. Kopiera texten och spara den som ${esc(f.name)}.</p><textarea readonly id="cT"></textarea><div class="row"><button id="cC">Stäng</button><button class="pri" id="cK">Kopiera</button></div>`,d=>{d.querySelector('#cT').value=f.data;d.querySelector('#cC').onclick=closeDlg;d.querySelector('#cK').onclick=async e=>{try{await navigator.clipboard.writeText(f.data);e.target.textContent='Kopierat'}catch(x){d.querySelector('#cT').select()}}})}
@@ -598,14 +542,13 @@ $('#dr').addEventListener('click',e=>{if(e.target.id==='dX')return closeDr();
  if(e.target.id==='dP'||e.target.id==='dN'){const vis=$$('#tb tr[data-id]').map(t=>t.dataset.id);let i=vis.indexOf(S.sel);i=e.target.id==='dN'?i+1:i-1;if(vis[i]){S.sel=vis[i];renderDrawer();renderList()}return}
  const b=e.target.closest('.seg button');if(!b||b.disabled)return;const f=b.closest('.seg').dataset.seg,v=b.dataset.v;change(S.sel,{[f]:f==='n'&&v===''?null:+v})});
 $('#dr').addEventListener('input',e=>{const f=e.target.dataset.d;if(!f||!S.sel)return;if(f==='t'||f==='pv')return;change(S.sel,{[f]:e.target.value},true)});
-$('#dr').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b||b.disabled||!S.cd)return;e.stopPropagation();const sid=b.dataset.plan,r=row(S.sel);change(S.sel,{atg:(r.atg.trim()?r.atg.trimEnd()+'\n':'')+'CIS '+sid+' '+S.cd.s[sid].t})},true);
-$('#dr').addEventListener('change',e=>{if(e.target.dataset.cs!==undefined){setCis(e.target.dataset.cs,e.target.value);return}const f=e.target.dataset.d;if(f==='t'||f==='pv'){change(S.sel,{[f]:e.target.checked})}});
+$('#dr').addEventListener('change',e=>{const f=e.target.dataset.d;if(f==='t'||f==='pv'){change(S.sel,{[f]:e.target.checked})}});
 $('#res').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;location.hash='#bedomning';setTimeout(()=>{S.sel=t.dataset.go;renderDrawer();renderList()},0)});
 $('#bCsv').onclick=()=>offer(csv());$('#bJson').onclick=()=>offer(json());
 $('#bImp').onclick=()=>$('#fImp').click();$('#bImp').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fImp').click()}};
 $('#fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.format!=='mognad-a27001-v1'||!j.rows)throw new Error('Filen är inte en säkerhetskopia från detta verktyg.');
  const rows={};for(const[cid,r]of Object.entries(j.rows))if(BYID[cid]){const x={...DEF};for(const k of Object.keys(DEF))if(r[k]!==undefined)x[k]=r[k];rows[cid]=x}
- await createA({namn:String(j.meta?.namn||'Import')+' (import)',datum:String(j.meta?.datum||today()),omfattning:String(j.meta?.omfattning||''),bedomare:String(j.meta?.bedomare||'')},rows,j.cis&&typeof j.cis==='object'?j.cis:{})}catch(x){setSave('Import misslyckades: '+(x.message||x),true)}};
+ await createA({namn:String(j.meta?.namn||'Import')+' (import)',datum:String(j.meta?.datum||today()),omfattning:String(j.meta?.omfattning||''),bedomare:String(j.meta?.bedomare||'')},rows)}catch(x){setSave('Import misslyckades: '+(x.message||x),true)}};
 $('#bLock').onclick=()=>{const m=meta();if(!m)return;if(m.last){saveMeta({aid:m.aid,last:false});renderAll();return}
  const s=summ().ALL;dlg(`<h2>Fastställ bedömningen?</h2><p>${s.n} av ${s.app} tillämpliga åtgärder har nuläge. Bedömningen låses och ingår i trenden. Den kan låsas upp igen.</p>${s.n<s.app?'<p class="sm" style="color:var(--yel)">Alla tillämpliga åtgärder är inte bedömda.</p>':''}<div class="row"><button id="lC">Avbryt</button><button class="pri" id="lOk">Fastställ</button></div>`,d=>{
   d.querySelector('#lC').onclick=closeDlg;d.querySelector('#lOk').onclick=()=>{saveMeta({aid:m.aid,last:true,fastst:today(),summering:pack(summ()),bsig:bsig()});closeDlg();closeDr();renderAll()}})};
@@ -619,7 +562,6 @@ function start(store){S.store=store;let first=true;const to=setTimeout(()=>{if(f
    const want=ls.get(LSK+':sel');const pick=l.find(m=>m.aid===want)||[...l].sort((a,b)=>(b.uppdaterad||0)-(a.uppdaterad||0))[0];selectA(pick?pick.aid:null);return}
   if(S.aid&&!l.find(m=>m.aid===S.aid)&&!first){selectA(null)}renderPick();renderStrip();renderMeta();if(S.view==='trend')renderTrend()},e=>{clearTimeout(to);setSave('Kunde inte läsa bedömningar: '+(e?.message||e),true)})}
 route();
-fetch('cis.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{S.cd=j;renderAll();renderCis()}).catch(()=>{S.cdErr=true;renderCis()});
 const cl=window.claude;let started=false;
 if(cl&&cl.use){cl.use('downloads').then(d=>{S.dl=d}).catch(()=>{});
  const fb=setTimeout(()=>{if(!started){started=true;start(LocalStore())}},15000);
