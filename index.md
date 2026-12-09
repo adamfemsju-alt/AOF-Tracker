@@ -50,7 +50,7 @@ Ett frågeformulär för leverantörer vid upphandling av IT-tjänster. Det har 
 
 <section class="perimeter">
 
-## Riskregister – Cyberhotlandskapet 2026/2027
+## Generiskt riskregister för cyberhot
 
 Ett riskregister enligt ISO 27001:2022 över de cyberhot som bedöms vara mest relevanta för svenska verksamheter, med bedömningar i en 5×5-matris, föreslagna åtgärder kopplade till Annex A och CIS Controls v8 och kvarvarande risk. Det uppdateras automatiskt varje dag utifrån bevakningen på den här sajten och är tänkt som en färdig utgångspunkt, inte minst för mindre kommuner och myndigheter.
 
