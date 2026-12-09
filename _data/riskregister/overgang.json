@@ -1,0 +1,110 @@
+[
+ {
+  "risk": "R04",
+  "matris_4x4": "4×4 = 16 Hög",
+  "matris_5x5": "5×5 = 25 Hög",
+  "motivering": "Pågår ständigt; intrång ger full åtkomst"
+ },
+ {
+  "risk": "R01",
+  "matris_4x4": "3×4 = 12 Hög",
+  "matris_5x5": "4×5 = 20 Hög",
+  "motivering": "Vanligaste skadliga angreppet; kan slå ut verksamheten"
+ },
+ {
+  "risk": "R02",
+  "matris_4x4": "4×3 = 12 Hög",
+  "matris_5x5": "5×4 = 20 Hög",
+  "motivering": "Sker dagligen; ger åtkomst till känslig information"
+ },
+ {
+  "risk": "R09",
+  "matris_4x4": "3×3 = 9 Hög",
+  "matris_5x5": "4×4 = 16 Hög",
+  "motivering": "Vanligt mot svenska verksamheter; avbrott i dagar"
+ },
+ {
+  "risk": "R10",
+  "matris_4x4": "3×3 = 9 Hög",
+  "matris_5x5": "4×4 = 16 Hög",
+  "motivering": "Vanligt i utvecklingsmiljöer; hemligheter röjs"
+ },
+ {
+  "risk": "R17",
+  "matris_4x4": "3×3 = 9 Hög",
+  "matris_5x5": "4×4 = 16 Hög",
+  "motivering": "Brist föreligger ofta; leder till rapporteringspliktiga brister"
+ },
+ {
+  "risk": "R13",
+  "matris_4x4": "3×3 = 9 Hög",
+  "matris_5x5": "5×3 = 15 Hög",
+  "motivering": "Pågår redan: AI-användningen tredubblades på ett år (DBIR)"
+ },
+ {
+  "risk": "R03",
+  "matris_4x4": "4×2 = 8 Hög",
+  "matris_5x5": "5×3 = 15 Hög",
+  "motivering": "Försök flera gånger per år; ekonomisk förlust"
+ },
+ {
+  "risk": "R06",
+  "matris_4x4": "2×4 = 8 Hög",
+  "matris_5x5": "3×5 = 15 Hög",
+  "motivering": "Har drabbat liknande verksamheter; fysisk påverkan"
+ },
+ {
+  "risk": "R07",
+  "matris_4x4": "2×4 = 8 Hög",
+  "matris_5x5": "3×5 = 15 Hög",
+  "motivering": "Har drabbat liknande verksamheter; omfattande läckage"
+ },
+ {
+  "risk": "R08",
+  "matris_4x4": "2×4 = 8 Hög",
+  "matris_5x5": "3×5 = 15 Hög",
+  "motivering": "Wiperangrepp mot EU:s energisektor 2025; långvarigt avbrott"
+ },
+ {
+  "risk": "R14",
+  "matris_4x4": "2×3 = 6 Medel",
+  "matris_5x5": "3×3 = 9 Medel",
+  "motivering": "Framväxande; påverkan begränsad till agentens behörighet"
+ },
+ {
+  "risk": "R18",
+  "matris_4x4": "2×3 = 6 Medel",
+  "matris_5x5": "3×3 = 9 Medel",
+  "motivering": "Har drabbat liknande verksamheter; enskilda användare"
+ },
+ {
+  "risk": "R05",
+  "matris_4x4": "3×2 = 6 Medel",
+  "matris_5x5": "4×2 = 8 Medel",
+  "motivering": "Vanligt; angreppen är oftast korta"
+ },
+ {
+  "risk": "R12",
+  "matris_4x4": "2×3 = 6 Medel",
+  "matris_5x5": "2×4 = 8 Medel",
+  "motivering": "Ovanligt men ökande; röjande av känslig information"
+ },
+ {
+  "risk": "R11",
+  "matris_4x4": "2×2 = 4 Medel",
+  "matris_5x5": "3×2 = 6 Medel",
+  "motivering": "Förekommer; främst förtroendeskada under kort tid"
+ },
+ {
+  "risk": "R16",
+  "matris_4x4": "1×3 = 3 Medel",
+  "matris_5x5": "1×5 = 5 Medel",
+  "motivering": "Inte inom fem år; omfattande röjande på sikt"
+ },
+ {
+  "risk": "R15",
+  "matris_4x4": "2×1 = 2 Låg",
+  "matris_5x5": "3×1 = 3 Låg",
+  "motivering": "Förekommer; ingen påverkan på egen verksamhet"
+ }
+]

@@ -1,0 +1,281 @@
+[
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R19",
+  "andring": "Ny risk: autonoma AI-drivna angrepp med agentiska offensiva ramverk. Bedömd direkt i 5×5: 4×4 = 16, Hög. Ny risk eftersom hastigheten och automatiseringen kräver egna åtgärder (automatisk inneslutning, beteendetrösklar, lockbeten) som R01, R02 och R04 saknar.",
+  "underlag": "Sophos CTU 2026-12-04: ARTEX-kampanj mot ca 100 organisationer, 80 % finans. CSIRT Italia 2026-11-23: massiva kampanjer med ARTEX m.fl., 56 utnyttjade CVE:er till EU KEV. Okta 2026-12-01: 57 000 kundposter förda ut på 42 minuter. Accenture 2026-12-01: ca 8,6 GB förda ut från blobblagring. Brittiska regeringen: angreppet mot DWP var AI-drivet (ingen attribution). ThreatDefence 2026-11-30: 5 719 levande ARTEX-konsoler. ENISA s. 15–17.",
+  "nr": 1,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R02",
+  "andring": "Utökad: missbruk av lösenordsåterställning och egna MFA-faktorer, självregistrering av konton, skadliga webbläsartillägg. A.8.19 och CIS 9.4 tillagda. Bedömning oförändrad.",
+  "underlag": "Accenture 2026-12-01 (återställning + TOTP-registrering); Microsoft 2026-12-08 (ClickFix med tillägget ”PDF Viewer”).",
+  "nr": 2,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R04",
+  "andring": "Utökad: molnets kontrollplan (API-nycklar, SAS-token, Shared Key); ENISA EU KEV i prioriteringen. A.5.17 och CIS 3.3 tillagda. Bedömning oförändrad.",
+  "underlag": "Accenture 2026-12-01 (APIM-nyckel → SAS-token → blobblagring); projektets bevakning av ENISA EU KEV.",
+  "nr": 3,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R01",
+  "andring": "Utökad: helpdesk-bedrägeri i Teams följt av AD CS-missbruk (ESC1/ESC8); skydd mot reläangrepp (ESC8) och A.8.9 tillagda. Mallgranskning (ESC1) fanns redan i R02 från version 5. CIS 2.5 tillagd. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-10-30 (Teams-helpdesk, Quick Assist, ESC1/ESC8).",
+  "nr": 4,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R09",
+  "andring": "Utökad: intrång via leverantörers fjärrstyrningsverktyg (RMM). CIS 2.5 tillagd. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-11-13 (SCKit via MSP:ers ScreenConnect-instanser).",
+  "nr": 5,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R10",
+  "andring": "Utökad: trojaniserade tillägg i utvecklingsverktyg. CIS 2.5 tillagd. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-10-30 (falskt Claude Code-tillägg i Cursor med SSH-bakdörr).",
+  "nr": 6,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI-bevakning",
+  "risk": "R14",
+  "andring": "Utökad: legitima AI-agenter som angripare installerar på klienter. A.8.7, A.8.19 och CIS 2.5 tillagda. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-12-08 (ClickFix-kampanj som kör kodagenten OpenCode obevakat).",
+  "nr": 7,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R13",
+  "andring": "Sannolikhet höjd 4 → 5 (värde 12 → 15, Hög kvar).",
+  "underlag": "DBIR: frekvent AI-användning bland anställda ökade från 15 % till 45 %.",
+  "nr": 8,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R09",
+  "andring": "Kvarvarande risk höjd: efter åtgärder 3×4 → 4×4, efter CIS 3×3 → 3×4 (Medel → Hög). Kräver ledningens beslut.",
+  "underlag": "DBIR: 48 % av intrången involverar tredje part; M-Trends: SaaS-leverantörer används för att nå kunder.",
+  "nr": 9,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R01",
+  "andring": "Sammanslagen: angrepp mot backup, AD och hypervisor; Tier 0-skydd och oföränderlig lagring tillagt; A.8.2.",
+  "underlag": "M-Trends: backup- och virtualiseringsangrepp, överlämning av åtkomst på 22 sekunder.",
+  "nr": 10,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R04",
+  "andring": "Sammanslagen: exploatering före patch; nödrutin för isolering tillagd.",
+  "underlag": "DBIR: sårbarheter 31 % av intrångsvägarna; M-Trends: exploits 32 %, ofta före patch.",
+  "nr": 11,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R02",
+  "andring": "Sammanslagen: vishing och mobil social manipulation; AD CS och central IdP tillagt.",
+  "underlag": "M-Trends: vishing 11 %; DBIR: mobil manipulation 40 % effektivare.",
+  "nr": 12,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R07",
+  "andring": "Sammanslagen: lång dold närvaro; loggsparande ≥ 12 månader tillagt.",
+  "underlag": "M-Trends: median 122 dagar för spionage, ca 400 dagar för BRICKSTORM; Säpo s. 21, 37.",
+  "nr": 13,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R12",
+  "andring": "Sammanslagen: insider under anställning, rekrytering via internet; kontinuerlig uppföljning tillagd.",
+  "underlag": "Säpo s. 7, 20, 28–30.",
+  "nr": 14,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R06, R08",
+  "andring": "Svensk källa tillagd; bedömning oförändrad.",
+  "underlag": "Säpo: försök till cybersabotage (s. 6, 17), misstänkta sabotage mot el och vatten (s. 17).",
+  "nr": 15,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R03, R14, R17",
+  "andring": "Sammanslagna; scenario och åtgärder kompletterade.",
+  "underlag": "DBIR (R03), M-Trends (R14), Säpo s. 30–33, 37 (R17).",
+  "nr": 16,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R08",
+  "andring": "Sannolikhet höjd (4×4: 1 → 2; 5×5: 3), nivå Medel → Hög.",
+  "underlag": "Samordnat wiperangrepp mot EU:s energisektor i december 2025 (s. 61).",
+  "nr": 17,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R12",
+  "andring": "Sannolikhet höjd (4×4: 1 → 2; 5×5: 2), nivå Medel kvar. Scenariot utökat med angripare som anställs under falsk identitet.",
+  "underlag": "Ökad insideråtkomst via nordkoreanska it-arbetare (s. 11–12, 61).",
+  "nr": 18,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R18",
+  "andring": "Ny risk: mobila enheter och meddelandetjänster.",
+  "underlag": "Missbruk av Signal/WhatsApp, device code-nätfiske, mobil ransomware (s. 16, 50).",
+  "nr": 19,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R02",
+  "andring": "Sammanslagen: AiTM-kit, device code-nätfiske, vishing, OAuth/SSO-missbruk mot SaaS.",
+  "underlag": "Tycoon 2FA, ShinyHunters, infostealers (s. 43–46, 55–57).",
+  "nr": 20,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R04",
+  "andring": "Sammanslagen: felkonfiguration och kantenheter; KEV-prioritering i åtgärderna.",
+  "underlag": "48 000 CVE:er (+22 %); sårbarheter 60 % och felkonfiguration 21 % av identifierade intrångsvägar (s. 11–12, 90–94).",
+  "nr": 21,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R01",
+  "andring": "Sammanslagen: EDR-dödare, BYOVD, ClickFix; nya åtgärder och A.8.19.",
+  "underlag": "Ransomware mest skadligt på kort sikt; dataexfiltrering dominerar över kryptering (s. 46–53).",
+  "nr": 22,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R14",
+  "andring": "Utökad till AI som angreppsyta (promptinjektion m.m.); A.8.25, A.8.29 tillagda.",
+  "underlag": "AI-system som mål och bredare angreppsyta (s. 15–17, 96).",
+  "nr": 23,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R11",
+  "andring": "Sammanslagen: FIMI med AI-genererat innehåll; beredskap för deepfakes.",
+  "underlag": "540 FIMI-incidenter, AI-relaterade nästan fyrdubblade (s. 74–82).",
+  "nr": 24,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R07",
+  "andring": "Sammanslagen: kantenheter, device code-nätfiske, ORB-nät; Nordkorea tillagd; A.8.5, A.8.8.",
+  "underlag": "Statsaktörers intrång (s. 60–73).",
+  "nr": 25,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R06",
+  "andring": "Sammanslagen: hacktivisters OT-anspråk; A.5.7 tillagd. Bedömning oförändrad.",
+  "underlag": "OT-anspråk 37 (Q3) → 124 (Q4), verifierad påverkan begränsad (s. 84–85).",
+  "nr": 26,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R05",
+  "andring": "Sammanslagen: hacktivist-DDoS. Bedömning oförändrad – anspråk ofta överdrivna, angreppen korta.",
+  "underlag": "4 709 hacktivistanspråk, ca 90 % DDoS (s. 83–89).",
+  "nr": 27,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R03",
+  "andring": "Sammanslagen: smishing, betessajter, myndighetsimitation; A.8.23 tillagd.",
+  "underlag": "Bedrägeri och imitation (s. 39–42).",
+  "nr": 28,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R09, R10",
+  "andring": "Sammanslagna: MSP- och molnberoenden, Shai-Hulud, rekryteringsbeten mot utvecklare.",
+  "underlag": "Beroenden och leveranskedja (s. 12, 24–26, 95).",
+  "nr": 29,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R15",
+  "andring": "Sammanslagen: äldre opatchade enheter och routrar i botnät.",
+  "underlag": "Kantenheter och IoT (s. 89–90).",
+  "nr": 30,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R13, R17",
+  "andring": "Sammanslagna utan ändrad bedömning; ENISA tillagd som underlag.",
+  "underlag": "AI-trender och NIS2-entiteter (s. 15–17, kap. 2).",
+  "nr": 31,
+  "datum": null
+ }
+]

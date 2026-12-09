@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /riskregister.csv
+---
+{%- assign risker = site.data.riskregister.risker | sort: "ordning" -%}
+{%- assign kol = "id,riskscenario,hotaktor,sannolikhet,konsekvens,riskvarde,niva,behandling,atgarder,annex_a,riskagare,kvarvarande_risk,efter_atgarder_s,efter_atgarder_k,efter_atgarder_varde,efter_atgarder_niva,cis_safeguards,efter_cis_s,efter_cis_k,efter_cis_varde,efter_cis_niva,acceptans,tillgangar,sarbarhet,kia,ncsc,enisa,ovriga_kallor,ny_i_version" | split: "," -%}
+{{ kol | join: "," }}
+{% for r in risker %}{% for k in kol %}"{{ r[k] | remove: '<b>' | remove: '</b>' | replace: '"', '""' }}"{% unless forloop.last %},{% endunless %}{% endfor %}
+{% endfor %}

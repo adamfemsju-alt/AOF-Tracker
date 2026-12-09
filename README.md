@@ -11,6 +11,7 @@ Varje utgåva innehåller nya rapporter, nya varianter och misstänkta lockbetes
 | [`nyhetsbrev/`](nyhetsbrev/) | En utgåva per dag (`ÅÅÅÅ-MM-DD.md`) |
 | [`ioc.md`](ioc.md), [`regelandringar.md`](regelandringar.md), [`atgarder.md`](atgarder.md) | Undersidor som samlar IOC:er, regeländringar och föreslagna åtgärder ur alla utgåvor (byggs automatiskt av Jekyll från `nyhetsbrev/`) |
 | [`detektionstackning.md`](detektionstackning.md) | Dashboard över detektionstäckning mot MITRE ATT&CK (inbäddad från [mitreattckdetection](https://adamfemsju-alt.github.io/mitreattckdetection/)) |
+| [`riskregister.md`](riskregister.md), [`_data/riskregister/`](_data/riskregister/) | Riskregister enligt ISO 27001:2022 (sidan och CSV-filen byggs av Jekyll från JSON-filerna, som uppdateras dagligen) |
 | [`perimeter-tips.md`](perimeter-tips.md) | Checklista för att hitta ramverkens konsoler på adresser du själv ansvarar för |
 | [`perimeter/censys.md`](perimeter/censys.md) | Steg-för-steg-guide för perimeterkontroll med Censys (även på engelska och franska under `en/perimeter/` och `fr/perimeter/`) |
 | [`leverantorsenkat/`](leverantorsenkat/) | Leverantörsenkät om informationssäkerhet vid upphandling av IT-tjänster (CIS Controls v8.1): fristående webbformulär med vägledning, se [`leverantorsenkat/README.md`](leverantorsenkat/README.md) |
