@@ -19,3 +19,4 @@ exclude:
   - README.md
   - leverantorsenkat/README.md
   - leverantorsenkat/tools
+  - riskregister/mognadsbedomning.html  # under utveckling, publiceras inte än
