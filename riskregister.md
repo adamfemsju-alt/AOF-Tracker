@@ -54,11 +54,11 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 <div class="meta"><span>AOF-Tracker</span><span>Version {{ senaste.version }} · senast ändrat {{ datum_senaste }} · kontrollerat {{ datum_kontr }} · TLP:CLEAR</span></div>
 <h1>Riskregister – Cyberhotlandskapet 2026/2027</h1>
 <p class="ingress">De cyberhot som bedöms vara mest relevanta för svenska verksamheter under 2026 och 2027, bedömda och behandlade enligt ISO 27001:2022 (kap. 6.1.2–6.1.3). <strong>{{ h0 }} av {{ antal }}</strong> risker är höga före åtgärder. Om registrets åtgärder genomförs återstår <strong>{{ h1 }}</strong> höga, och med kompletterande CIS-safeguards <strong>{{ h2 }}</strong>.</p>
-<p class="ingress">Uppdateras automatiskt varje dag utifrån AOF-Trackerns bevakning av AI-drivna offensiva ramverk och CTI-bevakningen av utnyttjade sårbarheter (CISA KEV, ENISA EU KEV), sårbarheter i styrsystem (CISA ICS) och hotrapporter. Varje ändring redovisas i <a href="#andringslogg">ändringsloggen</a>. <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner registret som CSV</a>.</p>
+<p class="ingress">Uppdateras automatiskt varje dag utifrån AOF-Trackerns bevakning av AI-drivna offensiva ramverk och CTI-bevakningen av utnyttjade sårbarheter (CISA KEV, ENISA EU KEV), sårbarheter i styrsystem (CISA ICS) och hotrapporter. Varje ändring redovisas i <a href="#andringslogg">ändringsloggen</a>. <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner registret som CSV</a> (semikolonseparerad, öppnas direkt i svenska Excel).</p>
 </header>
 
 <div class="rr-tal" markdown="0">
-<div><p>Risker i registret</p><strong>{{ antal }}</strong><p>{% assign nya = risker | where_exp: "r", "r.ny_i_version != nil" %}Tillkomna efter första versionen: {% for r in nya %}{{ r.id }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p></div>
+<div><p>Risker i registret</p><strong>{{ antal }}</strong><p>{% assign nya = risker | where_exp: "r", "r.ny_i_version != nil" | sort: "ny_i_version" %}Tillkomna efter första versionen: {% for r in nya %}{{ r.id }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p></div>
 <div><p>Höga risker – före åtgärder</p><strong>{{ h0 }}</strong><p>Medel {{ m0 }} · Låg {{ l0 }}</p></div>
 <div><p>Höga risker – efter registrets åtgärder</p><strong>{{ h1 }}</strong><p>Medel {{ m1 }} · Låg {{ l1 }}</p></div>
 <div><p>Höga risker – efter CIS-safeguards</p><strong>{{ h2 }}</strong><p>Medel {{ m2 }} · Låg {{ l2 }}</p></div>
