@@ -54,7 +54,7 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 <div class="meta"><span>AOF-Tracker</span><span>Version {{ senaste.version }} · senast ändrat {{ datum_senaste }} · kontrollerat {{ datum_kontr }} · TLP:CLEAR</span></div>
 <h1>Generiskt riskregister för cyberhot</h1>
 <p class="ingress">Ett riskregister över de cyberhot som bedöms vara mest relevanta för svenska verksamheter, byggt på hotbilden för 2026 och 2027, med bedömningar, föreslagna åtgärder och kvarvarande risk enligt ISO 27001:2022. Det är tänkt som en färdig utgångspunkt för er egen riskanalys och uppdateras automatiskt varje dag utifrån bevakningen på den här sajten.</p>
-<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel)</p>
+<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#topp10">Topp 10 åtgärder</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel)</p>
 </header>
 
 <div class="rr-tal" markdown="0">
@@ -135,6 +135,29 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 </div>
 {%- assign hogacis = risker | where_exp: "r", "r.efter_cis_varde >= 12" -%}
 <p class="rr-anm">Höga även efter CIS-safeguards: {% for r in hogacis %}{{ r.id }}{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
+
+{% assign t10 = site.data.riskregister.topp10 %}
+{% if t10 and t10.topp10 %}
+<h2 id="topp10">Topp 10 åtgärder</h2>
+<p>De tio ISO 27002-kontroller som berör störst del av registrets samlade risk, med konkreta åtgärder, motsvarande CIS-safeguards och de tillgångar som skyddas. Börja här om ni vill få mest riskminskning för insatsen.</p>
+<div class="bred" markdown="0"><div class="tabell">
+<table class="rr-t" id="rr-topp10">
+<thead><tr><th>#</th><th>ISO 27002</th><th>Åtgärd</th><th>CIS Controls v8</th><th>Tillgångar som skyddas</th><th>Risker som minskar</th><th>Andel av samlad risk</th></tr></thead>
+<tbody>
+{%- for t in t10.topp10 -%}
+<tr>
+<td class="c">{{ t.plats }}</td>
+<td class="mellan"><strong>{{ t.iso27002 | escape }}</strong><br>{{ t.namn | escape }}</td>
+<td class="bred-cell">{{ t.atgard | escape }}</td>
+<td class="mellan">{{ t.cis_safeguards | escape }}</td>
+<td class="mellan">{{ t.tillgangar | escape }}</td>
+<td class="mellan">{{ t.risker | escape }}<br><span class="rr-anm">varav höga: {{ t.antal_hoga }}</span></td>
+<td class="c"><strong>{{ t.andel_av_samlad_risk }} %</strong></td>
+</tr>
+{%- endfor -%}
+</tbody></table></div></div>
+<p class="rr-anm">{{ t10.forklaring | escape }} Kontrollernas namn och åtgärdstexterna är egna sammanfattningar, inte citat ur standarderna.</p>
+{% endif %}
 
 <h2 id="register">Riskregister – bedömning och behandling</h2>
 <div class="filter" markdown="0">

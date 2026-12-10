@@ -1,0 +1,115 @@
+{
+ "forklaring": "Andel av samlad risk anger hur stor del av registrets sammanlagda riskvärde som finns i de risker åtgärden berör. En åtgärd kan beröra flera risker, så andelarna summeras inte till 100 %. Ordningen räknas om när registret ändras.",
+ "topp10": [
+  {
+   "plats": 1,
+   "iso27002": "A.8.16",
+   "namn": "Övervakning och larm",
+   "cis_safeguards": "8.2, 8.11, 13.1, 13.11",
+   "atgard": "Samla loggar från identitet, moln, kantenheter, klienter och OT centralt. Larma på beteende (hastighet, kedjor av händelser) i stället för enskilda IP-adresser. Bevaka dygnet runt med korta reaktionsmål och spara säkerhetsloggar minst 12 månader.",
+   "tillgangar": "Identitetsplattform, molnmiljö, kantenheter, styrsystem, klienter",
+   "risker": "R01, R02, R19, R06, R07, R08, R14, R11, R15",
+   "antal_hoga": 6,
+   "andel_av_samlad_risk": 47
+  },
+  {
+   "plats": 2,
+   "iso27002": "A.5.7",
+   "namn": "Hotunderrättelser",
+   "cis_safeguards": "Ingen direkt motsvarighet (närmast 7.1)",
+   "atgard": "Följ CERT-SE/NCSC, CISA KEV och ENISA EU KEV varje dag. Omsätt det i patchning, spärrar och nya larm inom en bestämd tid, och ha en ansvarig som gör prioriteringen.",
+   "tillgangar": "Internetexponerade system, styrsystem, publika tjänster",
+   "risker": "R04, R19, R06, R07, R05, R11",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 34
+  },
+  {
+   "plats": 3,
+   "iso27002": "A.8.19",
+   "namn": "Kontroll av installerad programvara",
+   "cis_safeguards": "2.5, 2.6, 2.7",
+   "atgard": "Tillåt bara godkända program, tillägg i webbläsare och utvecklingsverktyg, fjärrsupportverktyg och AI-agenter. Blockera kända sårbara drivrutiner och larma på okända verktyg.",
+   "tillgangar": "Klienter, servrar, utvecklingsmiljöer, webbläsare",
+   "risker": "R01, R02, R10, R07, R14",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 32
+  },
+  {
+   "plats": 4,
+   "iso27002": "A.8.8",
+   "namn": "Hantering av sårbarheter",
+   "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
+   "atgard": "Patcha internetexponerade system och kantenheter först, efter KEV och EU KEV. Ha en nödrutin för att isolera eller stänga en tjänst inom timmar när patch saknas, och leta efter spår av intrång när sårbarheten redan utnyttjats.",
+   "tillgangar": "Vpn, brandväggar, webbservrar, e-postgateways, styrsystem",
+   "risker": "R04, R10, R06, R07, R11, R15",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 32
+  },
+  {
+   "plats": 5,
+   "iso27002": "A.8.5",
+   "namn": "Säker autentisering",
+   "cis_safeguards": "6.3, 6.4, 6.5",
+   "atgard": "Inför nätfiskeresistent MFA (FIDO2/passkeys), först för administratörer, fjärråtkomst och e-post. Begränsa device code-inloggning och äldre autentisering, och larma på nya MFA-faktorer.",
+   "tillgangar": "Användar- och adminkonton, e-post, fjärråtkomst, molntjänster",
+   "risker": "R01, R02, R06, R07, R11",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 30
+  },
+  {
+   "plats": 6,
+   "iso27002": "A.8.7",
+   "namn": "Skydd mot skadlig kod",
+   "cis_safeguards": "10.1, 10.2, 10.7",
+   "atgard": "Ha EDR med manipulationsskydd och beteendedetektion på alla klienter och servrar. Se till att skyddet inte kan stängas av lokalt och att avstängt skydd ger larm.",
+   "tillgangar": "Klienter, servrar, mobila enheter",
+   "risker": "R01, R02, R07, R14, R18",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 29
+  },
+  {
+   "plats": 7,
+   "iso27002": "A.8.20",
+   "namn": "Nätverkssäkerhet",
+   "cis_safeguards": "4.4, 4.5, 12.2, 12.3",
+   "atgard": "Exponera bara det som måste nås från internet. Lägg administrativa gränssnitt (även API-gatewayer och molnkonsoler) bakom vpn eller åtkomststyrning, och filtrera trafik in och ut.",
+   "tillgangar": "Kantenheter, API-gatewayer, webb- och perimetertjänster, OT-nät",
+   "risker": "R04, R19, R06, R05, R15",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 27
+  },
+  {
+   "plats": 8,
+   "iso27002": "A.6.3",
+   "namn": "Utbildning och medvetenhet",
+   "cis_safeguards": "14.2, 14.3, 14.6",
+   "atgard": "Träna personal att känna igen nätfiske, vishing, smishing, QR-koder och ClickFix, och att rapportera misstänkta meddelanden direkt. Ge helpdesk och ekonomi särskild träning i identitetskontroll och verifiering av betalningar.",
+   "tillgangar": "Medarbetare, helpdesk, ekonomifunktion, ledning",
+   "risker": "R02, R13, R03, R18",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 23
+  },
+  {
+   "plats": 9,
+   "iso27002": "A.5.30",
+   "namn": "IKT-beredskap för kontinuitet",
+   "cis_safeguards": "11.1, 11.4, 11.5, 17.7",
+   "atgard": "Ha isolerade och oföränderliga säkerhetskopior med egen åtkomststyrning, och testa återställning regelbundet. Öva reservrutiner för cyberangrepp och för avbrott hos kritiska leverantörer.",
+   "tillgangar": "Säkerhetskopior, verksamhetssystem, leverantörstjänster",
+   "risker": "R01, R09, R08, R05",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 23
+  },
+  {
+   "plats": 10,
+   "iso27002": "A.8.2",
+   "namn": "Privilegierad åtkomst",
+   "cis_safeguards": "5.4, 6.5, 6.8",
+   "atgard": "Använd separata och tidsbegränsade adminkonton. Skydda AD, backup och hypervisorer som högsta skyddsnivå (Tier 0), och ge AI-agenter och tjänstekonton bara den behörighet de behöver.",
+   "tillgangar": "Adminkonton, AD, backup, hypervisorer, AI-agenter, tjänstekonton",
+   "risker": "R01, R02, R14, R12",
+   "antal_hoga": 2,
+   "andel_av_samlad_risk": 23
+  }
+ ]
+}
