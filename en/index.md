@@ -1,41 +1,57 @@
 ---
-title: All issues (English)
+title: Home (English)
 layout: intl
 lang: en
 ---
+{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'en/newsletter/'" | sort: "datum" | reverse %}
+{% assign senaste = utgavor | first %}
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span></div>
-<h1>Agentic offensive frameworks</h1>
-<p class="ingress">Daily summary of ARTEX, its forks and related frameworks such as Cairn, PentAGI, HexStrike, CyberStrikeAI and Hermes Agent: new reports, variants, detection rules, behavioural thresholds and indicators. English translations of the Swedish edition, which is authoritative.</p>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · updated daily</span></div>
+<h1>Agentic offensive frameworks and cyber threats</h1>
+<p class="ingress">Daily coverage of agentic offensive frameworks such as ARTEX, Cairn, PentAGI and HexStrike, and of new vulnerabilities and detection rules from sources such as CISA and Microsoft. The site also offers ready-made material for preventive work: a risk register based on ISO 27001 and a supplier questionnaire for procuring IT services. Everything is based on public sources. These pages translate the Swedish edition, which is authoritative; some parts are available in Swedish only.</p>
 </header>
 
-<section class="perimeter">
+<div class="ingangar" markdown="0">
 
-## New here? Catch up
-
-The advice from all issues in 16 points, in the order you should take them: [start here]({{ '/en/catch-up.html' | relative_url }}).
-
+<section class="ingang">
+<h2>Follow the situation</h2>
+<p class="fraga">What is happening right now?</p>
+<ul>
+<li><a href="{{ senaste.url | relative_url }}">Latest issue</a><span>{{ senaste.datum }}: today's situation for the frameworks.</span></li>
+<li><a href="{{ '/en/catch-up.html' | relative_url }}">New here? Catch up</a><span>The advice from all issues in 16 points.</span></li>
+<li><a href="{{ '/en/archive.html' | relative_url }}">Archive</a></li>
+<li><a href="{{ '/arkiv.html' | relative_url }}#cti" hreflang="sv">CTI watch</a><span>KEV, ICS, Microsoft and new rules (in Swedish).</span></li>
+</ul>
 </section>
 
-## Issues
+<section class="ingang">
+<h2>Detect and hunt</h2>
+<p class="fraga">What should I look for?</p>
+<ul>
+<li><a href="{{ '/en/ioc.html' | relative_url }}">IOCs</a><span>All indicators in one table, with validity periods.</span></li>
+<li><a href="{{ '/en/rule-changes.html' | relative_url }}">Rule changes</a><span>New and changed detection rules per issue.</span></li>
+<li><a href="{{ '/en/perimeter.html' | relative_url }}">Perimeter checklist</a><span>Find the frameworks' consoles on your own addresses.</span></li>
+<li><a href="{{ '/detektionsregler.html' | relative_url }}" hreflang="sv">Detection rules</a> · <a href="{{ '/atgarder.html' | relative_url }}" hreflang="sv">Suggested actions</a><span>Rule packs and hunting queries for Sentinel, Defender and Linux (in Swedish).</span></li>
+</ul>
+</section>
 
-{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'en/newsletter/'" | sort: "datum" | reverse %}
+<section class="ingang">
+<h2>Govern and procure</h2>
+<p class="fraga">How do I build protection?</p>
+<ul>
+<li><a href="{{ '/leverantorsenkat/en/' | relative_url }}">Supplier questionnaire for IT services</a><span>33 questions based on CIS Controls, plus 37 for SOC and MDR.</span></li>
+<li><a href="{{ '/riskregister.html' | relative_url }}" hreflang="sv">Cyber threat risk register</a><span>ISO 27001, 5×5 matrix, controls from Annex A and CIS (in Swedish). <a href="{{ '/riskregister.csv' | relative_url }}">CSV</a></span></li>
+<li><a href="{{ '/en/glossary.html' | relative_url }}">Glossary</a><span>Terms used on the site, in English, Swedish and French.</span></li>
+</ul>
+</section>
+
+</div>
+
+## Latest issues
+
 <ul class="arkiv">
-{% for p in utgavor limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in utgavor limit:3 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
 
-[All issues by month in the archive]({{ '/en/archive.html' | relative_url }})
-
-<section class="perimeter">
-
-## Collected from all issues
-
-- [IOCs]({{ '/en/ioc.html' | relative_url }}): all indicators in one table, with validity periods.
-- [Changes in detection rules]({{ '/en/rule-changes.html' | relative_url }}): new and changed rules per issue.
-- [Check your own perimeter]({{ '/en/perimeter.html' | relative_url }}): a checklist for finding the frameworks' consoles on addresses you are responsible for.
-- [Glossary]({{ '/en/glossary.html' | relative_url }}): terms and concepts that recur on the site, with their Swedish and French equivalents.
-
-</section>
-
-The CTI watch, suggested actions, detection coverage against MITRE ATT&CK and the detection rule packs are available in Swedish on the [Swedish home page]({{ '/' | relative_url }}).
+[All issues in the archive]({{ '/en/archive.html' | relative_url }})

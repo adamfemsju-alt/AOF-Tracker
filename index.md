@@ -1,84 +1,72 @@
 ---
-title: Alla utgåvor
+title: Startsida
 ---
+{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'nyhetsbrev/'" | sort: "datum" | reverse %}
+{% assign cti = site.pages | where_exp: "p", "p.path contains 'cti/'" | sort: "datum" | reverse %}
+{% assign senaste = utgavor | first %}
+{% assign senaste_cti = cti | first %}
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span></div>
-<h1>Agentiska offensiva ramverk</h1>
-<p class="ingress">Daglig sammanställning om ARTEX med forkar och närliggande ramverk som Cairn, PentAGI, HexStrike, CyberStrikeAI och Hermes Agent: nya rapporter, varianter, detektionsregler, beteendetrösklar och indikatorer. Dessutom daglig CTI-bevakning av CISA (KEV, ICS) och nya detektionsregler. Ges ut dagligen.</p>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · uppdateras dagligen</span></div>
+<h1>Agentiska offensiva ramverk och cyberhot</h1>
+<p class="ingress">Daglig bevakning av agentiska offensiva ramverk som ARTEX, Cairn, PentAGI och HexStrike, och av nya sårbarheter och detektionsregler från bland annat CISA och Microsoft. Här finns också färdiga underlag för det förebyggande arbetet: ett riskregister enligt ISO 27001 och en leverantörsenkät för upphandling av IT-tjänster. Allt bygger på publika källor.</p>
 <p class="ingress"><a href="{{ '/en/' | relative_url }}" hreflang="en">In English</a> · <a href="{{ '/fr/' | relative_url }}" hreflang="fr">En français</a></p>
 </header>
 
-<section class="perimeter">
+<div class="ingangar" markdown="0">
 
-## Ny här? Kom ikapp
-
-Råden från alla utgåvor i 16 punkter, i den ordning du bör ta dem: [börja här]({{ '/kom-ikapp.html' | relative_url }}).
-
+<section class="ingang">
+<h2>Följ läget</h2>
+<p class="fraga">Vad händer just nu?</p>
+<ul>
+<li><a href="{{ senaste.url | relative_url }}">Senaste utgåvan</a><span>{{ senaste.datum }}: dagens läge för ramverken.</span></li>
+<li><a href="{{ senaste_cti.url | relative_url }}">Senaste CTI-bevakningen</a><span>{{ senaste_cti.datum }}: KEV, ICS, Microsoft och nya regler.</span></li>
+<li><a href="{{ '/kom-ikapp.html' | relative_url }}">Ny här? Kom ikapp</a><span>Råden från alla utgåvor i 16 punkter.</span></li>
+<li><a href="{{ '/arkiv.html' | relative_url }}">Arkiv</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+</ul>
 </section>
 
-## Utgåvor
+<section class="ingang">
+<h2>Detektera och jaga</h2>
+<p class="fraga">Vad ska jag leta efter?</p>
+<ul>
+<li><a href="{{ '/detektionsregler.html' | relative_url }}">Detektionsregler</a><span>Regelpaket, trösklar och jaktfrågor för Sentinel, Defender och Linux.</span></li>
+<li><a href="{{ '/atgarder.html' | relative_url }}">Föreslagna åtgärder</a><span>Vad du kan jaga efter och kontrollera.</span></li>
+<li><a href="{{ '/ioc.html' | relative_url }}">IOC:er</a> · <a href="{{ '/granska-ip.html' | relative_url }}">IP-adresser att granska</a></li>
+<li><a href="{{ '/perimeter-tips.html' | relative_url }}">Perimeterchecklista</a><span>Hitta ramverkens konsoler på adresser du själv ansvarar för.</span></li>
+<li><a href="{{ '/regelandringar.html' | relative_url }}">Regeländringar</a> · <a href="{{ '/detektionstackning.html' | relative_url }}">Täckning mot ATT&amp;CK</a></li>
+</ul>
+</section>
 
-{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'nyhetsbrev/'" | sort: "datum" | reverse %}
+<section class="ingang">
+<h2>Styra och upphandla</h2>
+<p class="fraga">Hur bygger jag skyddet?</p>
+<ul>
+<li><a href="{{ '/riskregister.html' | relative_url }}">Riskregister för cyberhot</a><span>ISO 27001, 5×5-matris och åtgärder enligt Annex A och CIS. Uppdateras dagligen. <a href="{{ '/riskregister.csv' | relative_url }}">CSV</a></span></li>
+<li><a href="{{ '/leverantorsenkat/' | relative_url }}">Leverantörsenkät för IT-tjänster</a><span>33 frågor enligt CIS Controls, plus 37 för SOC och MDR. <a href="{{ '/leverantorsenkat/en/' | relative_url }}" hreflang="en">English</a></span></li>
+<li><a href="{{ '/ordlista.html' | relative_url }}">Ordlista</a><span>Begreppen på sajten, på svenska, engelska och franska.</span></li>
+</ul>
+</section>
+
+</div>
+
+<div class="senaste" markdown="0">
+
+<section>
+<h2>Senaste utgåvorna</h2>
 <ul class="arkiv">
-{% for p in utgavor limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in utgavor limit:3 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
+<p><a href="{{ '/arkiv.html' | relative_url }}">Alla utgåvor i arkivet</a></p>
+</section>
 
-[Alla utgåvor per månad i arkivet]({{ '/arkiv.html' | relative_url }})
-
-## CTI-bevakning
-
-Daglig bevakning av Microsoft Threat Intelligence, CISA (KEV, ICS, advisories) och nya detektionsregler för Command and Control.
-
-{% assign cti = site.pages | where_exp: "p", "p.path contains 'cti/'" | sort: "datum" | reverse %}
+<section>
+<h2>Senaste CTI-bevakningen</h2>
 <ul class="arkiv">
-{% for p in cti limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in cti limit:3 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
-
-[Alla CTI-sidor per månad i arkivet]({{ '/arkiv.html' | relative_url }}#cti)
-
-<section class="perimeter">
-
-## Leverantörsenkät för IT-tjänster
-
-Ett frågeformulär för leverantörer vid upphandling av IT-tjänster. Det har 33 frågor enligt CIS Controls v8.1, varav 7 är minimikrav, och de är kopplade till ENISA Threat Landscape 2026 och MITRE ATT&CK. Avser upphandlingen en SOC- eller MDR-tjänst besvarar leverantören även del D, med 37 frågor om säkerhetsövervakning, detektering, respons och SOC-personalens kompetens. Under varje fråga finns vägledning om god praxis och teknikval. Leverantören fyller i formuläret i webbläsaren och exporterar svaren som JSON, CSV eller PDF.
-
-[Öppna leverantörsenkäten]({{ '/leverantorsenkat/' | relative_url }}) · [English version]({{ '/leverantorsenkat/en/' | relative_url }})
-
+<p><a href="{{ '/arkiv.html' | relative_url }}#cti">Alla CTI-sidor i arkivet</a></p>
 </section>
 
-<section class="perimeter">
-
-## Generiskt riskregister för cyberhot
-
-Ett riskregister enligt ISO 27001:2022 över de cyberhot som bedöms vara mest relevanta för svenska verksamheter, med bedömningar i en 5×5-matris, föreslagna åtgärder kopplade till Annex A och CIS Controls v8 och kvarvarande risk. Det uppdateras automatiskt varje dag utifrån bevakningen på den här sajten och är tänkt som en färdig utgångspunkt, inte minst för mindre kommuner och myndigheter.
-
-[Öppna riskregistret]({{ '/riskregister.html' | relative_url }}) · [Ladda ner som CSV]({{ '/riskregister.csv' | relative_url }})
-
-</section>
-
-## Detektera i din miljö
-
-Färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor för Sentinel, Defender och Linux: [detektionsregler]({{ '/detektionsregler.html' | relative_url }}).
-
-<section class="perimeter">
-
-## Kontrollera din egen perimeter
-
-En checklista för att hitta ramverkens konsoler på adresser du själv ansvarar för: [perimeter-tips]({{ '/perimeter-tips.html' | relative_url }}).
-
-</section>
-
-<section class="perimeter">
-
-## Samlat från alla utgåvor
-
-- [IOC:er]({{ '/ioc.html' | relative_url }}): alla indikatorer i en tabell.
-- [IP-adresser att granska]({{ '/granska-ip.html' | relative_url }}): aktuella adresser från varningar och rapporter, med giltighetstid, CSV och en färdig Sentinel-fråga.
-- [Ändringar i detektionsregler]({{ '/regelandringar.html' | relative_url }}): nya och ändrade regler per utgåva och en daglig ändringslogg för alla publika regelkällor.
-- [Föreslagna åtgärder]({{ '/atgarder.html' | relative_url }}): vad du kan jaga efter och kontrollera i din miljö.
-- [Detektionstäckning mot MITRE ATT&CK]({{ '/detektionstackning.html' | relative_url }}): hur väl publika regler täcker ATT&CK, per taktik, plattform och SIEM.
-- [Ordlista]({{ '/ordlista.html' | relative_url }}): termer och begrepp som återkommer på sajten, med motsvarigheter på engelska och franska.
-
-</section>
+</div>

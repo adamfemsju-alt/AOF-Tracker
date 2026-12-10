@@ -1,41 +1,57 @@
 ---
-title: Toutes les éditions (français)
+title: Accueil (français)
 layout: intl
 lang: fr
 ---
+{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'fr/lettre/'" | sort: "datum" | reverse %}
+{% assign senaste = utgavor | first %}
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span></div>
-<h1>Frameworks offensifs agentiques</h1>
-<p class="ingress">Synthèse quotidienne sur ARTEX, ses forks et les frameworks apparentés comme Cairn, PentAGI, HexStrike, CyberStrikeAI et Hermes Agent : nouveaux rapports, variantes, règles de détection, seuils comportementaux et indicateurs. Traductions françaises de l'édition suédoise, qui fait foi.</p>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · mis à jour chaque jour</span></div>
+<h1>Frameworks offensifs agentiques et cybermenaces</h1>
+<p class="ingress">Veille quotidienne sur les frameworks offensifs agentiques comme ARTEX, Cairn, PentAGI et HexStrike, ainsi que sur les nouvelles vulnérabilités et règles de détection publiées notamment par la CISA et Microsoft. Le site propose aussi des outils prêts à l'emploi pour la prévention : un registre des risques fondé sur l'ISO 27001 et un questionnaire fournisseurs pour l'achat de services informatiques. Tout repose sur des sources publiques. Ces pages traduisent l'édition suédoise, qui fait foi ; certaines parties n'existent qu'en suédois.</p>
 </header>
 
-<section class="perimeter">
+<div class="ingangar" markdown="0">
 
-## Nouveau ici ? Rattrapez votre retard
-
-Les conseils de toutes les éditions en 16 points, dans l'ordre où les traiter : [commencez ici]({{ '/fr/rattrapage.html' | relative_url }}).
-
+<section class="ingang">
+<h2>Suivre la situation</h2>
+<p class="fraga">Que se passe-t-il en ce moment ?</p>
+<ul>
+<li><a href="{{ senaste.url | relative_url }}">Dernière édition</a><span>{{ senaste.datum }} : la situation du jour pour les frameworks.</span></li>
+<li><a href="{{ '/fr/rattrapage.html' | relative_url }}">Nouveau ici ? Rattrapez votre retard</a><span>Les conseils de toutes les éditions en 16 points.</span></li>
+<li><a href="{{ '/fr/archives.html' | relative_url }}">Archives</a></li>
+<li><a href="{{ '/arkiv.html' | relative_url }}#cti" hreflang="sv">Veille CTI</a><span>KEV, ICS, Microsoft et nouvelles règles (en suédois).</span></li>
+</ul>
 </section>
 
-## Éditions
+<section class="ingang">
+<h2>Détecter et traquer</h2>
+<p class="fraga">Que dois-je rechercher ?</p>
+<ul>
+<li><a href="{{ '/fr/ioc.html' | relative_url }}">IOC</a><span>Tous les indicateurs dans un seul tableau, avec leur durée de validité.</span></li>
+<li><a href="{{ '/fr/rule-changes.html' | relative_url }}">Modifications des règles</a><span>Règles de détection nouvelles et modifiées, édition par édition.</span></li>
+<li><a href="{{ '/fr/perimeter.html' | relative_url }}">Contrôle du périmètre</a><span>Repérer les consoles des frameworks sur vos propres adresses.</span></li>
+<li><a href="{{ '/detektionsregler.html' | relative_url }}" hreflang="sv">Règles de détection</a> · <a href="{{ '/atgarder.html' | relative_url }}" hreflang="sv">Actions proposées</a><span>Paquets de règles et requêtes de chasse pour Sentinel, Defender et Linux (en suédois).</span></li>
+</ul>
+</section>
 
-{% assign utgavor = site.pages | where_exp: "p", "p.path contains 'fr/lettre/'" | sort: "datum" | reverse %}
+<section class="ingang">
+<h2>Piloter et acheter</h2>
+<p class="fraga">Comment construire la protection ?</p>
+<ul>
+<li><a href="{{ '/leverantorsenkat/en/' | relative_url }}" hreflang="en">Questionnaire fournisseurs</a><span>33 questions fondées sur les CIS Controls, plus 37 pour les SOC et MDR (en anglais).</span></li>
+<li><a href="{{ '/riskregister.html' | relative_url }}" hreflang="sv">Registre des risques cyber</a><span>ISO 27001, matrice 5×5, mesures de l'annexe A et des CIS (en suédois). <a href="{{ '/riskregister.csv' | relative_url }}">CSV</a></span></li>
+<li><a href="{{ '/fr/glossaire.html' | relative_url }}">Glossaire</a><span>Les termes du site, en français, suédois et anglais.</span></li>
+</ul>
+</section>
+
+</div>
+
+## Dernières éditions
+
 <ul class="arkiv">
-{% for p in utgavor limit:7 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
+{% for p in utgavor limit:3 %}<li><span class="datum">{{ p.datum }}</span><a href="{{ p.url | relative_url }}">{{ p.sammanfattning | default: p.title }}</a></li>
 {% endfor %}
 </ul>
 
-[Toutes les éditions par mois dans les archives]({{ '/fr/archives.html' | relative_url }})
-
-<section class="perimeter">
-
-## Rassemblé depuis toutes les éditions
-
-- [IOC]({{ '/fr/ioc.html' | relative_url }}) : tous les indicateurs dans un seul tableau, avec leur durée de validité.
-- [Modifications des règles de détection]({{ '/fr/rule-changes.html' | relative_url }}) : règles nouvelles et modifiées, édition par édition.
-- [Contrôlez votre propre périmètre]({{ '/fr/perimeter.html' | relative_url }}) : une liste de contrôle pour repérer les consoles des frameworks sur des adresses dont vous êtes responsable.
-- [Glossaire]({{ '/fr/glossaire.html' | relative_url }}) : termes et notions qui reviennent sur le site, avec leurs équivalents en suédois et en anglais.
-
-</section>
-
-La veille CTI, les actions proposées, la couverture de détection par rapport à MITRE ATT&CK et les paquets de règles de détection sont disponibles en suédois sur la [page d'accueil suédoise]({{ '/' | relative_url }}).
+[Toutes les éditions dans les archives]({{ '/fr/archives.html' | relative_url }})
