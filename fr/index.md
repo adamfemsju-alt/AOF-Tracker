@@ -8,7 +8,8 @@ lang: fr
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · mis à jour chaque jour</span></div>
 <h1>Frameworks offensifs agentiques et cybermenaces</h1>
-<p class="ingress">Veille quotidienne sur les frameworks offensifs agentiques comme ARTEX, Cairn, PentAGI et HexStrike, ainsi que sur les nouvelles vulnérabilités et règles de détection publiées notamment par la CISA et Microsoft. Le site propose aussi des outils prêts à l'emploi pour la prévention : un registre des risques fondé sur l'ISO 27001 et un questionnaire fournisseurs pour l'achat de services informatiques. Tout repose sur des sources publiques. Ces pages traduisent l'édition suédoise, qui fait foi ; certaines parties n'existent qu'en suédois.</p>
+<p class="ingress">AOF-Tracker aide les administrations locales, régionales et nationales ainsi que les entreprises à protéger leurs activités à partir d'informations publiquement disponibles. Le site suit chaque jour les outils d'attaque pilotés par l'IA et les nouvelles vulnérabilités, et les traduit en règles de détection, en indicateurs et en documents pour la gestion des risques et les achats, utilisables immédiatement.</p>
+<p class="forbehall">AOF-Tracker n'est ni une autorité publique ni un service d'alerte officiel. Le contenu est compilé par IA à partir de sources publiques et relu avant publication. Vérifiez toujours la source avant d'agir. Ces pages traduisent l'édition suédoise, qui fait foi ; certaines parties n'existent qu'en suédois.</p>
 </header>
 
 <div class="ingangar" markdown="0">

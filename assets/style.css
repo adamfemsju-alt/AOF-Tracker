@@ -127,3 +127,4 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 .ingang li span{display:block;margin-top:2px;font-size:13px;color:var(--sekundar)}
 .ingang li span a{font-weight:500}
 @media (max-width:820px){.ingangar{grid-template-columns:1fr}}
+.forbehall{margin:0;font-size:13px;color:var(--dampad);max-width:640px}

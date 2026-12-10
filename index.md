@@ -8,7 +8,8 @@ title: Startsida
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · uppdateras dagligen</span></div>
 <h1>Agentiska offensiva ramverk och cyberhot</h1>
-<p class="ingress">Daglig bevakning av agentiska offensiva ramverk som ARTEX, Cairn, PentAGI och HexStrike, och av nya sårbarheter och detektionsregler från bland annat CISA och Microsoft. Här finns också färdiga underlag för det förebyggande arbetet: ett riskregister enligt ISO 27001 och en leverantörsenkät för upphandling av IT-tjänster. Allt bygger på publika källor.</p>
+<p class="ingress">AOF-Tracker hjälper lokala, regionala och statliga myndigheter och företag att skydda sin verksamhet med stöd av publikt tillgänglig information. Sajten följer varje dag AI-drivna angreppsverktyg och nya sårbarheter. Det som kommer fram omsätts i detektionsregler, indikatorer och underlag för riskhantering och upphandling som går att använda direkt.</p>
+<p class="forbehall">AOF-Tracker är ingen myndighet och ingen officiell varningstjänst. Innehållet sammanställs med AI från publika källor och granskas före publicering. Kontrollera alltid mot källan innan du agerar.</p>
 <p class="ingress"><a href="{{ '/en/' | relative_url }}" hreflang="en">In English</a> · <a href="{{ '/fr/' | relative_url }}" hreflang="fr">En français</a></p>
 </header>
 

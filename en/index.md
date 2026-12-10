@@ -8,7 +8,8 @@ lang: en
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · updated daily</span></div>
 <h1>Agentic offensive frameworks and cyber threats</h1>
-<p class="ingress">Daily coverage of agentic offensive frameworks such as ARTEX, Cairn, PentAGI and HexStrike, and of new vulnerabilities and detection rules from sources such as CISA and Microsoft. The site also offers ready-made material for preventive work: a risk register based on ISO 27001 and a supplier questionnaire for procuring IT services. Everything is based on public sources. These pages translate the Swedish edition, which is authoritative; some parts are available in Swedish only.</p>
+<p class="ingress">AOF-Tracker helps local, regional and national government agencies and companies protect their organisations using publicly available information. The site follows AI-driven attack tools and new vulnerabilities every day and turns what it finds into detection rules, indicators and material for risk management and procurement that you can use straight away.</p>
+<p class="forbehall">AOF-Tracker is not a government agency or an official warning service. Content is compiled with AI from public sources and reviewed before publication. Always check the source before you act. These pages translate the Swedish edition, which is authoritative; some parts are available in Swedish only.</p>
 </header>
 
 <div class="ingangar" markdown="0">
