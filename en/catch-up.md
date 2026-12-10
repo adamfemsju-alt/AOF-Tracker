@@ -8,7 +8,7 @@ original: kom-ikapp.md
 
 Agentic offensive frameworks such as ARTEX and Cairn let AI agents carry out intrusions at machine speed. The techniques are mostly known, but they are faster and hit more organisations. This page condenses the advice from the issues since 21 November 2026 into 16 points, so you can start here instead of reading everything.
 
-Last updated: 2026-12-09 (translated from the Swedish page, which is authoritative)
+Last updated: 2026-12-10 (translated from the Swedish page, which is authoritative)
 
 > The actions come from the sources linked in each point. The selection and prioritisation are AOF-Tracker's. Skip points about technology you do not use, and check the source before you act.
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-09 (translated from the Swedish page, which is authoritati
 
 {:start="1"}
 1. **Search back through your logs.** Look for bursts of activity, disabled security tools and unusual outbound traffic. Read Entra audit logs from at least 1 October 2026. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/CSA/2026/261113.pdf))*
-2. **Review service principal sign-ins.** An `AADSTS7000215` or `AADSTS7000222` error followed by a successful sign-in from the same IP is urgent. Also check ConnectWise apps in your tenant and apps that create accounts or hold the Exchange role `full_access_as_app`. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse))*
+2. **Review service principal sign-ins.** An `AADSTS7000215` or `AADSTS7000222` error followed by a successful sign-in from the same IP is urgent. Also check ConnectWise apps in your tenant and apps that create accounts or hold the Exchange role `full_access_as_app`. Search by application ID rather than display name, and preserve the logs before you remove an app or its credentials. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse), [FortiGuard](https://fortiguard.fortinet.com/threat-signal-report/6688/artex-ai-driven-supply-chain-attacks), [Iru](https://www.iru.com/blog/quarterly-threat-report-december-2026))*
 3. **Check your logs against [IP addresses to review]({{ '/granska-ip.html' | relative_url }}) (in Swedish).** Addresses are reused, so do not block blindly. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
 
 ## Week 1: Close the most common ways in

@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-09
+Senast uppdaterad: 2026-12-10
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -14,6 +14,8 @@ Senast uppdaterad: 2026-12-09
 | Paket | Innehåll | Plattform |
 |---|---|---|
 | ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
+| ThreatDefence CLPZ (2026-12-09) | Nytt ramverk från ett sjuveckorsintrång mot en brasiliansk myndighet: analysregeln "CLPZ kit user agent or route markers reached a web server" (Medium, CEF-data) som larmar på user agents som börjar med `CLPZ-`/`clpz-`, frågeparametern `clpzhost=`, sökvägar `/clpz-` på API-gateway och clpzcode-agentens sondmarkörer; två jaktfrågor, tre Sigma-regler, Zeek-intel och Suricata-IP-regler. Samma version gör även lockbetena tillgängliga för OpenSearch med ElastAlert. | Sentinel, Sigma, Zeek, Suricata, OpenSearch |
+| SOC Prime "ARTEX: How Threat Actors Abuse Agentic AI for Cyberattacks" (2026-12-02) | Regelpaket för webbexploatering, 40*-spik per IP, SQL-injektion, filinkludering, kommandoinjektion, OOB-DNS, DCSync, Kerberoasting (10-minutershinkar), Azure Guest Agent och VM-kommandokörning, Graph-rekognosering, samt två AI-regler för ARTEX-user-agents i Azure Activity Logs och för ARTEX med känslig filåtkomst och skal på Linux | Flera |
 | ThreatDefence 2.15.0 (2026-12-08) | Ny mapp `decoys/` med lockbeten för angripande agenter: tio analysregler för Microsoft Sentinel som larmar när honey-användare, honey-appar, kanariehemligheter, Key Vault, lagring, dokument, katalogobjekt, SQL-inloggningar eller AWS-nycklar rörs, en jaktfråga för läsningar av honey-användare och appar, samt motsvarande Splunk- och Elastic-paket (innehållet ej granskat av AOF-Tracker) | Sentinel, Splunk, Elastic |
 | Accenture APEX Labs (2026-12) | Detektionslogik från ett ARTEX-liknande intrång: återställning följd av övertagande, återställningar och sprejning per käll-IP, skrivning av aktivt innehåll till blobblagring (`StorageBlobLogs`) och en API Management-nyckel som används från många adresser (`ApiManagementGatewayLogs`); Suricata sid 9100001 (`artex-enrich/`) och 9100002 (utgående `artex-selfupdate`) | Sentinel, Suricata |
 | ThreatDefence (2026-12-05/06) | Ny analysregel för Microsoft Sentinel som läser `SecurityAlert` och larmar när tre olika regler med tre olika ATT&CK-taktiker träffar samma värd, konto eller IP inom 15 minuter (motsvarighet i Splunk och Elastic); tre nya jakter byggda på Microsofts trösklar (≥3 sorters hemlighetsfiler på 10 min, kortlivade webbskal med löpnummer, ≥100 sökvägar och ≥50 4xx per minut); regler i Suricata, Sigma, Zeek, KQL och WAF för sonder efter AI-assistentfiler (`/.claude/.credentials.json`, `/.cursor/mcp.json`, `/.vscode/mcp.json`, `/.mcp.json` m.fl.), MCP-servrar och modellendpoints; Suricata/Zeek för MCP-servrar som erbjuder eller anropar attackverktyg (nmap/nuclei + sqlmap/hydra/certipy m.fl.) oavsett servernamn | Sentinel, Splunk, Elastic, Suricata, Zeek, Sigma, WAF |
@@ -75,6 +77,8 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Värd | Många nyttolaster och webbskal | 40–100 unika Base64-nyttolaster per angreppssession; ASPX-webbskal på >40 platser inom 26 min (Unit 42) | DeviceProcessEvents, DeviceFileEvents |
 | Identitet | Återställning till övertagande | lösenordsåterställning → nytt lösenord inom 10 min → ny MFA-faktor → inloggning från källa som inte setts för användaren på 30 dagar, allt inom 15 min; återställningar för ≥3 användare inom 10 min per käll-IP; misslyckade inloggningar mot ≥20 användare inom 10 min per käll-IP | AuditLogs, SigninLogs |
 | Azure | API-nyckel och aktivt innehåll i lagring | >100 anrop eller >3 käll-IP per API Management-nyckel och 5 min; .aspx/.ashx/.jsp/.php/.html/.svg/.js skrivna till blobblagring med SAS, anonym åtkomst eller kontonyckel | ApiManagementGatewayLogs, StorageBlobLogs |
+| Identitet | Skur av tjänsteobjektsinloggningar | >200 inloggningar på under 4 minuter med 4 applikationsuppgifter; tjänsteobjekt som tilldelar sig själv en högprivilegierad roll utan självtilldelning de 7 dagarna innan; python- eller curl-UA vid tjänsteobjektsinloggning (Iru, återger Microsoft) | AADServicePrincipalSignInLogs, AuditLogs |
+| Webb | Kitmarkörer (CLPZ) | en enda begäran räcker: user agent som börjar med `CLPZ-`/`clpz-`, `clpzhost=` i frågesträngen eller sökväg `/clpz-` på API-gateway (ThreatDefence) | CommonSecurityLog, webb- och gatewayloggar |
 
 ## 3. Exempel på jaktfrågor (KQL)
 

@@ -8,7 +8,7 @@ original: kom-ikapp.md
 
 Les frameworks offensifs agentiques comme ARTEX et Cairn permettent à des agents d'IA de mener des intrusions à la vitesse de la machine. Les techniques sont pour la plupart connues, mais elles vont plus vite et touchent davantage d'organisations. Cette page résume en 16 points les conseils des éditions parues depuis le 21 novembre 2026, pour que vous puissiez commencer ici au lieu de tout lire.
 
-Dernière mise à jour : 2026-12-09 (traduction de la page suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-10 (traduction de la page suédoise, qui fait foi)
 
 > Les actions proviennent des sources liées dans chaque point. La sélection et la priorisation sont celles d'AOF-Tracker. Ignorez les points qui concernent des technologies que vous n'utilisez pas, et vérifiez la source avant d'agir.
 
@@ -16,7 +16,7 @@ Dernière mise à jour : 2026-12-09 (traduction de la page suédoise, qui fait f
 
 {:start="1"}
 1. **Remontez dans vos journaux.** Cherchez des rafales d'activité, des outils de sécurité désactivés et du trafic sortant inhabituel. Lisez les journaux d'audit Entra depuis au moins le 1er octobre 2026. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/CSA/2026/261113.pdf))*
-2. **Examinez les connexions des principaux de service.** Une erreur `AADSTS7000215` ou `AADSTS7000222` suivie d'une connexion réussie depuis la même IP est urgente. Vérifiez aussi les applications ConnectWise dans votre tenant et celles qui créent des comptes ou détiennent le rôle Exchange `full_access_as_app`. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse))*
+2. **Examinez les connexions des principaux de service.** Une erreur `AADSTS7000215` ou `AADSTS7000222` suivie d'une connexion réussie depuis la même IP est urgente. Vérifiez aussi les applications ConnectWise dans votre tenant et celles qui créent des comptes ou détiennent le rôle Exchange `full_access_as_app`. Recherchez par identifiant d'application plutôt que par nom d'affichage, et conservez les journaux avant de supprimer une application ou ses identifiants. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse), [FortiGuard](https://fortiguard.fortinet.com/threat-signal-report/6688/artex-ai-driven-supply-chain-attacks), [Iru](https://www.iru.com/blog/quarterly-threat-report-december-2026))*
 3. **Comparez vos journaux aux [adresses IP à examiner]({{ '/granska-ip.html' | relative_url }}) (en suédois).** Les adresses sont réutilisées : ne bloquez pas à l'aveugle. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
 
 ## Semaine 1 : fermer les voies d'entrée les plus courantes

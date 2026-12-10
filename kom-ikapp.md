@@ -7,7 +7,7 @@ title: "Ny här? Kom ikapp"
 
 Agentiska offensiva ramverk som ARTEX och Cairn låter AI-agenter sköta intrång i maskintakt. Teknikerna är mestadels kända, men det går fortare och träffar fler. Den här sidan sammanfattar råden från utgåvorna sedan 21 november 2026 i 16 punkter, så att du kan börja här i stället för att läsa allt.
 
-Senast uppdaterad: 2026-12-09
+Senast uppdaterad: 2026-12-10
 
 > Åtgärderna kommer från källorna som länkas i varje punkt. Urvalet och prioriteringen är AOF-Trackerns. Hoppa över punkter som gäller teknik du inte använder, och kontrollera mot källan innan du agerar.
 
@@ -15,7 +15,7 @@ Senast uppdaterad: 2026-12-09
 
 {:start="1"}
 1. **Sök bakåt i loggarna.** Leta efter aktivitetsskurar, avstängda säkerhetsverktyg och avvikande utgående trafik. Läs Entra-granskningsloggar från minst 1 oktober 2026. *([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [FBI](https://www.ic3.gov/CSA/2026/261113.pdf))*
-2. **Granska tjänsteobjektens inloggningar.** Ett fel med `AADSTS7000215` eller `AADSTS7000222` följt av en lyckad inloggning från samma IP är brådskande. Kontrollera även ConnectWise-appar i tenanten och appar som skapar konton eller har Exchange-rollen `full_access_as_app`. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse))*
+2. **Granska tjänsteobjektens inloggningar.** Ett fel med `AADSTS7000215` eller `AADSTS7000222` följt av en lyckad inloggning från samma IP är brådskande. Kontrollera även ConnectWise-appar i tenanten och appar som skapar konton eller har Exchange-rollen `full_access_as_app`. Sök på applikations-ID och inte visningsnamn, och bevara loggarna innan du tar bort en app eller dess uppgifter. *([FBI](https://www.ic3.gov/CSA/2026/261113.pdf), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [Abnormal](https://abnormal.ai/blog/artex-antifox-entra-application-abuse), [FortiGuard](https://fortiguard.fortinet.com/threat-signal-report/6688/artex-ai-driven-supply-chain-attacks), [Iru](https://www.iru.com/blog/quarterly-threat-report-december-2026))*
 3. **Stäm av loggarna mot [IP-adresser att granska]({{ '/granska-ip.html' | relative_url }}).** Adresser återanvänds, så blockera inte i blindo. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205))*
 
 ## Vecka 1: Stäng de vanligaste vägarna in

@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-09
+datum: 2026-12-10
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-09</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-10</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-09
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 111 adresser från myndighetsvarningar, 367 från leverantörer och forskning, 44 i känd delad infrastruktur.
+- **I dag:** 111 adresser från myndighetsvarningar, 378 från leverantörer och forskning, 44 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -154,13 +154,13 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `109[.]237[.]233[.]52` | aktiv | [ic3.gov](https://www.ic3.gov/PSA/2026/PSA261205) +1 | IP-adress i FBI/IC3:s varning om "Super Intelligence"-ramverk (bl.a. ARTEX) mot myndigheter, rättsväsende och samhällsviktig verksamhet | okänd (FBI PSA I-120526-PSA) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `109[.]120[.]37[.]30` | aktiv | [ic3.gov](https://www.ic3.gov/PSA/2026/PSA261205) +1 | IP-adress i FBI/IC3:s varning om "Super Intelligence"-ramverk (bl.a. ARTEX) mot myndigheter, rättsväsende och samhällsviktig verksamhet | okänd (FBI PSA I-120526-PSA) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `103[.]158[.]45[.]246` | aktiv | [ic3.gov](https://www.ic3.gov/PSA/2026/PSA261205) +1 | IP-adress i FBI/IC3:s varning om "Super Intelligence"-ramverk (bl.a. ARTEX) mot myndigheter, rättsväsende och samhällsviktig verksamhet | okänd (FBI PSA I-120526-PSA) | 2026-12-05 | 2027-01-04 (molnadress) |
-| `38[.]244[.]50[.]120` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | ARTEX-värd och öppen katalog (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
+| `38[.]244[.]50[.]120` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +2 | ARTEX-värd och öppen katalog (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `23[.]248[.]249[.]90` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `23[.]158[.]220[.]98` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `209[.]209[.]85[.]38` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `205[.]214[.]59[.]31` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
+| `205[.]214[.]59[.]31` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +2 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `203[.]160[.]133[.]172` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `154[.]201[.]79[.]246` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
+| `154[.]201[.]79[.]246` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +2 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `124[.]155[.]252[.]63` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `103[.]248[.]148[.]84` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 | `101[.]53[.]80[.]20` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
@@ -173,6 +173,26 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
+| `89[.]117[.]41[.]70` | aktiv | GitHub | [CLPZ] Source of a full reconnaissance sweep of the public service weeks before the intrusion (VPS, Europe) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `80[.]78[.]28[.]40` | aktiv | GitHub | [CLPZ] Source of authenticated automation carrying the kit's target-named user agent (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `80[.]78[.]28[.]37` | aktiv | GitHub | [CLPZ] Source of the kit's authenticated fraud automation (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `80[.]78[.]28[.]36` | aktiv | GitHub | [CLPZ] Source of config re-imports and of exfiltration through a route the kit planted (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `80[.]78[.]28[.]250` | aktiv | GitHub | [CLPZ] Highest-volume source of the kit's requests against the public service (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `69[.]61[.]200[.]104` | aktiv | GitHub | [CLPZ] Source of requests carrying the kit's medicao user agent (Altafiber) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `45[.]148[.]10[.]14` | aktiv | GitHub | [CLPZ] Source of reconnaissance of the public service (TechOff) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `45[.]142[.]140[.]104` | aktiv | GitHub | [CLPZ] Source of the kit's gateway configuration driver: the address that POSTed declarative config to the exposed gateway admin API (Materialism s.r.l. range) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `216[.]105[.]143[.]146` | aktiv | GitHub | [CLPZ] Source of the kit's return traffic after the gateway vector was closed (Net2Atlanta) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `197[.]204[.]234[.]171` | aktiv | GitHub | [CLPZ] Source of the forged-Host fraud battery against the public service | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `193[.]19[.]205[.]125` | aktiv | GitHub | [CLPZ] Source of gateway enumeration, config POSTs and a route deletion attempt; sent the kit's tool-named user agents (HostRoyale) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `149[.]102[.]251[.]169` | aktiv | GitHub | [CLPZ] Earliest source of the campaign's authenticated fraud automation, active from mid-October 2026 (DataCamp/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `149[.]102[.]251[.]167` | aktiv | GitHub | [CLPZ] Address in the campaign's DataCamp range seen probing the file-inclusion endpoint | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `149[.]102[.]251[.]162` | aktiv | GitHub | [CLPZ] Source of file-inclusion probing (DataCamp/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `146[.]70[.]248[.]4` | aktiv | GitHub | [CLPZ] Source of mass fraud requests against the public service (M247) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `146[.]70[.]163[.]214` | aktiv | GitHub | [CLPZ] Highest-volume source of file-inclusion collection requests (M247) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `138[.]36[.]34[.]190` | aktiv | GitHub | [CLPZ] Source of a single automated kit login seen in application server logs | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `138[.]199[.]58[.]40` | aktiv | GitHub | [CLPZ] Source of login-path fuzzing during the intrusion (M247) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `138[.]199[.]58[.]34` | aktiv | GitHub | [CLPZ] Highest-volume source of mass fraud requests against the public service (M247/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `144[.]172[.]64[.]99` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +5 | Lösenordssprejning mellan tenanter | Storm-0940 | 2026-12-07 | 2027-01-06 |
 | `149[.]255[.]35[.]138` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) +1 | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `95[.]40[.]73[.]129` | aktiv | [bitrise.io](https://bitrise.io/artex-incident-report) | Skanning, engångskonton, SSRF (10-25–27; 36 698 anrop) | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
 | `85[.]202[.]161[.]25` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign) | Operativ värd: ARTEX-orkestrerare, LLM-gateway (8888), öppen katalog (9999) | Okänd ARTEX-operatör (Sophos, finanskampanjen) | 2026-12-04 | 2027-01-03 |
@@ -493,7 +513,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `43[.]240[.]29[.]11` | aktiv | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) | [CyberStrikeAI] CyberStrikeAI console (CN=CyberStrikeAI certificate, title CyberStrikeAI, port 8080) and source of every AWS API call in an intrusion that used eight AWS identities across four accounts, Sep 30 to Oct 16, 2026 (AS133199, Hong Kong) | AI-run AWS intrusion from a CyberStrikeAI server | 2026-11-13 | 2026-12-13 |
 | `31[.]77[.]229[.]35` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +3 | ARTEX-server | Storm-3358 | 2026-11-13 | 2026-12-13 |
 | `31[.]22[.]91[.]156` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `23[.]248[.]226[.]250` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Hoppserver; öppen katalog port 18099; JNDI/LDAP-rigg port 8001 | Okänd (sydkoreansk finans?) | 2026-11-13 | 2026-12-13 |
+| `23[.]248[.]226[.]250` | aktiv | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) +1 | Hoppserver; öppen katalog port 18099; JNDI/LDAP-rigg port 8001 | Okänd (sydkoreansk finans?) | 2026-11-13 | 2026-12-13 |
 | `221[.]146[.]68[.]107` | aktiv | [trust.barracuda.com](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials) | IOC i Barracuda-intrånget (roll ej angiven) | Okänd (Barracuda-intrånget) | 2026-11-13 | 2026-12-13 |
 | `217[.]76[.]54[.]42` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
 | `216[.]176[.]239[.]231` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
@@ -512,7 +532,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `150[.]136[.]38[.]110` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
 | `15[.]235[.]160[.]67` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
 | `149[.]88[.]85[.]20` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Öppen katalog port 8899 | Okänd | 2026-11-13 | 2026-12-13 |
-| `144[.]172[.]64[.]99` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +4 | Lösenordssprejning mellan tenanter | Storm-0940 | 2026-11-13 | 2026-12-13 |
 | `144[.]172[.]64[.]60` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +4 | IOC utan angiven roll (FBI: inloggningar och Graph API i kundmiljöer) | Storm-0940 | 2026-11-13 | 2026-12-13 |
 | `144[.]172[.]64[.]128` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +5 | Inloggningar och Graph API-aktivitet via ConnectWise-appar | Storm-0940 | 2026-11-13 | 2026-12-13 |
 | `141[.]147[.]178[.]203` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
@@ -532,14 +551,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `154[.]64[.]252[.]77` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | Källa i WorkOS-incidenten; Cognito-självregistrering och tokenutbyte i AWS (topp 26–27 okt) | Okänd (AWS-kluster) | 2026-11-12 | 2026-12-12 |
 | `154[.]44[.]31[.]4` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) | Cairn-värdserver (Hongkong, AS979 NetLab Global) | CL-STA-1238 (Unit 42, Kina-anknuten) | 2026-11-12 | 2026-12-12 |
 | `47[.]79[.]4[.]33` | aktiv | GitHub | AntiFox console on Alibaba Cloud, source of IIS web shell activity and AWS enumeration that read a production secret | AntiFox operators (IIS web shells and AWS secret theft) | 2026-11-10 | 2026-12-10 |
-| `88[.]229[.]22[.]232` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (TTNet/Turk Telekom; ISP) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `82[.]158[.]88[.]233` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (Zenixcloud-hosting) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `169[.]128[.]55[.]214` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (Caelus Technology-hosting) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `154[.]36[.]136[.]23` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (NetLab Global-hosting) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `154[.]36[.]136[.]197` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (NetLab Global-hosting) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `103[.]54[.]154[.]40` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | Återanvändning av stulen IAM-nyckel (Zeofast-hosting) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `103[.]54[.]154[.]32` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (Zeofast-hosting) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
-| `102[.]216[.]154[.]102` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | ARTEX-värd mot AWS (Vilcom Networks; ISP Kenya) | Okänd (AWS-kluster) | 2026-11-09 | 2026-12-09 |
 
 </div>
 
