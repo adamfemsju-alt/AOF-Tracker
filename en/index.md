@@ -8,7 +8,7 @@ lang: en
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · updated daily</span></div>
 <h1>Agentic offensive frameworks and cyber threats</h1>
-<p class="ingress">AOF-Tracker aims to support local, regional and national government agencies and companies in protecting their organisations using publicly available information. The site follows AI-driven attack tools and new vulnerabilities every day and turns what it finds into detection rules, indicators and material for risk management and procurement that you can use straight away.</p>
+<p class="ingress">AOF-Tracker aims to help local, regional and national government agencies and companies stay up to date on threats, vulnerabilities, technical developments, AI-driven attack tools, legal requirements and available support that matter for their cybersecurity. The site follows AI-driven attack tools and new vulnerabilities every day and turns what it finds into detection rules, indicators and material for risk management and procurement that you can use straight away.</p>
 <p class="forbehall">AOF-Tracker is not a government agency or an official warning service. Content is compiled with AI from public sources and reviewed before publication. Always check the source before you act. These pages translate the Swedish edition, which is authoritative; some parts are available in Swedish only.</p>
 </header>
 

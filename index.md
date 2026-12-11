@@ -8,7 +8,7 @@ title: Startsida
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR · uppdateras dagligen</span></div>
 <h1>Agentiska offensiva ramverk och cyberhot</h1>
-<p class="ingress">AOF-Tracker syftar till att stötta lokala, regionala och statliga myndigheter och företag att skydda sin verksamhet med stöd av publikt tillgänglig information. Sajten följer varje dag AI-drivna angreppsverktyg och nya sårbarheter. Det som kommer fram omsätts i detektionsregler, indikatorer och underlag för riskhantering och upphandling som går att använda direkt.</p>
+<p class="ingress">AOF-Tracker syftar till att stötta lokala, regionala och statliga myndigheter och företag att hålla sig uppdaterade om hot, sårbarheter, teknisk utveckling, AI-drivna angreppsverktyg, rättsliga krav och tillgängligt stöd av betydelse för verksamhetsutövarens cybersäkerhet. Sajten följer varje dag AI-drivna angreppsverktyg och nya sårbarheter. Det som kommer fram omsätts i detektionsregler, indikatorer och underlag för riskhantering och upphandling som går att använda direkt.</p>
 <p class="forbehall">AOF-Tracker är ingen myndighet och ingen officiell varningstjänst. Innehållet sammanställs med AI från publika källor och granskas före publicering. Kontrollera alltid mot källan innan du agerar.</p>
 <p class="ingress"><a href="{{ '/en/' | relative_url }}" hreflang="en">In English</a> · <a href="{{ '/fr/' | relative_url }}" hreflang="fr">En français</a></p>
 </header>
