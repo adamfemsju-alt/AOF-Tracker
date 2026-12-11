@@ -139,3 +139,17 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 :root[data-tema="dark"] .tack-full{background:#1F3A27;color:#A9DDB5}
 :root[data-tema="dark"] .tack-delvis{background:#3D3418;color:#F0D88E}
 :root[data-tema="dark"] .tack-utover{background:#3F2220;color:#F2ABA4}
+/* Ramverken förklarade: arkitekturbild */
+.arkitektur{margin:24px 0;background:var(--yta);border:1px solid var(--ram);border-radius:10px;padding:20px}
+.arkitektur svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+.arkitektur figcaption{margin-top:10px;font-size:13px;color:var(--dampad)}
+.ark-ruta{fill:var(--bakgrund);stroke:var(--ram);stroke-width:1.5}
+.ark-accent{fill:var(--markering);stroke:var(--accent)}
+.ark-modell{stroke-dasharray:5 4}
+.ark-mal{fill:var(--varning-yta);stroke:var(--varning)}
+.ark-rubrik{fill:var(--text);font-size:17px;font-weight:600}
+.ark-under,.ark-etikett{fill:var(--dampad);font-size:13.5px}
+.ark-linje{stroke:var(--dampad);stroke-width:1.6;fill:none}
+.ark-streck{stroke-dasharray:5 4}
+.ark-spets{fill:var(--dampad)}
+@media (max-width:720px){.arkitektur{padding:12px}}
