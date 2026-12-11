@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.1",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: statliga aktörer som använder agentiska ramverk i global kampanj (även i Norden) tillsammans med identitetsangrepp mot SSO och Kerberos. Åtgärder för EDR på alla servrar, felsökningsloggning i SSO och återställning av krbtgt; A.8.7, A.8.9 och CIS 10.1, 4.1 tillagda. Bedömning oförändrad.",
+  "underlag": "CrowdStrike 2026-12-10: kinesisk statskopplad grupp (VAPOR PANDA) har med ARTEX nått ca 290 organisationer i nästan 60 länder, bland dem Norge, med enhetskodsnätfiske, SAML-svar skördade ur felsökningsloggar och förfalskade Kerberos-biljetter. Group-IB 2026-12-10 (sekundär): AI-agenter har nått 54 finansorganisationer sedan augusti.",
+  "nr": 32,
+  "datum": "2026-12-11"
+ },
+ {
+  "version": "6.1",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R04",
+  "andring": "Utökad: stulna nycklar ur sårbara webbservrar ger åtkomst även efter patch. Åtgärd tillagd: undersök servern och rotera nycklar och hemligheter när en exponerad sårbarhet redan utnyttjats. Bedömning oförändrad.",
+  "underlag": "CISA 2026-12-10: larm om massutnyttjad sårbarhet i ASP.NET på IIS (NemesIIS), med patch, omstart och rotation av maskinnycklar (larmet läst via sökutdrag och sammanfattning, sekundär). Huntress och Sophos 2026-12-10: över 3 000 servrar drabbade; angriparna letar efter maskinnycklar och molnnycklar.",
+  "nr": 33,
+  "datum": "2026-12-11"
+ },
+ {
   "version": "6",
   "underlag_typ": "CTI-bevakning",
   "risk": "R19",
