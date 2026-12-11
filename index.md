@@ -21,6 +21,7 @@ title: Startsida
 <ul>
 <li><a href="{{ senaste.url | relative_url }}">Senaste utgåvan</a><span>{{ senaste.datum }}: dagens läge för ramverken.</span></li>
 <li><a href="{{ senaste_cti.url | relative_url }}">Senaste CTI-bevakningen</a><span>{{ senaste_cti.datum }}: KEV, ICS, Microsoft och nya regler.</span></li>
+<li><a href="{{ '/ramverk.html' | relative_url }}">Ramverken förklarade</a><span>Vad ARTEX, Cairn, PentAGI och de andra är och hur de fungerar.</span></li>
 <li><a href="{{ '/kom-ikapp.html' | relative_url }}">Ny här? Kom ikapp</a><span>Råden från alla utgåvor i 16 punkter.</span></li>
 <li><a href="{{ '/arkiv.html' | relative_url }}">Arkiv</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
 </ul>
