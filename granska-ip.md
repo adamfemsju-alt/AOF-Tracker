@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-10
+datum: 2026-12-11
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-10</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-11</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-10
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 111 adresser från myndighetsvarningar, 378 från leverantörer och forskning, 44 i känd delad infrastruktur.
+- **I dag:** 111 adresser från myndighetsvarningar, 377 från leverantörer och forskning, 44 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -550,7 +550,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `183[.]1[.]65[.]106` | aktiv | [workos.com](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) | Källa i WorkOS-incidenten | Forskares ARTEX-agent (WorkOS) | 2026-11-12 | 2026-12-12 |
 | `154[.]64[.]252[.]77` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | Källa i WorkOS-incidenten; Cognito-självregistrering och tokenutbyte i AWS (topp 26–27 okt) | Okänd (AWS-kluster) | 2026-11-12 | 2026-12-12 |
 | `154[.]44[.]31[.]4` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) | Cairn-värdserver (Hongkong, AS979 NetLab Global) | CL-STA-1238 (Unit 42, Kina-anknuten) | 2026-11-12 | 2026-12-12 |
-| `47[.]79[.]4[.]33` | aktiv | GitHub | AntiFox console on Alibaba Cloud, source of IIS web shell activity and AWS enumeration that read a production secret | AntiFox operators (IIS web shells and AWS secret theft) | 2026-11-10 | 2026-12-10 |
 
 </div>
 

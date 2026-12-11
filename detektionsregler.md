@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-10
+Senast uppdaterad: 2026-12-11
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,8 @@ Senast uppdaterad: 2026-12-10
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| ThreatDefence 2.16.0 (2026-12-11) | Regler från två verkliga molnintrång, testade mot anonymiserade prov: för Azure (stulet tjänsteobjekt) Key Vault anropat av skriptad klient (High), ≥20 hemlighetsläsningar per appidentitet och timme (High), nekad på ≥3 valv på 30 min, Terraform-state läst av annan klient än Terraform, nycklar/SAS, VM run command, publiceringsuppgifter och brandväggsregler hanterade av appidentitet; för AWS (stulna IAM-nycklar) 20 CloudTrail-regler och 4 korrelationer, bl.a. SSM-kommandon märkta "pentest"; Linux-regler för hemlighetsjakt; regel för manipulerade inställningar i AI-assistenter och editorer (`.claude/settings.json`, `.mcp.json`, `.vscode/tasks.json`); ARTEX-reglerna matchar kanarie-UA `artex-canary-` och platshållarsökvägar `zzz-nonexistent` | Sigma (alla plattformar), Sentinel, Defender XDR, Suricata, Zeek, Splunk, Elastic, WAF |
+| CrowdStrike "New Details on VAPOR PANDA's Global ARTEX Campaign" (2026-12-10) | Inga regler, men tydliga signaler: masslåsningar av konton, skurar av misslyckade inloggningar, kluster av nya webbskal och flottövergripande upptäcktskommandon via molnhantering. Rekommenderar att blockera enhetskodsflödet med villkorlig åtkomst, stänga av SAML-felsökningsloggning och återställa krbtgt två gånger | Entra ID, AD, alla |
 | ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
 | ThreatDefence 2.15.1 och senare (2026-12-09/10) | ARTEX-regler rättade mot den publika labbdatamängden AIR-DS-2026-001: jakt 26 fångar inloggningar med `Python-urllib/`, `python-httpx/` och `aiohttp/` (119 av 151 försök i datamängden), Sigma-regeln för sondartefakter även `artex_probe_`, `\Temp\artx\`, `\Temp\artex_stage\` och `artex_esc1_marker*`, och regeln för trunkerad Chrome-UA larmar inte längre på Edges `/browsernetworktime/`. FBI:s `artex-auth-pentest` i alla UA-regler. Suricata för modellanrop bakom TLS-inspektion: ARTEX Global Editions språkdirektiv (3800089) och Strix via OpenRouter/Vercel AI Gateway (3805020–3805021). Lockbetena finns nu även för OpenSearch med ElastAlert | Sentinel, Sigma, Elastic, Splunk, Suricata, Zeek, WAF, OpenSearch |
 | ThreatDefence CLPZ (2026-12-09) | Nytt ramverk från ett sjuveckorsintrång mot en brasiliansk myndighet: analysregeln "CLPZ kit user agent or route markers reached a web server" (Medium, CEF-data) som larmar på user agents som börjar med `CLPZ-`/`clpz-`, frågeparametern `clpzhost=`, sökvägar `/clpz-` på API-gateway och clpzcode-agentens sondmarkörer; två jaktfrågor, tre Sigma-regler, Zeek-intel och Suricata-IP-regler. Samma version gör även lockbetena tillgängliga för OpenSearch med ElastAlert. | Sentinel, Sigma, Zeek, Suricata, OpenSearch |
@@ -81,6 +83,9 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Identitet | Skur av tjänsteobjektsinloggningar | >200 inloggningar på under 4 minuter med 4 applikationsuppgifter; tjänsteobjekt som tilldelar sig själv en högprivilegierad roll utan självtilldelning de 7 dagarna innan; python- eller curl-UA vid tjänsteobjektsinloggning (Iru, återger Microsoft) | AADServicePrincipalSignInLogs, AuditLogs |
 | Webb | Kitmarkörer (CLPZ) | en enda begäran räcker: user agent som börjar med `CLPZ-`/`clpz-`, `clpzhost=` i frågesträngen eller sökväg `/clpz-` på API-gateway (ThreatDefence) | CommonSecurityLog, webb- och gatewayloggar |
 | Identitet | Skriptade klienter loggar in | inloggning via t.ex. Azure CLI-klienten med `Python-urllib/`, `python-httpx/`, `aiohttp/`, `curl/` eller `Go-http-client/` – i en labbkörning av ARTEX kom 119 av 151 försök från `Python-urllib/3.12`; ingen larmgräns i källan, undanta kända byggservrar | SigninLogs, AADNonInteractiveUserSignInLogs |
+| Identitet | Sprej som låser konton | en sprej på 11 min låste 129 av 135 konton i en organisation; >3 miljoner försök i en uppgift – larma på masslåsningar (ResultType 50053, händelse 4740) (CrowdStrike) | SigninLogs, SecurityEvent |
+| Azure | Key Vault-skörd | ≥20 hemlighetsläsningar per appidentitet och timme; nekad på ≥3 valv inom 30 min; Key Vault anropat av curl/, python-requests/, Python-urllib/ eller Go-http-client/ från icke-privat adress (ThreatDefence, verkligt intrång) | AzureDiagnostics/AZKVAuditLogs |
+| Moln (AWS) | Skörd med stulna nycklar | AssumeRole-sprej ≥3 på 10 min; user data från ≥3 instanser på 10 min; ≥3 Secrets Manager-läsningar eller ≥5 dekrypterade SSM-parametrar per timme (ThreatDefence, verkligt intrång) | AWSCloudTrail |
 
 ## 3. Exempel på jaktfrågor (KQL)
 
@@ -160,6 +165,8 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Omdöpta konsoler.** Konsoler med andra namn, t.ex. "Wartex - Autonomous Penetration Testing Console" (Accenture 2026-12) och "RedWolf", missas av titeljakt på "ARTEX" – kontrollera faviconen och sidbeskrivningen.
 - **Honeypotigenkänning.** Forken ARTEX-ymh har signaturer för vanliga honeypots (Cowrie, OpenCanary, Kippo, Dionaea, HFish) och flaggar en värd som tarpit efter 40 hämtningar (CSA). Realistiska lockbeten och honeytokens håller bättre.
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
+- **Agenter undviker EDR.** VAPOR PANDA:s agenter letade efter Windows-värdar utan EDR-sensor, valde molnkontrollplanet framför nyttolaster på ändpunkter, skrev ca 5 900 egna skript och mer än 100 egna webbskal som undvek vanliga signaturer för processkörning (CrowdStrike 2026-12-10). Täck hela flottan, även Linux-servrar och domänkontrollanter.
+- **Kanarievärden byts per körning.** ARTEX skickar kanarie-UA `artex-canary-<slumptecken>` och platshållarsökvägar med nya suffix vid varje körning. Regler på enstaka publicerade värden missar dem – matcha de stabila delarna (ThreatDefence #120).
 
 ## 6. Jaga med en AI-agent – utan att lita blint på den
 
