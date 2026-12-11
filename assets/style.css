@@ -128,3 +128,14 @@ td{padding:11px 14px;border-top:1px solid var(--rad);vertical-align:top;color:va
 .ingang li span a{font-weight:500}
 @media (max-width:820px){.ingangar{grid-template-columns:1fr}}
 .forbehall{margin:0;font-size:13px;color:var(--dampad);max-width:640px}
+/* Mappning MCFFS 2026:11 */
+.mappning table{font-size:13px}
+.mappning td.nowrap,.mappning td:first-child{white-space:nowrap}
+.tack{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tack-full{background:#E3F1E6;color:#1F5A2E}
+.tack-delvis{background:#FBF0D3;color:#6B4E00}
+.tack-utover{background:#F9E3E1;color:#8A1F17}
+@media screen and (prefers-color-scheme:dark){:root:not([data-tema="light"]) .tack-full{background:#1F3A27;color:#A9DDB5} :root:not([data-tema="light"]) .tack-delvis{background:#3D3418;color:#F0D88E} :root:not([data-tema="light"]) .tack-utover{background:#3F2220;color:#F2ABA4}}
+:root[data-tema="dark"] .tack-full{background:#1F3A27;color:#A9DDB5}
+:root[data-tema="dark"] .tack-delvis{background:#3D3418;color:#F0D88E}
+:root[data-tema="dark"] .tack-utover{background:#3F2220;color:#F2ABA4}

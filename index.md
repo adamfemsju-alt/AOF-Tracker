@@ -44,6 +44,7 @@ title: Startsida
 <ul>
 <li><a href="{{ '/riskregister.html' | relative_url }}">Riskregister för cyberhot</a><span>ISO 27001, 5×5-matris och åtgärder enligt Annex A och CIS. Uppdateras dagligen. <a href="{{ '/riskregister.csv' | relative_url }}">CSV</a></span></li>
 <li><a href="{{ '/leverantorsenkat/' | relative_url }}">Leverantörsenkät för IT-tjänster</a><span>33 frågor enligt CIS Controls, plus 37 för SOC och MDR. <a href="{{ '/leverantorsenkat/en/' | relative_url }}" hreflang="en">English</a></span></li>
+<li><a href="{{ '/mcffs-2026-11.html' | relative_url }}">MCFFS 2026:11 mot ISO 27001 och 27002</a><span>Varje paragraf kopplad till ISO, med täckningsgrad och revisionsbelägg. <a href="{{ '/mcffs-2026-11.csv' | relative_url }}">CSV</a></span></li>
 <li><a href="{{ '/ordlista.html' | relative_url }}">Ordlista</a><span>Begreppen på sajten, på svenska, engelska och franska.</span></li>
 </ul>
 </section>

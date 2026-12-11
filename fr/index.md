@@ -42,6 +42,7 @@ lang: fr
 <ul>
 <li><a href="{{ '/leverantorsenkat/en/' | relative_url }}" hreflang="en">Questionnaire fournisseurs</a><span>33 questions fondées sur les CIS Controls, plus 37 pour les SOC et MDR (en anglais).</span></li>
 <li><a href="{{ '/riskregister.html' | relative_url }}" hreflang="sv">Registre des risques cyber</a><span>ISO 27001, matrice 5×5, mesures de l'annexe A et des CIS (en suédois). <a href="{{ '/riskregister.csv' | relative_url }}">CSV</a></span></li>
+<li><a href="{{ '/mcffs-2026-11.html' | relative_url }}" hreflang="sv">MCFFS 2026:11 et ISO 27001/27002</a><span>Chaque article du règlement suédois de cybersécurité rapproché de l'ISO, avec le niveau de couverture et les preuves d'audit (en suédois). <a href="{{ '/mcffs-2026-11.csv' | relative_url }}">CSV</a></span></li>
 <li><a href="{{ '/fr/glossaire.html' | relative_url }}">Glossaire</a><span>Les termes du site, en français, suédois et anglais.</span></li>
 </ul>
 </section>
