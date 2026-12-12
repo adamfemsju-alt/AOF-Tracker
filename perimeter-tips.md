@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-09
+Senast uppdaterad: 2026-12-12
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -32,9 +32,9 @@ Senast uppdaterad: 2026-12-09
 | 8799 | artex-droid (modellbrygga) |
 | 8000 | Cairn |
 | 8443, 8666, 8765 | PentAGI |
-| 8888 | HexStrike (oautentiserad MCP); LLM-gatewayen "Azure AI Key Proxy" på ARTEX-servrar |
+| 8888 | HexStrike (oautentiserad MCP); LLM-gatewayen "Azure AI Key Proxy" på ARTEX-servrar; Echidnas skal-API utan autentisering (`POST /terminals/<n>/shell`, notifieringar på 8889) |
 | 9999 | Öppen kataloglistning och AdaptixC2-lyssnare på ARTEX-servrar (Sophos) |
-| 8080 | CyberStrikeAI, Strix, DesRedTeam |
+| 8080 | CyberStrikeAI, Strix, DesRedTeam, Echidna (webbkonsol) |
 | 5080, 50080 | Agent Zero |
 | 9137 | Xalgorix |
 | 3333 | T3MP3ST |
@@ -44,7 +44,7 @@ Senast uppdaterad: 2026-12-09
 En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 8080, 8443 och 8888 är vanliga för helt vanliga tjänster.
 
 **Sidtitlar och sidtext**
-- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" och "Wartex" (omdöpta ARTEX – kontrollera faviconen).
+- `自主渗透测试控制台` (ARTEX och AntiFox), "ScopeWeaver", "PentAGI", "RedAmon", "Xalgorix", "CyberStrike", "Agent Zero", "鸾鸟渗透智能体", "T3MP3ST", "REDCELL", "月落", "FORANG", "RedWolf" och "Wartex" (omdöpta ARTEX – kontrollera faviconen), samt `echidna-web` (Echidna).
 - Sidtext som överlever ett namnbyte: ARTEX-sidbeskrivningen `LLM 驱动的自主渗透测试系统控制台` (finns kvar i omdöpta konsoler), Cairn-sidans CSS-animation `reasonBeaconPulse` och skripten `/static/vendor/cytoscape-elk.js` och `alpine.min.js` serverade av uvicorn, samt Cairn-bygget med titeln `衍迹`.
 - Undvik generiska ord som "Login" eller "Dashboard".
 
@@ -68,6 +68,7 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - containrar och avbilder som börjar på `artex-` (t.ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` i ARTEX v0.7.1), kontot `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, miljövariabler `POJUN_*`, `ARTEX_*` och `VH_TARGET_USER_AGENT`
 - mappar `artex-exec-*` och `/opt/artex/`, filerna `__artex-exec-drop` och `worker_count.txt`
+- AutoRedTeam: containern `autoredteam-assessment-tools`, `/opt/art/exploits/` och kakfilen `/tmp/dvwa_art_cookies.txt` på operatörsvärdar, och `/tmp/art_out` eller `/tmp/art_read` skrivna av smbd på Samba-servrar; Mergen: `~/.mergen/bin/mergen` och mappen `.mergen/` (bl.a. `firewall-audit.jsonl`, `findings/`)
 - spår efter att en agent varit inne: `/tmp/zz*.jsp` på Tomcat-servrar, `C:\Windows\Temp\artx_*` och `C:\Users\Public\artx*.ps1` på Windows (Huntress)
 
 ## 5. Tolka träffarna rätt

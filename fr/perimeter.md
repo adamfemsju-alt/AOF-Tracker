@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-09 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-12 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -33,9 +33,9 @@ Dernière mise à jour : 2026-12-09 (traduction de la liste de contrôle suédoi
 | 8799 | artex-droid (passerelle de modèle) |
 | 8000 | Cairn |
 | 8443, 8666, 8765 | PentAGI |
-| 8888 | HexStrike (MCP sans authentification) ; la passerelle LLM « Azure AI Key Proxy » sur des serveurs ARTEX |
+| 8888 | HexStrike (MCP sans authentification) ; la passerelle LLM « Azure AI Key Proxy » sur des serveurs ARTEX ; l'API shell d'Echidna sans authentification (`POST /terminals/<n>/shell`, notifications sur 8889) |
 | 9999 | Répertoire ouvert et écouteurs AdaptixC2 sur des serveurs ARTEX (Sophos) |
-| 8080 | CyberStrikeAI, Strix, DesRedTeam |
+| 8080 | CyberStrikeAI, Strix, DesRedTeam, Echidna (console web) |
 | 5080, 50080 | Agent Zero |
 | 9137 | Xalgorix |
 | 3333 | T3MP3ST |
@@ -45,7 +45,7 @@ Dernière mise à jour : 2026-12-09 (traduction de la liste de contrôle suédoi
 Un port ouvert sans empreinte est un point à vérifier – pas une découverte. 8080, 8443 et 8888 sont courants pour des services tout à fait ordinaires.
 
 **Titres et texte de page**
-- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG », « RedWolf » et « Wartex » (ARTEX renommés – vérifiez la favicon).
+- `自主渗透测试控制台` (ARTEX et AntiFox), « ScopeWeaver », « PentAGI », « RedAmon », « Xalgorix », « CyberStrike », « Agent Zero », « 鸾鸟渗透智能体 », « T3MP3ST », « REDCELL », « 月落 », « FORANG », « RedWolf » et « Wartex » (ARTEX renommés – vérifiez la favicon), ainsi que `echidna-web` (Echidna).
 - Texte de page qui survit à un changement de nom : la description de page ARTEX `LLM 驱动的自主渗透测试系统控制台` (conservée dans les consoles renommées), l'animation CSS de la page Cairn `reasonBeaconPulse` et les scripts `/static/vendor/cytoscape-elk.js` et `alpine.min.js` servis par uvicorn, ainsi que la version de Cairn intitulée `衍迹`.
 - Évitez les mots génériques comme « Login » ou « Dashboard ».
 
@@ -69,6 +69,7 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - des conteneurs et images commençant par `artex-` (p. ex. `artex-runner`, `artex-worker`, `artex-egress-proxy` dans ARTEX v0.7.1), le compte `artex-exec`
 - `/opt/pojun`, `pojun-hostd`, les variables d'environnement `POJUN_*`, `ARTEX_*` et `VH_TARGET_USER_AGENT`
 - des dossiers `artex-exec-*` et `/opt/artex/`, les fichiers `__artex-exec-drop` et `worker_count.txt`
+- AutoRedTeam : le conteneur `autoredteam-assessment-tools`, `/opt/art/exploits/` et le fichier de cookies `/tmp/dvwa_art_cookies.txt` sur les hôtes de l'opérateur, et `/tmp/art_out` ou `/tmp/art_read` écrits par smbd sur les serveurs Samba ; Mergen : `~/.mergen/bin/mergen` et le dossier `.mergen/` (notamment `firewall-audit.jsonl`, `findings/`)
 - des traces du passage d'un agent : `/tmp/zz*.jsp` sur les serveurs Tomcat, `C:\Windows\Temp\artx_*` et `C:\Users\Public\artx*.ps1` sous Windows (Huntress)
 
 ## 5. Bien interpréter les résultats

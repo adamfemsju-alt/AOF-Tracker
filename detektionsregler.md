@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-11
+Senast uppdaterad: 2026-12-12
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,8 @@ Senast uppdaterad: 2026-12-11
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| Trellix "ARTEX and the Rise of Agentic AI Exploitation Frameworks" (2026-12-09) | Färdiga detektioner för Trellix-kunder: NX "ARTEX AI SPA Harvester", "ARTEX AI Probe Scan", "ARTEX AI Notifier Exfil"; HX "ARTEX ACTIVITY DETECTION (METHODOLOGY)"; Helix "MS Azure: Anomalous Access To Multiple Key Vault Secrets", "Persistence: Newly Registered Oauth App from Suspicious Users", "Illicit Consent Grant From Suspicious Users", "MS O365: Password Spray Attack Detected". Namnen visar vilka beteenden som är värda egna regler även i andra verktyg | Trellix NX, IPS, HX, Helix |
+| ThreatDefence AutoRedTeam, Echidna och Mergen (2026-12-12) | Tre nya ramverk byggda från källkoden: en Sentinel-analysregel per ramverk (AutoRedTeams verktygscontainer och Samba-nyttolast på mål, High; Echidna-serverns kontrollkommandon och agentskript; Mergens CLI och projektfiler), två jaktfrågor per ramverk (värd samt webb- och proxyloggar, bl.a. `ART_MARKER_12345`, `/art_test.txt`, Mergens SSTI- och XSS-sonder och inkommande anslutningar till Echidnas API på 8888), sex Sigma-regler, Suricata 3817321–3817368, YARA och Zeek-intel. Ingen av de tre har setts i angrepp | Sentinel, Defender XDR, Sigma, Suricata, YARA, Zeek |
 | ThreatDefence 2.16.0 (2026-12-11) | Regler från två verkliga molnintrång, testade mot anonymiserade prov: för Azure (stulet tjänsteobjekt) Key Vault anropat av skriptad klient (High), ≥20 hemlighetsläsningar per appidentitet och timme (High), nekad på ≥3 valv på 30 min, Terraform-state läst av annan klient än Terraform, nycklar/SAS, VM run command, publiceringsuppgifter och brandväggsregler hanterade av appidentitet; för AWS (stulna IAM-nycklar) 20 CloudTrail-regler och 4 korrelationer, bl.a. SSM-kommandon märkta "pentest"; Linux-regler för hemlighetsjakt; regel för manipulerade inställningar i AI-assistenter och editorer (`.claude/settings.json`, `.mcp.json`, `.vscode/tasks.json`); ARTEX-reglerna matchar kanarie-UA `artex-canary-` och platshållarsökvägar `zzz-nonexistent` | Sigma (alla plattformar), Sentinel, Defender XDR, Suricata, Zeek, Splunk, Elastic, WAF |
 | CrowdStrike "New Details on VAPOR PANDA's Global ARTEX Campaign" (2026-12-10) | Inga regler, men tydliga signaler: masslåsningar av konton, skurar av misslyckade inloggningar, kluster av nya webbskal och flottövergripande upptäcktskommandon via molnhantering. Rekommenderar att blockera enhetskodsflödet med villkorlig åtkomst, stänga av SAML-felsökningsloggning och återställa krbtgt två gånger | Entra ID, AD, alla |
 | ThreatDefence agentic-attack-detections (github.com/ThreatDefence/agentic-attack-detections, MIT) | Analysregler och jaktfrågor för ett åttiotal ramverk, en samlad indikatorsvepning (`iocs/sentinel/hunting/indicator-sweep.kql`) mot watchlisten `AGENTIC_IOCs`, Sigma, Suricata, Zeek, YARA, osquery och WAF-regler. Byggt från källkod och rapporter; enligt README inte testat mot verkliga intrång. | Microsoft Sentinel, Defender XDR, Splunk, Elastic, Suricata, Zeek |
@@ -167,6 +169,7 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Utgångsrotation.** Tillägg som artex-vpn byter utgående IP automatiskt vid blockering. IP-blockering är en åtgärd för stunden, inte en detektion.
 - **Agenter undviker EDR.** VAPOR PANDA:s agenter letade efter Windows-värdar utan EDR-sensor, valde molnkontrollplanet framför nyttolaster på ändpunkter, skrev ca 5 900 egna skript och mer än 100 egna webbskal som undvek vanliga signaturer för processkörning (CrowdStrike 2026-12-10). Täck hela flottan, även Linux-servrar och domänkontrollanter.
 - **Kanarievärden byts per körning.** ARTEX skickar kanarie-UA `artex-canary-<slumptecken>` och platshållarsökvägar med nya suffix vid varje körning. Regler på enstaka publicerade värden missar dem – matcha de stabila delarna (ThreatDefence #120).
+- **Fler namn på samma ramverk.** Trellix (2026-12-09) ser ARTEX även under namnen CORVID och TEST, och ThreatDefence (2026-12-12) beskriver Mergen som en omdöpt CyberStrike. Namnbaserade regler och titeljakt behöver kompletteras med beteende och kodsignaler.
 
 ## 6. Jaga med en AI-agent – utan att lita blint på den
 
