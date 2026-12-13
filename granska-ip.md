@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-11
+datum: 2026-12-13
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-11</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-13</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-11
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 111 adresser från myndighetsvarningar, 377 från leverantörer och forskning, 44 i känd delad infrastruktur.
+- **I dag:** 111 adresser från myndighetsvarningar, 371 från leverantörer och forskning, 44 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -192,6 +192,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `138[.]36[.]34[.]190` | aktiv | GitHub | [CLPZ] Source of a single automated kit login seen in application server logs | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `138[.]199[.]58[.]40` | aktiv | GitHub | [CLPZ] Source of login-path fuzzing during the intrusion (M247) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `138[.]199[.]58[.]34` | aktiv | GitHub | [CLPZ] Highest-volume source of mass fraud requests against the public service (M247/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `132[.]243[.]175[.]158` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys) | Nyttolastserver (port 8008) för FinalNimAgent.exe efter NemesIIS-exploatering, hämtad med curl/certutil från w3wp.exe → cmd.exe | okänd (NemesIIS-exploatering; Sophos: ARTEX orkestrerar flera angreppskedjor) | 2026-12-10 | 2027-01-09 |
 | `144[.]172[.]64[.]99` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +5 | Lösenordssprejning mellan tenanter | Storm-0940 | 2026-12-07 | 2027-01-06 |
 | `149[.]255[.]35[.]138` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) +2 | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `95[.]40[.]73[.]129` | aktiv | [bitrise.io](https://bitrise.io/artex-incident-report) | Skanning, engångskonton, SSRF (10-25–27; 36 698 anrop) | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
@@ -543,13 +544,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `109[.]123[.]250[.]22` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
 | `103[.]72[.]98[.]156` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
 | `103[.]142[.]140[.]158` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `95[.]169[.]20[.]166` | aktiv | [workos.com](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) | Källa i WorkOS-incidenten | Forskares ARTEX-agent (WorkOS) | 2026-11-12 | 2026-12-12 |
-| `82[.]29[.]129[.]54` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) | Mellanlagring och attackutgång (USA, AS142036 Hosteons) | CL-STA-1238 (Unit 42, Kina-anknuten) | 2026-11-12 | 2026-12-12 |
-| `207[.]5[.]195[.]93` | aktiv | [labs.eye.security](https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/) | VPS använd i liknande ARTEX-angrepp (OSINT) | ARTEX-operatörer (Eye Security-fallet) | 2026-11-12 | 2026-12-12 |
-| `203[.]190[.]1[.]60` | aktiv | [workos.com](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) | Källa i WorkOS-incidenten | Forskares ARTEX-agent (WorkOS) | 2026-11-12 | 2026-12-12 |
-| `183[.]1[.]65[.]106` | aktiv | [workos.com](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) | Källa i WorkOS-incidenten | Forskares ARTEX-agent (WorkOS) | 2026-11-12 | 2026-12-12 |
-| `154[.]64[.]252[.]77` | aktiv | [securitylabs.datadoghq.com](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) +1 | Källa i WorkOS-incidenten; Cognito-självregistrering och tokenutbyte i AWS (topp 26–27 okt) | Okänd (AWS-kluster) | 2026-11-12 | 2026-12-12 |
-| `154[.]44[.]31[.]4` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) | Cairn-värdserver (Hongkong, AS979 NetLab Global) | CL-STA-1238 (Unit 42, Kina-anknuten) | 2026-11-12 | 2026-12-12 |
 
 </div>
 

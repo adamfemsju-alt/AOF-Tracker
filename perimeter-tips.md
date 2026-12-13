@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-12
+Senast uppdaterad: 2026-12-13
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -49,7 +49,7 @@ En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 
 - Undvik generiska ord som "Login" eller "Dashboard".
 
 **Favicon-hash (mmh3)**
-- ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
+- ARTEX `-576220750` (även `/icon.png` `81682008` och `/logo.png` `-408041191` i byggen från 2026-11-22, `-1898746557` i äldre), AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
 
 **Certifikat**
 - Utfärdare "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX-certifikat för `artex.local`, `CN=dc-https-443` (AdaptixC2 på ARTEX-server), självsignerat `CN=oob` utan SAN med 2–5 dagars giltighet (callback-lyssnare i Cairn-kampanj).
@@ -69,7 +69,8 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - `/opt/pojun`, `pojun-hostd`, miljövariabler `POJUN_*`, `ARTEX_*` och `VH_TARGET_USER_AGENT`
 - mappar `artex-exec-*` och `/opt/artex/`, filerna `__artex-exec-drop` och `worker_count.txt`
 - AutoRedTeam: containern `autoredteam-assessment-tools`, `/opt/art/exploits/` och kakfilen `/tmp/dvwa_art_cookies.txt` på operatörsvärdar, och `/tmp/art_out` eller `/tmp/art_read` skrivna av smbd på Samba-servrar; Mergen: `~/.mergen/bin/mergen` och mappen `.mergen/` (bl.a. `firewall-audit.jsonl`, `findings/`)
-- spår efter att en agent varit inne: `/tmp/zz*.jsp` på Tomcat-servrar, `C:\Windows\Temp\artx_*` och `C:\Users\Public\artx*.ps1` på Windows (Huntress)
+- ARTEX 0.7.1 och senare kör agentens kommandon i en sandlådecontainer per uppgift: `artex-worker-<uppgift>` med `/usr/local/bin/artex-exec-wrap` i kommandoraden, egress-proxyn `artex-egress-<id>` (3128, SOCKS 1080), proxyanvändaren `artex-capture` och `artex-runner` på 8789; på Kubernetes poddar `artex-w-<hash>` och `artex-p-<hash>`
+- spår efter att en agent varit inne: `/tmp/zz*.jsp` på Tomcat-servrar, `C:\Windows\Temp\artx_*` och `C:\Users\Public\artx*.ps1` på Windows (Huntress); på IIS-servrar `w3wp.exe` som startar `cmd.exe` med utdata till `o_<6 tecken>.txt`, `nmx_<8 hex>.txt` eller `nem_<8 hex>.txt` och markörer som `NEMESIIS-RCE:` och `__NEMESIIS_DONE__` (Sophos, NemesIIS)
 
 ## 5. Tolka träffarna rätt
 - Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.

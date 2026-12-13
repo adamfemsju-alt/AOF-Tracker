@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-12 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-13 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -50,7 +50,7 @@ Un port ouvert sans empreinte est un point à vérifier – pas une découverte.
 - Évitez les mots génériques comme « Login » ou « Dashboard ».
 
 **Hachage de favicon (mmh3)**
-- ARTEX `-576220750`, AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
+- ARTEX `-576220750` (aussi `/icon.png` `81682008` et `/logo.png` `-408041191` dans les versions depuis le 2026-11-22, `-1898746557` dans les plus anciennes), AntiFox `-1356779733`, PentAGI `-1596753120`, Cairn `762324858`, CyberStrikeAI `-1349384020`, RedAmon `964522141`, Xalgorix `248472114`.
 
 **Certificats**
 - Émetteur « PentAGI CA », `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, certificats ARTEX pour `artex.local`, `CN=dc-https-443` (AdaptixC2 sur un serveur ARTEX), `CN=oob` auto-signé sans SAN et valable 2 à 5 jours (écouteurs de rappel dans une campagne Cairn).
@@ -70,7 +70,8 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - `/opt/pojun`, `pojun-hostd`, les variables d'environnement `POJUN_*`, `ARTEX_*` et `VH_TARGET_USER_AGENT`
 - des dossiers `artex-exec-*` et `/opt/artex/`, les fichiers `__artex-exec-drop` et `worker_count.txt`
 - AutoRedTeam : le conteneur `autoredteam-assessment-tools`, `/opt/art/exploits/` et le fichier de cookies `/tmp/dvwa_art_cookies.txt` sur les hôtes de l'opérateur, et `/tmp/art_out` ou `/tmp/art_read` écrits par smbd sur les serveurs Samba ; Mergen : `~/.mergen/bin/mergen` et le dossier `.mergen/` (notamment `firewall-audit.jsonl`, `findings/`)
-- des traces du passage d'un agent : `/tmp/zz*.jsp` sur les serveurs Tomcat, `C:\Windows\Temp\artx_*` et `C:\Users\Public\artx*.ps1` sous Windows (Huntress)
+- ARTEX 0.7.1 et versions ultérieures exécutent les commandes de l'agent dans un conteneur bac à sable par tâche : `artex-worker-<tâche>` avec `/usr/local/bin/artex-exec-wrap` dans la ligne de commande, le proxy de sortie `artex-egress-<id>` (3128, SOCKS 1080), l'utilisateur de proxy `artex-capture` et `artex-runner` sur 8789 ; sur Kubernetes, les pods `artex-w-<hash>` et `artex-p-<hash>`
+- des traces du passage d'un agent : `/tmp/zz*.jsp` sur les serveurs Tomcat, `C:\Windows\Temp\artx_*` et `C:\Users\Public\artx*.ps1` sous Windows (Huntress) ; sur les serveurs IIS, `w3wp.exe` qui lance `cmd.exe` avec une sortie vers `o_<6 caractères>.txt`, `nmx_<8 hex>.txt` ou `nem_<8 hex>.txt` et des marqueurs comme `NEMESIIS-RCE:` et `__NEMESIIS_DONE__` (Sophos, NemesIIS)
 
 ## 5. Bien interpréter les résultats
 - Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.
