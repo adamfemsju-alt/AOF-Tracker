@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.2",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: agentiska ramverk används i massutnyttjande av nya webbserversårbarheter, med högre andel i Europa. Åtgärder tillagda: beteendedetektion på internetexponerade webbservrar och lockbetesfiler som larmar vid första läsning. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-12-11: ARTEX direkt observerat i många angrepp mot den kritiska ASP.NET-sårbarheten (NemesIIS); ytterligare en IIS-sårbarhet utnyttjas aktivt. Bitdefender 2026-12-10: agentiska verktyg i bruk drygt fyra timmar efter första utnyttjandet, agentisk andel omkring 40 % i Europa mot 9 % i övriga världen. Sophos 2026-12-10: ARTEX orkestrerar flera angreppskedjor mot sårbarheten.",
+  "nr": 34,
+  "datum": "2026-12-13"
+ },
+ {
   "version": "6.1",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",
