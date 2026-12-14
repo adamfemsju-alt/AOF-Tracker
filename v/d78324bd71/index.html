@@ -120,6 +120,7 @@ nav.tabs a.on{color:var(--ink);border-color:var(--ink)}
     <div id="lockMsg" class="lock" hidden></div>
     <div class="filt">
       <div class="seg" id="fT" role="group" aria-label="Tema"></div>
+      <select id="fN" aria-label="Nivå"><option value="">Alla nivåer</option><option>Organisation</option><option>Verksamhet</option><option>Båda</option></select>
       <select id="fS" aria-label="Status"><option value="">Alla statusar</option><option value="r">Röd</option><option value="y">Gul</option><option value="g">Grön</option><option value="u">Ej bedömda</option><option value="na">Ej tillämpliga</option></select>
       <input type="text" id="fQ" placeholder="Sök åtgärd, nummer eller ägare" aria-label="Sök">
       <label class="sm"><input type="checkbox" id="fW"> Bara med varningar</label>
@@ -143,6 +144,7 @@ nav.tabs a.on{color:var(--ink);border-color:var(--ink)}
 .res b{display:block;font:700 22px sans-serif}.res span{font-size:12px;opacity:.8}
 .lvl{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
 .warn{list-style:none;padding:0;margin:8px 0}.warn li{padding:6px 10px;border-left:3px solid var(--yel);background:color-mix(in srgb,var(--yel) 10%,transparent);margin-bottom:4px;font-size:14px}
+.nv{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;margin-top:2px}.nv-O{background:color-mix(in srgb,var(--c3) 16%,transparent);color:var(--c3)}.nv-V{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}.nv-B{background:color-mix(in srgb,var(--c4) 18%,transparent);color:var(--c4)}
 .gd{margin:6px 0 4px}.gd details{border-top:1px solid var(--line);padding:6px 0}.gd summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}
 .nx{border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;padding:10px 12px;margin:8px 0}.nx p{margin:4px 0}
 .lvt th{width:4.2em;vertical-align:top;font-size:14px;color:var(--ink)}.lvt td{font-size:14px;vertical-align:top}.lvt tr.cur{background:var(--soft)}.lvt tr.tgt th{color:var(--grn)}
@@ -191,7 +193,7 @@ section.blk{margin:28px 0}
   <tr><td>R = 1 och dokumenterat beslut om riskacceptans</td><td class="n">2 (undantag)</td></tr></tbody></table>
   <p>Riskvikt R: 1 låg, 2 medel (viktiga tillgångar eller processer), 3 hög (kritiska tillgångar eller risker över acceptansnivån). Regelkrav K = 1,5 vid uttryckligt krav i lag, föreskrift eller avtal, annars 1.</p>
   <h3>Nivåexempel per åtgärd</h3>
-  <p>Panelen för varje åtgärd visar exempel på vad som typiskt finns på plats på nivå 1–5, nästa steg mot börläget, revisionsbelägg per nivå, generiska risker och bilagans målnivå. Underlaget är bilaga 1–4 till Kielland-Kraufvelin-modellen, <i>Mognadsnivåer (CMMI) för ISO/IEC 27001:2022 Bilaga A</i>. Exemplen bygger på ISO/IEC 27002:2022 och är inte normativa: anpassa dem efter er riskbedömning.</p>
+  <p>Panelen för varje åtgärd visar exempel på vad som typiskt finns på plats på nivå 1–5, nästa steg mot börläget, revisionsbelägg per nivå, generiska risker och bilagans målnivå. Varje åtgärd är också markerad med nivå (organisation, verksamhet eller båda) och föreslagen ägare enligt underlaget <i>ISO 27002:2022 – åtgärder per nivå</i>. Underlaget för nivåexemplen är bilaga 1–4 till Kielland-Kraufvelin-modellen, <i>Mognadsnivåer (CMMI) för ISO/IEC 27001:2022 Bilaga A</i>. Exemplen bygger på ISO/IEC 27002:2022 och är inte normativa: anpassa dem efter er riskbedömning.</p>
   <h3>Beräkningar</h3>
   <table class="stack"><thead><tr><th>Mått</th><th>Formel</th></tr></thead><tbody>
   <tr><td>Gap</td><td><code>max(0, B − N)</code></td></tr>
@@ -328,7 +330,7 @@ const DEF={t:true,o:'',r:2,k:1,b:3,bm:'',n:null,pv:false,ev:'',em:'',atg:'',dat:
 const LSK='mognad-a27001-v1';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-const S={store:null,list:[],aid:null,rows:{},sel:null,view:'bedomning',f:{t:'',s:'',q:'',w:false},dirty:new Set(),unsub:null,dl:null};
+const S={store:null,list:[],aid:null,rows:{},sel:null,view:'bedomning',f:{t:'',s:'',q:'',w:false,n:''},dirty:new Set(),unsub:null,dl:null};
 const row=id=>({...DEF,...(S.rows[id]||{})});
 const meta=()=>S.list.find(m=>m.aid===S.aid)||null;
 const locked=()=>!!meta()?.last;
@@ -395,13 +397,13 @@ function renderStrip(){const st=$('#strip');if(!meta()){st.innerHTML=`<div><div 
  <div><div class="k">${s.n}/${s.app}</div><div class="l">Bedömda av tillämpliga</div></div>`}
 function sel(f,opts,v,dis,lab){return`<select data-f="${f}" aria-label="${lab}"${dis?' disabled':''}>${opts.map(o=>`<option value="${o[0]}"${String(o[0])===String(v??'')?' selected':''}>${o[1]}</option>`).join('')}</select>`}
 const O05=[0,1,2,3,4,5].map(n=>[n,n]);
-function pass(c,r,k,w){const f=S.f;if(f.t&&c.t!==f.t)return false;
+function pass(c,r,k,w){const f=S.f;if(f.t&&c.t!==f.t)return false;if(f.n&&nvOf(c.id)?.ni!==f.n)return false;
  if(f.s){if(f.s==='na'){if(r.t)return false}else if(!r.t)return false;else if(f.s==='u'){if(k)return false}else if(!k||k.st!==f.s)return false}
  if(f.w&&!w.length)return false;
  if(f.q){const q=f.q.toLowerCase();if(!(c.nr+' '+c.nm+' '+r.o).toLowerCase().includes(q))return false}return true}
 function renderList(){if(!meta())return;const L=locked();let h='';
  for(const t of TK){let g='',n=0;for(const c of CTRL){if(c.t!==t)continue;const r=row(c.id),k=calc(r),w=warns(r,c.id);if(!pass(c,r,k,w))continue;n++;const d=!r.t||L;
-  g+=`<tr data-id="${c.id}" class="${r.t?'':'na'}${S.sel===c.id?' on':''}"><td><button class="open" data-id="${c.id}"><b>${c.nr}</b>${esc(c.nm)}${r.o?`<br><span class="sm mute">${esc(r.o)}</span>`:''}</button></td>
+  g+=`<tr data-id="${c.id}" class="${r.t?'':'na'}${S.sel===c.id?' on':''}"><td><button class="open" data-id="${c.id}"><b>${c.nr}</b>${esc(c.nm)}${(()=>{const g=nvOf(c.id);return`<br>${g?`<span class="nv nv-${g.ni[0]}">${esc(g.ni)}</span> `:''}<span class="sm mute">${r.o?esc(r.o):g?.ag?'förslag: '+esc(g.ag):''}</span>`})()}</button></td>
   <td><input type="checkbox" data-f="t"${r.t?' checked':''}${L?' disabled':''} aria-label="Tillämplig ${c.nr}"></td>
   <td>${sel('r',[[1,'1'],[2,'2'],[3,'3']],r.r,d,'Riskvikt')}</td><td>${sel('k',[[1,'1'],[1.5,'1,5']],r.k,d,'Regelkrav')}</td>
   <td>${sel('b',O05,r.b,d,'Börläge')}</td><td>${sel('n',[['','–'],...O05],r.n,d,'Nuläge')}${r.pv&&r.n!=null?' <span class="sm mute" title="På väg mot nästa nivå">↗</span>':''}</td>
@@ -422,7 +424,8 @@ function renderDrawer(){const dr=$('#dr');if(!S.sel||!meta()){dr.classList.remov
  <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-d="t"${r.t?' checked':''}${d}> Tillämplig enligt SoA</label>
  <div id="dBody"${r.t?'':' hidden'}>
  <div id="dRes"></div>
- <label class="f"><span>Ägare</span><input type="text" data-d="o" value="${esc(r.o)}"${d}></label>
+ ${(()=>{const g=nvOf(c.id);return g?`<div class="f"><span>Nivå</span><div><span class="nv nv-${g.ni[0]}">${esc(g.ni)}</span>${g.km?` <span class="sm">${esc(g.km)}</span>`:''}</div></div>`:''})()}
+ <label class="f"><span>Ägare</span><input type="text" data-d="o" value="${esc(r.o)}" placeholder="${esc(nvOf(c.id)?.ag||'')}"${d}></label>${(()=>{const g=nvOf(c.id);return g?.ag&&!r.o&&!L?`<button class="mini" data-ag style="justify-self:start;margin-top:-6px">Använd förslag: ${esc(g.ag)}</button>`:''})()}
  <div class="f"><span>Riskvikt R</span>${segb('r',[[1,'1 Låg'],[2,'2 Medel'],[3,'3 Hög']],r.r)}</div>
  <div class="f"><span>Regelkrav K</span>${segb('k',[[1,'1 Inget uttryckligt krav'],[1.5,'1,5 Krav i lag, föreskrift eller avtal']],r.k)}</div>
  <div class="f"><span>Börläge B</span>${segb('b',O05,r.b)}<span class="sm mute">Förslag enligt reglerna: ${sug}${r.r===3?' (R = 3). Nivå 5 om automatisering eller realtidsdetektion ger tydlig riskreduktion.':'. Nivå 4 vid uttryckligt regelkrav på uppföljning, 2 bara vid R = 1 och beslut om riskacceptans.'}${(()=>{const g=nvOf(c.id);return g?`<br>Bilagan anger målnivå ${esc(g.mn)}. ${esc(g.mm)}`:''})()}</span></div>
@@ -471,6 +474,7 @@ function renderRes(){const el=$('#res');if(!meta()){el.innerHTML='<p class="mute
  ${[...TK,'ALL'].map(t=>{const v=s[t];return`<tr${t==='ALL'?' style="font-weight:600"':''}><td>${t==='ALL'?'Totalt':TN[t]}</td><td class="n">${pc(v.A)}</td><td class="n">${v.n?v.red:'–'}</td><td class="n">${pc(v.M)}</td><td class="n">${v.G==null?'–':nf(v.G)}</td><td class="n">${v.n}/${v.app}</td></tr>`}).join('')}</tbody></table></div>
  <h3 style="margin-top:20px">Fördelning per nuläge</h3><div class="dist">${[...TK,'ALL'].map(t=>{const v=s[t];return`<div class="r"><span>${t==='ALL'?'Totalt':t.replace('A','A.')}</span><div class="bar">${v.d.map((c,i)=>c?`<i style="width:${c/v.n*100}%;background:${col[i]}" title="Nivå ${i}: ${c}">${c}</i>`:'').join('')}</div></div>`}).join('')}
  <div class="sm mute">${col.map((c,i)=>`<span style="display:inline-block;width:10px;height:10px;background:${c};border-radius:2px"></span> ${i} `).join(' ')}</div></div></div></section>
+ ${S.nv?(()=>{const z={};for(const x of items){const n=nvOf(x.c.id)?.ni||'–';const a=z[n]=z[n]||{n:0,on:0,red:0,sp:0};a.n++;if(x.r.n>=x.r.b)a.on++;if(x.k.st==='r')a.red++;a.sp+=x.k.p}return`<section class="blk"><h3>Per nivå</h3><p class="sm mute">Organisation = gemensamma åtgärder som fastställs centralt. Verksamhet = åtgärder som ägs och tillämpas i verksamheten. Båda = centralt ramverk som tillämpas i verksamheten.</p><div class="scroll"><table><thead><tr><th>Nivå</th><th class="n">Bedömda</th><th class="n">På mål</th><th class="n">Röda</th><th class="n">Summa P</th></tr></thead><tbody>${['Organisation','Verksamhet','Båda'].filter(n=>z[n]).map(n=>`<tr><td><span class="nv nv-${n[0]}">${n}</span></td><td class="n">${z[n].n}</td><td class="n">${pc(z[n].on/z[n].n)}</td><td class="n">${z[n].red}</td><td class="n">${nf(z[n].sp)}</td></tr>`).join('')}</tbody></table></div></section>`})():''}
  <section class="blk"><h3>Prioriteringsmatris</h3><p class="sm mute">Klicka på en åtgärd för att öppna den. Inom en ruta styr prioritetstalet P ordningen.</p>
  <div class="mx"><div class="ax ay">R = 3</div>${qbox('sec')}${qbox('hot')}<div class="ax ay">R = 1–2</div>${qbox('keep')}${qbox('plan')}<div></div><div class="ax">Gap 0–1</div><div class="ax">Gap 2 eller mer</div></div></section>
  <section class="blk"><h3>De tio åtgärderna med högst prioritetstal</h3><div class="scroll"><table class="stack"><thead><tr><th>Åtgärd</th><th class="n">B</th><th class="n">N</th><th class="n">R</th><th class="n">K</th><th class="n">Gap</th><th class="n">P</th><th>Status</th><th>Planerad åtgärd</th><th>Klart senast</th></tr></thead><tbody>
@@ -540,9 +544,9 @@ function newDlg(){const opts=[...S.list].sort((a,b)=>(b.datum||'').localeCompare
 function example(){const ex={'8-8':[4,1,3,1.5],'5-15':[4,2,3,1.5],'5-24':[4,3,3,1.5],'6-3':[4,2,2,1],'8-13':[4,3,3,1],'7-7':[3,3,1,1],'8-23':[3,4,1,1]};const rows={};
  for(const c of CTRL){const e=ex[c.id];rows[c.id]=e?{t:true,b:e[0],n:e[1],r:e[2],k:e[3],bm:e[0]!==3?'Påhittat exempelvärde från modellen.':'',ev:e[1]>=3?'Påhittat exempel':''}:{t:false}}
  createA({namn:'Räkneexempel (påhittade värden)',datum:today(),omfattning:'Modellens sju exempelåtgärder'},rows)}
-function csv(){const m=meta();const h=['Åtgärd','Namn','Tema','Tillämplig','Ägare','R','K','B','Motivering B','N','På väg mot','Evidens','Effektmått','Gap','Ö','VG','P','Status','Kvadrant','Planerad åtgärd','Klart senast','Kommentar','Varningar','Nästa nivå enligt bilagan','Belägg för nästa nivå'];
+function csv(){const m=meta();const h=['Åtgärd','Namn','Tema','Tillämplig','Ägare','R','K','B','Motivering B','N','På väg mot','Evidens','Effektmått','Gap','Ö','VG','P','Status','Kvadrant','Planerad åtgärd','Klart senast','Kommentar','Varningar','Nästa nivå enligt bilagan','Belägg för nästa nivå','Nivå','Föreslagen ägare'];
  const q=v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const dn=v=>v==null?'':String(v).replace('.',',');
- const lines=[h.join(';')];for(const c of CTRL){const r=row(c.id),k=calc(r);lines.push([c.nr,c.nm,TN[c.t],r.t?'Ja':'Nej',r.o,r.r,dn(r.k),r.b,r.bm,r.n??'',r.pv?'Ja':'',r.ev,r.em,k?.g??'',k?.o??'',k?.vg??'',dn(k?.p),k?STN[k.st]:'',k?QD[k.q][0]:'',r.atg,r.dat,r.kom,warns(r,c.id).join(' '),...(()=>{const n=nextStep(c.id);return n?['Nivå '+n.lv+': '+n.tx,[n.cm,n.ev].filter(Boolean).join(' ')]:['','']})()].map(q).join(';'))}
+ const lines=[h.join(';')];for(const c of CTRL){const r=row(c.id),k=calc(r);lines.push([c.nr,c.nm,TN[c.t],r.t?'Ja':'Nej',r.o,r.r,dn(r.k),r.b,r.bm,r.n??'',r.pv?'Ja':'',r.ev,r.em,k?.g??'',k?.o??'',k?.vg??'',dn(k?.p),k?STN[k.st]:'',k?QD[k.q][0]:'',r.atg,r.dat,r.kom,warns(r,c.id).join(' '),...(()=>{const n=nextStep(c.id);return n?['Nivå '+n.lv+': '+n.tx,[n.cm,n.ev].filter(Boolean).join(' ')]:['','']})(),nvOf(c.id)?.ni||'',nvOf(c.id)?.ag||''].map(q).join(';'))}
  return{name:`mognad-${(m.namn||'bedomning').replace(/[^\wåäöÅÄÖ-]+/g,'-')}-${m.datum||today()}.csv`,data:'﻿'+lines.join('\r\n'),mime:'text/csv'}}
 function json(){const m=meta();return{name:`mognad-${m.aid}.json`,data:JSON.stringify({format:'mognad-a27001-v1',meta:m,rows:S.rows},null,1),mime:'application/json'}}
 async function offer(f){if(S.dl){try{await S.dl.save({filename:f.name,data:f.data});return}catch(e){if(/cancel|declin|abort/i.test(String(e?.message||e)))return}}
@@ -557,7 +561,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ov').hidden
 window.addEventListener('hashchange',route);
 for(const i of $$('[data-m]'))i.addEventListener('input',()=>{const m=meta();if(!m||m.last)return;saveMeta({aid:m.aid,[i.dataset.m]:i.value});if(i.dataset.m!=='bedomare')renderPick();else schedule()});
 $('#fT').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f.t=b.dataset.t;renderMeta();renderList()};
-$('#fS').onchange=e=>{S.f.s=e.target.value;renderList()};$('#fQ').oninput=e=>{S.f.q=e.target.value.trim();renderList()};$('#fW').onchange=e=>{S.f.w=e.target.checked;renderList()};
+$('#fS').onchange=e=>{S.f.s=e.target.value;renderList()};$('#fN').onchange=e=>{S.f.n=e.target.value;renderList()};$('#fQ').oninput=e=>{S.f.q=e.target.value.trim();renderList()};$('#fW').onchange=e=>{S.f.w=e.target.checked;renderList()};
 $('#tb').addEventListener('change',e=>{const tr=e.target.closest('tr[data-id]'),f=e.target.dataset.f;if(!tr||!f)return;const v=e.target;
  change(tr.dataset.id,{[f]:f==='t'?v.checked:f==='n'?(v.value===''?null:+v.value):+v.value})});
 $('#tb').addEventListener('click',e=>{const b=e.target.closest('.open');if(!b)return;S.sel=b.dataset.id;renderDrawer();renderList()});
@@ -566,6 +570,7 @@ $('#dr').addEventListener('click',e=>{if(e.target.id==='dX')return closeDr();
  const b=e.target.closest('.seg button');if(!b||b.disabled)return;const f=b.closest('.seg').dataset.seg,v=b.dataset.v;change(S.sel,{[f]:f==='n'&&v===''?null:+v})});
 $('#dr').addEventListener('input',e=>{const f=e.target.dataset.d;if(!f||!S.sel)return;if(f==='t'||f==='pv')return;change(S.sel,{[f]:e.target.value},true)});
 $('#dr').addEventListener('click',e=>{const b=e.target.closest('[data-adopt]');if(!b||b.disabled)return;e.stopPropagation();const n=nextStep(S.sel);if(!n)return;const r=row(S.sel);change(S.sel,{atg:(r.atg.trim()?r.atg.trimEnd()+'\n':'')+'Nivå '+n.lv+': '+n.tx})},true);
+$('#dr').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b||!S.sel)return;e.stopPropagation();const g=nvOf(S.sel);if(g?.ag)change(S.sel,{o:g.ag})},true);
 $('#dr').addEventListener('change',e=>{const f=e.target.dataset.d;if(f==='t'||f==='pv'){change(S.sel,{[f]:e.target.checked})}});
 $('#res').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;location.hash='#bedomning';setTimeout(()=>{S.sel=t.dataset.go;renderDrawer();renderList()},0)});
 $('#bCsv').onclick=()=>offer(csv());$('#bJson').onclick=()=>offer(json());
