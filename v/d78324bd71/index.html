@@ -109,12 +109,14 @@ nav.tabs a.on{color:var(--ink);border-color:var(--ink)}
       <label>Datum<input type="date" data-m="datum"></label>
       <label>Omfattning<input type="text" data-m="omfattning" placeholder="T.ex. hela ISMS"></label>
       <label>Bedömare<input type="text" data-m="bedomare" placeholder="Namn, kommaseparerat"></label>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="mcf"> Omfattas av cybersäkerhetslagen (MCFFS 2026:11)</label>
     </div>
     <div class="tools">
       <button id="bCsv">Exportera CSV</button>
       <button id="bJson">Säkerhetskopia (JSON)</button>
       <label class="sm"><input type="file" id="fImp" accept=".json,application/json" hidden><span role="button" tabindex="0" id="bImp" style="display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer">Importera JSON</span></label>
       <button id="bLock">Fastställ bedömning</button>
+      <button id="bK" hidden>Sätt K = 1,5 för åtgärder med lagkrav</button>
       <button id="bDel">Ta bort</button>
     </div>
     <div id="lockMsg" class="lock" hidden></div>
@@ -124,6 +126,7 @@ nav.tabs a.on{color:var(--ink);border-color:var(--ink)}
       <select id="fS" aria-label="Status"><option value="">Alla statusar</option><option value="r">Röd</option><option value="y">Gul</option><option value="g">Grön</option><option value="u">Ej bedömda</option><option value="na">Ej tillämpliga</option></select>
       <input type="text" id="fQ" placeholder="Sök åtgärd, nummer eller ägare" aria-label="Sök">
       <label class="sm"><input type="checkbox" id="fW"> Bara med varningar</label>
+      <label class="sm"><input type="checkbox" id="fL"> Bara med lagkrav</label>
     </div>
     <div class="scroll"><table id="lt" class="stack">
       <thead><tr><th>Åtgärd</th><th>Tillämplig</th><th>R</th><th>K</th><th>B</th><th>N</th><th class="n">Gap</th><th class="n">P</th><th>Status</th><th></th></tr></thead>
@@ -145,6 +148,9 @@ nav.tabs a.on{color:var(--ink);border-color:var(--ink)}
 .lvl{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
 .warn{list-style:none;padding:0;margin:8px 0}.warn li{padding:6px 10px;border-left:3px solid var(--yel);background:color-mix(in srgb,var(--yel) 10%,transparent);margin-bottom:4px;font-size:14px}
 .nv{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;margin-top:2px}.nv-O{background:color-mix(in srgb,var(--c3) 16%,transparent);color:var(--c3)}.nv-V{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}.nv-B{background:color-mix(in srgb,var(--c4) 18%,transparent);color:var(--c4)}
+.lk{display:inline-block;font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;margin-top:2px;border:1px solid var(--line);color:var(--ink)}
+.mcr{border-top:1px dashed var(--line);padding:6px 0}.mcr p{margin:3px 0}
+.tk{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:0 7px}.tk-F{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}.tk-D{background:color-mix(in srgb,var(--yel) 20%,transparent);color:var(--yel)}.tk-U{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 .gd{margin:6px 0 4px}.gd details{border-top:1px solid var(--line);padding:6px 0}.gd summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}
 .nx{border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;padding:10px 12px;margin:8px 0}.nx p{margin:4px 0}
 .lvt th{width:4.2em;vertical-align:top;font-size:14px;color:var(--ink)}.lvt td{font-size:14px;vertical-align:top}.lvt tr.cur{background:var(--soft)}.lvt tr.tgt th{color:var(--grn)}
@@ -194,6 +200,8 @@ section.blk{margin:28px 0}
   <p>Riskvikt R: 1 låg, 2 medel (viktiga tillgångar eller processer), 3 hög (kritiska tillgångar eller risker över acceptansnivån). Regelkrav K = 1,5 vid uttryckligt krav i lag, föreskrift eller avtal, annars 1.</p>
   <h3>Nivåexempel per åtgärd</h3>
   <p>Panelen för varje åtgärd visar exempel på vad som typiskt finns på plats på nivå 1–5, nästa steg mot börläget, revisionsbelägg per nivå, generiska risker och bilagans målnivå. Varje åtgärd är också markerad med nivå (organisation, verksamhet eller båda) och föreslagen ägare enligt underlaget <i>ISO 27002:2022 – åtgärder per nivå</i>. Underlaget för nivåexemplen är bilaga 1–4 till Kielland-Kraufvelin-modellen, <i>Mognadsnivåer (CMMI) för ISO/IEC 27001:2022 Bilaga A</i>. Exemplen bygger på ISO/IEC 27002:2022 och är inte normativa: anpassa dem efter er riskbedömning.</p>
+  <h3>Lagkrav</h3>
+  <p>Åtgärder med krav i MCFFS 2026:11 är markerade, med paragraf, täckning (Full, Delvis eller Utöver ISO), granskningsmetod och revisionsbelägg. Underlaget är AOF-Trackers mappning <a href="https://adamfemsju-alt.github.io/AOF-Tracker/mcffs-2026-11.html">MCFFS 2026:11 mot ISO/IEC 27001 och 27002</a>. Markera bedömningen som omfattad av cybersäkerhetslagen så varnar verktyget där K borde vara 1,5. Mappningen är en tolkning och ersätter inte en juridisk bedömning; föreskriftens text har företräde.</p>
   <h3>Beräkningar</h3>
   <table class="stack"><thead><tr><th>Mått</th><th>Formel</th></tr></thead><tbody>
   <tr><td>Gap</td><td><code>max(0, B − N)</code></td></tr>
@@ -330,7 +338,7 @@ const DEF={t:true,o:'',r:2,k:1,b:3,bm:'',n:null,pv:false,ev:'',em:'',atg:'',dat:
 const LSK='mognad-a27001-v1';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-const S={store:null,list:[],aid:null,rows:{},sel:null,view:'bedomning',f:{t:'',s:'',q:'',w:false,n:''},dirty:new Set(),unsub:null,dl:null};
+const S={store:null,list:[],aid:null,rows:{},sel:null,view:'bedomning',f:{t:'',s:'',q:'',w:false,n:'',l:false},dirty:new Set(),unsub:null,dl:null};
 const row=id=>({...DEF,...(S.rows[id]||{})});
 const meta=()=>S.list.find(m=>m.aid===S.aid)||null;
 const locked=()=>!!meta()?.last;
@@ -341,6 +349,7 @@ function warns(r,id){const w=[];if(!r.t)return w;const g=id&&nvOf(id),gm=g?parse
  if(r.b===2&&r.r!==1)w.push('Börläge 2 får bara användas när R = 1 och ledningen beslutat om riskacceptans.');
  if(r.b<2)w.push('Börläge under 2 ligger utanför modellens regler.');
  if(r.b===5&&r.r!==3)w.push('Börläge 5 förutsätter R = 3.');
+ if(g?.mc&&meta()?.mcf&&r.k===1)w.push(`Lagkrav i MCFFS 2026:11 (${g.mc.map(x=>x.p).join(', ')}): K bör vara 1,5.`);
  if(gm&&r.b<gm)w.push(`Börläget är lägre än bilagans målnivå (${g.mn}). Motivera eller höj.`);
  if(r.r===3&&r.b<4)w.push('R = 3 ger enligt modellen börläge 4.');
  if(r.n!=null&&r.n>=3&&!r.ev.trim())w.push('Nivå 3 och högre kräver dokumenterad evidens.');
@@ -399,11 +408,11 @@ function sel(f,opts,v,dis,lab){return`<select data-f="${f}" aria-label="${lab}"$
 const O05=[0,1,2,3,4,5].map(n=>[n,n]);
 function pass(c,r,k,w){const f=S.f;if(f.t&&c.t!==f.t)return false;if(f.n&&nvOf(c.id)?.ni!==f.n)return false;
  if(f.s){if(f.s==='na'){if(r.t)return false}else if(!r.t)return false;else if(f.s==='u'){if(k)return false}else if(!k||k.st!==f.s)return false}
- if(f.w&&!w.length)return false;
+ if(f.w&&!w.length)return false;if(f.l&&!nvOf(c.id)?.mc)return false;
  if(f.q){const q=f.q.toLowerCase();if(!(c.nr+' '+c.nm+' '+r.o).toLowerCase().includes(q))return false}return true}
 function renderList(){if(!meta())return;const L=locked();let h='';
  for(const t of TK){let g='',n=0;for(const c of CTRL){if(c.t!==t)continue;const r=row(c.id),k=calc(r),w=warns(r,c.id);if(!pass(c,r,k,w))continue;n++;const d=!r.t||L;
-  g+=`<tr data-id="${c.id}" class="${r.t?'':'na'}${S.sel===c.id?' on':''}"><td><button class="open" data-id="${c.id}"><b>${c.nr}</b>${esc(c.nm)}${(()=>{const g=nvOf(c.id);return`<br>${g?`<span class="nv nv-${g.ni[0]}">${esc(g.ni)}</span> `:''}<span class="sm mute">${r.o?esc(r.o):g?.ag?'förslag: '+esc(g.ag):''}</span>`})()}</button></td>
+  g+=`<tr data-id="${c.id}" class="${r.t?'':'na'}${S.sel===c.id?' on':''}"><td><button class="open" data-id="${c.id}"><b>${c.nr}</b>${esc(c.nm)}${(()=>{const g=nvOf(c.id);return`<br>${g?`<span class="nv nv-${g.ni[0]}">${esc(g.ni)}</span> `:''}${g?.mc?`<span class="lk" title="${esc(g.mc.map(x=>x.p).join(', '))}">Lagkrav ${g.mc.length}</span> `:''}<span class="sm mute">${r.o?esc(r.o):g?.ag?'förslag: '+esc(g.ag):''}</span>`})()}</button></td>
   <td><input type="checkbox" data-f="t"${r.t?' checked':''}${L?' disabled':''} aria-label="Tillämplig ${c.nr}"></td>
   <td>${sel('r',[[1,'1'],[2,'2'],[3,'3']],r.r,d,'Riskvikt')}</td><td>${sel('k',[[1,'1'],[1.5,'1,5']],r.k,d,'Regelkrav')}</td>
   <td>${sel('b',O05,r.b,d,'Börläge')}</td><td>${sel('n',[['','–'],...O05],r.n,d,'Nuläge')}${r.pv&&r.n!=null?' <span class="sm mute" title="På väg mot nästa nivå">↗</span>':''}</td>
@@ -413,6 +422,7 @@ function renderList(){if(!meta())return;const L=locked();let h='';
  $('#tb').innerHTML=h||'<tr><td colspan="10" class="mute">Inga åtgärder matchar filtret.</td></tr>'}
 function renderMeta(){const m=meta();$('#noA').hidden=!!m;$('#hasA').hidden=!m;if(!m)return;
  for(const i of $$('[data-m]')){if(document.activeElement!==i)i.value=m[i.dataset.m]||'';i.disabled=!!m.last}
+ {const cb=$('#mcf');cb.checked=!!m.mcf;cb.disabled=!!m.last;$('#bK').hidden=!m.mcf||!!m.last||!S.nv}
  $('#bLock').textContent=m.last?'Lås upp för ändring':'Fastställ bedömning';
  $('#lockMsg').hidden=!m.last;$('#lockMsg').textContent=m.last?`Fastställd ${m.fastst||''}. Bedömningen är låst och ingår i trenden. Lås upp för att ändra.`:'';
  $('#fT').innerHTML=[['','Alla'],...TK.map(t=>[t,t.replace('A','A.')])].map(([v,l])=>`<button data-t="${v}" class="${S.f.t===v?'on':''}">${l}</button>`).join('')}
@@ -427,7 +437,7 @@ function renderDrawer(){const dr=$('#dr');if(!S.sel||!meta()){dr.classList.remov
  ${(()=>{const g=nvOf(c.id);return g?`<div class="f"><span>Nivå</span><div><span class="nv nv-${g.ni[0]}">${esc(g.ni)}</span>${g.km?` <span class="sm">${esc(g.km)}</span>`:''}</div></div>`:''})()}
  <label class="f"><span>Ägare</span><input type="text" data-d="o" value="${esc(r.o)}" placeholder="${esc(nvOf(c.id)?.ag||'')}"${d}></label>${(()=>{const g=nvOf(c.id);return g?.ag&&!r.o&&!L?`<button class="mini" data-ag style="justify-self:start;margin-top:-6px">Använd förslag: ${esc(g.ag)}</button>`:''})()}
  <div class="f"><span>Riskvikt R</span>${segb('r',[[1,'1 Låg'],[2,'2 Medel'],[3,'3 Hög']],r.r)}</div>
- <div class="f"><span>Regelkrav K</span>${segb('k',[[1,'1 Inget uttryckligt krav'],[1.5,'1,5 Krav i lag, föreskrift eller avtal']],r.k)}</div>
+ <div class="f"><span>Regelkrav K</span>${segb('k',[[1,'1 Inget uttryckligt krav'],[1.5,'1,5 Krav i lag, föreskrift eller avtal']],r.k)}${(()=>{const g=nvOf(c.id);return g?.mc?`<span class="sm mute">Lagkrav i MCFFS 2026:11: ${esc(g.mc.map(x=>x.p).join(', '))}. K = 1,5 om ni omfattas av cybersäkerhetslagen. Se Lagkrav nedan.</span>`:g?'<span class="sm mute">Inget krav i MCFFS 2026:11 är mappat mot åtgärden.</span>':''})()}</div>
  <div class="f"><span>Börläge B</span>${segb('b',O05,r.b)}<span class="sm mute">Förslag enligt reglerna: ${sug}${r.r===3?' (R = 3). Nivå 5 om automatisering eller realtidsdetektion ger tydlig riskreduktion.':'. Nivå 4 vid uttryckligt regelkrav på uppföljning, 2 bara vid R = 1 och beslut om riskacceptans.'}${(()=>{const g=nvOf(c.id);return g?`<br>Bilagan anger målnivå ${esc(g.mn)}. ${esc(g.mm)}`:''})()}</span></div>
  <label class="f"><span>Motivering av börläge${r.b!==3?' (krävs)':''}</span><textarea data-d="bm"${d}>${esc(r.bm)}</textarea></label>
  <div class="f"><span>Nuläge N</span>${segb('n',[['','Ej bedömd'],...O05],r.n)}</div>
@@ -474,6 +484,7 @@ function renderRes(){const el=$('#res');if(!meta()){el.innerHTML='<p class="mute
  ${[...TK,'ALL'].map(t=>{const v=s[t];return`<tr${t==='ALL'?' style="font-weight:600"':''}><td>${t==='ALL'?'Totalt':TN[t]}</td><td class="n">${pc(v.A)}</td><td class="n">${v.n?v.red:'–'}</td><td class="n">${pc(v.M)}</td><td class="n">${v.G==null?'–':nf(v.G)}</td><td class="n">${v.n}/${v.app}</td></tr>`}).join('')}</tbody></table></div>
  <h3 style="margin-top:20px">Fördelning per nuläge</h3><div class="dist">${[...TK,'ALL'].map(t=>{const v=s[t];return`<div class="r"><span>${t==='ALL'?'Totalt':t.replace('A','A.')}</span><div class="bar">${v.d.map((c,i)=>c?`<i style="width:${c/v.n*100}%;background:${col[i]}" title="Nivå ${i}: ${c}">${c}</i>`:'').join('')}</div></div>`}).join('')}
  <div class="sm mute">${col.map((c,i)=>`<span style="display:inline-block;width:10px;height:10px;background:${c};border-radius:2px"></span> ${i} `).join(' ')}</div></div></div></section>
+ ${S.nv?(()=>{const L=items.filter(x=>nvOf(x.c.id)?.mc);if(!L.length)return'';const on=L.filter(x=>x.r.n>=x.r.b).length,red=L.filter(x=>x.k.st==='r'),wd=L.filter(x=>x.k.g>0&&nvOf(x.c.id).mc.some(m=>m.t!=='Full'));return`<section class="blk"><h3>Lagkrav i MCFFS 2026:11</h3><p>${L.length} bedömda åtgärder har krav i föreskriften. <b>${pc(on/L.length)}</b> av dem ligger på mål och ${red.length} har röd status.${meta()?.mcf?'':' Bedömningen är inte markerad som omfattad av cybersäkerhetslagen.'}</p>${red.length?`<p class="sm"><b>Röda med lagkrav:</b> ${red.sort((a,b)=>b.k.p-a.k.p).map(x=>`<span class="tag" data-go="${x.c.id}" title="${esc(nvOf(x.c.id).mc.map(m=>m.p).join(', '))}">${x.c.nr}</span>`).join('')}</p>`:''}${wd.length?`<p class="sm"><b>Gap där föreskriften går längre än ISO (Delvis eller Utöver ISO):</b> ${wd.map(x=>`<span class="tag" data-go="${x.c.id}" title="${esc(nvOf(x.c.id).mc.filter(m=>m.t!=='Full').map(m=>m.p+' '+m.o).join(', '))}">${x.c.nr}</span>`).join('')}</p>`:''}<p class="sm mute">3 kap. 1, 2 och 13 §§ gäller ledningssystemet som helhet och är inte kopplade till enskilda åtgärder.</p></section>`})():''}
  ${S.nv?(()=>{const z={};for(const x of items){const n=nvOf(x.c.id)?.ni||'–';const a=z[n]=z[n]||{n:0,on:0,red:0,sp:0};a.n++;if(x.r.n>=x.r.b)a.on++;if(x.k.st==='r')a.red++;a.sp+=x.k.p}return`<section class="blk"><h3>Per nivå</h3><p class="sm mute">Organisation = gemensamma åtgärder som fastställs centralt. Verksamhet = åtgärder som ägs och tillämpas i verksamheten. Båda = centralt ramverk som tillämpas i verksamheten.</p><div class="scroll"><table><thead><tr><th>Nivå</th><th class="n">Bedömda</th><th class="n">På mål</th><th class="n">Röda</th><th class="n">Summa P</th></tr></thead><tbody>${['Organisation','Verksamhet','Båda'].filter(n=>z[n]).map(n=>`<tr><td><span class="nv nv-${n[0]}">${n}</span></td><td class="n">${z[n].n}</td><td class="n">${pc(z[n].on/z[n].n)}</td><td class="n">${z[n].red}</td><td class="n">${nf(z[n].sp)}</td></tr>`).join('')}</tbody></table></div></section>`})():''}
  <section class="blk"><h3>Prioriteringsmatris</h3><p class="sm mute">Klicka på en åtgärd för att öppna den. Inom en ruta styr prioritetstalet P ordningen.</p>
  <div class="mx"><div class="ax ay">R = 3</div>${qbox('sec')}${qbox('hot')}<div class="ax ay">R = 1–2</div>${qbox('keep')}${qbox('plan')}<div></div><div class="ax">Gap 0–1</div><div class="ax">Gap 2 eller mer</div></div></section>
@@ -510,6 +521,7 @@ function renderGuide(){const el=$('#dGd');if(!el||!S.sel)return;const g=nvOf(S.s
  const evl=t=>[common(t),g.ev[t]].filter(Boolean).map(esc).join(' ');
  el.innerHTML=`<div class="gd"><p class="sm">${esc(g.ds)}</p>
  ${st?`<div class="nx"><b>Nästa steg mot nivå ${st.lv} ${LV[st.lv][0].toLowerCase()}</b><p>${esc(st.tx)}</p><p class="sm"><b>Belägg som bör kunna visas:</b> ${evl(st.lv)}</p><button class="mini" data-adopt${L||inP?' disabled':''}>${inP?'Finns i planerad åtgärd':'+ Lägg till som planerad åtgärd'}</button></div>`:r.n!=null&&r.n>=r.b?'<p class="sm mute">Nuläget når börläget. Upprätthåll och återbedöm vid nästa cykel.</p>':''}
+ ${g.mc?`<details><summary>Lagkrav i MCFFS 2026:11 (${g.mc.length})</summary>${g.mc.map(x=>`<div class="mcr"><b>${esc(x.p)} ${esc(x.o)}</b> <span class="tk tk-${x.t[0]}">${esc(x.t)}</span><p class="sm">${esc(x.k)}</p>${x.c?`<p class="sm mute">${esc(x.c)}</p>`:''}<p class="sm"><b>Granskning:</b> ${esc(x.g)}. <b>Belägg:</b> ${esc(x.b)}</p></div>`).join('')}<p class="sm mute">Full = kravet täcks i sak av åtgärden. Delvis = föreskriften är mer preciserad än ISO. Utöver ISO = nationellt krav som ISO inte omfattar. Mappningen är en tolkning och ersätter inte en juridisk bedömning.</p></details>`:''}
  <details${r.n==null?' open':''}><summary>Nivåexempel för ${esc(BYID[S.sel].nr)}</summary><table class="lvt"><tbody>${[1,2,3,4,5].map(t=>`<tr class="${t===r.n?'cur':''}${t===r.b?' tgt':''}"><th>${t}${t===r.n?'<br><span class="sm">nuläge</span>':''}${t===r.b?'<br><span class="sm">börläge</span>':''}</th><td>${esc(g.lv[t]||'')}</td></tr>`).join('')}</tbody></table></details>
  <details><summary>Revisionsbelägg per nivå</summary><table class="lvt"><tbody>${[1,2,3,4,5].map(t=>`<tr class="${t===r.b?'tgt':''}"><th>${t}</th><td>${evl(t)}</td></tr>`).join('')}</tbody></table><p class="sm mute">Gemensamma belägg gäller alla åtgärder. Resten är specifikt för ${esc(BYID[S.sel].nr)}.</p></details>
  <details><summary>Generiska risker, stöd för riskvikt R</summary><ul class="sm">${g.ri.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="sm mute">En startpunkt för riskanalysen, inte en ersättning för verksamhetens egen.</p></details></div>`;if(op)el.querySelectorAll('details').forEach((d,i)=>{if(i in op)d.open=op[i]})}
@@ -544,9 +556,9 @@ function newDlg(){const opts=[...S.list].sort((a,b)=>(b.datum||'').localeCompare
 function example(){const ex={'8-8':[4,1,3,1.5],'5-15':[4,2,3,1.5],'5-24':[4,3,3,1.5],'6-3':[4,2,2,1],'8-13':[4,3,3,1],'7-7':[3,3,1,1],'8-23':[3,4,1,1]};const rows={};
  for(const c of CTRL){const e=ex[c.id];rows[c.id]=e?{t:true,b:e[0],n:e[1],r:e[2],k:e[3],bm:e[0]!==3?'Påhittat exempelvärde från modellen.':'',ev:e[1]>=3?'Påhittat exempel':''}:{t:false}}
  createA({namn:'Räkneexempel (påhittade värden)',datum:today(),omfattning:'Modellens sju exempelåtgärder'},rows)}
-function csv(){const m=meta();const h=['Åtgärd','Namn','Tema','Tillämplig','Ägare','R','K','B','Motivering B','N','På väg mot','Evidens','Effektmått','Gap','Ö','VG','P','Status','Kvadrant','Planerad åtgärd','Klart senast','Kommentar','Varningar','Nästa nivå enligt bilagan','Belägg för nästa nivå','Nivå','Föreslagen ägare'];
+function csv(){const m=meta();const h=['Åtgärd','Namn','Tema','Tillämplig','Ägare','R','K','B','Motivering B','N','På väg mot','Evidens','Effektmått','Gap','Ö','VG','P','Status','Kvadrant','Planerad åtgärd','Klart senast','Kommentar','Varningar','Nästa nivå enligt bilagan','Belägg för nästa nivå','Nivå','Föreslagen ägare','MCFFS 2026:11'];
  const q=v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const dn=v=>v==null?'':String(v).replace('.',',');
- const lines=[h.join(';')];for(const c of CTRL){const r=row(c.id),k=calc(r);lines.push([c.nr,c.nm,TN[c.t],r.t?'Ja':'Nej',r.o,r.r,dn(r.k),r.b,r.bm,r.n??'',r.pv?'Ja':'',r.ev,r.em,k?.g??'',k?.o??'',k?.vg??'',dn(k?.p),k?STN[k.st]:'',k?QD[k.q][0]:'',r.atg,r.dat,r.kom,warns(r,c.id).join(' '),...(()=>{const n=nextStep(c.id);return n?['Nivå '+n.lv+': '+n.tx,[n.cm,n.ev].filter(Boolean).join(' ')]:['','']})(),nvOf(c.id)?.ni||'',nvOf(c.id)?.ag||''].map(q).join(';'))}
+ const lines=[h.join(';')];for(const c of CTRL){const r=row(c.id),k=calc(r);lines.push([c.nr,c.nm,TN[c.t],r.t?'Ja':'Nej',r.o,r.r,dn(r.k),r.b,r.bm,r.n??'',r.pv?'Ja':'',r.ev,r.em,k?.g??'',k?.o??'',k?.vg??'',dn(k?.p),k?STN[k.st]:'',k?QD[k.q][0]:'',r.atg,r.dat,r.kom,warns(r,c.id).join(' '),...(()=>{const n=nextStep(c.id);return n?['Nivå '+n.lv+': '+n.tx,[n.cm,n.ev].filter(Boolean).join(' ')]:['','']})(),nvOf(c.id)?.ni||'',nvOf(c.id)?.ag||'',(nvOf(c.id)?.mc||[]).map(x=>x.p+' ('+x.t+')').join(', ')].map(q).join(';'))}
  return{name:`mognad-${(m.namn||'bedomning').replace(/[^\wåäöÅÄÖ-]+/g,'-')}-${m.datum||today()}.csv`,data:'﻿'+lines.join('\r\n'),mime:'text/csv'}}
 function json(){const m=meta();return{name:`mognad-${m.aid}.json`,data:JSON.stringify({format:'mognad-a27001-v1',meta:m,rows:S.rows},null,1),mime:'application/json'}}
 async function offer(f){if(S.dl){try{await S.dl.save({filename:f.name,data:f.data});return}catch(e){if(/cancel|declin|abort/i.test(String(e?.message||e)))return}}
@@ -561,7 +573,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ov').hidden
 window.addEventListener('hashchange',route);
 for(const i of $$('[data-m]'))i.addEventListener('input',()=>{const m=meta();if(!m||m.last)return;saveMeta({aid:m.aid,[i.dataset.m]:i.value});if(i.dataset.m!=='bedomare')renderPick();else schedule()});
 $('#fT').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f.t=b.dataset.t;renderMeta();renderList()};
-$('#fS').onchange=e=>{S.f.s=e.target.value;renderList()};$('#fN').onchange=e=>{S.f.n=e.target.value;renderList()};$('#fQ').oninput=e=>{S.f.q=e.target.value.trim();renderList()};$('#fW').onchange=e=>{S.f.w=e.target.checked;renderList()};
+$('#fS').onchange=e=>{S.f.s=e.target.value;renderList()};$('#fL').onchange=e=>{S.f.l=e.target.checked;renderList()};
+$('#mcf').onchange=e=>{const m=meta();if(!m||m.last)return;saveMeta({aid:m.aid,mcf:e.target.checked});renderMeta();schedule()};
+$('#bK').onclick=()=>{if(locked()||!S.nv)return;let n=0;for(const c of CTRL){const r=row(c.id);if(r.t&&nvOf(c.id)?.mc&&r.k!==1.5){S.rows[c.id]={...r,k:1.5};saveRow(c.id);n++}}saveSumm();schedule();if(S.sel)renderDrawer();setSave(n?`K = 1,5 satt för ${n} åtgärder`:'Alla åtgärder med lagkrav har redan K = 1,5')};$('#fN').onchange=e=>{S.f.n=e.target.value;renderList()};$('#fQ').oninput=e=>{S.f.q=e.target.value.trim();renderList()};$('#fW').onchange=e=>{S.f.w=e.target.checked;renderList()};
 $('#tb').addEventListener('change',e=>{const tr=e.target.closest('tr[data-id]'),f=e.target.dataset.f;if(!tr||!f)return;const v=e.target;
  change(tr.dataset.id,{[f]:f==='t'?v.checked:f==='n'?(v.value===''?null:+v.value):+v.value})});
 $('#tb').addEventListener('click',e=>{const b=e.target.closest('.open');if(!b)return;S.sel=b.dataset.id;renderDrawer();renderList()});
