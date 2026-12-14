@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-13
+Senast uppdaterad: 2026-12-14
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -94,6 +94,8 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Värd | IIS-arbetare med utdata till tempfil | `w3wp.exe` startar `cmd.exe` (ibland `powershell.exe`) med utdata till `o_<6>.txt`, `nmx_<8 hex>.txt` eller `nem_<8 hex>.txt` och markörer som `NEMESIIS-RCE:` (Sophos; ingen siffra i källan); kodade kommandorader och nästan identiska omförsök (Bitdefender) | DeviceProcessEvents |
 | Värd | Agentisk kedja efter webbexploatering | en kedja på 87 s: AV-dödare → RAT → sex persistensposter → C2-rapport; agentiska angrepp skapade 15 schemalagda uppgifter, 15 startposter och 16 arkivuppackningar, den konventionella vågen inga (Bitdefender) | DeviceProcessEvents, DeviceRegistryEvents |
 | Vilseledning | Lockbetesfil läst | en enda läsning eller kopiering av en utplacerad lockbetesfil (`.env`, AWS-uppgifter, `terraform.tfvars`, `appsettings.json`) räcker (ThreatDefence) | SecurityEvent (4663), Syslog (auditd) |
+| Värd | Självreparerande EDR-dödare efter webbexploatering | signerad `zoom.exe` som sidladdar `WINMM.dll`; EDR-dödaren tog 26 s, installationsskriptet väntar 60 s och lägger sex persistensmetoder, bland dem en schemalagd uppgift (`WinWatchdog`) som återinstallerar var 5:e minut; statusrader med fast prefix (`ARTEX-P5-…`) i skriptets utdata (Acronis TRU, Field Effect) | DeviceProcessEvents, DeviceImageLoadEvents, DeviceRegistryEvents |
+| Webb | Återexploatering efter återanslutning | opatchade servrar exploaterades igen 5–15 min efter att de släppts ur isolering (Huntress) – patcha innan servern ansluts igen | IIS-/WAF-loggar |
 
 ## 3. Exempel på jaktfrågor (KQL)
 

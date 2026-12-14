@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-13 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-14 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -71,7 +71,7 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - des dossiers `artex-exec-*` et `/opt/artex/`, les fichiers `__artex-exec-drop` et `worker_count.txt`
 - AutoRedTeam : le conteneur `autoredteam-assessment-tools`, `/opt/art/exploits/` et le fichier de cookies `/tmp/dvwa_art_cookies.txt` sur les hôtes de l'opérateur, et `/tmp/art_out` ou `/tmp/art_read` écrits par smbd sur les serveurs Samba ; Mergen : `~/.mergen/bin/mergen` et le dossier `.mergen/` (notamment `firewall-audit.jsonl`, `findings/`)
 - ARTEX 0.7.1 et versions ultérieures exécutent les commandes de l'agent dans un conteneur bac à sable par tâche : `artex-worker-<tâche>` avec `/usr/local/bin/artex-exec-wrap` dans la ligne de commande, le proxy de sortie `artex-egress-<id>` (3128, SOCKS 1080), l'utilisateur de proxy `artex-capture` et `artex-runner` sur 8789 ; sur Kubernetes, les pods `artex-w-<hash>` et `artex-p-<hash>`
-- des traces du passage d'un agent : `/tmp/zz*.jsp` sur les serveurs Tomcat, `C:\Windows\Temp\artx_*` et `C:\Users\Public\artx*.ps1` sous Windows (Huntress) ; sur les serveurs IIS, `w3wp.exe` qui lance `cmd.exe` avec une sortie vers `o_<6 caractères>.txt`, `nmx_<8 hex>.txt` ou `nem_<8 hex>.txt` et des marqueurs comme `NEMESIIS-RCE:` et `__NEMESIIS_DONE__` (Sophos, NemesIIS)
+- des traces du passage d'un agent : `/tmp/zz*.jsp` sur les serveurs Tomcat, `C:\Windows\Temp\artx_*` et `C:\Users\Public\artx*.ps1` sous Windows (Huntress) ; sur les serveurs IIS, `w3wp.exe` qui lance `cmd.exe` avec une sortie vers `o_<6 caractères>.txt`, `nmx_<8 hex>.txt` ou `nem_<8 hex>.txt` et des marqueurs comme `NEMESIIS-RCE:` et `__NEMESIIS_DONE__` (Sophos, NemesIIS) ; la tâche planifiée `WinWatchdog`, la valeur Run `WinComponent`, `C:\ProgramData\winsvc.exe`, `zoom.exe` qui charge `WINMM.dll` hors du dossier d'installation de Zoom et des lignes d'état commençant par `ARTEX-P5-` (Acronis TRU, Field Effect)
 
 ## 5. Bien interpréter les résultats
 - Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.

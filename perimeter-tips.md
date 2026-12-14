@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-13
+Senast uppdaterad: 2026-12-14
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -70,7 +70,7 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - mappar `artex-exec-*` och `/opt/artex/`, filerna `__artex-exec-drop` och `worker_count.txt`
 - AutoRedTeam: containern `autoredteam-assessment-tools`, `/opt/art/exploits/` och kakfilen `/tmp/dvwa_art_cookies.txt` på operatörsvärdar, och `/tmp/art_out` eller `/tmp/art_read` skrivna av smbd på Samba-servrar; Mergen: `~/.mergen/bin/mergen` och mappen `.mergen/` (bl.a. `firewall-audit.jsonl`, `findings/`)
 - ARTEX 0.7.1 och senare kör agentens kommandon i en sandlådecontainer per uppgift: `artex-worker-<uppgift>` med `/usr/local/bin/artex-exec-wrap` i kommandoraden, egress-proxyn `artex-egress-<id>` (3128, SOCKS 1080), proxyanvändaren `artex-capture` och `artex-runner` på 8789; på Kubernetes poddar `artex-w-<hash>` och `artex-p-<hash>`
-- spår efter att en agent varit inne: `/tmp/zz*.jsp` på Tomcat-servrar, `C:\Windows\Temp\artx_*` och `C:\Users\Public\artx*.ps1` på Windows (Huntress); på IIS-servrar `w3wp.exe` som startar `cmd.exe` med utdata till `o_<6 tecken>.txt`, `nmx_<8 hex>.txt` eller `nem_<8 hex>.txt` och markörer som `NEMESIIS-RCE:` och `__NEMESIIS_DONE__` (Sophos, NemesIIS)
+- spår efter att en agent varit inne: `/tmp/zz*.jsp` på Tomcat-servrar, `C:\Windows\Temp\artx_*` och `C:\Users\Public\artx*.ps1` på Windows (Huntress); på IIS-servrar `w3wp.exe` som startar `cmd.exe` med utdata till `o_<6 tecken>.txt`, `nmx_<8 hex>.txt` eller `nem_<8 hex>.txt` och markörer som `NEMESIIS-RCE:` och `__NEMESIIS_DONE__` (Sophos, NemesIIS); schemalagd uppgift `WinWatchdog`, Run-värdet `WinComponent`, `C:\ProgramData\winsvc.exe`, `zoom.exe` som laddar `WINMM.dll` utanför Zooms installationsmapp och statusrader som börjar med `ARTEX-P5-` (Acronis TRU, Field Effect)
 
 ## 5. Tolka träffarna rätt
 - Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.

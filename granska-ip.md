@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-13
+datum: 2026-12-14
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-13</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-14</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-13
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 111 adresser från myndighetsvarningar, 371 från leverantörer och forskning, 44 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 332 från leverantörer och forskning, 21 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -154,16 +154,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `109[.]237[.]233[.]52` | aktiv | [ic3.gov](https://www.ic3.gov/PSA/2026/PSA261205) +2 | IP-adress i FBI/IC3:s varning om "Super Intelligence"-ramverk (bl.a. ARTEX) mot myndigheter, rättsväsende och samhällsviktig verksamhet | okänd (FBI PSA I-120526-PSA) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `109[.]120[.]37[.]30` | aktiv | [ic3.gov](https://www.ic3.gov/PSA/2026/PSA261205) +2 | IP-adress i FBI/IC3:s varning om "Super Intelligence"-ramverk (bl.a. ARTEX) mot myndigheter, rättsväsende och samhällsviktig verksamhet | okänd (FBI PSA I-120526-PSA) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `103[.]158[.]45[.]246` | aktiv | [ic3.gov](https://www.ic3.gov/PSA/2026/PSA261205) +2 | IP-adress i FBI/IC3:s varning om "Super Intelligence"-ramverk (bl.a. ARTEX) mot myndigheter, rättsväsende och samhällsviktig verksamhet | okänd (FBI PSA I-120526-PSA) | 2026-12-05 | 2027-01-04 (molnadress) |
-| `38[.]244[.]50[.]120` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +2 | ARTEX-värd och öppen katalog (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `23[.]248[.]249[.]90` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `23[.]158[.]220[.]98` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `209[.]209[.]85[.]38` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `205[.]214[.]59[.]31` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +2 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `203[.]160[.]133[.]172` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `154[.]201[.]79[.]246` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +2 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `124[.]155[.]252[.]63` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `103[.]248[.]148[.]84` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
-| `101[.]53[.]80[.]20` | aktiv | [ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf) +1 | Proxy-IP (sydkoreansk finanskampanj) | Okänd (sydkoreansk finans) | 2026-11-13 | 2026-12-13 |
 
 </div>
 
@@ -173,6 +163,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
+| `132[.]243[.]175[.]158` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys) +1 | Nyttolastserver (port 8008) för FinalNimAgent.exe efter NemesIIS-exploatering, hämtad med curl/certutil från w3wp.exe → cmd.exe | okänd (NemesIIS-exploatering; Sophos: ARTEX orkestrerar flera angreppskedjor) | 2026-12-12 | 2027-01-11 |
 | `89[.]117[.]41[.]70` | aktiv | GitHub | [CLPZ] Source of a full reconnaissance sweep of the public service weeks before the intrusion (VPS, Europe) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `80[.]78[.]28[.]40` | aktiv | GitHub | [CLPZ] Source of authenticated automation carrying the kit's target-named user agent (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `80[.]78[.]28[.]37` | aktiv | GitHub | [CLPZ] Source of the kit's authenticated fraud automation (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
@@ -184,6 +175,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `216[.]105[.]143[.]146` | aktiv | GitHub | [CLPZ] Source of the kit's return traffic after the gateway vector was closed (Net2Atlanta) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `197[.]204[.]234[.]171` | aktiv | GitHub | [CLPZ] Source of the forged-Host fraud battery against the public service | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `193[.]19[.]205[.]125` | aktiv | GitHub | [CLPZ] Source of gateway enumeration, config POSTs and a route deletion attempt; sent the kit's tool-named user agents (HostRoyale) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `179[.]43[.]175[.]22` | aktiv | [acronis.com](https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/) | Nedladdningsserver (port 443, via 179.43.175.22.nip.io/dl/) för avkiller_2d.zip och v8agent.exe | okänd (NemesIIS-våg; Bitdefender: ARTEX-liknande agent) | 2026-12-10 | 2027-01-09 |
 | `149[.]102[.]251[.]169` | aktiv | GitHub | [CLPZ] Earliest source of the campaign's authenticated fraud automation, active from mid-October 2026 (DataCamp/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `149[.]102[.]251[.]167` | aktiv | GitHub | [CLPZ] Address in the campaign's DataCamp range seen probing the file-inclusion endpoint | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `149[.]102[.]251[.]162` | aktiv | GitHub | [CLPZ] Source of file-inclusion probing (DataCamp/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
@@ -192,7 +184,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `138[.]36[.]34[.]190` | aktiv | GitHub | [CLPZ] Source of a single automated kit login seen in application server logs | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `138[.]199[.]58[.]40` | aktiv | GitHub | [CLPZ] Source of login-path fuzzing during the intrusion (M247) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `138[.]199[.]58[.]34` | aktiv | GitHub | [CLPZ] Highest-volume source of mass fraud requests against the public service (M247/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
-| `132[.]243[.]175[.]158` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys) | Nyttolastserver (port 8008) för FinalNimAgent.exe efter NemesIIS-exploatering, hämtad med curl/certutil från w3wp.exe → cmd.exe | okänd (NemesIIS-exploatering; Sophos: ARTEX orkestrerar flera angreppskedjor) | 2026-12-10 | 2027-01-09 |
 | `144[.]172[.]64[.]99` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +5 | Lösenordssprejning mellan tenanter | Storm-0940 | 2026-12-07 | 2027-01-06 |
 | `149[.]255[.]35[.]138` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) +2 | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `95[.]40[.]73[.]129` | aktiv | [bitrise.io](https://bitrise.io/artex-incident-report) | Skanning, engångskonton, SSRF (10-25–27; 36 698 anrop) | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
@@ -504,46 +495,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `102[.]220[.]160[.]65` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
 | `102[.]220[.]160[.]56` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
 | `102[.]220[.]160[.]54` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `91[.]92[.]240[.]238` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +3 | ARTEX-server | Storm-3358 | 2026-11-13 | 2026-12-13 |
-| `85[.]11[.]168[.]45` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +3 | ARTEX-server | Storm-3358 | 2026-11-13 | 2026-12-13 |
-| `83[.]229[.]121[.]12` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `8[.]217[.]226[.]218` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `77[.]42[.]39[.]177` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `65[.]87[.]223[.]26` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) +1 | Exploateringsförsök och försök att hämta App Service-token | Okänd (GitHub-hemligheter) | 2026-11-13 | 2026-12-13 |
-| `52[.]128[.]238[.]126` | aktiv | [trust.barracuda.com](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials) | IOC i Barracuda-intrånget (roll ej angiven) | Okänd (Barracuda-intrånget) | 2026-11-13 | 2026-12-13 |
-| `43[.]240[.]29[.]11` | aktiv | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) | [CyberStrikeAI] CyberStrikeAI console (CN=CyberStrikeAI certificate, title CyberStrikeAI, port 8080) and source of every AWS API call in an intrusion that used eight AWS identities across four accounts, Sep 30 to Oct 16, 2026 (AS133199, Hong Kong) | AI-run AWS intrusion from a CyberStrikeAI server | 2026-11-13 | 2026-12-13 |
-| `31[.]77[.]229[.]35` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +3 | ARTEX-server | Storm-3358 | 2026-11-13 | 2026-12-13 |
-| `31[.]22[.]91[.]156` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `23[.]248[.]226[.]250` | aktiv | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) +1 | Hoppserver; öppen katalog port 18099; JNDI/LDAP-rigg port 8001 | Okänd (sydkoreansk finans?) | 2026-11-13 | 2026-12-13 |
-| `221[.]146[.]68[.]107` | aktiv | [trust.barracuda.com](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials) | IOC i Barracuda-intrånget (roll ej angiven) | Okänd (Barracuda-intrånget) | 2026-11-13 | 2026-12-13 |
-| `217[.]76[.]54[.]42` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `216[.]176[.]239[.]231` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `212[.]129[.]221[.]26` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Öppen katalog port 8080 | Okänd | 2026-11-13 | 2026-12-13 |
-| `212[.]107[.]28[.]51` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `209[.]38[.]44[.]23` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `202[.]95[.]14[.]60` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Öppen katalog port 18090 | Okänd | 2026-11-13 | 2026-12-13 |
-| `2[.]56[.]127[.]146` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `199[.]19[.]95[.]68` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +3 | WISP-C2 | Storm-3358 | 2026-11-13 | 2026-12-13 |
-| `199[.]19[.]95[.]67` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +3 | WISP-C2 | Storm-3358 | 2026-11-13 | 2026-12-13 |
-| `192[.]241[.]102[.]190` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `180[.]178[.]56[.]10` | aktiv | [trust.barracuda.com](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials) | IOC i Barracuda-intrånget (roll ej angiven) | Okänd (Barracuda-intrånget) | 2026-11-13 | 2026-12-13 |
-| `178[.]16[.]54[.]129` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +2 | ARTEX-server | Storm-3358 | 2026-11-13 | 2026-12-13 |
-| `158[.]220[.]83[.]23` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `156[.]251[.]11[.]39` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | ARTEX-panel port 8787; SMB-verktygslåda | Okänd | 2026-11-13 | 2026-12-13 |
-| `150[.]136[.]38[.]110` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `15[.]235[.]160[.]67` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `149[.]88[.]85[.]20` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Öppen katalog port 8899 | Okänd | 2026-11-13 | 2026-12-13 |
-| `144[.]172[.]64[.]60` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +4 | IOC utan angiven roll (FBI: inloggningar och Graph API i kundmiljöer) | Storm-0940 | 2026-11-13 | 2026-12-13 |
-| `144[.]172[.]64[.]128` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +5 | Inloggningar och Graph API-aktivitet via ConnectWise-appar | Storm-0940 | 2026-11-13 | 2026-12-13 |
-| `141[.]147[.]178[.]203` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `132[.]243[.]238[.]34` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `130[.]94[.]31[.]86` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Öppen katalog port 18888; ARTEX-panel | Okänd | 2026-11-13 | 2026-12-13 |
-| `128[.]242[.]115[.]131` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `125[.]103[.]213[.]41` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `118[.]107[.]47[.]11` | overifierad | [sentinelone.com](https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/) | Öppen katalog port 9999 | Okänd | 2026-11-13 | 2026-12-13 |
-| `109[.]123[.]250[.]22` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `103[.]72[.]98[.]156` | aktiv | GitHub | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-13 | 2026-12-13 |
-| `103[.]142[.]140[.]158` | aktiv | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
 
 </div>
 
@@ -576,29 +527,6 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 | `1[.]14[.]104[.]208` | falsklarmrisk | [rstcloud.com](https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/) +1 | ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use | Unattributed console operators | 2026-11-22 | 2026-12-22 |
 | `158[.]220[.]114[.]59` | falsklarmrisk | GitHub | [CyberStrikeAI] CyberStrikeAI console seen by ONYPHE (favicon SHA-256 and title match). An exposed console is not proof of malicious use | CyberStrikeAI operators | 2026-11-20 | 2026-12-20 |
 | `38[.]76[.]169[.]207` | falsklarmrisk | [huntback.io](https://huntback.io/blog/inside-cyberstrikeai-221-tool-executions-disabled-approval-gate) | [CyberStrikeAI] Exposed CyberStrikeAI workspace served on TCP 8010 (/CyberStrikeAI/data/conversations.db) after a session of 221 tool runs with the approval gate turned off, Nov 16, 2026. The operator and authorization are unknown | CyberStrikeAI operators | 2026-11-17 | 2026-12-17 |
-| `64[.]83[.]42[.]68` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `64[.]83[.]41[.]91` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `45[.]204[.]71[.]197` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `45[.]199[.]130[.]20` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `43[.]240[.]29[.]33` | falsklarmrisk | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) | [CyberStrikeAI] CyberStrikeAI console in the same /24 serving the same certificate as 43.240.29.11; not seen in the AWS activity | AI-run AWS intrusion from a CyberStrikeAI server | 2026-11-13 | 2026-12-13 |
-| `43[.]240[.]29[.]28` | falsklarmrisk | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) | [CyberStrikeAI] CyberStrikeAI console in the same /24 serving the same certificate as 43.240.29.11; not seen in the AWS activity | AI-run AWS intrusion from a CyberStrikeAI server | 2026-11-13 | 2026-12-13 |
-| `38[.]76[.]182[.]7` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `2a09[:]bac1[:]7680[:]3d0[:][:]26b[:]5b` | falsklarmrisk | [trust.barracuda.com](https://trust.barracuda.com/security/barracuda-xdr-integration-credentials) | IOC i Barracuda-intrånget (IPv6; roll ej angiven) | Okänd (Barracuda-intrånget) | 2026-11-13 | 2026-12-13 |
-| `199[.]19[.]77[.]18` | falsklarmrisk | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) +1 | Tjänsteobjektsinloggningar | Okänd (GitHub-hemligheter) | 2026-11-13 | 2026-12-13 |
-| `192[.]163[.]172[.]91` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `192[.]163[.]172[.]90` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `187[.]15[.]90[.]217` | falsklarmrisk | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +2 | Tillfällig VPN-IP; Graph API via komprometterade appar | Storm-0940 | 2026-11-13 | 2026-12-13 |
-| `187[.]15[.]89[.]186` | falsklarmrisk | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +2 | Tillfällig VPN-IP; Graph API via komprometterade appar | Storm-0940 | 2026-11-13 | 2026-12-13 |
-| `187[.]15[.]88[.]186` | falsklarmrisk | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +2 | Tillfällig VPN-IP; Graph API via komprometterade appar | Storm-0940 | 2026-11-13 | 2026-12-13 |
-| `186[.]240[.]202[.]78` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `186[.]240[.]202[.]69` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `18[.]216[.]44[.]64` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `134[.]175[.]236[.]45` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
-| `104[.]28[.]251[.]99` | falsklarmrisk | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `104[.]28[.]251[.]98` | falsklarmrisk | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `104[.]28[.]225[.]223` | falsklarmrisk | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 1 (stöld av AI-leverantörsnycklar från exponerade AI-appar/gateways), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `104[.]28[.]219[.]97` | falsklarmrisk | [aws.amazon.com](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | Källadress i ARTEX-kampanj 2 (KYC-förbigång med deepfake mot två kryptobörser), fångad i MadPot | Kinesiska grupper (Amazon) | 2026-11-13 | 2026-12-13 |
-| `103[.]244[.]149[.]40` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-13 | 2026-12-13 |
 
 </div>
 

@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-13 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-14 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -71,7 +71,7 @@ Some forks hide the title and favicon entirely before sign-in (e.g. Qisha), and 
 - folders `artex-exec-*` and `/opt/artex/`, the files `__artex-exec-drop` and `worker_count.txt`
 - AutoRedTeam: the container `autoredteam-assessment-tools`, `/opt/art/exploits/` and the cookie file `/tmp/dvwa_art_cookies.txt` on operator hosts, and `/tmp/art_out` or `/tmp/art_read` written by smbd on Samba servers; Mergen: `~/.mergen/bin/mergen` and the `.mergen/` folder (including `firewall-audit.jsonl`, `findings/`)
 - ARTEX 0.7.1 and later run the agent's commands in a sandbox container per task: `artex-worker-<task>` with `/usr/local/bin/artex-exec-wrap` on the command line, the egress proxy `artex-egress-<id>` (3128, SOCKS 1080), the proxy user `artex-capture` and `artex-runner` on 8789; on Kubernetes the pods `artex-w-<hash>` and `artex-p-<hash>`
-- traces of an agent having been inside: `/tmp/zz*.jsp` on Tomcat servers, `C:\Windows\Temp\artx_*` and `C:\Users\Public\artx*.ps1` on Windows (Huntress); on IIS servers `w3wp.exe` starting `cmd.exe` with output to `o_<6 characters>.txt`, `nmx_<8 hex>.txt` or `nem_<8 hex>.txt` and markers such as `NEMESIIS-RCE:` and `__NEMESIIS_DONE__` (Sophos, NemesIIS)
+- traces of an agent having been inside: `/tmp/zz*.jsp` on Tomcat servers, `C:\Windows\Temp\artx_*` and `C:\Users\Public\artx*.ps1` on Windows (Huntress); on IIS servers `w3wp.exe` starting `cmd.exe` with output to `o_<6 characters>.txt`, `nmx_<8 hex>.txt` or `nem_<8 hex>.txt` and markers such as `NEMESIIS-RCE:` and `__NEMESIIS_DONE__` (Sophos, NemesIIS); the scheduled task `WinWatchdog`, the Run value `WinComponent`, `C:\ProgramData\winsvc.exe`, `zoom.exe` loading `WINMM.dll` outside Zoom's installation folder and status lines starting with `ARTEX-P5-` (Acronis TRU, Field Effect)
 
 ## 5. Interpret hits correctly
 - Port without a fingerprint: check which service it is and who owns it.
