@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.3",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R04",
+  "andring": "Utökad: opatchade webbservrar utnyttjas igen inom minuter efter att de släppts ur isolering, och angriparna lägger in självreparerande verktyg som slår ut skyddsprogram. Åtgärd tillagd: anslut inte en isolerad server igen förrän den är patchad och undersökt, och bygg om den vid tecken på att skyddet slagits ut. Bedömning oförändrad.",
+  "underlag": "Huntress 2026-12-12: opatchade IIS-servrar som släpptes ur isolering utnyttjades igen inom 5–15 minuter (NemesIIS). Acronis och Field Effect 2026-12-10: efter utnyttjandet installeras ett verktyg som stänger av skyddsprogram och installeras om automatiskt var femte minut. NCSC-UK 2026-12-01: angripare använder redan agentiska ramverk; minska exponeringen och patcha inom timmar.",
+  "nr": 35,
+  "datum": "2026-12-14"
+ },
+ {
   "version": "6.2",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",
