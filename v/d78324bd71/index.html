@@ -5,7 +5,7 @@ noindex: true
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker · <a href="{{ '/riskregister.html' | relative_url }}">Riskregister</a></span><span>Verktyg · TLP:CLEAR</span></div>
 <h1>Mognadsbedömning</h1>
-<p class="ingress">Gapanalys av ISO/IEC 27001:2022 Bilaga A enligt Kielland-Kraufvelin-modellen: börläge mot nuläge på CMMI-skalan 0–5, viktat med risk och regelkrav. För varje åtgärd visas exempel på nivå 1–5, nästa steg mot börläget, revisionsbelägg och generiska risker. Verktyget kompletterar <a href="{{ '/riskregister.html' | relative_url }}">riskregistret</a>: registret visar vilka hot som är relevanta, bedömningen visar hur långt era åtgärder har kommit.</p>
+<p class="ingress">Gapanalys av ISO/IEC 27001:2022 Bilaga A enligt mognadsmodellen: börläge mot nuläge på CMMI-skalan 0–5, viktat med risk och regelkrav. För varje åtgärd visas exempel på nivå 1–5, nästa steg mot börläget, revisionsbelägg och generiska risker. Verktyget kompletterar <a href="{{ '/riskregister.html' | relative_url }}">riskregistret</a>: registret visar vilka hot som är relevanta, bedömningen visar hur långt era åtgärder har kommit.</p>
 <p class="ingress"><a href="{{ '/v/d78324bd71/modell.html' | relative_url }}">Läs guiden: så mäter ni er mognad steg för steg</a></p>
 <p class="ingress"><strong>Era uppgifter stannar i er webbläsare.</strong> Inget skickas till AOF-Tracker eller någon annan. Data försvinner om webbläsarens lagring rensas, och den syns inte på andra datorer: ta en säkerhetskopia (JSON) för att spara, flytta eller dela en bedömning. Resultatet pekar ut svagheter, så hantera exporterade filer därefter.</p>
 </header>
@@ -200,7 +200,7 @@ section.blk{margin:28px 0}
   <tr><td>R = 1 och dokumenterat beslut om riskacceptans</td><td class="n">2 (undantag)</td></tr></tbody></table>
   <p>Riskvikt R: 1 låg, 2 medel (viktiga tillgångar eller processer), 3 hög (kritiska tillgångar eller risker över acceptansnivån). Regelkrav K = 1,5 vid uttryckligt krav i lag, föreskrift eller avtal, annars 1.</p>
   <h3>Nivåexempel per åtgärd</h3>
-  <p>Panelen för varje åtgärd visar exempel på vad som typiskt finns på plats på nivå 1–5, nästa steg mot börläget, revisionsbelägg per nivå, generiska risker och bilagans målnivå. Varje åtgärd är också markerad med nivå (organisation, verksamhet eller båda) och föreslagen ägare enligt underlaget <i>ISO 27002:2022 – åtgärder per nivå</i>. Underlaget för nivåexemplen är bilaga 1–4 till Kielland-Kraufvelin-modellen, <i>Mognadsnivåer (CMMI) för ISO/IEC 27001:2022 Bilaga A</i>. Exemplen bygger på ISO/IEC 27002:2022 och är inte normativa: anpassa dem efter er riskbedömning.</p>
+  <p>Panelen för varje åtgärd visar exempel på vad som typiskt finns på plats på nivå 1–5, nästa steg mot börläget, revisionsbelägg per nivå, generiska risker och bilagans målnivå. Varje åtgärd är också markerad med nivå (organisation, verksamhet eller båda) och föreslagen ägare enligt underlaget <i>ISO 27002:2022 – åtgärder per nivå</i>. Underlaget för nivåexemplen är bilaga 1–4 till mognadsmodellen, <i>Mognadsnivåer (CMMI) för ISO/IEC 27001:2022 Bilaga A</i>. Exemplen bygger på ISO/IEC 27002:2022 och är inte normativa: anpassa dem efter er riskbedömning.</p>
   <h3>Lagkrav</h3>
   <p>Åtgärder med krav i MCFFS 2026:11 är markerade, med paragraf, täckning (Full, Delvis eller Utöver ISO), granskningsmetod och revisionsbelägg. Underlaget är AOF-Trackers mappning <a href="https://adamfemsju-alt.github.io/AOF-Tracker/mcffs-2026-11.html">MCFFS 2026:11 mot ISO/IEC 27001 och 27002</a>. Markera bedömningen som omfattad av cybersäkerhetslagen så varnar verktyget där K borde vara 1,5. Mappningen är en tolkning och ersätter inte en juridisk bedömning; föreskriftens text har företräde.</p>
   <h3>Beräkningar</h3>
@@ -512,7 +512,7 @@ function renderTrend(){const el=$('#trd');const L=S.list.filter(m=>m.last&&m.sum
   for(const e of ends)h+=`<text x="${W-r+8}" y="${e.y+4}" font-size="12" font-weight="600" fill="${e.c}">${e.k==='ALL'?'Totalt':(W<520?e.k.replace('A',''):TN[e.k].split(' ')[0]+' '+TN[e.k].split(' ')[1].slice(0,5)+'.')}</text>`;
   sv.innerHTML=h};S.ro2?.disconnect();S.ro2=new ResizeObserver(draw);S.ro2.observe(sv)}
 
-/* ---------- nivåexempel: Kielland-Kraufvelin-modellen, bilaga 1–4 ---------- */
+/* ---------- nivåexempel: mognadsmodellen, bilaga 1–4 ---------- */
 const nvOf=id=>S.nv?.c[BYID[id]?.nr]||null;
 const common=t=>(S.nv?.common||[]).find(x=>x[0]===String(t))?.[1]||'';
 function nextStep(id){const g=nvOf(id),r=row(id);if(!g||!r.t||r.n==null||r.n>=r.b)return null;const t=Math.min(5,Math.max(1,r.n+1));return{lv:t,tx:g.lv[t]||'',ev:g.ev[t]||'',cm:common(t)}}
