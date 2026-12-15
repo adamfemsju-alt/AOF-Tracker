@@ -8,9 +8,9 @@
    "cis_safeguards": "8.2, 8.11, 13.1, 13.11",
    "atgard": "Samla loggar från identitet, moln, kantenheter, klienter och OT centralt. Larma på beteende (hastighet, kedjor av händelser) i stället för enskilda IP-adresser. Bevaka dygnet runt med korta reaktionsmål och spara säkerhetsloggar minst 12 månader.",
    "tillgangar": "Identitetsplattform, molnmiljö, kantenheter, styrsystem, klienter",
-   "risker": "R01, R02, R19, R06, R07, R08, R14, R11, R15",
-   "antal_hoga": 6,
-   "andel_av_samlad_risk": 47
+   "risker": "R01, R02, R10, R19, R06, R07, R08, R14, R11, R15",
+   "antal_hoga": 7,
+   "andel_av_samlad_risk": 54
   },
   {
    "plats": 2,
@@ -19,9 +19,9 @@
    "cis_safeguards": "10.1, 10.2, 10.7",
    "atgard": "Ha EDR med manipulationsskydd och beteendedetektion på alla klienter och servrar. Se till att skyddet inte kan stängas av lokalt och att avstängt skydd ger larm.",
    "tillgangar": "Klienter, servrar, mobila enheter",
-   "risker": "R01, R02, R19, R07, R14, R18",
-   "antal_hoga": 4,
-   "andel_av_samlad_risk": 35
+   "risker": "R01, R02, R10, R19, R07, R14, R18",
+   "antal_hoga": 5,
+   "andel_av_samlad_risk": 42
   },
   {
    "plats": 3,

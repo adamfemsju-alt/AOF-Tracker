@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.4",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R10",
+  "andring": "Utökad: en betrodd leverantörs uppdaterare kapades och spred skript som stal inloggningsuppgifter till många företag i EU. Åtgärder tillagda: inventera och begränsa självuppdaterande program, larma när uppdaterare eller skriptmotorer lägger in autostart eller läser sparade inloggningar, och spara inte hemligheter oskyddat på arbetsstationer. A.8.7, A.8.16 och CIS 2.7 tillagda. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-12-14: kapad uppdaterare för en tysk leverantörs diagnosverktyg spred skript som stal inloggningsuppgifter till över 1 000 datorer hos hundratals företag; ett agentiskt ramverk kan ha använts (låg säkerhet). Field Effect 2026-12-04: tidig rapport om samma skript hos flera kunder.",
+  "nr": 36,
+  "datum": "2026-12-15"
+ },
+ {
   "version": "6.3",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R04",
