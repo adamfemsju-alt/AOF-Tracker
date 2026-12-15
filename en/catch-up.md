@@ -8,7 +8,7 @@ original: kom-ikapp.md
 
 Agentic offensive frameworks such as ARTEX and Cairn let AI agents carry out intrusions at machine speed. The techniques are mostly known, but they are faster and hit more organisations. This page condenses the advice from the issues since 21 November 2026 into 16 points, so you can start here instead of reading everything.
 
-Last updated: 2026-12-14 (translated from the Swedish page, which is authoritative)
+Last updated: 2026-12-15 (translated from the Swedish page, which is authoritative)
 
 > The actions come from the sources linked in each point. The selection and prioritisation are AOF-Tracker's. Skip points about technology you do not use, and check the source before you act.
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-14 (translated from the Swedish page, which is authoritati
 ## Within 30 days: Detect and stop quickly
 
 {:start="10"}
-10. **Start with three alerts:** a web server starting a shell, executable files written to the web root, and password spraying followed by a successful sign-in. Ready-made rules and queries are under [detection rules]({{ '/detektionsregler.html' | relative_url }}) (in Swedish). *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/))*
+10. **Start with three alerts:** a web server starting a shell, executable files written to the web root, and password spraying followed by a successful sign-in. Ready-made rules and queries are under [detection rules]({{ '/detektionsregler.html' | relative_url }}) (in Swedish). Also watch vendors' updaters: alert on their child processes and on scripts written to the Startup folder, and restrict scripts from ProgramData and Startup with application control. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/))*
 11. **Restrict outbound traffic from servers** and block metadata addresses in features that fetch links. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/), [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker))*
 12. **Protect APIs.** Check authorisation on the server, introduce rate limits and verify JWT signatures. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205), [Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/))*
 13. **Prepare containment.** Revoke both sessions and tokens, because a token can otherwise remain valid for 60–90 minutes. Decide in advance who may act immediately, and test that you can rotate any key within 15 minutes. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Unit 42](https://unit42.paloaltonetworks.com/incident-response-tipping-point/))*

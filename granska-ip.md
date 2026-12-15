@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-14
+datum: 2026-12-15
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-14</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-15</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-14
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 101 adresser från myndighetsvarningar, 332 från leverantörer och forskning, 21 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 332 från leverantörer och forskning, 22 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -506,6 +506,7 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
+| `85[.]209[.]49[.]57` | falsklarmrisk | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/) | Historisk adress för deutz-diagnose.de | okänd (DEUTZ SerDia-leveranskedjan; Microsoft: AOF, möjligen ARTEX-derivat, låg säkerhet) | 2026-12-14 | 2027-01-13 |
 | `185[.]197[.]251[.]16` | falsklarmrisk | [bitrise.io](https://bitrise.io/artex-incident-report) | 11 sonderingsregistreringar | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
 | `35[.]73[.]178[.]124` | falsklarmrisk | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Sondering efter första blockeringen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `91[.]203[.]144[.]194` | falsklarmrisk | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Tor-utgång i intrånget | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |

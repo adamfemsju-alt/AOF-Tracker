@@ -7,7 +7,7 @@ title: "Ny här? Kom ikapp"
 
 Agentiska offensiva ramverk som ARTEX och Cairn låter AI-agenter sköta intrång i maskintakt. Teknikerna är mestadels kända, men det går fortare och träffar fler. Den här sidan sammanfattar råden från utgåvorna sedan 21 november 2026 i 16 punkter, så att du kan börja här i stället för att läsa allt.
 
-Senast uppdaterad: 2026-12-14
+Senast uppdaterad: 2026-12-15
 
 > Åtgärderna kommer från källorna som länkas i varje punkt. Urvalet och prioriteringen är AOF-Trackerns. Hoppa över punkter som gäller teknik du inte använder, och kontrollera mot källan innan du agerar.
 
@@ -31,7 +31,7 @@ Senast uppdaterad: 2026-12-14
 ## Inom 30 dagar: Upptäck och stoppa snabbt
 
 {:start="10"}
-10. **Börja med tre larm:** webbserver som startar skal, körbara filer som skrivs i webbroten och lösenordssprejning följd av lyckad inloggning. Färdiga regler och frågor finns under [detektionsregler]({{ '/detektionsregler.html' | relative_url }}). *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/))*
+10. **Börja med tre larm:** webbserver som startar skal, körbara filer som skrivs i webbroten och lösenordssprejning följd av lyckad inloggning. Färdiga regler och frågor finns under [detektionsregler]({{ '/detektionsregler.html' | relative_url }}). Bevaka även leverantörers uppdaterare: larma på deras barnprocesser och på skript som skrivs till Autostart, och begränsa skript från ProgramData och Autostart med programkontroll. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/), [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/))*
 11. **Begränsa servrarnas utgående trafik** och blockera metadataadresser i funktioner som hämtar länkar. *([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Sophos](https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-credential-harvesti/), [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker))*
 12. **Skydda API:er.** Kontrollera behörighet på servern, inför rate limits och verifiera JWT-signaturer. *([FBI](https://www.ic3.gov/PSA/2026/PSA261205), [Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/))*
 13. **Förbered inneslutning.** Återkalla både sessioner och token, eftersom en token annars kan gälla i 60–90 minuter. Bestäm i förväg vem som får agera direkt, och testa att ni kan rotera valfri nyckel inom 15 minuter. *([Elastic](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Unit 42](https://unit42.paloaltonetworks.com/incident-response-tipping-point/))*
