@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.5",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R04",
+  "andring": "Utökad: bakdörrar som bara finns i webbserverns minne överlever en patch tills tjänsten startas om. Åtgärd tillagd: starta om webbtjänsten (återvinn applikationspoolen) efter patch. Bedömning oförändrad.",
+  "underlag": "SOCRadar 2026-12-12 (uppdaterad 2026-12-13): en operatör som utnyttjade den kritiska ASP.NET-sårbarheten (NemesIIS) lade en fillös laddare i minnet på över 500 IIS-servrar i 56 länder, bland dem flera i EU; laddaren finns kvar efter patch tills applikationspoolen återvinns.",
+  "nr": 38,
+  "datum": "2026-12-16"
+ },
+ {
+  "version": "6.5",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R01",
+  "andring": "Utökad: massutnyttjade sårbarheter i webbservrar har lett till utpressningsprogram inom ungefär ett dygn. Åtgärd tillagd: när en exponerad server har utnyttjats, leta direkt efter tecken på fortsatt intrång innan kryptering startar. Bedömning oförändrad.",
+  "underlag": "Sophos 2026-12-15: utnyttjandet av ASP.NET-sårbarheten (NemesIIS) ledde till två olika utpressningsprogram på över 40 servrar, i ett fall cirka 22 timmar efter första utnyttjandet. Cyderes 2026-12-15: utnyttjande kopplat till ett agentiskt ramverk följdes av en fjärrstyrningstrojan och i andra fall av utpressningsprogram.",
+  "nr": 37,
+  "datum": "2026-12-16"
+ },
+ {
   "version": "6.4",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R10",
