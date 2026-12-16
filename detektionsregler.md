@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-15
+Senast uppdaterad: 2026-12-16
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,8 @@ Senast uppdaterad: 2026-12-15
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| SOCRadar NemesIIS-inläggen (2026-12-11 och 2026-12-12, uppd. 2026-12-13) | Inga färdiga regler, men konkreta jaktmål från två operatörer, varav en körde ARTEX mot en lokal DeepSeek-gateway: POST med `application/octet-stream` och huvudena `X-K`/`X-Op` i IIS-loggar från 2026-12-04 (fillös laddare i `w3wp.exe`), dolda .aspx/.ashx med slumpade namn, egna filändelser i web.config (`.q7x`), exploaterings-UA `nemesiis-cve-2026-142748-poc` och programpoolsprocesser som startar kommandoskal | IIS, Defender XDR, Sentinel |
+| Sophos "NemesIIS leads to multiple strains of ransomware" (ca 2026-12-13) | Skydd Troj/Weaxor-A, Troj/Mallox-F, Troj/Bat-AGL, Troj/Miner-AJG, Troj/Ransom-HMV och Troj/XML-DF; jaktråd: `w3wp.exe` som startar `notepad.exe` utan argument, nya `System32\svchost.<5 tecken>.exe`, `MSBuild.exe` som laddar projektfiler från `C:\ProgramData\DeviceHealth_*`, SYSTEM-uppgifter under `\Microsoft\Windows\DeviceHealth\` och `README.md` i SQL Servers data- och backupmappar | Sophos, alla EDR |
 | Microsoft "Agentic offensive framework used in software supply chain attack affecting hundreds" (2026-12-14) | Leveranskedjeangrepp via en legitim uppdaterare (DEUTZ SerDia) som lade zz9911-skript i Autostart och grupprincipens startkatalog och stal uppgifter. Defender Antivirus `Trojan:VBS/CredStealer!MTB`, `Trojan:PowerShell/CredStealer.SS!MTB`, `Trojan:Win64/CredStealer.BA!MTB`, `Trojan:Script/Wacatac.H!ml`; Defender for Endpoint "Suspicious DPAPI Activity" och "An uncommon file was created and added to startup folder"; fyra jaktfrågor: filer och hashar (DeviceFileEvents), skriptvärd som startar PowerShell/rundll32 (DeviceProcessEvents), uppgiftsupptäckt med `reg.exe`, `cmdkey /list` och `findstr` från skriptvärd, och anslutningar till insamlaren (DeviceNetworkEvents) | Defender XDR, Sentinel |
 | ThreatDefence #137–#140 (2026-12-15) | LLMjacking: Sigma-regler för AWS Bedrock (uppräkning följd av anrop inom 15 min, ogiltiga testanrop, modellåtkomst aktiverad, loggning eller guardrail raderad) och för Azure OpenAI-/AI Services-nycklar som listas av en appidentitet; Sentinel-jakt 11 (ny identitet eller adress mot Bedrock, Azure OpenAI eller Vertex AI) och jakt 12 (lokal modellserver, Ollama-port 11434, modellvikter ≥1 GB). Jakt 13 i Sentinel, Splunk och Elastic hittar webbklienter som läser svaren som en AI-agent utan att lita på user-agent. Nya `decoys/tripwires/`: en dold lockbetes-API som får agenten att uppge modell och ramverk | Sentinel, Defender XDR, Sigma, Splunk, Elastic, CloudWatch |
 | Sophos X-Ops "NemesIIS exploitation targets ASP.NET machine keys" (2026-12-09, uppd. 2026-12-10) | ARTEX bekräftat i NemesIIS-exploateringen (CVE-2026-142748). Taegis-regler som "IIS Web Server Spawning Command-Line Interface - Possible Malicious Activity 2", "Possible Web Shell on IIS Server", "Web Shell Executing PowerShell on IIS" och "IIS Web Server Runs Whoami"; XDR `PERSIST-WEBSHELL-W3WP-SUSP-CHILD-1`; skydd som Troj/NimAgnt-A och Troj/WebShel-VU/-VV. Full IoC-lista på github.com/sophoslabs/IoCs | Sophos, Taegis |
@@ -101,6 +103,9 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Moln | Stulen nyckel används mot AI-modeller (LLMjacking) | Bedrock-uppräkning följd av modellanrop med samma långlivade nyckel inom 15 min; Azure OpenAI-nycklar listade av en appidentitet; modellanrop från adress som är ny för kontot (ThreatDefence) | AWSCloudTrail, AzureActivity, Azure OpenAI-diagnostik |
 | Värd | Legitim uppdaterare lägger skript i Autostart | sju versioner av samma insamlingsskript på 1 h 43 min via en leverantörs uppdaterare; skriptvärd (wscript) som startar `reg.exe`, `cmdkey /list`, `findstr` efter webbläsarfiler och dold PowerShell (Microsoft) | DeviceFileEvents, DeviceProcessEvents |
 | Webb | Återexploatering efter återanslutning | opatchade servrar exploaterades igen 5–15 min efter att de släppts ur isolering (Huntress) – patcha innan servern ansluts igen | IIS-/WAF-loggar |
+| Värd | Fillös laddare i IIS-arbetaren | laddaren svarar bara på huvudet `X-K`, körs bara i `w3wp.exe` och skriver inget till disk – en patchad server kör den tills programpoolen återvinns (SOCRadar; ingen siffra i källan) | W3CIISLog (om huvuden loggas), WAF, minnesavbild |
+| Värd | IIS-arbetare före kryptering | `w3wp.exe` startar `notepad.exe` utan argument; en server kompilerade injicerad kod 40 gånger på 17 s; ≥4 363 krypterade filer på 30 min; ca 22 h från exploatering till kryptering (Sophos) | DeviceProcessEvents, DeviceFileEvents |
+| AI-trafik | Uppgifter som jagar LLM-åtkomst | ungefär en tredjedel av en ARTEX-operatörs 70 uppgifter sökte LLM-åtkomst eller API-nycklar – larma på kostnadsspikar och modellanrop från nya adresser (NorForge via GBHackers, sekundär) | modellleverantörens användningsloggar |
 
 ## 3. Exempel på jaktfrågor (KQL)
 
@@ -186,6 +191,8 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Kanarievärden byts per körning.** ARTEX skickar kanarie-UA `artex-canary-<slumptecken>` och platshållarsökvägar med nya suffix vid varje körning. Regler på enstaka publicerade värden missar dem – matcha de stabila delarna (ThreatDefence #120).
 - **Leveranskedjan går förbi kantskyddet.** I DEUTZ SerDia-fallet levererade en legitim, signerad uppdaterare skadliga skript direkt till specialarbetsstationer, och skripten kördes först vid nästa inloggning. Microsoft påpekar att det iterativa namnmönstret (zz9911) liknar ARTEX men inte bevisar att en agent styrde angreppet – och att en ominstallation av programvaran inte tar bort komponenterna.
 - **Fler namn på samma ramverk.** Trellix (2026-12-09) ser ARTEX även under namnen CORVID och TEST, och ThreatDefence (2026-12-12) beskriver Mergen som en omdöpt CyberStrike. Namnbaserade regler och titeljakt behöver kompletteras med beteende och kodsignaler.
+- **Fillösa laddare överlever patchen.** En NemesIIS-operatör som använde ARTEX lade en .NET-laddare i minnet hos IIS-arbetaren; den skriver inget till disk, så filsökning hittar den inte, och den lever kvar tills programpoolen återvinns (SOCRadar 2026-12-12).
+- **Konsoler bakom webbutiker.** En ARTEX-panel dold bakom en webbutik med hemlig gateway-sökväg syns inte för internetskannrar, så exponeringssiffrorna kan vara för låga (NorForge via GBHackers, sekundär).
 
 ## 6. Jaga med en AI-agent – utan att lita blint på den
 
@@ -200,4 +207,4 @@ Bloggen tresscross beskriver en jaktagent där modellen föreslår och utreder, 
 
 Läs mer: [Autonomous threat hunting – a closed-loop hunt agent you can adapt](https://tresscross.blog/blog/technical+blogs/autonomous+threat+hunting+-+a+closed-loop+hunt+agent+you+can+adapt) och [repot med promptar och scheman](https://github.com/tresscross/autonomous-threat-hunting) (Apache-2.0).
 
-Källor: ThreatDefence (MIT), FBI/IC3, Shadowserver, Darktrace, Bitrise, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs, tresscross (Apache-2.0, repot) och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.
+Källor: ThreatDefence (MIT), SOCRadar, Cyderes, NorForge (via sekundärkällor), FBI/IC3, Shadowserver, Darktrace, Bitrise, Huntress, Abnormal AI, Perplexity, Cloud Security Alliance, CyberKendra (sekundär), Okta Threat Intelligence, Microsoft Threat Intelligence, SOC Prime, Cisco Talos, Sophos X-Ops, Elastic Security Labs, Wiz, Unit 42, Datadog Security Labs, tresscross (Apache-2.0, repot) och GitHub (BaaRai/ARTEX release notes). Tröskelvärdena anges i respektive källa.

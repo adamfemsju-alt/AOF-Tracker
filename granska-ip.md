@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-15
+datum: 2026-12-16
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-15</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-16</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-15
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 101 adresser från myndighetsvarningar, 332 från leverantörer och forskning, 22 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 337 från leverantörer och forskning, 22 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -163,6 +163,12 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
+| `64[.]44[.]205[.]186` | overifierad | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Ny värd för kamouflerad ARTEX-panel bakom webbutik (delas med två andra paneldomäner) | okänd (NorForge) | 2026-12-16 | 2027-01-15 |
+| `217[.]217[.]97[.]179` | overifierad | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Tidigare värd för kamouflerad ARTEX-panel (enligt migreringslogg) | okänd (NorForge) | 2026-12-16 | 2027-01-15 |
+| `198[.]211[.]104[.]54` | aktiv | [cyderes.com](https://www.cyderes.com/howler-cell/artex) | Utgående anrop med enhetsuppgifter från .sorry-utpressningsprogrammet (port 80) | okänd (NemesIIS-våg; Cyderes kopplar .sorry till ARTEX-associerad NemesIIS-exploatering, Sophos nämner inte ARTEX) | 2026-12-16 | 2027-01-15 |
+| `180[.]71[.]194[.]241` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware) | Nedladdare (port 1999) för batchfil i .sorry-kedjan; även minerarnedladdare på ≥574 servrar | okänd (NemesIIS-våg; Cyderes kopplar .sorry till ARTEX-associerad NemesIIS-exploatering, Sophos nämner inte ARTEX) | 2026-12-16 | 2027-01-15 |
+| `179[.]43[.]175[.]22` | aktiv | [acronis.com](https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/) +1 | Nedladdningsserver (port 443, via 179.43.175.22.nip.io/dl/) för avkiller_2d.zip och v8agent.exe | okänd (NemesIIS-våg; Bitdefender: ARTEX-liknande agent) | 2026-12-16 | 2027-01-15 |
+| `108[.]181[.]48[.]111` | overifierad | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Öppen katalog (port 8000) med 122 GB ARTEX-säkerhetskopia (gift card-/spelkodsstöld och LLM-åtkomst) | okänd (NorForge: troligen ekonomiskt motiverad, kinesisktalande) | 2026-12-16 | 2027-01-15 |
 | `132[.]243[.]175[.]158` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys) +1 | Nyttolastserver (port 8008) för FinalNimAgent.exe efter NemesIIS-exploatering, hämtad med curl/certutil från w3wp.exe → cmd.exe | okänd (NemesIIS-exploatering; Sophos: ARTEX orkestrerar flera angreppskedjor) | 2026-12-12 | 2027-01-11 |
 | `89[.]117[.]41[.]70` | aktiv | GitHub | [CLPZ] Source of a full reconnaissance sweep of the public service weeks before the intrusion (VPS, Europe) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `80[.]78[.]28[.]40` | aktiv | GitHub | [CLPZ] Source of authenticated automation carrying the kit's target-named user agent (Materialism s.r.l.) | CLPZ operators | 2026-12-10 | 2027-01-09 |
@@ -175,7 +181,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `216[.]105[.]143[.]146` | aktiv | GitHub | [CLPZ] Source of the kit's return traffic after the gateway vector was closed (Net2Atlanta) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `197[.]204[.]234[.]171` | aktiv | GitHub | [CLPZ] Source of the forged-Host fraud battery against the public service | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `193[.]19[.]205[.]125` | aktiv | GitHub | [CLPZ] Source of gateway enumeration, config POSTs and a route deletion attempt; sent the kit's tool-named user agents (HostRoyale) | CLPZ operators | 2026-12-10 | 2027-01-09 |
-| `179[.]43[.]175[.]22` | aktiv | [acronis.com](https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/) | Nedladdningsserver (port 443, via 179.43.175.22.nip.io/dl/) för avkiller_2d.zip och v8agent.exe | okänd (NemesIIS-våg; Bitdefender: ARTEX-liknande agent) | 2026-12-10 | 2027-01-09 |
 | `149[.]102[.]251[.]169` | aktiv | GitHub | [CLPZ] Earliest source of the campaign's authenticated fraud automation, active from mid-October 2026 (DataCamp/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `149[.]102[.]251[.]167` | aktiv | GitHub | [CLPZ] Address in the campaign's DataCamp range seen probing the file-inclusion endpoint | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `149[.]102[.]251[.]162` | aktiv | GitHub | [CLPZ] Source of file-inclusion probing (DataCamp/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
