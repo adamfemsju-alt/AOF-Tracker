@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /v/5c32e156b8/risker.json
+---
+{"v":{{ site.data.riskregister.andringslogg[0].version | jsonify }},"d":{{ site.data.riskregister.status.kontrollerad | jsonify }},"s":{{ site.data.riskregister.risker | jsonify }}}
