@@ -54,7 +54,7 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 <div class="meta"><span>AOF-Tracker</span><span>Version {{ senaste.version }} · senast ändrat {{ datum_senaste }} · kontrollerat {{ datum_kontr }} · TLP:CLEAR</span></div>
 <h1>Generiskt riskregister för cyberhot</h1>
 <p class="ingress">Ett riskregister över de cyberhot som bedöms vara mest relevanta för svenska verksamheter, byggt på hotbilden för 2026 och 2027, med bedömningar, föreslagna åtgärder och kvarvarande risk enligt ISO 27001:2022. Det är tänkt som en färdig utgångspunkt för er egen riskanalys och uppdateras automatiskt varje dag utifrån bevakningen på den här sajten.</p>
-<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#topp10">Topp 10 åtgärder</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel)</p>
+<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#topp10">Topp 10 åtgärder</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel) · <a href="{{ '/en/risk-register.html' | relative_url }}" hreflang="en" lang="en">In English</a> · <a href="{{ '/fr/registre-des-risques.html' | relative_url }}" hreflang="fr" lang="fr">En français</a></p>
 </header>
 
 <div class="rr-tal" markdown="0">

@@ -1,0 +1,110 @@
+[
+ {
+  "risk": "R04",
+  "matris_4x4": "4×4 = 16 Élevé",
+  "matris_5x5": "5×5 = 25 Élevé",
+  "motivering": "Se produit en permanence ; une intrusion donne un accès complet"
+ },
+ {
+  "risk": "R01",
+  "matris_4x4": "3×4 = 12 Élevé",
+  "matris_5x5": "4×5 = 20 Élevé",
+  "motivering": "Attaque dommageable la plus courante ; peut paralyser l'organisation"
+ },
+ {
+  "risk": "R02",
+  "matris_4x4": "4×3 = 12 Élevé",
+  "matris_5x5": "5×4 = 20 Élevé",
+  "motivering": "Se produit quotidiennement ; donne accès à des informations sensibles"
+ },
+ {
+  "risk": "R09",
+  "matris_4x4": "3×3 = 9 Élevé",
+  "matris_5x5": "4×4 = 16 Élevé",
+  "motivering": "Fréquent contre les organisations suédoises ; interruption de plusieurs jours"
+ },
+ {
+  "risk": "R10",
+  "matris_4x4": "3×3 = 9 Élevé",
+  "matris_5x5": "4×4 = 16 Élevé",
+  "motivering": "Fréquent dans les environnements de développement ; divulgation de secrets"
+ },
+ {
+  "risk": "R17",
+  "matris_4x4": "3×3 = 9 Élevé",
+  "matris_5x5": "4×4 = 16 Élevé",
+  "motivering": "Lacune souvent présente ; entraîne des manquements à déclarer obligatoirement"
+ },
+ {
+  "risk": "R13",
+  "matris_4x4": "3×3 = 9 Élevé",
+  "matris_5x5": "5×3 = 15 Élevé",
+  "motivering": "Déjà en cours : l'usage de l'IA a triplé en un an (DBIR)"
+ },
+ {
+  "risk": "R03",
+  "matris_4x4": "4×2 = 8 Élevé",
+  "matris_5x5": "5×3 = 15 Élevé",
+  "motivering": "Tentatives plusieurs fois par an ; perte financière"
+ },
+ {
+  "risk": "R06",
+  "matris_4x4": "2×4 = 8 Élevé",
+  "matris_5x5": "3×5 = 15 Élevé",
+  "motivering": "A touché des organisations similaires ; impact physique"
+ },
+ {
+  "risk": "R07",
+  "matris_4x4": "2×4 = 8 Élevé",
+  "matris_5x5": "3×5 = 15 Élevé",
+  "motivering": "A touché des organisations similaires ; fuite de grande ampleur"
+ },
+ {
+  "risk": "R08",
+  "matris_4x4": "2×4 = 8 Élevé",
+  "matris_5x5": "3×5 = 15 Élevé",
+  "motivering": "Attaque par wiper contre le secteur de l'énergie de l'UE en 2025 ; interruption prolongée"
+ },
+ {
+  "risk": "R14",
+  "matris_4x4": "2×3 = 6 Moyen",
+  "matris_5x5": "3×3 = 9 Moyen",
+  "motivering": "Émergent ; impact limité aux droits de l'agent"
+ },
+ {
+  "risk": "R18",
+  "matris_4x4": "2×3 = 6 Moyen",
+  "matris_5x5": "3×3 = 9 Moyen",
+  "motivering": "A touché des organisations similaires ; utilisateurs individuels"
+ },
+ {
+  "risk": "R05",
+  "matris_4x4": "3×2 = 6 Moyen",
+  "matris_5x5": "4×2 = 8 Moyen",
+  "motivering": "Fréquent ; les attaques sont le plus souvent courtes"
+ },
+ {
+  "risk": "R12",
+  "matris_4x4": "2×3 = 6 Moyen",
+  "matris_5x5": "2×4 = 8 Moyen",
+  "motivering": "Rare mais en hausse ; divulgation d'informations sensibles"
+ },
+ {
+  "risk": "R11",
+  "matris_4x4": "2×2 = 4 Moyen",
+  "matris_5x5": "3×2 = 6 Moyen",
+  "motivering": "Se produit ; surtout une atteinte à la confiance de courte durée"
+ },
+ {
+  "risk": "R16",
+  "matris_4x4": "1×3 = 3 Moyen",
+  "matris_5x5": "1×5 = 5 Moyen",
+  "motivering": "Pas dans les cinq ans ; divulgation de grande ampleur à terme"
+ },
+ {
+  "risk": "R15",
+  "matris_4x4": "2×1 = 2 Faible",
+  "matris_5x5": "3×1 = 3 Faible",
+  "motivering": "Se produit ; aucun impact sur l'organisation elle-même"
+ }
+]

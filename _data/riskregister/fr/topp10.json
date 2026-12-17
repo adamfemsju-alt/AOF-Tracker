@@ -1,0 +1,124 @@
+{
+ "forklaring": "La part du risque global indique quelle proportion de la valeur de risque totale du registre se trouve dans les risques concernés par la mesure. Une mesure pouvant concerner plusieurs risques, la somme des parts ne fait pas 100 %. Le classement est recalculé lorsque le registre change.",
+ "topp10": [
+  {
+   "plats": 1,
+   "iso27002": "A.8.16",
+   "namn": "Surveillance et alertes",
+   "cis_safeguards": "8.2, 8.11, 13.1, 13.11",
+   "atgard": "Centraliser les journaux de l'identité, du cloud, des équipements de périphérie, des postes clients et de l'OT. Alerter sur des comportements (vitesse, enchaînements d'événements) plutôt que sur des adresses IP isolées. Surveiller 24 h/24 avec des objectifs de réaction courts et conserver les journaux de sécurité au moins 12 mois.",
+   "tillgangar": "Plateforme d'identité, environnement cloud, équipements de périphérie, systèmes de contrôle-commande, postes clients",
+   "risker": "R04, R01, R02, R10, R19, R06, R07, R08, R14, R11, R15",
+   "antal_hoga": 8,
+   "andel_av_samlad_risk": 63
+  },
+  {
+   "plats": 2,
+   "iso27002": "A.8.7",
+   "namn": "Protection contre les logiciels malveillants",
+   "cis_safeguards": "10.1, 10.2, 10.7",
+   "atgard": "Déployer un EDR doté d'une protection anti-altération et d'une détection comportementale sur tous les postes clients et serveurs. Veiller à ce que la protection ne puisse pas être désactivée localement et à ce qu'une protection désactivée déclenche une alerte.",
+   "tillgangar": "Postes clients, serveurs, appareils mobiles",
+   "risker": "R01, R02, R10, R19, R07, R14, R18",
+   "antal_hoga": 5,
+   "andel_av_samlad_risk": 42
+  },
+  {
+   "plats": 3,
+   "iso27002": "A.5.7",
+   "namn": "Renseignement sur les menaces",
+   "cis_safeguards": "Aucun équivalent direct (le plus proche : 7.1)",
+   "atgard": "Suivre chaque jour le CERT-SE/NCSC, CISA KEV et ENISA EU KEV. Traduire ces informations en correctifs, blocages et nouvelles alertes dans un délai fixé, et désigner un responsable chargé de la priorisation.",
+   "tillgangar": "Systèmes exposés sur Internet, systèmes de contrôle-commande, services ouverts au public",
+   "risker": "R04, R19, R06, R07, R05, R11",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 34
+  },
+  {
+   "plats": 4,
+   "iso27002": "A.8.19",
+   "namn": "Contrôle des logiciels installés",
+   "cis_safeguards": "2.5, 2.6, 2.7",
+   "atgard": "N'autoriser que les programmes, extensions de navigateur et d'outils de développement, outils d'assistance à distance et agents d'IA approuvés. Bloquer les pilotes vulnérables connus et alerter sur les outils inconnus.",
+   "tillgangar": "Postes clients, serveurs, environnements de développement, navigateurs",
+   "risker": "R01, R02, R10, R07, R14",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 32
+  },
+  {
+   "plats": 5,
+   "iso27002": "A.8.8",
+   "namn": "Gestion des vulnérabilités",
+   "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
+   "atgard": "Corriger en priorité les systèmes exposés sur Internet et les équipements de périphérie, en s'appuyant sur KEV et EU KEV. Disposer d'une procédure d'urgence pour isoler ou arrêter un service en quelques heures en l'absence de correctif, et rechercher des traces d'intrusion lorsque la vulnérabilité a déjà été exploitée.",
+   "tillgangar": "VPN, pare-feu, serveurs web, passerelles de messagerie, systèmes de contrôle-commande",
+   "risker": "R04, R10, R06, R07, R11, R15",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 32
+  },
+  {
+   "plats": 6,
+   "iso27002": "A.8.5",
+   "namn": "Authentification sécurisée",
+   "cis_safeguards": "6.3, 6.4, 6.5",
+   "atgard": "Mettre en place une MFA résistante à l'hameçonnage (FIDO2/passkeys), d'abord pour les administrateurs, l'accès à distance et la messagerie. Restreindre la connexion par code d'appareil (device code) et l'authentification héritée, et alerter sur les nouveaux facteurs MFA.",
+   "tillgangar": "Comptes utilisateurs et d'administration, messagerie, accès à distance, services cloud",
+   "risker": "R01, R02, R06, R07, R11",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 30
+  },
+  {
+   "plats": 7,
+   "iso27002": "A.8.20",
+   "namn": "Sécurité des réseaux",
+   "cis_safeguards": "4.4, 4.5, 12.2, 12.3",
+   "atgard": "N'exposer que ce qui doit être accessible depuis Internet. Placer les interfaces d'administration (y compris les passerelles d'API et les consoles cloud) derrière un VPN ou un contrôle d'accès, et filtrer le trafic entrant et sortant.",
+   "tillgangar": "Équipements de périphérie, passerelles d'API, services web et de périmètre, réseaux OT",
+   "risker": "R04, R19, R06, R05, R15",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 27
+  },
+  {
+   "plats": 8,
+   "iso27002": "A.8.9",
+   "namn": "Configurations sécurisées",
+   "cis_safeguards": "4.1, 4.2, 4.7",
+   "atgard": "Disposer de configurations de base durcies et vérifier régulièrement qu'elles sont respectées. Changer les mots de passe par défaut, désactiver NTLM et la journalisation de débogage qui conserve des réponses d'authentification, exiger HTTPS pour les services de certificats et n'autoriser dans le cloud que des clés et des jetons à courte durée de vie.",
+   "tillgangar": "Serveurs, équipements de périphérie, AD et services de certificats, SSO, configurations cloud, objets connectés",
+   "risker": "R04, R01, R19, R15",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 25
+  },
+  {
+   "plats": 9,
+   "iso27002": "A.6.3",
+   "namn": "Formation et sensibilisation",
+   "cis_safeguards": "14.2, 14.3, 14.6",
+   "atgard": "Entraîner le personnel à reconnaître l'hameçonnage, le vishing, le smishing, les codes QR piégés et ClickFix, et à signaler immédiatement les messages suspects. Former spécifiquement le support technique et la fonction financière à la vérification d'identité et au contrôle des paiements.",
+   "tillgangar": "Collaborateurs, support technique, fonction financière, direction",
+   "risker": "R02, R13, R03, R18",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 23
+  },
+  {
+   "plats": 10,
+   "iso27002": "A.5.30",
+   "namn": "Préparation des TIC pour la continuité d'activité",
+   "cis_safeguards": "11.1, 11.4, 11.5, 17.7",
+   "atgard": "Disposer de sauvegardes isolées et immuables dotées de leur propre contrôle d'accès, et tester régulièrement la restauration. Exercer les procédures de secours en cas de cyberattaque et d'interruption chez des fournisseurs critiques.",
+   "tillgangar": "Sauvegardes, systèmes métier, services des fournisseurs",
+   "risker": "R01, R09, R08, R05",
+   "antal_hoga": 3,
+   "andel_av_samlad_risk": 23
+  }
+ ],
+ "reserv": [
+  {
+   "iso27002": "A.8.2",
+   "namn": "Droits d'accès privilégiés",
+   "cis_safeguards": "5.4, 6.5, 6.8",
+   "atgard": "Utiliser des comptes d'administration distincts et limités dans le temps. Protéger AD, les sauvegardes et les hyperviseurs au niveau de protection le plus élevé (Tier 0), et n'accorder aux agents d'IA et aux comptes de service que les droits dont ils ont besoin.",
+   "tillgangar": "Comptes d'administration, AD, sauvegardes, hyperviseurs, agents d'IA, comptes de service"
+  }
+ ]
+}

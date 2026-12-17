@@ -1,0 +1,110 @@
+[
+ {
+  "risk": "R04",
+  "matris_4x4": "4×4 = 16 High",
+  "matris_5x5": "5×5 = 25 High",
+  "motivering": "Ongoing all the time; an intrusion gives full access"
+ },
+ {
+  "risk": "R01",
+  "matris_4x4": "3×4 = 12 High",
+  "matris_5x5": "4×5 = 20 High",
+  "motivering": "Most common damaging attack; can bring operations to a halt"
+ },
+ {
+  "risk": "R02",
+  "matris_4x4": "4×3 = 12 High",
+  "matris_5x5": "5×4 = 20 High",
+  "motivering": "Happens daily; gives access to sensitive information"
+ },
+ {
+  "risk": "R09",
+  "matris_4x4": "3×3 = 9 High",
+  "matris_5x5": "4×4 = 16 High",
+  "motivering": "Common against Swedish organisations; outages lasting days"
+ },
+ {
+  "risk": "R10",
+  "matris_4x4": "3×3 = 9 High",
+  "matris_5x5": "4×4 = 16 High",
+  "motivering": "Common in development environments; secrets are exposed"
+ },
+ {
+  "risk": "R17",
+  "matris_4x4": "3×3 = 9 High",
+  "matris_5x5": "4×4 = 16 High",
+  "motivering": "Gaps are common; lead to shortcomings that must be reported"
+ },
+ {
+  "risk": "R13",
+  "matris_4x4": "3×3 = 9 High",
+  "matris_5x5": "5×3 = 15 High",
+  "motivering": "Already happening: AI use tripled in one year (DBIR)"
+ },
+ {
+  "risk": "R03",
+  "matris_4x4": "4×2 = 8 High",
+  "matris_5x5": "5×3 = 15 High",
+  "motivering": "Attempts several times a year; financial loss"
+ },
+ {
+  "risk": "R06",
+  "matris_4x4": "2×4 = 8 High",
+  "matris_5x5": "3×5 = 15 High",
+  "motivering": "Has hit similar organisations; physical impact"
+ },
+ {
+  "risk": "R07",
+  "matris_4x4": "2×4 = 8 High",
+  "matris_5x5": "3×5 = 15 High",
+  "motivering": "Has hit similar organisations; extensive leakage"
+ },
+ {
+  "risk": "R08",
+  "matris_4x4": "2×4 = 8 High",
+  "matris_5x5": "3×5 = 15 High",
+  "motivering": "Wiper attack on the EU energy sector in 2025; prolonged outage"
+ },
+ {
+  "risk": "R14",
+  "matris_4x4": "2×3 = 6 Medium",
+  "matris_5x5": "3×3 = 9 Medium",
+  "motivering": "Emerging; impact limited to the agent's permissions"
+ },
+ {
+  "risk": "R18",
+  "matris_4x4": "2×3 = 6 Medium",
+  "matris_5x5": "3×3 = 9 Medium",
+  "motivering": "Has hit similar organisations; individual users"
+ },
+ {
+  "risk": "R05",
+  "matris_4x4": "3×2 = 6 Medium",
+  "matris_5x5": "4×2 = 8 Medium",
+  "motivering": "Common; attacks are usually short"
+ },
+ {
+  "risk": "R12",
+  "matris_4x4": "2×3 = 6 Medium",
+  "matris_5x5": "2×4 = 8 Medium",
+  "motivering": "Rare but increasing; disclosure of sensitive information"
+ },
+ {
+  "risk": "R11",
+  "matris_4x4": "2×2 = 4 Medium",
+  "matris_5x5": "3×2 = 6 Medium",
+  "motivering": "Occurs; mainly short-lived reputational damage"
+ },
+ {
+  "risk": "R16",
+  "matris_4x4": "1×3 = 3 Medium",
+  "matris_5x5": "1×5 = 5 Medium",
+  "motivering": "Not within five years; extensive disclosure in the longer term"
+ },
+ {
+  "risk": "R15",
+  "matris_4x4": "2×1 = 2 Low",
+  "matris_5x5": "3×1 = 3 Low",
+  "motivering": "Occurs; no impact on own operations"
+ }
+]

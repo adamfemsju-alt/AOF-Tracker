@@ -1,0 +1,353 @@
+[
+ {
+  "version": "6.6",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R04",
+  "andring": "Extended: a self-propagating worm exploits the mass-exploited ASP.NET vulnerability and attacks the next vulnerable server on its own. Measure added: restrict outbound traffic from web servers and alert when a web server scans other hosts or when exclusions are added to the security software. A.8.16 and CIS 4.4 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-12-15: self-propagating worm that exploits the ASP.NET vulnerability (NemesIIS) on IIS, creates scheduled tasks as SYSTEM, adds exclusions to the security software and seeks out new vulnerable servers; patching does not remove what has already been installed. Infrawatch 2026-12-11: an operator using an agentic framework got into 81 government servers in the US in under 13 hours.",
+  "nr": 39,
+  "datum": "2026-12-17"
+ },
+ {
+  "version": "6.5",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R04",
+  "andring": "Extended: backdoors that exist only in the web server's memory survive a patch until the service is restarted. Measure added: restart the web service (recycle the application pool) after patching. Assessment unchanged.",
+  "underlag": "SOCRadar 2026-12-12 (updated 2026-12-13): an operator exploiting the critical ASP.NET vulnerability (NemesIIS) placed a fileless loader in memory on over 500 IIS servers in 56 countries, including several in the EU; the loader remains after patching until the application pool is recycled.",
+  "nr": 38,
+  "datum": "2026-12-16"
+ },
+ {
+  "version": "6.5",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R01",
+  "andring": "Extended: mass-exploited vulnerabilities in web servers have led to ransomware within roughly a day. Measure added: when an exposed server has been exploited, immediately look for signs of continued intrusion before encryption starts. Assessment unchanged.",
+  "underlag": "Sophos 2026-12-15: exploitation of the ASP.NET vulnerability (NemesIIS) led to two different ransomware strains on over 40 servers, in one case about 22 hours after the first exploitation. Cyderes 2026-12-15: exploitation linked to an agentic framework was followed by a remote access trojan and, in other cases, by ransomware.",
+  "nr": 37,
+  "datum": "2026-12-16"
+ },
+ {
+  "version": "6.4",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R10",
+  "andring": "Extended: a trusted supplier's updater was hijacked and spread credential-stealing scripts to many companies in the EU. Measures added: inventory and restrict self-updating programs, alert when updaters or script engines add autostart entries or read saved credentials, and do not store secrets unprotected on workstations. A.8.7, A.8.16 and CIS 2.7 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-12-14: a hijacked updater for a German supplier's diagnostic tool spread credential-stealing scripts to more than 1,000 computers at hundreds of companies; an agentic framework may have been used (low confidence). Field Effect 2026-12-04: early report of the same scripts at several customers.",
+  "nr": 36,
+  "datum": "2026-12-15"
+ },
+ {
+  "version": "6.3",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R04",
+  "andring": "Extended: unpatched web servers are exploited again within minutes of being released from isolation, and the attackers install self-repairing tools that disable security software. Measure added: do not reconnect an isolated server until it has been patched and investigated, and rebuild it if there are signs that protection has been disabled. Assessment unchanged.",
+  "underlag": "Huntress 2026-12-12: unpatched IIS servers released from isolation were exploited again within 5–15 minutes (NemesIIS). Acronis and Field Effect 2026-12-10: after exploitation, a tool is installed that disables security software and reinstalls itself automatically every five minutes. NCSC-UK 2026-12-01: attackers are already using agentic frameworks; reduce exposure and patch within hours.",
+  "nr": 35,
+  "datum": "2026-12-14"
+ },
+ {
+  "version": "6.2",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: agentic frameworks are used in the mass exploitation of new web server vulnerabilities, with a higher share in Europe. Measures added: behavioural detection on internet-facing web servers and decoy files that alert on first read. Assessment unchanged.",
+  "underlag": "Microsoft 2026-12-11: ARTEX directly observed in many attacks against the critical ASP.NET vulnerability (NemesIIS); another IIS vulnerability is being actively exploited. Bitdefender 2026-12-10: agentic tools in use just over four hours after the first exploitation, agentic share around 40% in Europe against 9% in the rest of the world. Sophos 2026-12-10: ARTEX orchestrates several attack chains against the vulnerability.",
+  "nr": 34,
+  "datum": "2026-12-13"
+ },
+ {
+  "version": "6.1",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: state actors using agentic frameworks in a global campaign (including in the Nordics) together with identity attacks against SSO and Kerberos. Measures for EDR on all servers, debug logging in SSO and resetting krbtgt; A.8.7, A.8.9 and CIS 10.1, 4.1 added. Assessment unchanged.",
+  "underlag": "CrowdStrike 2026-12-10: a Chinese state-linked group (VAPOR PANDA) has used ARTEX to reach about 290 organisations in nearly 60 countries, including Norway, with device code phishing, SAML responses harvested from debug logs and forged Kerberos tickets. Group-IB 2026-12-10 (secondary): AI agents have reached 54 financial organisations since August.",
+  "nr": 32,
+  "datum": "2026-12-11"
+ },
+ {
+  "version": "6.1",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R04",
+  "andring": "Extended: keys stolen from vulnerable web servers give access even after patching. Measure added: investigate the server and rotate keys and secrets when an exposed vulnerability has already been exploited. Assessment unchanged.",
+  "underlag": "CISA 2026-12-10: alert on a mass-exploited vulnerability in ASP.NET on IIS (NemesIIS), with patching, restart and rotation of machine keys (alert read via search snippets and a summary, secondary). Huntress and Sophos 2026-12-10: over 3,000 servers affected; the attackers look for machine keys and cloud keys.",
+  "nr": 33,
+  "datum": "2026-12-11"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R19",
+  "andring": "New risk: autonomous AI-driven attacks with agentic offensive frameworks. Assessed directly in 5×5: 4×4 = 16, High. A new risk because the speed and automation require dedicated measures (automatic containment, behavioural thresholds, decoys) that R01, R02 and R04 lack.",
+  "underlag": "Sophos CTU 2026-12-04: ARTEX campaign against about 100 organisations, 80% finance. CSIRT Italia 2026-11-23: massive campaigns with ARTEX and others, 56 exploited CVEs added to EU KEV. Okta 2026-12-01: 57,000 customer records exfiltrated in 42 minutes. Accenture 2026-12-01: about 8.6 GB exfiltrated from blob storage. UK government: the attack on DWP was AI-driven (no attribution). ThreatDefence 2026-11-30: 5,719 live ARTEX consoles. ENISA p. 15–17.",
+  "nr": 1,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R02",
+  "andring": "Extended: abuse of password resets and attacker-registered MFA factors, self-registration of accounts, malicious browser extensions. A.8.19 and CIS 9.4 added. Assessment unchanged.",
+  "underlag": "Accenture 2026-12-01 (reset + TOTP registration); Microsoft 2026-12-08 (ClickFix with the “PDF Viewer” extension).",
+  "nr": 2,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R04",
+  "andring": "Extended: the cloud control plane (API keys, SAS tokens, Shared Key); ENISA EU KEV in prioritisation. A.5.17 and CIS 3.3 added. Assessment unchanged.",
+  "underlag": "Accenture 2026-12-01 (APIM key → SAS token → blob storage); the project's monitoring of ENISA EU KEV.",
+  "nr": 3,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R01",
+  "andring": "Extended: helpdesk fraud in Teams followed by AD CS abuse (ESC1/ESC8); protection against relay attacks (ESC8) and A.8.9 added. Template review (ESC1) was already in R02 from version 5. CIS 2.5 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-10-30 (Teams helpdesk, Quick Assist, ESC1/ESC8).",
+  "nr": 4,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R09",
+  "andring": "Extended: intrusion via suppliers' remote management tools (RMM). CIS 2.5 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-11-13 (SCKit via MSPs' ScreenConnect instances).",
+  "nr": 5,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R10",
+  "andring": "Extended: trojanised extensions in development tools. CIS 2.5 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-10-30 (fake Claude Code extension in Cursor with an SSH backdoor).",
+  "nr": 6,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "6",
+  "underlag_typ": "CTI watch",
+  "risk": "R14",
+  "andring": "Extended: legitimate AI agents installed by attackers on endpoints. A.8.7, A.8.19 and CIS 2.5 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-12-08 (ClickFix campaign that runs the coding agent OpenCode unattended).",
+  "nr": 7,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R13",
+  "andring": "Likelihood raised 4 → 5 (value 12 → 15, remains High).",
+  "underlag": "DBIR: frequent AI use among employees rose from 15% to 45%.",
+  "nr": 8,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R09",
+  "andring": "Residual risk raised: after measures 3×4 → 4×4, after CIS 3×3 → 3×4 (Medium → High). Requires a decision by top management.",
+  "underlag": "DBIR: 48% of breaches involve a third party; M-Trends: SaaS providers are used to reach customers.",
+  "nr": 9,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R01",
+  "andring": "Merged: attacks on backup, AD and hypervisors; Tier 0 protection and immutable storage added; A.8.2.",
+  "underlag": "M-Trends: attacks on backup and virtualisation, hand-over of access in 22 seconds.",
+  "nr": 10,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R04",
+  "andring": "Merged: exploitation before patching; emergency isolation procedure added.",
+  "underlag": "DBIR: vulnerabilities 31% of intrusion vectors; M-Trends: exploits 32%, often before patching.",
+  "nr": 11,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R02",
+  "andring": "Merged: vishing and mobile social engineering; AD CS and central IdP added.",
+  "underlag": "M-Trends: vishing 11%; DBIR: mobile social engineering 40% more effective.",
+  "nr": 12,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R07",
+  "andring": "Merged: long covert presence; log retention ≥ 12 months added.",
+  "underlag": "M-Trends: median 122 days for espionage, about 400 days for BRICKSTORM; Säpo p. 21, 37.",
+  "nr": 13,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R12",
+  "andring": "Merged: insiders during employment, recruitment via the internet; continuous follow-up added.",
+  "underlag": "Säpo p. 7, 20, 28–30.",
+  "nr": 14,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R06, R08",
+  "andring": "Swedish source added; assessment unchanged.",
+  "underlag": "Säpo: attempted cyber sabotage (p. 6, 17), suspected sabotage against electricity and water (p. 17).",
+  "nr": 15,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "5",
+  "underlag_typ": "Verizon DBIR, Mandiant M-Trends, Säpo",
+  "risk": "R03, R14, R17",
+  "andring": "Merged; scenario and measures supplemented.",
+  "underlag": "DBIR (R03), M-Trends (R14), Säpo p. 30–33, 37 (R17).",
+  "nr": 16,
+  "datum": "2026-12-09"
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R08",
+  "andring": "Likelihood raised (4×4: 1 → 2; 5×5: 3), level Medium → High.",
+  "underlag": "Coordinated wiper attack against the EU energy sector in December 2025 (p. 61).",
+  "nr": 17,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R12",
+  "andring": "Likelihood raised (4×4: 1 → 2; 5×5: 2), level remains Medium. Scenario extended with attackers hired under a false identity.",
+  "underlag": "Increased insider access via North Korean IT workers (p. 11–12, 61).",
+  "nr": 18,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R18",
+  "andring": "New risk: mobile devices and messaging services.",
+  "underlag": "Abuse of Signal/WhatsApp, device code phishing, mobile ransomware (p. 16, 50).",
+  "nr": 19,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R02",
+  "andring": "Merged: AiTM kits, device code phishing, vishing, OAuth/SSO abuse against SaaS.",
+  "underlag": "Tycoon 2FA, ShinyHunters, infostealers (p. 43–46, 55–57).",
+  "nr": 20,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R04",
+  "andring": "Merged: misconfiguration and edge devices; KEV prioritisation in the measures.",
+  "underlag": "48,000 CVEs (+22%); vulnerabilities 60% and misconfiguration 21% of identified intrusion vectors (p. 11–12, 90–94).",
+  "nr": 21,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R01",
+  "andring": "Merged: EDR killers, BYOVD, ClickFix; new measures and A.8.19.",
+  "underlag": "Ransomware most damaging in the short term; data exfiltration dominates over encryption (p. 46–53).",
+  "nr": 22,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R14",
+  "andring": "Extended to AI as an attack surface (prompt injection, etc.); A.8.25, A.8.29 added.",
+  "underlag": "AI systems as targets and a wider attack surface (p. 15–17, 96).",
+  "nr": 23,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R11",
+  "andring": "Merged: FIMI with AI-generated content; preparedness for deepfakes.",
+  "underlag": "540 FIMI incidents, AI-related ones almost quadrupled (p. 74–82).",
+  "nr": 24,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R07",
+  "andring": "Merged: edge devices, device code phishing, ORB networks; North Korea added; A.8.5, A.8.8.",
+  "underlag": "Intrusions by state actors (p. 60–73).",
+  "nr": 25,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R06",
+  "andring": "Merged: hacktivists' OT claims; A.5.7 added. Assessment unchanged.",
+  "underlag": "OT claims 37 (Q3) → 124 (Q4), verified impact limited (p. 84–85).",
+  "nr": 26,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R05",
+  "andring": "Merged: hacktivist DDoS. Assessment unchanged – claims often exaggerated, attacks short.",
+  "underlag": "4,709 hacktivist claims, about 90% DDoS (p. 83–89).",
+  "nr": 27,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R03",
+  "andring": "Merged: smishing, bait sites, impersonation of public authorities; A.8.23 added.",
+  "underlag": "Fraud and impersonation (p. 39–42).",
+  "nr": 28,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R09, R10",
+  "andring": "Merged: MSP and cloud dependencies, Shai-Hulud, recruitment lures targeting developers.",
+  "underlag": "Dependencies and supply chain (p. 12, 24–26, 95).",
+  "nr": 29,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R15",
+  "andring": "Merged: older unpatched devices and routers in botnets.",
+  "underlag": "Edge devices and IoT (p. 89–90).",
+  "nr": 30,
+  "datum": null
+ },
+ {
+  "version": "2",
+  "underlag_typ": "ENISA Threat Landscape 2026",
+  "risk": "R13, R17",
+  "andring": "Merged without a change in assessment; ENISA added as a source.",
+  "underlag": "AI trends and NIS2 entities (p. 15–17, Ch. 2).",
+  "nr": 31,
+  "datum": null
+ }
+]
