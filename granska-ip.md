@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-16
+datum: 2026-12-17
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-16</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-17</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-16
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 101 adresser från myndighetsvarningar, 337 från leverantörer och forskning, 22 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 338 från leverantörer och forskning, 22 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -163,6 +163,8 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
+| `177[.]104[.]169[.]18` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +2 | Address active in ARTEX operator toolkits | ARTEX operators | 2026-12-17 | 2027-01-16 |
+| `103[.]169[.]206[.]73` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | Värd för nedladdning från i.jiancai008.com (NemesIIS-masken) | NemesIIS-mask "Autohunt" (okänd operatör) | 2026-12-17 | 2027-01-16 |
 | `64[.]44[.]205[.]186` | overifierad | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Ny värd för kamouflerad ARTEX-panel bakom webbutik (delas med två andra paneldomäner) | okänd (NorForge) | 2026-12-16 | 2027-01-15 |
 | `217[.]217[.]97[.]179` | overifierad | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Tidigare värd för kamouflerad ARTEX-panel (enligt migreringslogg) | okänd (NorForge) | 2026-12-16 | 2027-01-15 |
 | `198[.]211[.]104[.]54` | aktiv | [cyderes.com](https://www.cyderes.com/howler-cell/artex) | Utgående anrop med enhetsuppgifter från .sorry-utpressningsprogrammet (port 80) | okänd (NemesIIS-våg; Cyderes kopplar .sorry till ARTEX-associerad NemesIIS-exploatering, Sophos nämner inte ARTEX) | 2026-12-16 | 2027-01-15 |
@@ -213,7 +215,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `185[.]65[.]133[.]46` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Skanning, Auth0-test, Nuclei, UNC-referenser i dokumenthantering, 57 POST mot HtmltoPdf | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
 | `185[.]65[.]133[.]136` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Misslyckat client credentials-utbyte | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
 | `185[.]254[.]196[.]141` | aktiv | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `177[.]104[.]169[.]18` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | Address active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `172[.]86[.]84[.]225` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | ftp.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `103[.]229[.]52[.]185` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | www.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `38[.]253[.]224[.]12` | aktiv | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Relä för GSocket- och SSH-tunnlar | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |

@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-16
+Senast uppdaterad: 2026-12-17
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -106,6 +106,8 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Värd | Fillös laddare i IIS-arbetaren | laddaren svarar bara på huvudet `X-K`, körs bara i `w3wp.exe` och skriver inget till disk – en patchad server kör den tills programpoolen återvinns (SOCRadar; ingen siffra i källan) | W3CIISLog (om huvuden loggas), WAF, minnesavbild |
 | Värd | IIS-arbetare före kryptering | `w3wp.exe` startar `notepad.exe` utan argument; en server kompilerade injicerad kod 40 gånger på 17 s; ≥4 363 krypterade filer på 30 min; ca 22 h från exploatering till kryptering (Sophos) | DeviceProcessEvents, DeviceFileEvents |
 | AI-trafik | Uppgifter som jagar LLM-åtkomst | ungefär en tredjedel av en ARTEX-operatörs 70 uppgifter sökte LLM-åtkomst eller API-nycklar – larma på kostnadsspikar och modellanrop från nya adresser (NorForge via GBHackers, sekundär) | modellleverantörens användningsloggar |
+| Webb/värd | Agentisk IIS-exploatering i stor skala | minst 928 uppgifter på ca 13 h (mer än en per minut), 23 varianter av exploateringen för att ta sig förbi WAF och lastbalanserare och >363 anrop mot ett mål innan trafiken flyttades (Infrawatch); avvisade anrop syns bara i HTTP.sys-felloggarna | W3CIISLog, HTTP.sys-fellogg, WAF |
+| Värd | Kommandotakt efter IIS-exploatering | 211 olika kommandon på 21 min i en session; en konsol mot 27 servrar hos 15 kunder på ca 4 h (eSentire via Vectra, sekundär) | DeviceProcessEvents |
 
 ## 3. Exempel på jaktfrågor (KQL)
 
