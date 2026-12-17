@@ -76,7 +76,7 @@ L = {
 
   out="Leverantorsenkat_informationssakerhet_CIS_v8.1.pdf",
   title="Självskattning av cyberhygien för verksamhetsutövare och leverantörer",
-  subtitle="Upphandling av IT-tjänster · baserad på CIS Critical Security Controls v8.1",
+  subtitle="Egen verksamhet eller leverantör · baserad på CIS Critical Security Controls v8.1",
   buyer="[Upphandlande organisation]",
   footer="Självskattning av cyberhygien för verksamhetsutövare och leverantörer",
   page="Sida",
