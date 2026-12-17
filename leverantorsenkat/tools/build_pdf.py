@@ -75,10 +75,10 @@ L = {
   soc_mod="soc_sv",
 
   out="Leverantorsenkat_informationssakerhet_CIS_v8.1.pdf",
-  title="Självskattning av informationssäkerhet för leverantörer",
+  title="Självskattning av cyberhygien för verksamhetsutövare och leverantörer",
   subtitle="Upphandling av IT-tjänster · baserad på CIS Critical Security Controls v8.1",
   buyer="[Upphandlande organisation]",
-  footer="Självskattning av informationssäkerhet för leverantörer",
+  footer="Självskattning av cyberhygien för verksamhetsutövare och leverantörer",
   page="Sida",
   intro=[
    ("Syfte","[Upphandlande organisation] använder detta frågeformulär för att bedöma grundläggande informationssäkerhet hos leverantörer som lämnar anbud på IT-tjänster. Svaren ingår i utvärderingen av anbudet, kan komma att verifieras och kan bli en del av avtalet."),

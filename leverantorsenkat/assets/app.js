@@ -24,7 +24,7 @@
     sv: {
       buyer: "[Upphandlande organisation]",
       title: "Leverantörsenkät informationssäkerhet",
-      printTitle: "Självskattning av informationssäkerhet för leverantörer",
+      printTitle: "Självskattning av cyberhygien för verksamhetsutövare och leverantörer",
       deadline: "Sista svarsdag: ",
       version: "Version: ",
       intro: function (b) {

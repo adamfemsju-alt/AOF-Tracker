@@ -202,7 +202,7 @@ ins.column_dimensions["A"].width = 3
 ins.column_dimensions["B"].width = 30
 ins.column_dimensions["C"].width = 95
 r = 2
-ins.cell(r,2,"Självskattning av informationssäkerhet för leverantörer").font = f(True, BLUE, 16); r += 1
+ins.cell(r,2,"Självskattning av cyberhygien för verksamhetsutövare och leverantörer").font = f(True, BLUE, 16); r += 1
 ins.cell(r,2,"Upphandling av IT-tjänster · baserad på CIS Critical Security Controls v8.1").font = f(False,"595959",11); r += 2
 
 def para(label, text):
