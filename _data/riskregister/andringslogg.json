@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.6",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R04",
+  "andring": "Utökad: en självspridande mask utnyttjar den massutnyttjade ASP.NET-sårbarheten och angriper själv nästa sårbara server. Åtgärd tillagd: begränsa utgående trafik från webbservrar och larma när en webbserver söker igenom andra värdar eller när undantag läggs in i skyddsprogrammet. A.8.16 och CIS 4.4 tillagda. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-12-15: självspridande mask som utnyttjar ASP.NET-sårbarheten (NemesIIS) på IIS, lägger in schemalagda uppgifter som SYSTEM, gör undantag i skyddsprogrammet och söker upp nya sårbara servrar; patch tar inte bort det som redan installerats. Infrawatch 2026-12-11: en operatör med agentiskt ramverk tog sig in på 81 myndighetsservrar i USA på under 13 timmar.",
+  "nr": 39,
+  "datum": "2026-12-17"
+ },
+ {
   "version": "6.5",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R04",

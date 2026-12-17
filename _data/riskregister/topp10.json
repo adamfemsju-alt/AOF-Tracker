@@ -8,9 +8,9 @@
    "cis_safeguards": "8.2, 8.11, 13.1, 13.11",
    "atgard": "Samla loggar från identitet, moln, kantenheter, klienter och OT centralt. Larma på beteende (hastighet, kedjor av händelser) i stället för enskilda IP-adresser. Bevaka dygnet runt med korta reaktionsmål och spara säkerhetsloggar minst 12 månader.",
    "tillgangar": "Identitetsplattform, molnmiljö, kantenheter, styrsystem, klienter",
-   "risker": "R01, R02, R10, R19, R06, R07, R08, R14, R11, R15",
-   "antal_hoga": 7,
-   "andel_av_samlad_risk": 54
+   "risker": "R04, R01, R02, R10, R19, R06, R07, R08, R14, R11, R15",
+   "antal_hoga": 8,
+   "andel_av_samlad_risk": 63
   },
   {
    "plats": 2,
