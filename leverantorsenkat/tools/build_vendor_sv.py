@@ -211,8 +211,8 @@ def para(label, text):
     c = ins.cell(r,3,text); c.font = f(); c.alignment = WRAP
     r += 1
 
-para("Syfte", f"{BUYER_ORG} använder detta frågeformulär för att bedöma grundläggande informationssäkerhet hos leverantörer som lämnar anbud på IT-tjänster. Svaren ingår i utvärderingen av anbudet, kan komma att verifieras och kan bli en del av avtalet.")
-para("Omfattning", "Besvara frågorna för de system, personer och platser som kommer att användas för att leverera tjänsterna i denna upphandling, inklusive eventuella underleverantörer.")
+para("Syfte", f"{BUYER_ORG} använder detta frågeformulär för att bedöma grundläggande cyberhygien, i den egna verksamheten eller hos en leverantör av IT-tjänster. Vid upphandling ingår svaren i utvärderingen av anbudet och kan bli en del av avtalet. Vid uppföljning av en leverantör eller självskattning av den egna verksamheten är svaren underlag för förbättringar. Svaren kan komma att verifieras.")
+para("Omfattning", "Besvara frågorna för de system, personer och platser som bedömningen omfattar: i den egna verksamheten de som stödjer verksamheten, och hos en leverantör de som används för att leverera tjänsterna, inklusive eventuella underleverantörer.")
 para("Vem ska fylla i", "En person med ansvar för informationssäkerhet hos er. En behörig firmatecknare ska underteckna försäkran på fliken Leverantörsuppgifter.")
 r += 1
 ins.cell(r,2,"Så fyller ni i").font = f(True, BLUE, 12); r += 1

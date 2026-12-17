@@ -81,8 +81,8 @@ L = {
   footer="Självskattning av cyberhygien för verksamhetsutövare och leverantörer",
   page="Sida",
   intro=[
-   ("Syfte","[Upphandlande organisation] använder detta frågeformulär för att bedöma grundläggande informationssäkerhet hos leverantörer som lämnar anbud på IT-tjänster. Svaren ingår i utvärderingen av anbudet, kan komma att verifieras och kan bli en del av avtalet."),
-   ("Omfattning","Besvara frågorna för de system, personer och platser som kommer att användas för att leverera tjänsterna i denna upphandling, inklusive eventuella underleverantörer."),
+   ("Syfte","[Upphandlande organisation] använder detta frågeformulär för att bedöma grundläggande cyberhygien, i den egna verksamheten eller hos en leverantör av IT-tjänster. Vid upphandling ingår svaren i utvärderingen av anbudet och kan bli en del av avtalet. Vid uppföljning av en leverantör eller självskattning av den egna verksamheten är svaren underlag för förbättringar. Svaren kan komma att verifieras."),
+   ("Omfattning","Besvara frågorna för de system, personer och platser som bedömningen omfattar: i den egna verksamheten de som stödjer verksamheten, och hos en leverantör de som används för att leverera tjänsterna, inklusive eventuella underleverantörer."),
    ("Vem ska fylla i","En person med ansvar för informationssäkerhet hos er. En behörig firmatecknare ska underteckna försäkran i slutet."),
    ("Så fyller ni i","Fyll i formuläret digitalt i en PDF-läsare (t.ex. Adobe Acrobat Reader) eller skriv ut det. Välj ett svar per fråga, beskriv nuvarande arbetssätt och ange vilka dokument ni bifogar som underlag (filnamn och avsnitt). Vid svaret <b>Delvis</b> eller <b>Nej</b>, beskriv bristen och eventuella planerade åtgärder med datum."),
   ],

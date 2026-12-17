@@ -28,8 +28,8 @@
       deadline: "Sista svarsdag: ",
       version: "Version: ",
       intro: function (b) {
-        return "<p>" + b + " använder detta frågeformulär för att bedöma grundläggande informationssäkerhet hos leverantörer som lämnar anbud på IT-tjänster. Svaren ingår i utvärderingen av anbudet, kan komma att verifieras och kan bli en del av avtalet.</p>" +
-          "<p>Besvara frågorna för de system, personer och platser som kommer att användas för att leverera tjänsterna, inklusive eventuella underleverantörer. Välj ett svar per fråga, beskriv nuvarande arbetssätt och ange vilka dokument ni bifogar som underlag. Vid <strong>Delvis</strong> eller <strong>Nej</strong>, beskriv bristen och planerade åtgärder med datum. Under varje fråga finns vägledning om god praxis och teknikval.</p>" +
+        return "<p>" + b + " använder detta frågeformulär för att bedöma grundläggande cyberhygien, i den egna verksamheten eller hos en leverantör av IT-tjänster. Vid upphandling ingår svaren i utvärderingen av anbudet och kan bli en del av avtalet. Vid uppföljning av en leverantör eller självskattning av den egna verksamheten är svaren underlag för förbättringar. Svaren kan komma att verifieras.</p>" +
+          "<p>Besvara frågorna för de system, personer och platser som bedömningen omfattar: i den egna verksamheten de som stödjer verksamheten, och hos en leverantör de som används för att leverera tjänsterna, inklusive eventuella underleverantörer. Välj ett svar per fråga, beskriv nuvarande arbetssätt och ange vilka dokument ni bifogar som underlag. Vid <strong>Delvis</strong> eller <strong>Nej</strong>, beskriv bristen och planerade åtgärder med datum. Under varje fråga finns vägledning om god praxis och teknikval.</p>" +
           "<p><strong>Del D</strong> om SOC- och MDR-tjänster besvaras bara när upphandlingen avser en sådan tjänst. Markera i så fall rutan före del D.</p>";
       },
       principles: "Gemensamma principer", requirements: "Koppling till svenska och europeiska krav", references: "Referenser",
