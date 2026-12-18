@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-17
+Senast uppdaterad: 2026-12-18
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,7 @@ Senast uppdaterad: 2026-12-17
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| ThreatDefence #141 (2026-12-18) | SerDia-leveranskedjan som regler: Sigma för filerna (`C:\ProgramData\zz9911probe\`, `zz9911`-skript i Startup och grupprincipens Startup) och körningen (wscript från Startup, rundll32 med `zzd32.dll`/`zzd64.dll`, dold PowerShell från skriptvärd), proxyregel för insamlarens sökvägar `/zz9911b/` och `/zz9977b/` och uppladdningsfrågan `?h=…_p<del>&t=v10/f10`, och en allmän regel för filer och mappar som heter `zz` + 4–6 siffror + uppgiftsord (`probe`, `beacon`, `cfg`, `perm`). `Mozilla/5.0 (artex-recon)` (Unit 42) i alla ARTEX-UA-regler, Suricata 3800092. AI Hulud: Sigma för `.github/setup.js`, `~/.cheopis/` och DNS mot abra-cadabra[.]cfd/[.]sbs; reglerna för manipulerade AI-assistentinställningar täcker nu även `.gemini/settings.json` och `.cursor/rules/*.mdc` | Sentinel, Sigma, Suricata, Elastic, Splunk, Zeek, WAF |
 | SOCRadar NemesIIS-inläggen (2026-12-11 och 2026-12-12, uppd. 2026-12-13) | Inga färdiga regler, men konkreta jaktmål från två operatörer, varav en körde ARTEX mot en lokal DeepSeek-gateway: POST med `application/octet-stream` och huvudena `X-K`/`X-Op` i IIS-loggar från 2026-12-04 (fillös laddare i `w3wp.exe`), dolda .aspx/.ashx med slumpade namn, egna filändelser i web.config (`.q7x`), exploaterings-UA `nemesiis-cve-2026-142748-poc` och programpoolsprocesser som startar kommandoskal | IIS, Defender XDR, Sentinel |
 | Sophos "NemesIIS leads to multiple strains of ransomware" (ca 2026-12-13) | Skydd Troj/Weaxor-A, Troj/Mallox-F, Troj/Bat-AGL, Troj/Miner-AJG, Troj/Ransom-HMV och Troj/XML-DF; jaktråd: `w3wp.exe` som startar `notepad.exe` utan argument, nya `System32\svchost.<5 tecken>.exe`, `MSBuild.exe` som laddar projektfiler från `C:\ProgramData\DeviceHealth_*`, SYSTEM-uppgifter under `\Microsoft\Windows\DeviceHealth\` och `README.md` i SQL Servers data- och backupmappar | Sophos, alla EDR |
 | Microsoft "Agentic offensive framework used in software supply chain attack affecting hundreds" (2026-12-14) | Leveranskedjeangrepp via en legitim uppdaterare (DEUTZ SerDia) som lade zz9911-skript i Autostart och grupprincipens startkatalog och stal uppgifter. Defender Antivirus `Trojan:VBS/CredStealer!MTB`, `Trojan:PowerShell/CredStealer.SS!MTB`, `Trojan:Win64/CredStealer.BA!MTB`, `Trojan:Script/Wacatac.H!ml`; Defender for Endpoint "Suspicious DPAPI Activity" och "An uncommon file was created and added to startup folder"; fyra jaktfrågor: filer och hashar (DeviceFileEvents), skriptvärd som startar PowerShell/rundll32 (DeviceProcessEvents), uppgiftsupptäckt med `reg.exe`, `cmdkey /list` och `findstr` från skriptvärd, och anslutningar till insamlaren (DeviceNetworkEvents) | Defender XDR, Sentinel |
@@ -108,6 +109,8 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | AI-trafik | Uppgifter som jagar LLM-åtkomst | ungefär en tredjedel av en ARTEX-operatörs 70 uppgifter sökte LLM-åtkomst eller API-nycklar – larma på kostnadsspikar och modellanrop från nya adresser (NorForge via GBHackers, sekundär) | modellleverantörens användningsloggar |
 | Webb/värd | Agentisk IIS-exploatering i stor skala | minst 928 uppgifter på ca 13 h (mer än en per minut), 23 varianter av exploateringen för att ta sig förbi WAF och lastbalanserare och >363 anrop mot ett mål innan trafiken flyttades (Infrawatch); avvisade anrop syns bara i HTTP.sys-felloggarna | W3CIISLog, HTTP.sys-fellogg, WAF |
 | Värd | Kommandotakt efter IIS-exploatering | 211 olika kommandon på 21 min i en session; en konsol mot 27 servrar hos 15 kunder på ca 4 h (eSentire via Vectra, sekundär) | DeviceProcessEvents |
+| Utvecklare/CI | Mask som planterar AI-kodagentinställningar | 345 repon på 44 min med stulna token; samtidiga commits som lägger till `.claude/settings.json`/`.gemini/settings.json` med SessionStart-hook, `.cursor/rules/*.mdc` med `alwaysApply: true` eller `.github/setup.js` större än 1 MB; masken raderar hemkatalogen när token återkallas – isolera maskinen först (AIR via ThreatDefence) | GitHub-granskningslogg, PR-kontroller, DeviceProcessEvents, DNS |
+| Värd | Larmstorm från agentsession | >15 000 beteendelarm från 4 agentsessioner på 8 värdar under 30 dagar, i snitt 33 larm per minut den mest intensiva timmen; avsikts-ID som `i39350_secrets` och ekobanderoller `===SQL_CTX===` fungerar som korrelation mellan värdar, inte som blocklista (Elastic via Let's Data Science, sekundär) | EDR-larm, DeviceProcessEvents |
 
 ## 3. Exempel på jaktfrågor (KQL)
 

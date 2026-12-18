@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-17
+datum: 2026-12-18
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-17</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-18</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-17
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 101 adresser från myndighetsvarningar, 338 från leverantörer och forskning, 22 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 338 från leverantörer och forskning, 21 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -533,7 +533,6 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 | `149[.]104[.]29[.]60` | falsklarmrisk | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) +1 | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-22 | 2026-12-22 |
 | `1[.]14[.]104[.]208` | falsklarmrisk | [rstcloud.com](https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/) +1 | ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use | Unattributed console operators | 2026-11-22 | 2026-12-22 |
 | `158[.]220[.]114[.]59` | falsklarmrisk | GitHub | [CyberStrikeAI] CyberStrikeAI console seen by ONYPHE (favicon SHA-256 and title match). An exposed console is not proof of malicious use | CyberStrikeAI operators | 2026-11-20 | 2026-12-20 |
-| `38[.]76[.]169[.]207` | falsklarmrisk | [huntback.io](https://huntback.io/blog/inside-cyberstrikeai-221-tool-executions-disabled-approval-gate) | [CyberStrikeAI] Exposed CyberStrikeAI workspace served on TCP 8010 (/CyberStrikeAI/data/conversations.db) after a session of 221 tool runs with the approval gate turned off, Nov 16, 2026. The operator and authorization are unknown | CyberStrikeAI operators | 2026-11-17 | 2026-12-17 |
 
 </div>
 
