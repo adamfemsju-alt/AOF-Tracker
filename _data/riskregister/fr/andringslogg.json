@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.7",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R10",
+  "andring": "Étendu : un ver ajoute dans des dépôts de code des paramètres de démarrage pour des agents de codage IA, se propage à l'aide de jetons volés et supprime le répertoire personnel lorsque les jetons sont révoqués. Mesures ajoutées : examiner les modifications des fichiers de paramètres des agents comme les chaînes de build, et isoler l'ordinateur avant de révoquer les jetons. A.8.4, A.5.26 et CIS 16.1, 17.4 ajoutés. Appréciation inchangée.",
+  "underlag": "AIR 2026-12-10 via ThreatDefence 2026-12-18 : le ver AI Hulud ajoute des crochets de démarrage pour plusieurs agents de codage IA et une tâche VS Code qui exécute un voleur d'identifiants ; à l'aide de jetons volés, il a atteint 345 dépôts de code en 44 minutes. Let's Data Science 2026-12-14 (secondaire) : reprend la même analyse, notamment le fait que le ver supprime le répertoire personnel lorsque son jeton est révoqué. La publication d'AIR elle-même n'a pas pu être lue.",
+  "nr": 40,
+  "datum": "2026-12-18"
+ },
+ {
   "version": "6.6",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R04",

@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.7",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R10",
+  "andring": "Extended: a worm adds start-up settings for AI coding agents to code repositories, spreads using stolen tokens and deletes the home directory when tokens are revoked. Measures added: review changes to the agents' settings files like build pipelines, and isolate the computer before revoking tokens. A.8.4, A.5.26 and CIS 16.1, 17.4 added. Assessment unchanged.",
+  "underlag": "AIR 2026-12-10 via ThreatDefence 2026-12-18: the AI Hulud worm adds start-up hooks for several AI coding agents and a VS Code task that runs a credential stealer; using stolen tokens it reached 345 code repositories in 44 minutes. Let's Data Science 2026-12-14 (secondary): restates the same analysis, including that the worm deletes the home directory when its token is revoked. AIR's own post could not be read.",
+  "nr": 40,
+  "datum": "2026-12-18"
+ },
+ {
   "version": "6.6",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R04",

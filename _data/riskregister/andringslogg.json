@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.7",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R10",
+  "andring": "Utökad: en mask lägger in startinställningar för AI-kodagenter i kodförråd, sprider sig med stulna token och raderar hemkatalogen när token återkallas. Åtgärder tillagda: granska ändringar av agenternas inställningsfiler som byggflöden, och isolera datorn innan token återkallas. A.8.4, A.5.26 och CIS 16.1, 17.4 tillagda. Bedömning oförändrad.",
+  "underlag": "AIR 2026-12-10 via ThreatDefence 2026-12-18: masken AI Hulud lägger in startkrokar för flera AI-kodagenter och en uppgift i VS Code som kör en uppgiftsstjälare; med stulna token nådde den 345 kodförråd på 44 minuter. Let's Data Science 2026-12-14 (sekundär): återger samma analys, bl.a. att masken raderar hemkatalogen när dess token återkallas. AIR:s eget inlägg har inte kunnat läsas.",
+  "nr": 40,
+  "datum": "2026-12-18"
+ },
+ {
   "version": "6.6",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R04",
