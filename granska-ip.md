@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-18
+datum: 2026-12-19
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-18</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-19</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-18
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 101 adresser från myndighetsvarningar, 338 från leverantörer och forskning, 21 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 311 från leverantörer och forskning, 21 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -191,6 +191,8 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `138[.]36[.]34[.]190` | aktiv | GitHub | [CLPZ] Source of a single automated kit login seen in application server logs | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `138[.]199[.]58[.]40` | aktiv | GitHub | [CLPZ] Source of login-path fuzzing during the intrusion (M247) | CLPZ operators | 2026-12-10 | 2027-01-09 |
 | `138[.]199[.]58[.]34` | aktiv | GitHub | [CLPZ] Highest-volume source of mass fraud requests against the public service (M247/CDN77) | CLPZ operators | 2026-12-10 | 2027-01-09 |
+| `170[.]205[.]31[.]53` | aktiv | [zscaler.com](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Staging och C2 för SNOWLIGHT/VSHELL | Kinesisktalande aktör med Cairn (TTP överlappar UNC5174) | 2026-12-09 | 2027-01-08 |
+| `170[.]205[.]30[.]211` | aktiv | [zscaler.com](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Cairn-server (operatörens orkestrering) | Kinesisktalande aktör med Cairn (TTP överlappar UNC5174) | 2026-12-09 | 2027-01-08 |
 | `144[.]172[.]64[.]99` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) +5 | Lösenordssprejning mellan tenanter | Storm-0940 | 2026-12-07 | 2027-01-06 |
 | `149[.]255[.]35[.]138` | aktiv | [wiz.io](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) +2 | Användning av stulna molnuppgifter (ARTEX-kampanjer) | Okänd (Wiz, flera operatörer; bl.a. ARTEX-Harvester) | 2026-12-05 | 2027-01-04 (molnadress) |
 | `95[.]40[.]73[.]129` | aktiv | [bitrise.io](https://bitrise.io/artex-incident-report) | Skanning, engångskonton, SSRF (10-25–27; 36 698 anrop) | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
@@ -472,35 +474,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `186[.]240[.]201[.]168` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar; även sedd mot två andra organisationer | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
 | `154[.]36[.]154[.]63` | aktiv | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar från ARTEX-värd; samma TLS-fingeravtryck som en av AntiFox-värdarna | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
 | `104[.]192[.]80[.]202` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `89[.]46[.]234[.]50` | aktiv | [crowdstrike.com](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) +3 | IP för sqlserver-sqlite.com (BLOODALCHEMY-C2) | VAPOR PANDA | 2026-11-18 | 2026-12-18 |
-| `89[.]117[.]145[.]158` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `85[.]189[.]58[.]207` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `85[.]11[.]167[.]52` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +4 | C2 | Storm-3358 | 2026-11-18 | 2026-12-18 |
-| `64[.]90[.]7[.]157` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `45[.]153[.]126[.]223` | aktiv | [crowdstrike.com](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) +3 | IP för nginxmysql.com (BLOODALCHEMY-C2) | VAPOR PANDA | 2026-11-18 | 2026-12-18 |
-| `43[.]98[.]196[.]73` | aktiv | [darktrace.com](https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations) | Källadress för anslutningar till ett virtuellt nätverk i en angripen Azure-miljö (Alibaba Cloud) | Okänd ARTEX-operatör (Darktrace, Azure) | 2026-11-18 | 2026-12-18 |
-| `31[.]56[.]209[.]81` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `213[.]111[.]150[.]145` | aktiv | [darktrace.com](https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations) | Nedladdning av wisp-agent (port 8099) | Okänd ARTEX-operatör (Darktrace, finans) | 2026-11-18 | 2026-12-18 |
-| `207[.]180[.]249[.]248` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `204[.]194[.]51[.]54` | aktiv | [spectrum.security](https://www.spectrum.security/blog/offensive-ai-tools-in-the-wild) | Standard-ARTEX-konsol publicerad som angrepps-IP | Okänd (AhnLab ASEC via Spectrum) | 2026-11-18 | 2026-12-18 |
-| `202[.]61[.]160[.]146` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `202[.]61[.]160[.]143` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `202[.]61[.]160[.]141` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `199[.]19[.]95[.]66` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) +4 | WISP-C2 | Storm-3358 | 2026-11-18 | 2026-12-18 |
-| `192[.]121[.]47[.]20` | aktiv | [crowdstrike.com](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) +2 | IP för www.ddduuuppp.com (BLOODALCHEMY-C2) | VAPOR PANDA | 2026-11-18 | 2026-12-18 |
-| `185[.]38[.]142[.]63` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `185[.]19[.]40[.]39` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `177[.]74[.]185[.]216` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `168[.]138[.]192[.]210` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `162[.]217[.]248[.]165` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `156[.]240[.]236[.]18` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `154[.]26[.]214[.]75` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `154[.]26[.]214[.]22` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `154[.]12[.]61[.]65` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `103[.]27[.]108[.]213` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `102[.]220[.]160[.]65` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `102[.]220[.]160[.]56` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
-| `102[.]220[.]160[.]54` | aktiv | [reversinglabs.com](https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks) | ARTEX-associated infrastructure (consoles and command and control) | ARTEX operators | 2026-11-18 | 2026-12-18 |
 
 </div>
 
