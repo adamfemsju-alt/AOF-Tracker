@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.8",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R19",
+  "andring": "Étendu : des opérateurs maintiennent l'agent sous les seuils de volume pour éviter les alertes, et l'agent met rapidement en place plusieurs mécanismes de persistance et ses propres comptes dans des applications métier. Mesures ajoutées : compléter les seuils de volume par une détection des chaînes de processus et des schémas répétés, et, en cas de suspicion d'intrusion par un agent, vérifier les comptes dans les applications métier et considérer les secrets du serveur comme compromis. A.5.18 et CIS 5.1 ajoutés. Appréciation inchangée.",
+  "underlag": "Zscaler 2026-12-09 : un acteur sinophone a utilisé un framework agentique contre plus de 50 organisations, principalement en Asie de l'Est et du Sud-Est, et a maintenu l'agent sous les seuils de volume (au plus 2 requêtes par seconde et par hôte, au plus 3 tentatives de mot de passe par compte) ; une vulnérabilité zero-day dans un serveur de rapports a été exploitée au moyen d'une clé machine divulguée. Sophos MDR (décembre 2026) : l'agent a mis en place six mécanismes de persistance différents en moins de deux minutes et a créé ses propres comptes dans une application métier qu'une réinitialisation de mot de passe Windows n'atteignait pas.",
+  "nr": 41,
+  "datum": "2026-12-19"
+ },
+ {
   "version": "6.7",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R10",

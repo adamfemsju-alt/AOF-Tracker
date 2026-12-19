@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.8",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: operators keep the agent below volume limits to avoid alerts, and the agent quickly sets up several persistence mechanisms and its own accounts in business applications. Measures added: supplement volume thresholds with detection of process chains and repeated patterns, and in case of a suspected agent intrusion check accounts in business applications and treat the server's secrets as compromised. A.5.18 and CIS 5.1 added. Assessment unchanged.",
+  "underlag": "Zscaler 2026-12-09: a Chinese-speaking actor ran an agentic framework against more than 50 organisations, mainly in East and Southeast Asia, and kept the agent below volume limits (at most 2 requests per second per host, at most 3 password attempts per account); a zero-day in a report server was exploited via a leaked machine key. Sophos MDR (December 2026): the agent set up six different persistence mechanisms in under two minutes and created its own accounts in a business application that a Windows password reset did not reach.",
+  "nr": 41,
+  "datum": "2026-12-19"
+ },
+ {
   "version": "6.7",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R10",

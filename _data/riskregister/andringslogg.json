@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.8",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: operatörer håller agenten under volymgränser för att undgå larm, och agenten lägger snabbt in flera persistensvägar och egna konton i affärsapplikationer. Åtgärder tillagda: komplettera volymtrösklar med detektion av processkedjor och upprepade mönster, och vid misstänkt agentintrång kontrollera konton i affärsapplikationer och behandla serverns hemligheter som röjda. A.5.18 och CIS 5.1 tillagda. Bedömning oförändrad.",
+  "underlag": "Zscaler 2026-12-09: en kinesisktalande aktör körde ett agentiskt ramverk mot över 50 organisationer, främst i Östasien och Sydostasien, och höll agenten under volymgränser (högst 2 anrop per sekund och värd, högst 3 lösenordsförsök per konto); en nolldag i en rapportserver utnyttjades via en läckt maskinnyckel. Sophos MDR (december 2026): agenten lade sex olika persistensvägar på under två minuter och skapade egna konton i en affärsapplikation som en lösenordsåterställning i Windows inte nådde.",
+  "nr": 41,
+  "datum": "2026-12-19"
+ },
+ {
   "version": "6.7",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R10",
