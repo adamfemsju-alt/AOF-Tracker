@@ -52,6 +52,7 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| AI-trafik/värd | Agent och människa jagar API-nycklar på en exponerad AI-gateway | ny Python-fil per kommando (falsk MCP stdio-server), läsning av `/proc/*/environ` och gatewayens konfigfil, förfalskad UI-cookie med huvudnyckeln, bytt root-lösenord; ca 30 proxyadresser i tre /24-nät under ca 10 h; ingen larmgräns i källan (Reworr AI Honeypot 2026-12-18) | DeviceProcessEvents/auditd, Syslog (sshd), proxy- och gatewayloggar |
 | AD | Datorns DNS-värdnamn sätts tillfälligt till en domänkontrollants namn före en certifikatbegäran | i Sophos ARTEX-test i 6 s, följt av replikering av krbtgt och en förfalskad Domain Admins-biljett; ingen larmgräns i källan (Sophos X-Ops) | SecurityEvent 5136, AD CS 4886/4887, 4662 |
 | Värd/databas | Larmskur via SQL Server | hundratals beteendedetektioner på tre timmar; plötsliga larmtoppar på ett eller flera system kan tyda på agentisk attack (Sophos CTU) | EDR-/XDR-larm, DeviceProcessEvents |
 | Identitet | Lösenordssprejning | ≥200 misslyckade inloggningar per IP och user-agent och timme mot ≥20 användare, median ≤2 s mellan försök; toppar på upp till 2 900 per minut har setts | SigninLogs, AADNonInteractiveUserSignInLogs |

@@ -1,0 +1,13 @@
+{
+ "Attribute": [
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "kimi.dvsail.ru",
+   "to_ids": true,
+   "comment": "Värdnamn för angriparens insamlingsserver för API-nycklar (31.76.100.129, port 18080) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  }
+ ]
+}

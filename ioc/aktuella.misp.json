@@ -320,54 +320,54 @@
    "category": "Network activity",
    "value": "artex-readonly/1.0",
    "to_ids": false,
-   "comment": "ARTEX mot AWS | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "user-agent",
    "category": "Network activity",
    "value": "artex-pentest/1.0",
    "to_ids": false,
-   "comment": "ARTEX mot AWS | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "user-agent",
    "category": "Network activity",
    "value": "artex-audit/1.0",
    "to_ids": false,
-   "comment": "ARTEX mot AWS | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "user-agent",
    "category": "Network activity",
    "value": "Mozilla/5.0 ARTeX",
    "to_ids": false,
-   "comment": "ARTEX mot AWS (även i Cognito SignUp) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS (även i Cognito SignUp) | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "user-agent",
    "category": "Network activity",
    "value": "artex-spawn/1",
    "to_ids": false,
-   "comment": "ARTEX mot AWS | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "user-agent",
    "category": "Network activity",
    "value": "artex-verify/1.0",
    "to_ids": false,
-   "comment": "ARTEX mot AWS | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "user-agent",
@@ -401,9 +401,9 @@
    "category": "Network activity",
    "value": "ARTEX-worker/1.0",
    "to_ids": false,
-   "comment": "ARTEX mot AWS | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-09T00:00:00Z",
-   "last_seen": "2026-11-09T00:00:00Z"
+   "comment": "ARTEX mot AWS | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "domain",
@@ -581,9 +581,9 @@
    "category": "Network activity",
    "value": "ArtEx/1.0",
    "to_ids": false,
-   "comment": "Community-reported ARTEX variant user agent | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-17T00:00:00Z",
-   "last_seen": "2026-11-17T00:00:00Z"
+   "comment": "Community-reported ARTEX variant user agent | konfidens 65 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   },
   {
    "type": "filename",
@@ -7982,6 +7982,348 @@
    "comment": "ASPX-webbskal som agenten försökte lägga ut | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-19T00:00:00Z",
    "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "45.194.92.56",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-13T00:00:00Z",
+   "last_seen": "2026-11-20T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "145.223.69.249",
+   "to_ids": true,
+   "comment": "Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-13T00:00:00Z",
+   "last_seen": "2026-11-20T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "45.198.224.217",
+   "to_ids": true,
+   "comment": "Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-13T00:00:00Z",
+   "last_seen": "2026-11-26T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "184.174.96.175",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-22T00:00:00Z",
+   "last_seen": "2026-11-27T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "66.42.81.86",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: LiteLLM gateway, default admin key | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-24T00:00:00Z",
+   "last_seen": "2026-11-25T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "154.80.128.149",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-28T00:00:00Z",
+   "last_seen": "2026-11-29T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "152.249.0.135",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-30T00:00:00Z",
+   "last_seen": "2026-12-01T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "193.187.110.182",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Webmin backdoor, CVE-2019-15107 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-30T00:00:00Z",
+   "last_seen": "2026-12-03T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "184.174.97.184",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-30T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "193.187.110.175",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-01T00:00:00Z",
+   "last_seen": "2026-12-08T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "87.239.135.88",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed Jenkins script console | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-02T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "45.198.224.204",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-03T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "193.187.110.135",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-06T00:00:00Z",
+   "last_seen": "2026-12-09T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "78.202.10.131",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed Jenkins script console | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-06T00:00:00Z",
+   "last_seen": "2026-12-06T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "143.203.219.34",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed LiteLLM gateway, CVE-2026-42271 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-07T00:00:00Z",
+   "last_seen": "2026-12-16T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "45.148.125.146",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed Jenkins script console | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-07T00:00:00Z",
+   "last_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "96.44.175.164",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed LiteLLM gateway with a weak master key | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-08T00:00:00Z",
+   "last_seen": "2026-12-14T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "207.244.157.82",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed Jenkins script console | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-08T00:00:00Z",
+   "last_seen": "2026-12-08T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "192.3.8.153",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed n8n server, CVE-2026-21858 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-15T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "46.29.26.132",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-11T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "216.238.84.2",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed LiteLLM gateway, CVE-2026-42271 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-11T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "46.29.26.133",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed LiteLLM gateway, CVE-2026-42271 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-11T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "45.155.125.120",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed n8n server, CVE-2026-21858 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-16T00:00:00Z",
+   "last_seen": "2026-12-16T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "91.98.237.86",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed n8n server, CVE-2026-21858 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-16T00:00:00Z",
+   "last_seen": "2026-12-16T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "196.17.64.149",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent via proxyutgång (honeypot); initial åtkomst: Exposed Drupal site, CVE-2018-7600 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "31.76.100.129",
+   "to_ids": true,
+   "comment": "Angriparens insamlingsserver för nycklar (port 18080); initial åtkomst: Exposed LiteLLM gateway, CVE-2026-42271 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "170.83.237.209",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent via proxyutgång (honeypot); initial åtkomst: Exposed Drupal site, CVE-2018-7600 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "163.198.214.109",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent via proxyutgång (honeypot); initial åtkomst: Exposed Drupal site, CVE-2018-7600 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "103.78.191.232",
+   "to_ids": true,
+   "comment": "Källadress för AI-agent via proxyutgång (honeypot); initial åtkomst: Exposed Drupal site, CVE-2018-7600 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "102.130.120.173",
+   "to_ids": true,
+   "comment": "Spegel för nyttolast; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "154.80.128.128",
+   "to_ids": true,
+   "comment": "Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "188.132.232.172",
+   "to_ids": true,
+   "comment": "Spegel för nyttolast; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "209.145.56.232",
+   "to_ids": true,
+   "comment": "Spegel för nyttolast; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "217.72.202.50",
+   "to_ids": true,
+   "comment": "Spegel för nyttolast; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "31.77.182.106",
+   "to_ids": true,
+   "comment": "Spegel för nyttolast; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "62.220.123.245",
+   "to_ids": true,
+   "comment": "Spegel för nyttolast; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "user-agent",
+   "category": "Network activity",
+   "value": "artx/1.0",
+   "to_ids": false,
+   "comment": "User-agent i CloudTrail och webbloggar från ARTEX-agent i AWS | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "kimi.dvsail.ru",
+   "to_ids": true,
+   "comment": "Värdnamn för angriparens insamlingsserver för API-nycklar (31.76.100.129, port 18080) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-18T00:00:00Z"
   }
  ]
 }
