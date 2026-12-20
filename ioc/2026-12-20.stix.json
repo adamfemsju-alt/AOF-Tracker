@@ -1,0 +1,82 @@
+{
+ "type": "bundle",
+ "id": "bundle--898f6d15-901b-5515-8cde-0140c66d15e0",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b8986d0b-3b26-5e41-b6b8-1adc57fa3743",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T09:31:44.000Z",
+   "modified": "2026-12-20T09:31:44.000Z",
+   "name": "ip: 204.194.55.189",
+   "description": "Cairn-orkestreringsserver (Censys: Cairn på TCP 8000, CyberStrikeAI på 8080, Acunetix på 7880) – okänd (agentisk aktör mot Azure App Service och SQL Server) – Orkestreringsserver för Cairn och CyberStrikeAI i en agentisk attack via Azure App Service mot SQL Server. Sök efter anslutningar till och från adressen i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '204.194.55.189']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-19T00:00:00Z",
+   "valid_until": "2027-01-18T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--57ceee70-069c-5865-b902-b2f1d7e98951",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T09:31:44.000Z",
+   "modified": "2026-12-20T09:31:44.000Z",
+   "name": "filnamn: favicon_.aspx",
+   "description": "ASPX-webbskal som agenten försökte lägga ut – okänd (agentisk aktör mot Azure App Service och SQL Server) – ASPX-webbskal. Sök efter filnamnet i webbrötter på IIS-servrar och efter skrivningar av w3wp.exe eller sqlservr.exe.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'favicon_.aspx']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-19T00:00:00Z",
+   "valid_until": "2027-03-19T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+    }
+   ]
+  }
+ ]
+}

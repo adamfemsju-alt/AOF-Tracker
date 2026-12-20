@@ -8,6 +8,7 @@ original: ioc.md
 <div class="meta"><span>AOF-Tracker</span><span>Collected from all issues · TLP:CLEAR</span></div>
 <h1>IOCs</h1>
 <p class="ingress">All indicators published in the English issues, newest first. The list is rebuilt automatically when a new issue is published. IP addresses and domains are defanged (<code>[.]</code>). Repositories described as lures or suspicious must not be downloaded or run.</p>
+<p class="ingress">Machine-readable: all current indicators are available as <a href="{{ '/ioc/aktuella.csv' | relative_url }}">CSV</a>, <a href="{{ '/ioc/aktuella.stix.json' | relative_url }}">STIX 2.1</a> and <a href="{{ '/ioc/aktuella.misp.json' | relative_url }}">MISP attributes</a>, with a confidence of 0–100 and a <i>hunt only</i> flag for values that should not be blocked without support in your own logs (<code>to_ids: false</code> in MISP). Updated with every issue; field names are in Swedish.</p>
 <p class="ingress">Network indicators age: an IP address is valid for 30 days, a URL or a repository for 90 and a domain for 180 days from the issue. After that they are shown as <b>expired</b>: log hits, but do not block or alert on them. Strings, accounts, images and hashes have no fixed validity. Never block an entire shared service (GitHub, Docker Hub, paste sites) because one repository or image there is malicious.</p>
 </header>
 

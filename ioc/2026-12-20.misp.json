@@ -1,0 +1,22 @@
+{
+ "Attribute": [
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "204.194.55.189",
+   "to_ids": true,
+   "comment": "Cairn-orkestreringsserver (Censys: Cairn på TCP 8000, CyberStrikeAI på 8080, Acunetix på 7880) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "favicon_.aspx",
+   "to_ids": false,
+   "comment": "ASPX-webbskal som agenten försökte lägga ut | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-19T00:00:00Z",
+   "last_seen": "2026-12-19T00:00:00Z"
+  }
+ ]
+}

@@ -8,6 +8,7 @@ original: ioc.md
 <div class="meta"><span>AOF-Tracker</span><span>Rassemblés depuis toutes les éditions · TLP:CLEAR</span></div>
 <h1>IOC</h1>
 <p class="ingress">Tous les indicateurs publiés dans les éditions françaises, du plus récent au plus ancien. La liste est reconstruite automatiquement à chaque nouvelle édition. Les adresses IP et les domaines sont neutralisés (<code>[.]</code>). Ne téléchargez ni n'exécutez les dépôts présentés comme leurres ou suspects.</p>
+<p class="ingress">Lisible par machine : tous les indicateurs actuels sont disponibles en <a href="{{ '/ioc/aktuella.csv' | relative_url }}">CSV</a>, <a href="{{ '/ioc/aktuella.stix.json' | relative_url }}">STIX 2.1</a> et <a href="{{ '/ioc/aktuella.misp.json' | relative_url }}">attributs MISP</a>, avec une confiance de 0 à 100 et un indicateur <i>chasse uniquement</i> pour les valeurs à ne pas bloquer sans appui dans vos propres journaux (<code>to_ids: false</code> dans MISP). Mis à jour à chaque édition ; noms de champs en suédois.</p>
 <p class="ingress">Les indicateurs réseau vieillissent : une adresse IP est valide 30 jours, une URL ou un dépôt 90 jours et un domaine 180 jours à compter de l'édition. Ils apparaissent ensuite comme <b>expirés</b> : journalisez les correspondances, mais ne les bloquez pas et ne déclenchez pas d'alerte. Les chaînes, comptes, images et hachages n'ont pas de durée de validité fixe. Ne bloquez jamais tout un service partagé (GitHub, Docker Hub, sites de partage de texte) parce qu'un dépôt ou une image y est malveillant.</p>
 </header>
 
