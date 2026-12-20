@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.9",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: the agent exploits old weaknesses in Active Directory (a domain controller with a lagging patch level, modifiable computer objects, a certificate in a domain controller's name) and moves from SQL injection in a web application to internal database servers. Measures added: the same patch level on all domain controllers, restrict and alert on changes to computer objects, disable command execution from database servers and review links between them, and treat alert bursts as a possible agent attack. A.8.8, A.8.2 and CIS 7.3, 6.8, 4.8 added. Assessment unchanged.",
+  "underlag": "Sophos X-Ops (December 2026): in a controlled test against an older AD domain, an agentic framework gained domain administrator rights in just over two working days via a certificate in a domain controller's name, which a domain controller at an older patch level accepted (consistent with a known vulnerability from 2022). Sophos CTU (December 2026): agentic intrusion in September 2026 from SQL injection in a web application in Azure App Service to internal SQL servers, with hundreds of behavioural alerts in three hours. Cisco Talos 2026-12-17 via CSA (secondary): the frameworks actively look for systems without EDR.",
+  "nr": 42,
+  "datum": "2026-12-20"
+ },
+ {
   "version": "6.8",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R19",

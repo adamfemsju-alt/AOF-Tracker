@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.9",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: agenten utnyttjar gamla svagheter i Active Directory (en domänkontrollant med eftersläpande patchnivå, ändringsbara datorobjekt, certifikat i en domänkontrollants namn) och tar sig från SQL-injektion i en webbapplikation till interna databasservrar. Åtgärder tillagda: samma patchnivå på alla domänkontrollanter, begränsa och larma på ändringar av datorobjekt, stäng av kommandokörning från databasservrar och granska kopplingar mellan dem, och behandla larmskurar som möjligt agentangrepp. A.8.8, A.8.2 och CIS 7.3, 6.8, 4.8 tillagda. Bedömning oförändrad.",
+  "underlag": "Sophos X-Ops (december 2026): i ett kontrollerat test mot en äldre AD-domän nådde ett agentiskt ramverk domänadministratörsbehörighet på drygt två arbetsdagar via ett certifikat i en domänkontrollants namn, som en domänkontrollant med äldre patchnivå godtog (förenligt med en känd sårbarhet från 2022). Sophos CTU (december 2026): agentiskt intrång i september 2026 från SQL-injektion i en webbapplikation i Azure App Service till interna SQL-servrar, med hundratals beteendelarm på tre timmar. Cisco Talos 2026-12-17 via CSA (sekundär): ramverken letar aktivt efter system utan EDR.",
+  "nr": 42,
+  "datum": "2026-12-20"
+ },
+ {
   "version": "6.8",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",
