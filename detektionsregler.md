@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-19
+Senast uppdaterad: 2026-12-20
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,7 @@ Senast uppdaterad: 2026-12-19
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| Sophos CTU "Agentic AI framework drives web application attack" (ca dec 2026) | 14 Taegis-motåtgärder från en agentisk attack via Azure App Service mot SQL Server, bl.a. Suspicious MSSQL Server Command via XP_CMDSHELL, Decoding Web Shell on Microsoft Internet Information Server, PowerShell DownloadData Command, Task Scheduled to Execute Content from Public Directory och Enumeration of Domain Admins Group | Sophos Taegis |
 | Zscaler ThreatLabz "China-nexus threat actor weaponizes Cairn" (2026-12-09) | Detektionsnamnen Shell.Downloader.Snowlight och Shell.Downloader.VShell för verktygen som en kinesisktalande Cairn-operatör lade efter fotfäste; ThreatDefence har sedan tidigare Sentinel-regeln för VShell/SNOWLIGHT ("general", 2.13.0) | Zscaler, Sentinel |
 | Sophos "ARTEX: what Sophos MDR is seeing" (dec 2026) | ARTEX-specifika fildetektioner, IPS-signaturer i Sophos Firewall och Endpoint och detektioner för molnidentitetsmissbruk i ARTEX-kampanjer (namn anges inte); jaktråd: skurar av nästan identiska kommandon inom sekunder och avvikande processkedjor i stället för filnamn och strängar | Sophos |
 | ThreatDefence #141 (2026-12-18) | SerDia-leveranskedjan som regler: Sigma för filerna (`C:\ProgramData\zz9911probe\`, `zz9911`-skript i Startup och grupprincipens Startup) och körningen (wscript från Startup, rundll32 med `zzd32.dll`/`zzd64.dll`, dold PowerShell från skriptvärd), proxyregel för insamlarens sökvägar `/zz9911b/` och `/zz9977b/` och uppladdningsfrågan `?h=…_p<del>&t=v10/f10`, och en allmän regel för filer och mappar som heter `zz` + 4–6 siffror + uppgiftsord (`probe`, `beacon`, `cfg`, `perm`). `Mozilla/5.0 (artex-recon)` (Unit 42) i alla ARTEX-UA-regler, Suricata 3800092. AI Hulud: Sigma för `.github/setup.js`, `~/.cheopis/` och DNS mot abra-cadabra[.]cfd/[.]sbs; reglerna för manipulerade AI-assistentinställningar täcker nu även `.gemini/settings.json` och `.cursor/rules/*.mdc` | Sentinel, Sigma, Suricata, Elastic, Splunk, Zeek, WAF |
@@ -51,6 +52,8 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| AD | Datorns DNS-värdnamn sätts tillfälligt till en domänkontrollants namn före en certifikatbegäran | i Sophos ARTEX-test i 6 s, följt av replikering av krbtgt och en förfalskad Domain Admins-biljett; ingen larmgräns i källan (Sophos X-Ops) | SecurityEvent 5136, AD CS 4886/4887, 4662 |
+| Värd/databas | Larmskur via SQL Server | hundratals beteendedetektioner på tre timmar; plötsliga larmtoppar på ett eller flera system kan tyda på agentisk attack (Sophos CTU) | EDR-/XDR-larm, DeviceProcessEvents |
 | Identitet | Lösenordssprejning | ≥200 misslyckade inloggningar per IP och user-agent och timme mot ≥20 användare, median ≤2 s mellan försök; toppar på upp till 2 900 per minut har setts | SigninLogs, AADNonInteractiveUserSignInLogs |
 | Identitet | Sprejning följd av lyckad inloggning | ≥100 misslyckade mot ≥20 användare, sedan lyckad inloggning från samma IP | SigninLogs |
 | Identitet | Tjänsteobjekt från en IP | ≥3 tjänsteobjekt från samma IP med både lyckat och misslyckat (AADSTS7000215/7000222) per timme | AADServicePrincipalSignInLogs |

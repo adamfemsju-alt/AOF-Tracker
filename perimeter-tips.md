@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-17
+Senast uppdaterad: 2026-12-20
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -72,6 +72,7 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - ARTEX 0.7.1 och senare kör agentens kommandon i en sandlådecontainer per uppgift: `artex-worker-<uppgift>` med `/usr/local/bin/artex-exec-wrap` i kommandoraden, egress-proxyn `artex-egress-<id>` (3128, SOCKS 1080), proxyanvändaren `artex-capture` och `artex-runner` på 8789; på Kubernetes poddar `artex-w-<hash>` och `artex-p-<hash>`
 - spår efter att en agent varit inne: `/tmp/zz*.jsp` på Tomcat-servrar, `C:\Windows\Temp\artx_*` och `C:\Users\Public\artx*.ps1` på Windows (Huntress); på IIS-servrar `w3wp.exe` som startar `cmd.exe` med utdata till `o_<6 tecken>.txt`, `nmx_<8 hex>.txt` eller `nem_<8 hex>.txt` och markörer som `NEMESIIS-RCE:` och `__NEMESIIS_DONE__` (Sophos, NemesIIS); schemalagd uppgift `WinWatchdog`, Run-värdet `WinComponent`, `C:\ProgramData\winsvc.exe`, `zoom.exe` som laddar `WINMM.dll` utanför Zooms installationsmapp och statusrader som börjar med `ARTEX-P5-` (Acronis TRU, Field Effect); `C:\ProgramData\zz9911probe\`, filer som börjar med `zz9911` i Autostart och `zz9911gpo.vbs` i `C:\Windows\SysWOW64\GroupPolicy\Machine\Scripts\Startup\`, och `rundll32` som laddar `zzd32.dll` eller `zzd64.dll` (Microsoft, DEUTZ SerDia-leveranskedjan); FleetAgent V8 med Run-värdet `WinUpdateE7RH`, schemalagda uppgifter `WinUpdateZUJS3` och `WinComponentJVHZF` och `%APPDATA%\Microsoft\EdgeUpdate\ewzio2zs\ths75esvc.exe` (Cyderes); `MSBuild.exe` som läser `C:\ProgramData\DeviceHealth_<10 hex>\project.xml`, dolda uppgifter under `\Microsoft\Windows\DeviceHealth\`, mutex `Global\WinSingle` och `w3wp.exe` som startar `notepad.exe` utan argument (Sophos, NemesIIS till utpressningsprogram); dolda `.aspx` med slumpade namn i webbroten, en web.config som mappar `.q7x` till ASP.NET och uppgiften `\Microsoft\Network\svcn` (SOCRadar)
 - IIS-servrar efter en ARTEX-operatör (Infrawatch 2026-12-11): webbskal `g<10 hex>.aspx` och dolda `*.q7x` i webbmappen, svarshuvudet `X-NemesIIS`, loggfilerna `drv####.log`, `mrsx####.logs`, `tdrv####.log`, `mrsx.log` och `sysout4400.txt` i `%TEMP%` och processerna `mrsx.exe`, `tdrv2.exe`, `ps64.exe` och `svc64.exe`; konsoler med certifikatnamnet `artex-panel` (eSentire via Vectra, sekundär)
+- SQL Server- och IIS-värdar efter en agentisk attack via Azure App Service (Sophos CTU): webbskalet `favicon_.aspx`, markörfiler med prefixet `agent_`, `sqlservr.exe` som startar `cmd.exe` via `xp_cmdshell`, SYSTEM-schemalagda uppgifter och SQL Agent-jobb samt GodPotato och PrintSpoofer hämtade med PowerShell
 
 ## 5. Tolka träffarna rätt
 - Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.

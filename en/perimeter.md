@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-17 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-20 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -73,6 +73,7 @@ Some forks hide the title and favicon entirely before sign-in (e.g. Qisha), and 
 - ARTEX 0.7.1 and later run the agent's commands in a sandbox container per task: `artex-worker-<task>` with `/usr/local/bin/artex-exec-wrap` on the command line, the egress proxy `artex-egress-<id>` (3128, SOCKS 1080), the proxy user `artex-capture` and `artex-runner` on 8789; on Kubernetes the pods `artex-w-<hash>` and `artex-p-<hash>`
 - traces of an agent having been inside: `/tmp/zz*.jsp` on Tomcat servers, `C:\Windows\Temp\artx_*` and `C:\Users\Public\artx*.ps1` on Windows (Huntress); on IIS servers `w3wp.exe` starting `cmd.exe` with output to `o_<6 characters>.txt`, `nmx_<8 hex>.txt` or `nem_<8 hex>.txt` and markers such as `NEMESIIS-RCE:` and `__NEMESIIS_DONE__` (Sophos, NemesIIS); the scheduled task `WinWatchdog`, the Run value `WinComponent`, `C:\ProgramData\winsvc.exe`, `zoom.exe` loading `WINMM.dll` outside Zoom's installation folder and status lines starting with `ARTEX-P5-` (Acronis TRU, Field Effect); `C:\ProgramData\zz9911probe\`, files starting with `zz9911` in the Startup folder and `zz9911gpo.vbs` in `C:\Windows\SysWOW64\GroupPolicy\Machine\Scripts\Startup\`, and `rundll32` loading `zzd32.dll` or `zzd64.dll` (Microsoft, DEUTZ SerDia supply chain); FleetAgent V8 with the Run value `WinUpdateE7RH`, scheduled tasks `WinUpdateZUJS3` and `WinComponentJVHZF` and `%APPDATA%\Microsoft\EdgeUpdate\ewzio2zs\ths75esvc.exe` (Cyderes); `MSBuild.exe` reading `C:\ProgramData\DeviceHealth_<10 hex>\project.xml`, hidden tasks under `\Microsoft\Windows\DeviceHealth\`, the mutex `Global\WinSingle` and `w3wp.exe` starting `notepad.exe` without arguments (Sophos, NemesIIS to ransomware); hidden `.aspx` files with random names in the web root, a web.config that maps `.q7x` to ASP.NET and the task `\Microsoft\Network\svcn` (SOCRadar)
 - IIS servers after an ARTEX operator (Infrawatch 2026-12-11): web shells `g<10 hex>.aspx` and hidden `*.q7x` in the web folder, the response header `X-NemesIIS`, the log files `drv####.log`, `mrsx####.logs`, `tdrv####.log`, `mrsx.log` and `sysout4400.txt` in `%TEMP%` and the processes `mrsx.exe`, `tdrv2.exe`, `ps64.exe` and `svc64.exe`; consoles with the certificate name `artex-panel` (eSentire via Vectra, secondary)
+- SQL Server and IIS hosts after an agentic attack via Azure App Service (Sophos CTU): the web shell `favicon_.aspx`, marker files with the prefix `agent_`, `sqlservr.exe` starting `cmd.exe` via `xp_cmdshell`, SYSTEM scheduled tasks and SQL Agent jobs, and GodPotato and PrintSpoofer fetched with PowerShell
 
 ## 5. Interpret hits correctly
 - Port without a fingerprint: check which service it is and who owns it.

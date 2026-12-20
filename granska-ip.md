@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-19
+datum: 2026-12-20
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-19</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-20</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -19,7 +19,7 @@ datum: 2026-12-19
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
 - **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **I dag:** 101 adresser från myndighetsvarningar, 311 från leverantörer och forskning, 21 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 312 från leverantörer och forskning, 21 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -163,6 +163,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 
 | IP | Status | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|
+| `204[.]194[.]55[.]189` | aktiv | [sophos.com](https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack) | Cairn-orkestreringsserver (Censys: Cairn på TCP 8000, CyberStrikeAI på 8080, Acunetix på 7880) | okänd (agentisk aktör mot Azure App Service och SQL Server) | 2026-12-19 | 2027-01-18 |
 | `177[.]104[.]169[.]18` | aktiv | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +2 | Address active in ARTEX operator toolkits | ARTEX operators | 2026-12-17 | 2027-01-16 |
 | `103[.]169[.]206[.]73` | aktiv | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | Värd för nedladdning från i.jiancai008.com (NemesIIS-masken) | NemesIIS-mask "Autohunt" (okänd operatör) | 2026-12-17 | 2027-01-16 |
 | `64[.]44[.]205[.]186` | overifierad | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Ny värd för kamouflerad ARTEX-panel bakom webbutik (delas med två andra paneldomäner) | okänd (NorForge) | 2026-12-16 | 2027-01-15 |
