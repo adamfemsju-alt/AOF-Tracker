@@ -56,6 +56,21 @@ Så kan ni använda informationen i praktiken
 
 ▪️ Låt SOC och MDR veta vilka AI-verktyg era egna red team-tester använder, så att de kan skiljas från riktiga angrepp.
 
+Frågan ledningen bör ställa före ledigheten
+
+Hur lång tid tar det från att något upptäcks till att någon med mandat agerar, om det händer på julafton? Och är den tiden kortare än angriparens?
+
+Den frågan avgör utfallet. I Sophos test nådde agenten domänadmin på drygt två arbetsdagar, och den arbetar dygnet runt. Under helgerna brister det sällan i tekniken. Det brister i beslutskedjan: larmet går och jouren ser det, men ingen vågar isolera en server eller stänga ett konto utan att få tag på en chef.
+
+Fyra följdfrågor gör den konkret:
+
+▪️ Vem får stänga en internetexponerad tjänst eller isolera en domänkontrollant om ingen chef svarar, och vet den personen om det?
+▪️ Vilka system saknar EDR eller loggning, och är det en risk vi har accepterat medvetet?
+▪️ Hur snabbt kan vi i praktiken patcha eller stänga en exponerad tjänst, räknat i timmar?
+▪️ Vet vi vilka AI-tjänster och API-nycklar verksamheten använder, och skulle vi märka om någon annan använde dem?
+
+Den första frågan går att besvara på ett möte i veckan. Om svaret är "vi vet inte" eller "efter helgen" har ni hittat det viktigaste att åtgärda.
+
 Jag sammanställer det här dagligen på sajten AOF-Tracker: https://adamfemsju-alt.github.io/AOF-Tracker/
 
 Där finns färdiga jaktfrågor för Sentinel och Defender, en checklista för egen perimeter och en lista över IP-adresser att granska, med konfidens och nätägare. Indikatorerna går att ladda ner som CSV, STIX 2.1 och MISP. Sidan "Ny här? Kom ikapp" samlar de viktigaste råden på ett ställe. Sajten är inte en myndighet eller officiell varningstjänst. Gå alltid till originalkällorna innan ni agerar.
