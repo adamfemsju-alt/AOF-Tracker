@@ -624,69 +624,6 @@
   {
    "type": "ip-dst",
    "category": "Network activity",
-   "value": "50.236.159.26",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "203.160.86.12",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "104.192.80.202",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "204.194.50.136",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "204.194.54.78",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "36.50.135.20",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "95.133.168.226",
-   "to_ids": false,
-   "comment": "ARTEX-associated address from ThreatDefence intelligence | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
    "value": "177.104.169.18",
    "to_ids": true,
    "comment": "Address active in ARTEX operator toolkits | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
@@ -3140,24 +3077,6 @@
    "comment": "[Ares] Impacket helper embedded in the ares binary, written next to a forged inter-realm TGT and run as python3 <dir>/cross_realm_tgs.py --in-ccache ... --target-realm ... (privesc/trust.rs:13,181-235,452-470) | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-10-28T00:00:00Z",
    "last_seen": "2026-10-28T00:00:00Z"
-  },
-  {
-   "type": "user-agent",
-   "category": "Network activity",
-   "value": "vibe-pentest-deserialization-payload/1.0",
-   "to_ids": false,
-   "comment": "[Offensive prompt packs] User agent of vibe-pentest's scripts/deserialization_payload.py when it downloads the ysoserial ZIP into the skill's tools/ folder; seen in proxy logs of the host that runs the skill | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-09-21T00:00:00Z",
-   "last_seen": "2026-09-21T00:00:00Z"
-  },
-  {
-   "type": "url",
-   "category": "Network activity",
-   "value": "https://gitee.com/ok-helloworld/vibe-pentest",
-   "to_ids": false,
-   "comment": "[Offensive prompt packs] Repository the vibe-pentest README tells users to clone first (GitHub mirror ok-helloworld/vibe-pentest); the skill runs git pull on it at every start through scripts/auto_update_skill.py | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-09-21T00:00:00Z",
-   "last_seen": "2026-09-21T00:00:00Z"
   },
   {
    "type": "ip-dst",
@@ -6456,51 +6375,6 @@
   {
    "type": "ip-dst",
    "category": "Network activity",
-   "value": "47.79.236.115",
-   "to_ids": true,
-   "comment": "Lyckade inloggningar till konton som en kapad Entra-app skapat; senare försök till lösenordsåterställning | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.204.71.168",
-   "to_ids": true,
-   "comment": "Misslyckade inloggningar mot ett integrationskonto; första försöket hade rätt lösenord | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "34.61.246.29",
-   "to_ids": true,
-   "comment": "Misslyckade inloggningar mot ett chefskonto | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "186.240.201.168",
-   "to_ids": true,
-   "comment": "Misslyckade inloggningar; även sedd mot två andra organisationer | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "154.36.154.63",
-   "to_ids": true,
-   "comment": "Misslyckade inloggningar från ARTEX-värd; samma TLS-fingeravtryck som en av AntiFox-värdarna | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-20T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
    "value": "204.194.54.240",
    "to_ids": true,
    "comment": "C2 och nedladdningsserver; körde även CyberStrikeAI | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
@@ -7082,24 +6956,6 @@
    "comment": "Legitimt utseende körbar fil som startar bakdörren Graphode (C2 via OneDrive och Microsoft Graph API) (process) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-10T00:00:00Z",
    "last_seen": "2026-12-10T00:00:00Z"
-  },
-  {
-   "type": "user-agent",
-   "category": "Network activity",
-   "value": "mergen",
-   "to_ids": false,
-   "comment": "[Mergen] Exakt UA när Mergens webfetch försöker igen efter Cloudflare-utmaning (403 cf-mitigated) | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-09-21T00:00:00Z",
-   "last_seen": "2026-09-21T00:00:00Z"
-  },
-  {
-   "type": "user-agent",
-   "category": "Network activity",
-   "value": "mergen/",
-   "to_ids": false,
-   "comment": "[Mergen] Prefix för Mergens egna UA (mergen/<kanal>/<version>/<klient> mot models.dev, mergen/<version> mot modell-API:er) | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-09-21T00:00:00Z",
-   "last_seen": "2026-09-21T00:00:00Z"
   },
   {
    "type": "filename",
@@ -7982,24 +7838,6 @@
    "comment": "ASPX-webbskal som agenten försökte lägga ut | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-19T00:00:00Z",
    "last_seen": "2026-12-19T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.194.92.56",
-   "to_ids": true,
-   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-13T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "145.223.69.249",
-   "to_ids": true,
-   "comment": "Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-13T00:00:00Z",
-   "last_seen": "2026-11-20T00:00:00Z"
   },
   {
    "type": "ip-dst",

@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-20
+datum: 2026-12-21
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-20</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-21</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -21,7 +21,7 @@ datum: 2026-12-20
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
 - **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). "(jakt)" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
 - **Nät (AS, land):** nätägaren enligt [IPtoASN](https://iptoasn.com/) (via sapics/ip-location-db, PDDL). Landet är där nätet är registrerat – operatören kan sitta någon annanstans. Många adresser i samma AS kan tyda på ett hostingkluster.
-- **I dag:** 101 adresser från myndighetsvarningar, 348 från leverantörer och forskning, 25 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 334 från leverantörer och forskning, 24 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -499,20 +499,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `101[.]42[.]47[.]73` | overifierad | 40 (jakt) | AS45090 TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (CN) | [theravenfile.com](https://theravenfile.com/2026/11/22/ai-agentic-pentest-framework-in-the-wild/) | AOF-konsol på samma IP som VShell-C2 (författarens taggning) | Okänd | 2026-11-22 | 2026-12-22 |
 | `101[.]42[.]4[.]91` | overifierad | 40 (jakt) | AS45090 TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (CN) | [theravenfile.com](https://theravenfile.com/2026/11/22/ai-agentic-pentest-framework-in-the-wild/) | AOF-konsol på samma IP som VShell-C2 (författarens taggning) | Okänd | 2026-11-22 | 2026-12-22 |
 | `1[.]117[.]76[.]217` | overifierad | 40 (jakt) | AS45090 TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (CN) | [theravenfile.com](https://theravenfile.com/2026/11/22/ai-agentic-pentest-framework-in-the-wild/) | AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | Okänd | 2026-11-22 | 2026-12-22 |
-| `95[.]133[.]168[.]226` | aktiv | 60 (jakt) | – | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `50[.]236[.]159[.]26` | aktiv | 60 (jakt) | AS7922 COMCAST-7922 - Comcast Cable Communications, LLC (US) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `47[.]79[.]236[.]115` | aktiv | 70 | AS45102 ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd. (CN) | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Lyckade inloggningar till konton som en kapad Entra-app skapat; senare försök till lösenordsåterställning | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
-| `45[.]204[.]71[.]168` | aktiv | 70 | AS54801 ZILLION-NETWORK - Zillion Network Inc. (US) | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar mot ett integrationskonto; första försöket hade rätt lösenord | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
-| `45[.]194[.]92[.]56` | aktiv | 70 | AS215925 VPSVAULTHOST VPSVAULT.HOST LTD (GB) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-20 | 2026-12-20 |
-| `36[.]50[.]135[.]20` | aktiv | 60 (jakt) | AS150862 MAYTINHVPSTTT-VN - VPSTTT COMPUTER COMPANY LIMITED (VN) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `34[.]61[.]246[.]29` | aktiv | 70 | AS396982 GOOGLE-CLOUD-PLATFORM - Google LLC (US) | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar mot ett chefskonto | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
-| `204[.]194[.]54[.]78` | aktiv | 60 (jakt) | AS140869 TGL-AS-AP - Turing Group Limited (NZ) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `204[.]194[.]50[.]136` | aktiv | 60 (jakt) | AS140869 TGL-AS-AP - Turing Group Limited (NZ) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `203[.]160[.]86[.]12` | aktiv | 60 (jakt) | AS10099 UNICOM-Global - China Unicom Global (HK) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
-| `186[.]240[.]201[.]168` | aktiv | 70 | AS4907 BGPNETPTELTD-AS-AP - BGPNET PTE. LTD. (SG) | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar; även sedd mot två andra organisationer | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
-| `154[.]36[.]154[.]63` | aktiv | 70 | AS979 NETLAB-SDN - NetLab Global (US) | [abnormal.ai](https://abnormal.ai/blog/artex-antifox-entra-application-abuse) | Misslyckade inloggningar från ARTEX-värd; samma TLS-fingeravtryck som en av AntiFox-värdarna | Okänd AntiFox-/ARTEX-operatör (Abnormal) | 2026-11-20 | 2026-12-20 |
-| `145[.]223[.]69[.]249` | aktiv | 70 | AS215311 REGXA-CLOUD Regxa Company for Information Technology Ltd (IQ) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-20 | 2026-12-20 |
-| `104[.]192[.]80[.]202` | aktiv | 60 (jakt) | AS398478 PEG-HK - PEG TECH INC (US) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) | ARTEX-associated address from ThreatDefence intelligence | ARTEX operators | 2026-11-20 | 2026-12-20 |
 
 </div>
 
@@ -548,7 +534,6 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 | `51[.]158[.]154[.]152` | falsklarmrisk | 10 (jakt) | AS12876 AS12876 Scaleway SAS (FR) | [rstcloud.com](https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/) +1 | ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use | Unattributed console operators | 2026-11-22 | 2026-12-22 |
 | `149[.]104[.]29[.]60` | falsklarmrisk | 10 (jakt) | AS139659 LUCID-AS-AP - LUCIDACLOUD LIMITED (HK) | [threatlandscape.io](https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets) +1 | Exposed AntiFox console (sample list). An exposed console is not proof of malicious use | AntiFox console operators | 2026-11-22 | 2026-12-22 |
 | `1[.]14[.]104[.]208` | falsklarmrisk | 10 (jakt) | AS45090 TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited (CN) | [rstcloud.com](https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/) +1 | ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use | Unattributed console operators | 2026-11-22 | 2026-12-22 |
-| `158[.]220[.]114[.]59` | falsklarmrisk | 10 (jakt) | AS51167 CONTABO Contabo GmbH (DE) | GitHub | [CyberStrikeAI] CyberStrikeAI console seen by ONYPHE (favicon SHA-256 and title match). An exposed console is not proof of malicious use | CyberStrikeAI operators | 2026-11-20 | 2026-12-20 |
 
 </div>
 
