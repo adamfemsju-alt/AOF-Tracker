@@ -40,7 +40,7 @@ utan_fot: true
 <div class="meta"><span>AOF-Tracker</span><span>Modellversion {{ modell.version }} · {{ modell.datum }} · TLP:CLEAR</span></div>
 <h1>Sannolikhetsmodell för riskregistret</h1>
 <p class="ingress">Ett verktyg för att ge sannolikheten i <a href="{{ '/riskregister.html' | relative_url }}">riskregistret</a> ett tydligt och granskningsbart underlag. I stället för att sätta en siffra mellan 1 och 5 direkt delar modellen upp varje risk i tre frågor som går att besvara med egen data eller egen bedömning. Resultatet räknas om till registrets skala, så att ni kan se var er bedömning skiljer sig från registrets.</p>
-<p class="ingress"><a href="#anvanda">Så använder du modellen</a> · <a href="#modell">Till modellen</a> · <a href="#kallor">Datakällor</a> · <a href="#begransningar">Begränsningar</a> · <a href="{{ '/riskregister-sannolikhet.xlsx' | relative_url }}">Ladda ner som kalkylark</a></p>
+<p class="ingress"><a href="#typisk">Vilken verksamhet?</a> · <a href="#anvanda">Så använder du modellen</a> · <a href="#modell">Till modellen</a> · <a href="#kallor">Datakällor</a> · <a href="#begransningar">Begränsningar</a> · <a href="{{ '/riskregister-sannolikhet.xlsx' | relative_url }}">Ladda ner som kalkylark</a></p>
 </header>
 
 <div class="sm-varning" markdown="0">
@@ -74,6 +74,16 @@ utan_fot: true
 <tr><td class="c">1</td><td>Väntas inte inom fem år</td><td class="c">under 0,07</td></tr>
 </tbody></table></div>
 </section>
+
+<h2 id="typisk">Vilken verksamhet gäller exempelvärdena?</h2>
+<p>Exempelvärdena gäller en tänkt typisk medelstor till stor svensk verksamhet som omfattas av cybersäkerhetslagen. Med medelstor menas enligt EU:s definition minst 50 anställda, och med stor minst 250 anställda eller en omsättning över 50 miljoner euro. Statliga myndigheter, regioner och kommuner som är större än ett medelstort företag ingår också.</p>
+<p>Exempel på sådana verksamheter är ett kommunalt energibolag med el och fjärrvärme, en kommun med 20 000–80 000 invånare, en regional vårdgivare, ett logistik- eller industriföretag med några hundra anställda och en statlig myndighet av mellanstorlek.</p>
+<p>Exempelvärdena förutsätter att verksamheten har en egen it-funktion eller it-leverantör, grundläggande skydd som MFA för de flesta konton, patchrutiner, EDR och säkerhetskopior, samt beroenden till några viktiga it- och molnleverantörer. Ser det annorlunda ut hos er bör värdena justeras:</p>
+<ul>
+<li><strong>Större verksamheter</strong> utsätts ofta för fler försök (högre A) men stoppar en större andel av dem (lägre B).</li>
+<li><strong>Mindre verksamheter</strong> får färre riktade angrepp men har ofta svagare skydd (högre B).</li>
+<li><strong>Verksamheter utan styrsystem</strong> bör sätta A nära noll för R06.</li>
+</ul>
 
 <section class="perimeter" id="anvanda" markdown="0">
 <h2>Så använder du modellen</h2>
