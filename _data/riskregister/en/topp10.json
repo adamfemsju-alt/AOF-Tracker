@@ -36,6 +36,17 @@
   },
   {
    "plats": 4,
+   "iso27002": "A.8.5",
+   "namn": "Secure authentication",
+   "cis_safeguards": "6.3, 6.4, 6.5",
+   "atgard": "Introduce phishing-resistant MFA (FIDO2/passkeys), first for administrators, remote access and email. Restrict device code sign-in and legacy authentication, and alert on new MFA factors.",
+   "tillgangar": "User and admin accounts, email, remote access, cloud services",
+   "risker": "R01, R02, R19, R06, R07, R11",
+   "antal_hoga": 5,
+   "andel_av_samlad_risk": 37
+  },
+  {
+   "plats": 5,
    "iso27002": "A.5.7",
    "namn": "Threat intelligence",
    "cis_safeguards": "No direct equivalent (closest 7.1)",
@@ -46,7 +57,7 @@
    "andel_av_samlad_risk": 34
   },
   {
-   "plats": 5,
+   "plats": 6,
    "iso27002": "A.8.19",
    "namn": "Control of installed software",
    "cis_safeguards": "2.5, 2.6, 2.7",
@@ -55,17 +66,6 @@
    "risker": "R01, R02, R10, R07, R14",
    "antal_hoga": 4,
    "andel_av_samlad_risk": 32
-  },
-  {
-   "plats": 6,
-   "iso27002": "A.8.5",
-   "namn": "Secure authentication",
-   "cis_safeguards": "6.3, 6.4, 6.5",
-   "atgard": "Introduce phishing-resistant MFA (FIDO2/passkeys), first for administrators, remote access and email. Restrict device code sign-in and legacy authentication, and alert on new MFA factors.",
-   "tillgangar": "User and admin accounts, email, remote access, cloud services",
-   "risker": "R01, R02, R06, R07, R11",
-   "antal_hoga": 4,
-   "andel_av_samlad_risk": 30
   },
   {
    "plats": 7,
@@ -102,14 +102,14 @@
   },
   {
    "plats": 10,
-   "iso27002": "A.6.3",
-   "namn": "Training and awareness",
-   "cis_safeguards": "14.2, 14.3, 14.6",
-   "atgard": "Train staff to recognise phishing, vishing, smishing, QR codes and ClickFix, and to report suspicious messages immediately. Give the helpdesk and finance staff dedicated training in identity checks and payment verification.",
-   "tillgangar": "Staff, helpdesk, finance function, management",
-   "risker": "R02, R13, R03, R18",
+   "iso27002": "A.5.17",
+   "namn": "Management of credentials",
+   "cis_safeguards": "5.2, 5.5, 3.11",
+   "atgard": "Rotate and restrict API keys, machine keys and other secrets, and replace all secrets that an exploited server or a compromised account had access to. Replace long-lived service account secrets with short-lived integrations, give every service account an owner and use long unique passwords in a password manager.",
+   "tillgangar": "API keys and access tokens, service accounts, machine keys for web applications, user accounts",
+   "risker": "R04, R02, R19",
    "antal_hoga": 3,
-   "andel_av_samlad_risk": 23
+   "andel_av_samlad_risk": 24
   }
  ],
  "reserv": [
@@ -119,6 +119,13 @@
    "cis_safeguards": "11.1, 11.4, 11.5, 17.7",
    "atgard": "Keep isolated and immutable backups with their own access control, and test restoration regularly. Exercise fallback procedures for cyberattacks and for outages at critical suppliers.",
    "tillgangar": "Backups, business systems, supplier services"
+  },
+  {
+   "iso27002": "A.6.3",
+   "namn": "Training and awareness",
+   "cis_safeguards": "14.2, 14.3, 14.6",
+   "atgard": "Train staff to recognise phishing, vishing, smishing, QR codes and ClickFix, and to report suspicious messages immediately. Give the helpdesk and finance staff dedicated training in identity checks and payment verification.",
+   "tillgangar": "Staff, helpdesk, finance function, management"
   }
  ]
 }

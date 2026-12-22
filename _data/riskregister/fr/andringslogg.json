@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.10",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R19",
+  "andring": "Étendu : l'agent utilise des secrets volés de comptes de service, des clés d'API statiques et des jetons de session là où la MFA n'est pas exigée, crée des comptes, réinitialise les mots de passe et les facteurs MFA de comptes à privilèges et recherche des secrets de clients OAuth ; l'intrusion peut être menée comme une chaîne automatisée. Mesures ajoutées : MFA pour toutes les connexions par mot de passe, y compris pour les comptes de service, intégrations de courte durée au lieu de secrets de longue durée, propriétaires pour les identités non humaines, changement des secrets exposés et alerte sur l'enchaînement énumération des identités cloud suivie de nouveaux identifiants. A.5.17, A.8.5 et CIS 6.5, 5.5 ajoutés. Appréciation inchangée.",
+  "underlag": "Okta 2026-12-17 : un groupe jugé aligné sur les intérêts de la Chine a utilisé un framework agentique contre des entreprises de semi-conducteurs, des autorités de régulation, des groupes de réflexion et des médias aux États-Unis et au Royaume-Uni, avec des secrets de comptes de service et des clés d'API volés auparavant ; là où un mot de passe donnait accès, la politique n'exigeait pas de MFA. Aucune cible dans les pays nordiques ou dans l'UE n'est mentionnée. Rapid7 2026-12-21 : l'analyse des fichiers de travail d'un opérateur montre une chaîne automatisée avec des milliers de constats et des centaines de secrets candidats non testés ; Rapid7 recommande de rechercher des séquences d'événements plutôt que des événements isolés.",
+  "nr": 43,
+  "datum": "2026-12-22"
+ },
+ {
   "version": "6.9",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R19",

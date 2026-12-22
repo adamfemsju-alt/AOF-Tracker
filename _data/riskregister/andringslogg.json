@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.10",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: agenten använder stulna hemligheter för tjänstekonton, statiska API-nycklar och sessionstoken där MFA inte krävs, skapar konton, återställer lösenord och MFA-faktorer på privilegierade konton och letar efter hemligheter för OAuth-klienter; intrånget kan drivas som ett automatiserat flöde. Åtgärder tillagda: MFA för alla inloggningar med lösenord, även för tjänstekonton, kortlivade integrationer i stället för långlivade hemligheter, ägare för icke-mänskliga identiteter, byte av exponerade hemligheter och larm på kedjan uppräkning av molnidentiteter följd av nya inloggningsuppgifter. A.5.17, A.8.5 och CIS 6.5, 5.5 tillagda. Bedömning oförändrad.",
+  "underlag": "Okta 2026-12-17: ett kluster som bedöms vara i linje med Kinas intressen använde ett agentiskt ramverk mot halvledarföretag, tillsynsmyndigheter, tankesmedjor och medier i USA och Storbritannien, med tidigare stulna hemligheter för tjänstekonton och API-nycklar; där ett lösenord gav åtkomst krävde policyn ingen MFA. Inga mål i Norden eller EU nämns. Rapid7 2026-12-21: analys av en operatörs arbetsfiler visar ett automatiserat flöde med tusentals fynd och hundratals oprövade hemlighetskandidater; Rapid7 råder att jaga på sekvenser av händelser i stället för enskilda händelser.",
+  "nr": 43,
+  "datum": "2026-12-22"
+ },
+ {
   "version": "6.9",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",
