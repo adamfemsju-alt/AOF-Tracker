@@ -1,0 +1,447 @@
+{
+ "version": "1.0",
+ "datum": "2026-12-22",
+ "metod": "AI-genererade initiala uppskattningar, strukturerade enligt ISO/IEC 27005 och underbyggda med ett urval offentligt rapporterade incidenter. Inte granskade av experter.",
+ "skala": [
+  {
+   "niva": 5,
+   "min": 2
+  },
+  {
+   "niva": 4,
+   "min": 0.5
+  },
+  {
+   "niva": 3,
+   "min": 0.2
+  },
+  {
+   "niva": 2,
+   "min": 0.07
+  },
+  {
+   "niva": 1,
+   "min": 0
+  }
+ ],
+ "risker": [
+  {
+   "id": "R04",
+   "A": [
+    2,
+    5,
+    12
+   ],
+   "B": [
+    0.01,
+    0.04,
+    0.1
+   ],
+   "C": [
+    0.1,
+    0.2,
+    0.4
+   ],
+   "motivering": "Massutnyttjande av kantenheter sker flera gånger per år (jfr Zyxel i Danmark 2023), men en enskild verksamhet med fungerande patchrutin drabbas sällan, och svår konsekvens kräver ett vidare intrång.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Internetexponerade system och kantenheter"
+  },
+  {
+   "id": "R01",
+   "A": [
+    1,
+    3,
+    6
+   ],
+   "B": [
+    0.01,
+    0.03,
+    0.07
+   ],
+   "C": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "motivering": "Vanligt mot svenska organisationer som grupp, men få lyckade angrepp per enskild verksamhet. Lyckas angreppet är svår konsekvens sannolik.",
+   "kategori": "intrang_folj",
+   "allvarligt_intrang": true,
+   "kort": "Ransomware"
+  },
+  {
+   "id": "R02",
+   "A": [
+    20,
+    50,
+    150
+   ],
+   "B": [
+    0.002,
+    0.006,
+    0.015
+   ],
+   "C": [
+    0.05,
+    0.15,
+    0.3
+   ],
+   "motivering": "Många försök per år och enstaka lyckade är normalt, men de flesta stoppas innan konsekvensen blir betydande.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Kontokapning (phishing, AiTM, infostealers)"
+  },
+  {
+   "id": "R09",
+   "A": [
+    0.3,
+    0.8,
+    2
+   ],
+   "B": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "Miljödata 2025 visar att en enda leverantör kan drabba ett stort antal kunder samtidigt. Verksamheten har få egna kontroller mot detta.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Intrång hos leverantör, molntjänst eller MSP"
+  },
+  {
+   "id": "R10",
+   "A": [
+    0.5,
+    1.5,
+    4
+   ],
+   "B": [
+    0.02,
+    0.06,
+    0.15
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "Paket- och uppdateringsangrepp är vanliga globalt men träffar sällan just den egna miljön med verkan.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Skadekod via mjukvarans leveranskedja"
+  },
+  {
+   "id": "R17",
+   "A": [
+    0.1,
+    0.3,
+    0.6
+   ],
+   "B": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "C": [
+    0.1,
+    0.25,
+    0.4
+   ],
+   "motivering": "A = tillsyn eller incident som granskar efterlevnaden. Cybersäkerhetslagen gäller sedan januari 2026 och tillsynen byggs upp; sanktion kräver allvarliga brister.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Bristande styrning och NIS2-efterlevnad"
+  },
+  {
+   "id": "R19",
+   "A": [
+    1,
+    4,
+    12
+   ],
+   "B": [
+    0.005,
+    0.02,
+    0.05
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "Överlappar R01, R02 och R04: AI höjer takt och volym snarare än att skapa nya vägar in. Räknas därför inte med i summeringen av intrång.",
+   "kategori": "forstarkare",
+   "allvarligt_intrang": false,
+   "kort": "Autonoma AI-drivna angrepp"
+  },
+  {
+   "id": "R13",
+   "A": [
+    5,
+    15,
+    40
+   ],
+   "B": [
+    0.005,
+    0.015,
+    0.04
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "A = tillfällen då känslig information hamnar i otillåtna tjänster. Faktisk exponering mot obehöriga är ovanligare än själva beteendet.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Skugg-IT och skugg-AI"
+  },
+  {
+   "id": "R03",
+   "A": [
+    10,
+    30,
+    80
+   ],
+   "B": [
+    0.002,
+    0.005,
+    0.012
+   ],
+   "C": [
+    0.2,
+    0.4,
+    0.6
+   ],
+   "motivering": "Mycket vanliga försök (vd-bedrägerier, falska fakturor); attestrutiner stoppar de flesta.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Bedrägeri och betalningsbedrägeri"
+  },
+  {
+   "id": "R06",
+   "A": [
+    0.1,
+    0.3,
+    1
+   ],
+   "B": [
+    0.05,
+    0.15,
+    0.3
+   ],
+   "C": [
+    0.1,
+    0.25,
+    0.5
+   ],
+   "motivering": "Förutsätter att verksamheten har internetexponerade styrsystem. Hacktivistintrång i HMI förekommer, men svår fysisk konsekvens är ovanlig.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Sabotage mot internetexponerade styrsystem (OT)"
+  },
+  {
+   "id": "R07",
+   "A": [
+    0.2,
+    0.5,
+    1.5
+   ],
+   "B": [
+    0.1,
+    0.25,
+    0.4
+   ],
+   "C": [
+    0.2,
+    0.4,
+    0.6
+   ],
+   "motivering": "Beror starkt på hur intressant verksamheten är för främmande makt. Upptäcks ofta sent, vilket höjer C.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Statligt spionage"
+  },
+  {
+   "id": "R08",
+   "A": [
+    0.02,
+    0.08,
+    0.25
+   ],
+   "B": [
+    0.1,
+    0.3,
+    0.5
+   ],
+   "C": [
+    0.4,
+    0.6,
+    0.8
+   ],
+   "motivering": "Angreppen i Polen i december 2025 visar att det sker i EU, men riktade destruktiva angrepp mot en enskild verksamhet är sällsynta.",
+   "kategori": "intrang",
+   "allvarligt_intrang": true,
+   "kort": "Statligt sabotage med wipers"
+  },
+  {
+   "id": "R14",
+   "A": [
+    0.5,
+    2,
+    6
+   ],
+   "B": [
+    0.02,
+    0.06,
+    0.15
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "Ökar i takt med att AI-agenter med behörigheter införs. Justera A efter hur många agenter med åtkomst till data ni har.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "AI-system och agenter som attackyta"
+  },
+  {
+   "id": "R18",
+   "A": [
+    2,
+    6,
+    15
+   ],
+   "B": [
+    0.005,
+    0.015,
+    0.04
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "Riktade angrepp mot nyckelpersoner via meddelandeappar förekommer; MDM och uppdaterade enheter sänker B.",
+   "kategori": "intrang",
+   "allvarligt_intrang": false,
+   "kort": "Angrepp via mobiler och meddelandetjänster"
+  },
+  {
+   "id": "R05",
+   "A": [
+    0.5,
+    2,
+    6
+   ],
+   "B": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "C": [
+    0.5,
+    0.7,
+    0.9
+   ],
+   "motivering": "NoName057(16) har gång på gång riktat DDoS mot nordiska mål, särskilt kring val. Kortvarig störning (nivå 2) är det typiska utfallet.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Överbelastningsangrepp (DDoS)"
+  },
+  {
+   "id": "R12",
+   "A": [
+    0.05,
+    0.15,
+    0.4
+   ],
+   "B": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "C": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "motivering": "Känd svaghet: offentligt rapporterade svenska incidenter 2026 tyder på att insiderfall är tre till fyra gånger vanligare än A antar här. Justera uppåt.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Insiderhot och falska identiteter"
+  },
+  {
+   "id": "R11",
+   "A": [
+    0.2,
+    0.6,
+    2
+   ],
+   "B": [
+    0.1,
+    0.25,
+    0.4
+   ],
+   "C": [
+    0.5,
+    0.7,
+    0.9
+   ],
+   "motivering": "Hacktivister söker lätta mål; konsekvensen stannar oftast vid mindre förtroendeskada.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Webbklotter och påverkanskampanjer"
+  },
+  {
+   "id": "R16",
+   "A": [
+    0,
+    0.002,
+    0.01
+   ],
+   "B": [
+    0.5,
+    0.8,
+    1
+   ],
+   "C": [
+    0.5,
+    0.7,
+    0.9
+   ],
+   "motivering": "En kryptografiskt relevant kvantdator inom tre år bedöms som mycket osannolik. ”Samla nu, dekryptera senare” bör hanteras som en egen risk.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Kvantdatorer mot dagens kryptering"
+  },
+  {
+   "id": "R15",
+   "A": [
+    2,
+    6,
+    20
+   ],
+   "B": [
+    0.02,
+    0.05,
+    0.12
+   ],
+   "C": [
+    0.8,
+    0.9,
+    1
+   ],
+   "motivering": "Exponerade enheter söks av automatiskt och hittas ofta; konsekvensen för verksamheten är försumbar, så nästan alla lyckade intrång når nivå 1.",
+   "kategori": "ovrigt",
+   "allvarligt_intrang": false,
+   "kort": "Egna IoT-enheter i botnät"
+  }
+ ]
+}
