@@ -1,5 +1,6 @@
 ---
 title: Sannolikhetsmodell för riskregistret
+utan_fot: true
 ---
 {%- assign risker = site.data.riskregister.risker | sort: "ordning" -%}
 {%- assign modell = site.data.riskregister.sannolikhet -%}
