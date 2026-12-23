@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.11",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R09",
+  "andring": "Utökad: klienthemligheter för kunders appintegrationer som läckt hos en leverantör ger angriparen inloggning som appen utan användare och MFA, med kartläggning av klientmiljön, nya hemligheter på andra appar och sökning i postlådor. Åtgärder tillagda: förteckna och begränsa leverantörsintegrationer i identitetsplattformen, villkorlig åtkomst för arbetsbelastningsidentiteter, certifikat eller federerade identiteter i stället för lagrade hemligheter, larm när appar lägger till hemligheter och en rutin vid incident hos leverantör. A.5.17, A.8.2, A.8.16 och CIS 5.5, 6.8, 8.2 tillagda. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-12-22: ett nytt kluster (Storm-3429) använder sedan 18 december klienthemligheter för kunders Entra ID-appar för Ivanti ITSM, som läckt ur en databas hos Ivanti, för inloggning som appen, kartläggning via Microsoft Graph, nya apphemligheter, sökning i postlådor och i vissa fall åtkomst till Azure-lagring och AKS. Microsoft bedömer att ett agentiskt ramverk automatiserade kampanjen. Ivanti har stängt av sina ITSM-molnmiljöer.",
+  "nr": 44,
+  "datum": "2026-12-23"
+ },
+ {
+  "version": "6.11",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R14",
+  "andring": "Utökad: automatiserade svep efter internetexponerade AI-tjänster och gatewayer för språkmodeller för att stjäla AI-nycklar och molnuppgifter. Åtgärder tillagda: exponera inte AI-tjänster, kräv autentisering och isolera dem, begränsa utgående trafik från AI-gatewayer och ge AI-nycklar snävt omfång, utgiftstak och larm. A.5.17, A.8.20 och CIS 4.4, 12.2 tillagda. Bedömning oförändrad.",
+  "underlag": "Hunt.io 2026-12-21: en troligen kinesisktalande operatör svepte efter exponerade AI-tjänster, gatewayer för språkmodeller och hanteringsgränssnitt hos över 130 försvars- och flygleverantörer i USA och Europa och angrep nya kritiska sårbarheter automatiskt; inga mål i Norden nämns. Rapid7 2026-12-21: en operatör samlade hundratals oprövade hemligheter, bland dem AI-nycklar. Reworr AI Honeypot 2026-12-22: fångade AI-agenter som letade efter moln- och AI-nycklar eller tog över maskiner för kryptobrytning.",
+  "nr": 45,
+  "datum": "2026-12-23"
+ },
+ {
   "version": "6.10",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",

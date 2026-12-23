@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.11",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R09",
+  "andring": "Étendu : des secrets client d'intégrations d'applications de clients, ayant fuité chez un fournisseur, permettent à l'attaquant de se connecter en tant qu'application sans utilisateur ni MFA, avec cartographie du locataire, nouveaux secrets sur d'autres applications et recherches dans les boîtes aux lettres. Mesures ajoutées : inventorier et restreindre les intégrations fournisseurs dans la plateforme d'identité, accès conditionnel pour les identités de charge de travail, certificats ou identités fédérées plutôt que des secrets stockés, alerte lorsque des applications ajoutent des secrets et procédure en cas d'incident chez un fournisseur. A.5.17, A.8.2, A.8.16 et CIS 5.5, 6.8, 8.2 ajoutés. Appréciation inchangée.",
+  "underlag": "Microsoft 2026-12-22 : un nouveau groupe (Storm-3429) utilise depuis le 18 décembre des secrets client d'applications Entra ID de clients pour Ivanti ITSM, ayant fuité d'une base de données chez Ivanti, pour se connecter en tant qu'application, cartographier les locataires via Microsoft Graph, ajouter de nouveaux secrets d'application, fouiller les boîtes aux lettres et, dans certains cas, accéder au stockage Azure et à AKS. Microsoft estime qu'un framework agentique a automatisé la campagne. Ivanti a arrêté ses environnements cloud ITSM.",
+  "nr": 44,
+  "datum": "2026-12-23"
+ },
+ {
+  "version": "6.11",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R14",
+  "andring": "Étendu : balayages automatisés à la recherche de services d'IA et de passerelles pour modèles de langage exposés sur Internet afin de voler des clés d'IA et des identifiants cloud. Mesures ajoutées : ne pas exposer les services d'IA, exiger une authentification et les isoler, restreindre le trafic sortant des passerelles d'IA et donner aux clés d'IA une portée étroite, des plafonds de dépenses et des alertes. A.5.17, A.8.20 et CIS 4.4, 12.2 ajoutés. Appréciation inchangée.",
+  "underlag": "Hunt.io 2026-12-21 : un opérateur probablement sinophone a balayé des services d'IA, des passerelles pour modèles de langage et des interfaces d'administration exposés chez plus de 130 fournisseurs de la défense et de l'aéronautique aux États-Unis et en Europe, et a attaqué automatiquement de nouvelles vulnérabilités critiques ; aucune cible dans les pays nordiques n'est mentionnée. Rapid7 2026-12-21 : un opérateur a collecté des centaines de secrets non testés, dont des clés d'IA. Reworr AI Honeypot 2026-12-22 : a capturé des agents d'IA qui recherchaient des clés cloud et d'IA ou prenaient le contrôle de machines pour le minage de cryptomonnaies.",
+  "nr": 45,
+  "datum": "2026-12-23"
+ },
+ {
   "version": "6.10",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R19",

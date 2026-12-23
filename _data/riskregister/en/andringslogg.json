@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.11",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R09",
+  "andring": "Extended: client secrets for customers' app integrations leaked at a supplier let the attacker sign in as the app without a user or MFA, with mapping of the tenant, new secrets on other apps and mailbox searches. Measures added: inventory and restrict supplier integrations in the identity platform, conditional access for workload identities, certificates or federated identities instead of stored secrets, alerting when apps add secrets and a procedure for incidents at suppliers. A.5.17, A.8.2, A.8.16 and CIS 5.5, 6.8, 8.2 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-12-22: a new cluster (Storm-3429) has since 18 December been using client secrets for customers' Entra ID apps for Ivanti ITSM, leaked from a database at Ivanti, to sign in as the app, map tenants via Microsoft Graph, add new app secrets, search mailboxes and in some cases access Azure storage and AKS. Microsoft assesses that an agentic framework automated the campaign. Ivanti has shut down its ITSM cloud environments.",
+  "nr": 44,
+  "datum": "2026-12-23"
+ },
+ {
+  "version": "6.11",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R14",
+  "andring": "Extended: automated sweeps for internet-exposed AI services and language model gateways to steal AI keys and cloud credentials. Measures added: do not expose AI services, require authentication and isolate them, restrict outbound traffic from AI gateways and give AI keys a narrow scope, spending caps and alerting. A.5.17, A.8.20 and CIS 4.4, 12.2 added. Assessment unchanged.",
+  "underlag": "Hunt.io 2026-12-21: a probably Chinese-speaking operator swept for exposed AI services, language model gateways and management interfaces at more than 130 defence and aerospace suppliers in the US and Europe and attacked new critical vulnerabilities automatically; no targets in the Nordics are mentioned. Rapid7 2026-12-21: an operator collected hundreds of untested secrets, including AI keys. Reworr AI Honeypot 2026-12-22: caught AI agents searching for cloud and AI keys or taking over machines for cryptomining.",
+  "nr": 45,
+  "datum": "2026-12-23"
+ },
+ {
   "version": "6.10",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R19",

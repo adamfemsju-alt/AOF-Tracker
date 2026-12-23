@@ -8,9 +8,9 @@
    "cis_safeguards": "8.2, 8.11, 13.1, 13.11",
    "atgard": "Samla loggar från identitet, moln, kantenheter, klienter och OT centralt. Larma på beteende (hastighet, kedjor av händelser) i stället för enskilda IP-adresser. Bevaka dygnet runt med korta reaktionsmål och spara säkerhetsloggar minst 12 månader.",
    "tillgangar": "Identitetsplattform, molnmiljö, kantenheter, styrsystem, klienter",
-   "risker": "R04, R01, R02, R10, R19, R06, R07, R08, R14, R11, R15",
-   "antal_hoga": 8,
-   "andel_av_samlad_risk": 63
+   "risker": "R04, R01, R02, R09, R10, R19, R06, R07, R08, R14, R11, R15",
+   "antal_hoga": 9,
+   "andel_av_samlad_risk": 70
   },
   {
    "plats": 2,
@@ -47,6 +47,28 @@
   },
   {
    "plats": 5,
+   "iso27002": "A.8.2",
+   "namn": "Privilegierad åtkomst",
+   "cis_safeguards": "5.4, 6.5, 6.8",
+   "atgard": "Använd separata och tidsbegränsade adminkonton. Skydda AD, backup och hypervisorer som högsta skyddsnivå (Tier 0), och ge AI-agenter och tjänstekonton bara den behörighet de behöver.",
+   "tillgangar": "Adminkonton, AD, backup, hypervisorer, AI-agenter, tjänstekonton",
+   "risker": "R01, R02, R09, R19, R14, R12",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 35
+  },
+  {
+   "plats": 6,
+   "iso27002": "A.5.17",
+   "namn": "Hantering av inloggningsuppgifter",
+   "cis_safeguards": "5.2, 5.5, 3.11",
+   "atgard": "Rotera och begränsa API-nycklar, maskinnycklar och andra hemligheter, och byt alla hemligheter som en utnyttjad server eller ett röjt konto har haft tillgång till. Ersätt långlivade hemligheter för tjänstekonton med kortlivade integrationer, ge varje tjänstekonto en ägare och använd långa unika lösenord i en lösenordshanterare.",
+   "tillgangar": "API-nycklar och åtkomsttoken, tjänstekonton, maskinnycklar för webbapplikationer, användarkonton",
+   "risker": "R04, R02, R09, R19, R14",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 34
+  },
+  {
+   "plats": 7,
    "iso27002": "A.5.7",
    "namn": "Hotunderrättelser",
    "cis_safeguards": "Ingen direkt motsvarighet (närmast 7.1)",
@@ -57,7 +79,7 @@
    "andel_av_samlad_risk": 34
   },
   {
-   "plats": 6,
+   "plats": 8,
    "iso27002": "A.8.19",
    "namn": "Kontroll av installerad programvara",
    "cis_safeguards": "2.5, 2.6, 2.7",
@@ -68,29 +90,18 @@
    "andel_av_samlad_risk": 32
   },
   {
-   "plats": 7,
-   "iso27002": "A.8.2",
-   "namn": "Privilegierad åtkomst",
-   "cis_safeguards": "5.4, 6.5, 6.8",
-   "atgard": "Använd separata och tidsbegränsade adminkonton. Skydda AD, backup och hypervisorer som högsta skyddsnivå (Tier 0), och ge AI-agenter och tjänstekonton bara den behörighet de behöver.",
-   "tillgangar": "Adminkonton, AD, backup, hypervisorer, AI-agenter, tjänstekonton",
-   "risker": "R01, R02, R19, R14, R12",
-   "antal_hoga": 3,
-   "andel_av_samlad_risk": 29
-  },
-  {
-   "plats": 8,
+   "plats": 9,
    "iso27002": "A.8.20",
    "namn": "Nätverkssäkerhet",
    "cis_safeguards": "4.4, 4.5, 12.2, 12.3",
    "atgard": "Exponera bara det som måste nås från internet. Lägg administrativa gränssnitt (även API-gatewayer och molnkonsoler) bakom vpn eller åtkomststyrning, och filtrera trafik in och ut.",
    "tillgangar": "Kantenheter, API-gatewayer, webb- och perimetertjänster, OT-nät",
-   "risker": "R04, R19, R06, R05, R15",
+   "risker": "R04, R19, R06, R14, R05, R15",
    "antal_hoga": 3,
-   "andel_av_samlad_risk": 27
+   "andel_av_samlad_risk": 30
   },
   {
-   "plats": 9,
+   "plats": 10,
    "iso27002": "A.8.9",
    "namn": "Säkra konfigurationer",
    "cis_safeguards": "4.1, 4.2, 4.7",
@@ -99,17 +110,6 @@
    "risker": "R04, R01, R19, R15",
    "antal_hoga": 3,
    "andel_av_samlad_risk": 25
-  },
-  {
-   "plats": 10,
-   "iso27002": "A.5.17",
-   "namn": "Hantering av inloggningsuppgifter",
-   "cis_safeguards": "5.2, 5.5, 3.11",
-   "atgard": "Rotera och begränsa API-nycklar, maskinnycklar och andra hemligheter, och byt alla hemligheter som en utnyttjad server eller ett röjt konto har haft tillgång till. Ersätt långlivade hemligheter för tjänstekonton med kortlivade integrationer, ge varje tjänstekonto en ägare och använd långa unika lösenord i en lösenordshanterare.",
-   "tillgangar": "API-nycklar och åtkomsttoken, tjänstekonton, maskinnycklar för webbapplikationer, användarkonton",
-   "risker": "R04, R02, R19",
-   "antal_hoga": 3,
-   "andel_av_samlad_risk": 24
   }
  ],
  "reserv": [
