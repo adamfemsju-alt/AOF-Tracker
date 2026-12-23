@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-20
+Senast uppdaterad: 2026-12-23
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -75,6 +75,7 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - IIS-servrar efter en ARTEX-operatör (Infrawatch 2026-12-11): webbskal `g<10 hex>.aspx` och dolda `*.q7x` i webbmappen, svarshuvudet `X-NemesIIS`, loggfilerna `drv####.log`, `mrsx####.logs`, `tdrv####.log`, `mrsx.log` och `sysout4400.txt` i `%TEMP%` och processerna `mrsx.exe`, `tdrv2.exe`, `ps64.exe` och `svc64.exe`; konsoler med certifikatnamnet `artex-panel` (eSentire via Vectra, sekundär)
 - SQL Server- och IIS-värdar efter en agentisk attack via Azure App Service (Sophos CTU): webbskalet `favicon_.aspx`, markörfiler med prefixet `agent_`, `sqlservr.exe` som startar `cmd.exe` via `xp_cmdshell`, SYSTEM-schemalagda uppgifter och SQL Agent-jobb samt GodPotato och PrintSpoofer hämtade med PowerShell
 - Linux-servrar med AI-gateway (LiteLLM m.fl.) efter en AI-agent med operatör (Reworr AI Honeypot 2026-12-18): filen `/root/session_record.txt`, läsning av `/proc/*/environ` och gatewayens konfigfil, bytt root-lösenord och SSH-inloggning med nyckeln `SHA256:ddcSR3SXp+9m+ncWRVwyzvRJhns/7DVJWpAnj9fabLY` i sshd-loggen; utgående anslutningar till port 18080
+- försvars- och flygleverantörskampanjen (Hunt.io 2026-12-21): systemd-tjänsterna `cve-ops-api` (port 8091), `cve-ops-runner` och `cve-ops-lifecycle.timer`, mappen `/root/.hermes/skills/cve-batch-exploitation`, screen-sessionerna `artex`, `cve-ops` och `report`; ARTEX-operatörens arbetsfiler (Rapid7 2026-12-21): `/opt/artex/data/tasks/<id>`, `cn_nets.txt` och `set_par.sh`
 
 ## 5. Tolka träffarna rätt
 - Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.

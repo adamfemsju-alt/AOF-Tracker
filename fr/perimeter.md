@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-20 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-23 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -76,6 +76,7 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - serveurs IIS après le passage d'un opérateur ARTEX (Infrawatch 2026-12-11) : web shells `g<10 hex>.aspx` et `*.q7x` cachés dans le dossier web, l'en-tête de réponse `X-NemesIIS`, les fichiers journaux `drv####.log`, `mrsx####.logs`, `tdrv####.log`, `mrsx.log` et `sysout4400.txt` dans `%TEMP%` et les processus `mrsx.exe`, `tdrv2.exe`, `ps64.exe` et `svc64.exe` ; consoles avec le nom de certificat `artex-panel` (eSentire via Vectra, secondaire)
 - Hôtes SQL Server et IIS après une attaque agentique via Azure App Service (Sophos CTU) : le webshell `favicon_.aspx`, des fichiers marqueurs avec le préfixe `agent_`, `sqlservr.exe` qui lance `cmd.exe` via `xp_cmdshell`, des tâches planifiées SYSTEM et des jobs SQL Agent, ainsi que GodPotato et PrintSpoofer récupérés avec PowerShell
 - Serveurs Linux avec une passerelle IA (LiteLLM, etc.) après un agent IA accompagné d'un opérateur humain (Reworr AI Honeypot 2026-12-18) : le fichier `/root/session_record.txt`, la lecture de `/proc/*/environ` et du fichier de configuration de la passerelle, un mot de passe root modifié et des connexions SSH avec la clé `SHA256:ddcSR3SXp+9m+ncWRVwyzvRJhns/7DVJWpAnj9fabLY` dans le journal sshd ; des connexions sortantes vers le port 18080
+- la campagne contre les fournisseurs de l'aérospatiale et de la défense (Hunt.io 2026-12-21) : les services systemd `cve-ops-api` (port 8091), `cve-ops-runner` et `cve-ops-lifecycle.timer`, le dossier `/root/.hermes/skills/cve-batch-exploitation`, les sessions screen `artex`, `cve-ops` et `report` ; les fichiers de travail de l'opérateur ARTEX (Rapid7 2026-12-21) : `/opt/artex/data/tasks/<id>`, `cn_nets.txt` et `set_par.sh`
 
 ## 5. Bien interpréter les résultats
 - Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.

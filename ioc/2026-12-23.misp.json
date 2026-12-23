@@ -1,0 +1,193 @@
+{
+ "Attribute": [
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "130.94.114.30",
+   "to_ids": true,
+   "comment": "Operatörsnod 1 med öppen katalog på port 18080 (AS154177, Toronto) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "64.94.85.174",
+   "to_ids": true,
+   "comment": "Underrättelse- och AI-skanningsnod, port 9999/8000/8081 (AS399629, Dallas) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "203.25.119.71",
+   "to_ids": true,
+   "comment": "Hermes Agent-nod med rekognoseringspipeline, öppen katalog port 8080 (AS9312, Hongkong) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "96.44.157.145",
+   "to_ids": true,
+   "comment": "ARTEX 2.2.0- och cve-ops-värd, öppen katalog port 18788 (AS36352, Los Angeles) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-26T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "82.26.171.177",
+   "to_ids": false,
+   "comment": "Residentiell proxy (port 9999) för utgående sondering | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "185.220.236.52",
+   "to_ids": true,
+   "comment": "Operatörens åtkomst till panel | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "198.44.51.39",
+   "to_ids": true,
+   "comment": "Operatörens andra värd (SCP-källa) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "198.44.58.7",
+   "to_ids": true,
+   "comment": "Operatörens SSH/curl-källa | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "128.14.226.191",
+   "to_ids": true,
+   "comment": "Operatörens webbläsare mot OOB-server (Accept-Language zh-CN) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "previous-scene.metalseed.io",
+   "to_ids": true,
+   "comment": "SCP-mål i nod 1:s skalhistorik (staging obekräftad) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "struck_hosts.jsonl",
+   "to_ids": false,
+   "comment": "cve-ops-logg över angripna värdar (6 359 poster) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "litellm_sweep.py",
+   "to_ids": false,
+   "comment": "Svep efter exponerade LiteLLM-gateways | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ai_sweep.py",
+   "to_ids": false,
+   "comment": "Svep efter AI-plattformar (12 signaturer, 30 trådar) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "apm_probe.sh",
+   "to_ids": false,
+   "comment": "Sond mot F5 BIG-IP (CVE-2022-1388) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "act_all.py",
+   "to_ids": false,
+   "comment": "Svep efter Spring Boot Actuator/Jolokia (60 trådar) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ikev2_probe.py",
+   "to_ids": false,
+   "comment": "IKEv2-sond mot VPN-gateways | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "cn_nets.txt",
+   "to_ids": false,
+   "comment": "Lista över kinesiska nät som operatören filtrerade bort ur målen | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "imp_coolify.py",
+   "to_ids": false,
+   "comment": "Skript mot Coolify (även coolify.py) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "set_par.sh",
+   "to_ids": false,
+   "comment": "Operatörens skript för ARTEX-parametrar | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ARTEX-KVM-DEPLOY.md",
+   "to_ids": false,
+   "comment": "Driftsättning av ARTEX i tre KVM-maskiner (nginx, ARTEX, PostgreSQL) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "86.54.25.133",
+   "to_ids": true,
+   "comment": "Källadress för noa-agent som jagade moln- och AI-nycklar (Marimo, Tyskland) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-20T00:00:00Z",
+   "last_seen": "2026-12-20T00:00:00Z"
+  }
+ ]
+}

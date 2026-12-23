@@ -307,15 +307,6 @@
    "last_seen": "2026-11-13T00:00:00Z"
   },
   {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.145.228.25",
-   "to_ids": true,
-   "comment": "ARTEX-värd mot AWS (Yecaoyun/LUCIDACLOUD-hosting) | konfidens 80 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
    "type": "user-agent",
    "category": "Network activity",
    "value": "artex-readonly/1.0",
@@ -3439,1581 +3430,6 @@
    "last_seen": "2026-11-23T00:00:00Z"
   },
   {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "107.175.137.83",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "172.98.22.15",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "192.253.229.113",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "192.253.229.28",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "204.136.11.149",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "27.50.63.50",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "27.50.63.70",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "27.50.63.82",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.6.103.79",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.6.103.90",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.6.107.245",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.6.108.106",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.6.109.41",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.100",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.111",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.125",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.126",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.130",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.14",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.150",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.152",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.154",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.155",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.159",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.163",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.17",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.173",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.174",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.175",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.180",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.182",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.190",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.199",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.200",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.202",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.203",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT); även Kimwolf Android-botnät enligt författaren | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.204",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.208",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.209",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.21",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.210",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.211",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.212",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.215",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.216",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.220",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.224",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.230",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.231",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.236",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.237",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.239",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.240",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.241",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.242",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.246",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.25",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.250",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.252",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.253",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.26",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.32",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.34",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.35",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.37",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.4",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.44",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.49",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.5",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.51",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.57",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.58",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.59",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.6",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.60",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.62",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.63",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.64",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.65",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.66",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.67",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.68",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.7",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.70",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.71",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.72",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.73",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.8",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.83",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.85",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.88",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.9",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.90",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.92",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "91.224.92.93",
-   "to_ids": false,
-   "comment": "Värd med flera exponerade AOF-konsoler samtidigt (ARTEX/CyberStrike/PentAGI/Cairn/AntiFox/DesRedTeam) – AS209605 UAB Host Baltic, Vilnius (LT) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "103.114.163.188",
-   "to_ids": false,
-   "comment": "CyberStrike-konsol; även PHP2Shell-exploatering (CVE-2026-109618/109619) enligt författaren | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "31.59.220.14",
-   "to_ids": false,
-   "comment": "ARTEX-konsol på samma IP som filserver för Emperador-ransomware | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "104.192.3.106",
-   "to_ids": false,
-   "comment": "ARTEX-konsol på samma IP som WhiteArmor-ransomware | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.77.179.49",
-   "to_ids": false,
-   "comment": "ARTEX-konsol på samma IP som DcRAT | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "111.68.4.13",
-   "to_ids": false,
-   "comment": "ARTEX-konsol kopplad av författaren till kinesisk aktör i ConnectWise-angreppet | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "104.244.89.232",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "167.160.190.182",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "192.187.118.178",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "20.65.146.38",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "23.254.195.48",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.54.88.188",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "43.131.228.164",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.112.206.54",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.76.191.22",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Adaptix-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "1.117.76.217",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "106.55.34.199",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "116.62.174.16",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "117.72.220.70",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "120.48.16.142",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "124.223.29.179",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "217.194.133.89",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "23.94.214.197",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.55.252.139",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.76.219.253",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "43.139.173.26",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.130.147.87",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "47.238.159.91",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "49.235.158.141",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Cobalt Strike-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "108.165.147.226",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "129.121.62.230",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "130.94.41.76",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "151.243.126.22",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "154.36.168.196",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "162.251.93.121",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "185.242.235.16",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "189.105.68.230",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "204.194.50.61",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "23.238.117.41",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "37.60.246.25",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.207.177.71",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning); AOF-konsol på samma IP som Mythic-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.60.252.179",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning); AOF-konsol på samma IP som Mythic-C2 (författarens taggning); AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.76.170.70",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "43.139.87.203",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "43.160.211.117",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.148.244.75",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.64.52.67",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Sliver-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "107.172.22.3",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Havoc-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "191.223.44.85",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Havoc-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "43.134.42.247",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Havoc-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "82.156.224.184",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Havoc-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "15.235.204.60",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Mythic-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "154.12.94.78",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Mythic-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "192.236.166.73",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Mythic-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.147.172.79",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Mythic-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "64.94.85.173",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Mythic-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "115.159.72.181",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Supershell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "207.57.123.251",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Supershell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "43.139.187.59",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som Supershell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "101.42.4.91",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "101.42.47.73",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "106.75.209.40",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "111.229.199.24",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "124.221.123.110",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "165.154.45.137",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "180.76.172.229",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "192.210.193.156",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "195.128.248.38",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "206.238.123.21",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "218.1.219.233",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.153.34.71",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.87.53.10",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.87.53.14",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.87.53.3",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.87.53.4",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "47.108.144.9",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "47.253.46.171",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "47.98.218.28",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "64.118.128.131",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "8.160.189.25",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) – taggad CAIRN | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "96.9.231.235",
-   "to_ids": false,
-   "comment": "AOF-konsol på samma IP som VShell-C2 (författarens taggning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-22T00:00:00Z"
-  },
-  {
    "type": "domain",
    "category": "Network activity",
    "value": "hunmeng.icu",
@@ -7745,9 +6161,9 @@
    "category": "Network activity",
    "value": "143.203.219.34",
    "to_ids": true,
-   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed LiteLLM gateway, CVE-2026-42271 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed LiteLLM gateway, CVE-2026-42271 | konfidens 75 | blockerbar | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-07T00:00:00Z",
-   "last_seen": "2026-12-16T00:00:00Z"
+   "last_seen": "2026-12-21T00:00:00Z"
   },
   {
    "type": "ip-dst",
@@ -7955,6 +6371,411 @@
    "comment": "Värdnamn för angriparens insamlingsserver för API-nycklar (31.76.100.129, port 18080) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-18T00:00:00Z",
    "last_seen": "2026-12-18T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.162.217.241",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.162.133.89",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "119.28.10.96",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "101.32.76.2",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.132.115.221",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.132.131.52",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.162.132.81",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "101.32.72.225",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.132.193.105",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.154.207.124",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "129.226.120.225",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.135.41.35",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.135.19.148",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.129.162.44",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.135.87.132",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.135.15.21",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.132.198.185",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.132.192.10",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "101.32.202.214",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "124.156.107.54",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.159.193.195",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "150.109.104.46",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "101.32.207.229",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 75 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "129.226.67.248",
+   "to_ids": false,
+   "comment": "App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-18T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "130.94.114.30",
+   "to_ids": true,
+   "comment": "Operatörsnod 1 med öppen katalog på port 18080 (AS154177, Toronto) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "64.94.85.174",
+   "to_ids": true,
+   "comment": "Underrättelse- och AI-skanningsnod, port 9999/8000/8081 (AS399629, Dallas) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "203.25.119.71",
+   "to_ids": true,
+   "comment": "Hermes Agent-nod med rekognoseringspipeline, öppen katalog port 8080 (AS9312, Hongkong) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "96.44.157.145",
+   "to_ids": true,
+   "comment": "ARTEX 2.2.0- och cve-ops-värd, öppen katalog port 18788 (AS36352, Los Angeles) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-26T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "82.26.171.177",
+   "to_ids": false,
+   "comment": "Residentiell proxy (port 9999) för utgående sondering | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "185.220.236.52",
+   "to_ids": true,
+   "comment": "Operatörens åtkomst till panel | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "198.44.51.39",
+   "to_ids": true,
+   "comment": "Operatörens andra värd (SCP-källa) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "198.44.58.7",
+   "to_ids": true,
+   "comment": "Operatörens SSH/curl-källa | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "128.14.226.191",
+   "to_ids": true,
+   "comment": "Operatörens webbläsare mot OOB-server (Accept-Language zh-CN) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "previous-scene.metalseed.io",
+   "to_ids": true,
+   "comment": "SCP-mål i nod 1:s skalhistorik (staging obekräftad) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "struck_hosts.jsonl",
+   "to_ids": false,
+   "comment": "cve-ops-logg över angripna värdar (6 359 poster) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "litellm_sweep.py",
+   "to_ids": false,
+   "comment": "Svep efter exponerade LiteLLM-gateways | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ai_sweep.py",
+   "to_ids": false,
+   "comment": "Svep efter AI-plattformar (12 signaturer, 30 trådar) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "apm_probe.sh",
+   "to_ids": false,
+   "comment": "Sond mot F5 BIG-IP (CVE-2022-1388) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "act_all.py",
+   "to_ids": false,
+   "comment": "Svep efter Spring Boot Actuator/Jolokia (60 trådar) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ikev2_probe.py",
+   "to_ids": false,
+   "comment": "IKEv2-sond mot VPN-gateways | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "cn_nets.txt",
+   "to_ids": false,
+   "comment": "Lista över kinesiska nät som operatören filtrerade bort ur målen | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "imp_coolify.py",
+   "to_ids": false,
+   "comment": "Skript mot Coolify (även coolify.py) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "set_par.sh",
+   "to_ids": false,
+   "comment": "Operatörens skript för ARTEX-parametrar | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ARTEX-KVM-DEPLOY.md",
+   "to_ids": false,
+   "comment": "Driftsättning av ARTEX i tre KVM-maskiner (nginx, ARTEX, PostgreSQL) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-21T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "86.54.25.133",
+   "to_ids": true,
+   "comment": "Källadress för noa-agent som jagade moln- och AI-nycklar (Marimo, Tyskland) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-20T00:00:00Z",
+   "last_seen": "2026-12-20T00:00:00Z"
   }
  ]
 }

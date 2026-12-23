@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-22
+Senast uppdaterad: 2026-12-23
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -123,6 +123,9 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Moln (AWS) | Webbskal på IIS följt av AWS-uppräkning | ≥8 tjänster och ≥100 anrop per käll-IP och 30 min med SDK-user-agent (Boto3, Botocore, aws-sdk-go, aws-cli) och List/Get/Describe, kombinerat med `w3wp.exe` som startar skalverktyg (ThreatDefence-artikeln, hunt 31, AntiFox) | DeviceProcessEvents, AWSCloudTrail |
 | Värd | Upprepade nedladdningar och snabb persistens | samma verktyg hämtat 97 gånger; sex sätt att starta om verktygen på under två minuter; skurar med dussintals nästan identiska kommandon inom sekunder (Sophos MDR) | DeviceFileEvents, DeviceRegistryEvents, DeviceProcessEvents |
 | Värd | Larmstorm från agentsession | >15 000 beteendelarm från 4 agentsessioner på 8 värdar under 30 dagar, i snitt 33 larm per minut den mest intensiva timmen; avsikts-ID som `i39350_secrets` och ekobanderoller `===SQL_CTX===` fungerar som korrelation mellan värdar, inte som blocklista (Elastic via Let's Data Science, sekundär) | EDR-larm, DeviceProcessEvents |
+| Allmänt | Automatisk CVE-exploatering med grindvärden | en egen pipeline (cve-ops) pollade 9 underrättelseflöden var 30:e minut och angrep automatiskt vid poäng ≥ 7,0 och CVSS ≥ 7,5 – 6 359 angrepp mot 6 225 värdar på en månad; nya kritiska CVE:er kan alltså angripas inom en halvtimme (Hunt.io 2026-12-21) | WAF/IDS, webbloggar, DeviceProcessEvents |
+| Nätverk/AI-trafik | Svep efter exponerade AI-tjänster och hanteringsgränssnitt | AI-portsvep med 900 samtidiga anslutningar mot 11434, 7860, 5678, 8188, 8501 och 3001; Actuator/Jolokia-svep med 60 trådar; Artifactory-svep med admin på 138 av ca 320 – hastighetsbegränsa per session och inte bara per käll-IP (Hunt.io 2026-12-21) | brandvägg, DeviceNetworkEvents, gatewayloggar |
+| Moln/container | Appintrång följt av container- och hemlighetsåtkomst | app-intrång följt av privilegierade containrar, rotmontering eller `/var/run/docker.sock`; läsning av n8n:s uppgiftslager; IAM-uppräkning följd av CreateAccessKey och AttachUserPolicy – ingen larmgräns i källan (Rapid7 2026-12-21) | DeviceProcessEvents, auditd, AWSCloudTrail, AuditLogs |
 
 ## 3. Exempel på jaktfrågor (KQL)
 

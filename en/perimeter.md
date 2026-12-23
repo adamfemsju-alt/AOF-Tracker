@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-20 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-23 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -76,6 +76,7 @@ Some forks hide the title and favicon entirely before sign-in (e.g. Qisha), and 
 - IIS servers after an ARTEX operator (Infrawatch 2026-12-11): web shells `g<10 hex>.aspx` and hidden `*.q7x` in the web folder, the response header `X-NemesIIS`, the log files `drv####.log`, `mrsx####.logs`, `tdrv####.log`, `mrsx.log` and `sysout4400.txt` in `%TEMP%` and the processes `mrsx.exe`, `tdrv2.exe`, `ps64.exe` and `svc64.exe`; consoles with the certificate name `artex-panel` (eSentire via Vectra, secondary)
 - SQL Server and IIS hosts after an agentic attack via Azure App Service (Sophos CTU): the web shell `favicon_.aspx`, marker files with the prefix `agent_`, `sqlservr.exe` starting `cmd.exe` via `xp_cmdshell`, SYSTEM scheduled tasks and SQL Agent jobs, and GodPotato and PrintSpoofer fetched with PowerShell
 - Linux servers running an AI gateway (LiteLLM etc.) after an AI agent with a human operator (Reworr AI Honeypot 2026-12-18): the file `/root/session_record.txt`, reads of `/proc/*/environ` and the gateway's config file, a changed root password and SSH logins with the key `SHA256:ddcSR3SXp+9m+ncWRVwyzvRJhns/7DVJWpAnj9fabLY` in the sshd log; outbound connections to port 18080
+- the aerospace and defence supplier campaign (Hunt.io 2026-12-21): the systemd services `cve-ops-api` (port 8091), `cve-ops-runner` and `cve-ops-lifecycle.timer`, the folder `/root/.hermes/skills/cve-batch-exploitation`, the screen sessions `artex`, `cve-ops` and `report`; the ARTEX operator's working files (Rapid7 2026-12-21): `/opt/artex/data/tasks/<id>`, `cn_nets.txt` and `set_par.sh`
 
 ## 5. Interpret hits correctly
 - Port without a fingerprint: check which service it is and who owns it.
