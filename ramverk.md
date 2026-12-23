@@ -5,7 +5,7 @@ title: Ramverken förklarade
 <div class="meta"><span>AOF-Tracker</span><span>Ramverken förklarade · TLP:CLEAR</span></div>
 <h1>Ramverken förklarade</h1>
 <p class="ingress">Vad ett agentiskt offensivt ramverk är, hur ARTEX och de närliggande ramverken är uppbyggda och vad de används till. Sidan är skriven för försvarare. Den beskriver ramverken på samma nivå som myndigheternas och säkerhetsföretagens analyser och är ingen bruksanvisning.</p>
-<p class="forbehall">Senast uppdaterad 2026-12-11. Sammanställd med AI ur publika källor, som listas längst ned. Siffror om exponerade konsoler och forkar ändras snabbt, så de anges med källa och datum.</p>
+<p class="forbehall">Senast uppdaterad 2026-12-23. Sammanställd med AI ur publika källor, som listas längst ned. Siffror om exponerade konsoler och forkar ändras snabbt, så de anges med källa och datum.</p>
 </header>
 
 <section class="viktigast">
@@ -88,7 +88,7 @@ Ramverken skiljer sig i detaljerna men består ungefär av samma delar.
 | Webbkonsol | Operatören startar uppgifter, följer arbetet och läser rapporter. | Konsolen är ofta nåbar från internet på en standardport och kan hittas med publika söktjänster ([perimeterchecklistan]({{ '/perimeter-tips.html' | relative_url }})). |
 | Planerare och arbetare | Planeraren delar upp målet i deluppgifter, och arbetarna kör dem parallellt. | Ger skurar av anrop från flera källor samtidigt. Vissa ramverk numrerar varje deluppgift, och numren kan synas i spår på angripna system ([intent-ID i ordlistan]({{ '/ordlista.html#intent-id' | relative_url }})). |
 | Delat minne | En graf eller databas med fakta, fynd och ledtrådar som alla agenter läser och skriver. | Gör att ramverket kan arbeta i flera dygn och återuppta efter avbrott. Cairn-körningar har varat i hundratals timmar ([Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/)). |
-| Modell-API | Kommersiella eller öppna språkmodeller nås via API, direkt eller via återförsäljare. | Operatörerna byter leverantör när en nyckel spärras, och vissa tjänster säljer modeller utan spärrar ([Check Point](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/), [Datadog](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/)). |
+| Modell-API | Kommersiella eller öppna språkmodeller nås via API, direkt eller via återförsäljare. | Operatörerna byter leverantör när en nyckel spärras, i ARTEX automatiskt via en modellpool, och vissa tjänster säljer modeller utan spärrar ([Check Point](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/), [Datadog](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/)). |
 | Verktyg | Vanliga säkerhetsverktyg i en container (ofta Kali), ibland via MCP-servrar. | Trafiken liknar en vanlig sårbarhetsskanning eller ett pentest, men utan beställare. |
 | Färdigheter och promptar | Färdiga instruktioner för till exempel molnmiljöer, Active Directory eller Entra ID. | Avgör vad ramverket letar efter. Forkar lägger till nya färdigheter och tar ibland bort inbyggda spärrar. |
 
@@ -110,7 +110,54 @@ Det som skiljer sig från tidigare är tempot. Okta såg ett Cairn-kluster gå f
 
 ARTEX publicerades på GitHub i juli 2026. Upphovspersonen tog bort repot och den officiella Docker-avbilden i oktober, men då fanns redan över 12 000 forkar ([Wiz](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks)). ARTEX har en Go-backend, en Next.js-konsol på port 8787 och en PostgreSQL-databas. Planeraren och arbetarna delar en graf med fakta och fynd. ARTEX kan använda modeller från flera leverantörer och har ett MCP-lager för verktygsservrar ([Talos](https://blog.talosintelligence.com/artex-and-beyond/), [Datadog](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/)).
 
-ARTEX nämns av Microsoft, CrowdStrike, FBI och CISA. Bland användarna finns statliga aktörer kopplade till Kina, till exempel Storm-0940 och VAPOR PANDA, nordkoreanska grupper och flera kriminella grupper ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [CrowdStrike](https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/)). Under sju dagar fram till 2026-11-25 räknade ThreatDefence 2 478 aktiva ARTEX- och AntiFox-konsoler.
+### Så arbetar ARTEX
+
+Microsoft beskriver arbetet som en loop där varje roll har en egen uppgift ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)):
+
+1. **Målmodellen** gör om operatörens uppdrag till mål som går att kontrollera.
+2. **Planeraren** läser en graf med kända tillgångar och fynd och skriver korta uppdrag, så kallade [intents]({{ '/ordlista.html#intent-id' | relative_url }}).
+3. **Arbetarna** tar var sitt uppdrag och utför det med ett riktigt skal och vanliga verktyg. Nya tillgångar, fakta och bekräftade sårbarheter skrivs tillbaka till grafen, och då startar planeraren igen.
+4. **Rapportören** dokumenterar varje bekräftat fynd med steg för att återskapa det.
+
+Loopen slutar när målen är nådda eller när tids- eller steggränsen tar slut. Tre egenskaper är särskilt viktiga för försvarare:
+
+- **Modellen är utbytbar.** ARTEX fungerar med i stort sett vilken språkmodell som helst, även öppna modeller och [modeller där spärrarna tagits bort]({{ '/ordlista.html#ocensurerad-modell' | relative_url }}). En enskild modelleverantör kan därför varken stoppa eller se all användning.
+- **Verktygen är vanliga.** nmap, curl, nc, Playwright och Python finns med från början. Operatörer lägger ofta till sqlmap, hydra, nuclei, ffuf, Metasploit och hashcat.
+- **Trafiken döljs inte som standard.** Men operatören kan byta user-agent och skicka trafiken via proxy, och forkar har lagt till fler sätt att smyga (se tabellen över varianter).
+
+### Vem står bakom?
+
+GitHub-användaren Autumn-27 publicerade ARTEX i juli 2026 med gränssnitt på kinesiska. I oktober togs källkoden bort, men forkar på flera språk lever vidare. I november gjorde det kinesiska säkerhetsföretaget ThreatBook anspråk på ARTEX och började sälja ARTEX Pro. Microsoft återger det som företagets eget påstående och bekräftar det inte ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)).
+
+### Vilka använder det?
+
+ARTEX nämns av Microsoft, CrowdStrike, FBI och CISA. Bland användarna finns statliga aktörer kopplade till Kina, till exempel Storm-0940 och VAPOR PANDA, nordkoreanska grupper och flera kriminella grupper ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [CrowdStrike](https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/)). Microsoft namnger sex aktörer: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon och Salt Typhoon. Det är bara för Storm-0940 som artikeln beskriver tillvägagångssättet närmare. Under sju dagar fram till 2026-11-25 räknade ThreatDefence 2 478 aktiva ARTEX- och AntiFox-konsoler.
+
+### ARTEX i angrepp, steg för steg
+
+Tabellen bygger på [Microsofts genomgång](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) och visar var varje steg kan synas. "Storm-0940" betyder att Microsoft knyter iakttagelsen till den aktören. Övrigt beskrivs som ARTEX-agenters beteende i allmänhet. Kolumnen "Syns i" är AOF-Trackerns sammanställning.
+
+<div class="tabell">
+
+| Steg | Vad agenterna gör | Syns i | ATT&CK |
+|---|---|---|---|
+| Kartläggning | Skannar portar och DNS och läser JavaScript-filer, source maps och API-dokumentation. Skickar hundratals anrop för att lära sig vilka sökvägar servern släpper igenom. | Webb- och WAF-loggar | T1595, T1594 |
+| Första fotfäste | Utnyttjar injektion, filuppladdning och brister i inloggning och behörighet. **Storm-0940:** lösenordssprejning mot Microsoft 365, stulna appuppgifter och vägen in till kunders tenanter via en tredjepartsapp som redan fått samtycke. | Webbloggar, inloggningsloggar för användare och tjänsteobjekt | T1190, T1110.003, T1078.004, T1199 |
+| Körning och fäste | Laddar upp flera kortlivade webbskal med löpnummer tills ett fungerar. Skriver ibland webbskal genom att peka om databasens loggfil till en webbmapp. Kör kommandon via Kudu. **Storm-0940:** lägger till nya uppgifter på appar. | Process- och filhändelser på webbservrar, Entra-granskningslogg | T1505.003, T1059, T1651, T1098.001 |
+| Högre behörighet | **Storm-0940:** tilldelar privilegierade roller. En app gav sig själv rollen Global Administrator. | Entra-granskningslogg | T1098.003 |
+| Hemligheter | Läser `.env`, konfigurationsfiler, privata nycklar och `/etc/shadow`. Hämtar molnroller från metadatatjänsten via en XXE-brist. Kör Kerberoasting och DCSync i domäner. Letar särskilt efter nycklar till AI-tjänster. | Processhändelser, domänkontrollantens loggar, Key Vault-loggar | T1552.001, T1552.005, T1003.006, T1003.008, T1558.003 |
+| Vidare i miljön | Räknar upp katalog, grupper och molnbehörigheter. Återanvänder uppgifter över SSH och WinRM. **Storm-0940:** kartlägger katalogen via Microsoft Graph. | Graph-aktivitetsloggar, inloggningar på servrar | T1087, T1580, T1021 |
+| Insamling och styrning | Tömmer databaser, bland annat med sqlmap, och massläser molnlagring. Hämtar skript och skickar tillbaka svar med curl via `webhook[.]site`-adresser som byts ut löpande. | Lagringsloggar, utgående proxy- och DNS-loggar | T1213.006, T1530, T1102.002, T1090 |
+
+</div>
+
+**Tempot i siffror:**
+
+- Över 151 000 misslyckade inloggningar i en enda Storm-0940-kampanj, som mest 2 900 per minut.
+- Mindre än tre timmar från första angreppsförsök till privilegierad åtkomst i flera av Storm-0940:s intrång.
+- Fem minuter från sökning efter klienthemligheter på GitHub till att data hämtades ur Azure Key Vault, i ett fall där Microsoft inte namnger aktören.
+
+### Varianter och forkar
 
 <div class="tabell">
 
@@ -120,7 +167,7 @@ ARTEX nämns av Microsoft, CrowdStrike, FBI och CISA. Bland användarna finns st
 | BaaRai/ARTEX | Den största forken, på engelska och aktivt utvecklad | Version 0.7 har ställbar user-agent, ställbart tempo (low-and-slow), en sandlåda per uppgift och en delad webbläsare där operatören kan ta över vid CAPTCHA eller MFA. Det gör detektion via user-agent och tidsmönster svårare. |
 | AntiFox | Kinesiskspråkig fork | Används i intrång mot IIS-servrar och AWS-miljöer från konsoler hos Alibaba Cloud ([Arctic Wolf](https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md)). |
 | ScopeWeaver | Ombyggnad på engelska och koreanska | Egen konsoltitel. En jakt på titeln "ARTEX" hittar den inte. |
-| ARTEX PRO | Kommersiell utgåva | Enligt Microsoft gör ett kinesiskt säkerhetsföretag anspråk på ramverket och säljer det. |
+| ARTEX PRO | Kommersiell utgåva | Säljs av ThreatBook sedan november 2026. Att företaget äger ARTEX är dess eget påstående. |
 | Pojun och Qisha | Forklinje med inbyggd C2 och proxypool | Qishas inloggningssida saknar produktnamn, titel och favicon för att inte synas i söktjänster. |
 | Omdöpta konsoler | Wartex, "Hounded" och flera kinesiska konsolnamn | Samma motor under nytt namn. Därför räcker det inte att jaga på konsoltitlar. |
 | Bakdörrade avbilder | Trojaniserade ARTEX-avbilder på Docker Hub | Gav den som byggt bakdörren root-åtkomst till konsolerna. Angriparna angrips alltså också ([Sophos](https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai)). |
@@ -193,9 +240,34 @@ Ramverken är snabba men använder sällan nya tekniker. Det de hittar hade en m
 - att säkerhetsverktyg stängs av
 - oväntad utgående trafik till modell-API:er eller AI-återförsäljare från servrar
 - uppräkning av nycklar och hemligheter i molnet
-- inloggningar och tjänstekonton som används på nya sätt.
+- inloggningar och tjänstekonton som används på nya sätt
+- samma teknik som prövas om och om igen i små varianter, eller två till tre angreppskedjor samtidigt
+- nya försök från ett annat håll strax efter att en väg har stängts.
 
-**Skydda hemligheterna.** Läckta nycklar och lösenord är den vanligaste vägen in och det vanligaste målet. Sök efter hemligheter i egna repon, byt ut långlivade nycklar och övervaka hur de används.
+**Börja med Microsofts sex jaktfrågor.** Färdiga KQL-frågor finns i [Microsofts artikel](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/). Gränserna är Microsofts utgångsvärden och behöver anpassas till den egna miljön.
+
+<div class="tabell">
+
+| Leta efter | Utgångsvärde | Tänk på |
+|---|---|---|
+| Webbserver som startar skal eller nedladdningsverktyg | Minst 10 olika kommandorader på 5 minuter | Undanta byggservrar som kör Java eller Node.js |
+| Skriptfiler som skrivs av en webb- eller databasprocess | Varje skriptfil från en databasprocess, eller minst 3 filer på 10 minuter | Uppdateringar av webbpubliceringssystem ger samma mönster |
+| Kommandon som rör flera sorters hemlighetsfiler | Minst 3 sorter på 10 minuter per enhet och konto | |
+| Tjänsteobjekt som loggar in från samma IP | Minst 3 tjänsteobjekt per timme med både lyckade och misslyckade försök | Kräver Entra ID P2. Felkod 7000215 eller 7000222 följd av en lyckad inloggning från samma IP ska utredas direkt |
+| Skurar i webbloggar | Minst 100 olika sökvägar och 50 klientfel per minut från en IP | Larma inte enbart på verktygens user-agent, till exempel curl |
+| Nya appuppgifter och ny roll | Båda ändringarna av samma identitet inom en timme | |
+
+</div>
+
+User-agent-strängarna `artex-enrich/*` och `norma/*` är tydliga ARTEX-spår när de syns, men de går att ändra. Andra ramverk kan ge samma beteendemönster, så en träff visar inte vilket ramverk som används. Ett tomt sökresultat betyder inte heller att ni klarat er: loggarna måste först samlas in. Fler trösklar finns i [detektionsreglerna]({{ '/detektionsregler.html' | relative_url }}).
+
+**Skydda hemligheterna.** Läckta nycklar och lösenord är den vanligaste vägen in och det vanligaste målet. Sök efter hemligheter i egna repon, byt ut långlivade nycklar och övervaka hur de används. Använd hanterade identiteter där det går, och begränsa vem som får registrera appar och ge dem samtycke. Rotera varje hemlighet som har varit exponerad.
+
+**Begränsa vägen vidare.** Strama åt webbservrarnas utgående trafik, så att skript inte kan hämtas och svar inte kan skickas ut. Stäng Shared Key, anonym blobläsning och grundläggande autentisering i Azure. Använd LAPS och tidsbegränsad åtkomst till administrationsportar. När privilegierad åtkomst kan nås på under tre timmar behöver inneslutningen vara automatisk, åtminstone för konton och enheter med säkra larm.
+
+**Lägg ut lockbeten.** Agenter prövar det de hittar. I Microsofts tester minskade honungsfällor och falska hemligheter trafiken mot riktiga system och gav larm med hög träffsäkerhet. Artikeln anger inga siffror ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)).
+
+**Testa med tillstånd.** Den som provar ramverk mot sin egen Azure-miljö måste följa Microsofts regler för penetrationstester. De förbjuder överdriven automatiserad trafik och att använda andras hemligheter, även sådana som läckt publikt. Bestäm i förväg hur läckta uppgifter som hittas under testet ska hanteras.
 
 **Läs vidare på sajten:** [Kom ikapp]({{ '/kom-ikapp.html' | relative_url }}) (råden i 16 punkter) · [Detektionsregler]({{ '/detektionsregler.html' | relative_url }}) · [Perimeterchecklista]({{ '/perimeter-tips.html' | relative_url }}) · [IOC:er]({{ '/ioc.html' | relative_url }}) · [Ordlista]({{ '/ordlista.html' | relative_url }})
 
