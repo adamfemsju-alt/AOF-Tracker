@@ -102,14 +102,14 @@
   },
   {
    "plats": 10,
-   "iso27002": "A.8.9",
-   "namn": "Säkra konfigurationer",
-   "cis_safeguards": "4.1, 4.2, 4.7",
-   "atgard": "Ha härdade grundkonfigurationer och kontrollera regelbundet att de följs. Byt standardlösenord, stäng av NTLM och felsökningsloggning som sparar inloggningssvar, kräv HTTPS för certifikattjänster och tillåt bara kortlivade nycklar och token i molnet.",
-   "tillgangar": "Servrar, kantenheter, AD och certifikattjänster, SSO, molnkonfigurationer, uppkopplade enheter",
-   "risker": "R04, R01, R19, R15",
-   "antal_hoga": 3,
-   "andel_av_samlad_risk": 25
+   "iso27002": "A.6.3",
+   "namn": "Utbildning och medvetenhet",
+   "cis_safeguards": "14.2, 14.3, 14.6",
+   "atgard": "Träna personal att känna igen nätfiske, vishing, smishing, QR-koder och ClickFix, och att rapportera misstänkta meddelanden direkt. Ge helpdesk och ekonomi särskild träning i identitetskontroll och verifiering av betalningar.",
+   "tillgangar": "Medarbetare, helpdesk, ekonomifunktion, ledning",
+   "risker": "R02, R10, R13, R03, R18",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 30
   }
  ],
  "reserv": [
@@ -121,11 +121,11 @@
    "tillgangar": "Säkerhetskopior, verksamhetssystem, leverantörstjänster"
   },
   {
-   "iso27002": "A.6.3",
-   "namn": "Utbildning och medvetenhet",
-   "cis_safeguards": "14.2, 14.3, 14.6",
-   "atgard": "Träna personal att känna igen nätfiske, vishing, smishing, QR-koder och ClickFix, och att rapportera misstänkta meddelanden direkt. Ge helpdesk och ekonomi särskild träning i identitetskontroll och verifiering av betalningar.",
-   "tillgangar": "Medarbetare, helpdesk, ekonomifunktion, ledning"
+   "iso27002": "A.8.9",
+   "namn": "Säkra konfigurationer",
+   "cis_safeguards": "4.1, 4.2, 4.7",
+   "atgard": "Ha härdade grundkonfigurationer och kontrollera regelbundet att de följs. Byt standardlösenord, stäng av NTLM och felsökningsloggning som sparar inloggningssvar, kräv HTTPS för certifikattjänster och tillåt bara kortlivade nycklar och token i molnet.",
+   "tillgangar": "Servrar, kantenheter, AD och certifikattjänster, SSO, molnkonfigurationer, uppkopplade enheter"
   }
  ]
 }

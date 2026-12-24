@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.12",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: an operator assisted by a language model got in through a vulnerable internet-facing SSO server and stole signing keys, Kerberos keys and one-time code seeds. Measures added: SSO servers at the highest protection tier with immediate patching, alerting when web and SSO applications start shells or tunnelling tools or add SSH keys, and replacement of all keys and one-time codes after a compromise. A.8.24 and CIS 7.7 added. Assessment unchanged.",
+  "underlag": "CrowdStrike 2026-12-07: in October an operator using a language model broke into three organisations (a logistics company in the US and a multinational insurer) through an unauthenticated injection vulnerability in Apereo CAS, stole one-time code seeds, Kerberos keys and SAML and JWT signing keys and reached its main objective in about ten minutes. The actor is not attributed.",
+  "nr": 46,
+  "datum": "2026-12-24"
+ },
+ {
+  "version": "6.12",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R10",
+  "andring": "Extended: fake fixes in issues for AI coding tools that get developers to run malicious code. Measures added: do not run commands from issue comments without review, restrict script execution and treat the computer as compromised if the command has been run. A.6.3 and CIS 14.2 added. Assessment unchanged.",
+  "underlag": "BleepingComputer 2026-12-19, updated 2026-12-21 (secondary): 50 comments from 36 accounts in 45 code repositories for AI coding tools such as Codex and Claude Code offered fake fixes with a PowerShell command line that runs a loader in memory; the final payload is unknown and at least one developer ran the command.",
+  "nr": 47,
+  "datum": "2026-12-24"
+ },
+ {
   "version": "6.11",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R09",

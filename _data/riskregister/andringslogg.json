@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.12",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: en operatör med stöd av en språkmodell tog sig in via en sårbar internetexponerad SSO-server och stal signeringsnycklar, Kerberos-nycklar och frön för engångskoder. Åtgärder tillagda: SSO-servrar på högsta skyddsnivå med direkt patchning, larm när webb- och SSO-applikationer startar skal eller tunnelverktyg eller lägger in SSH-nycklar, och byte av alla nycklar och engångskoder efter intrång. A.8.24 och CIS 7.7 tillagda. Bedömning oförändrad.",
+  "underlag": "CrowdStrike 2026-12-07: en operatör som använde en språkmodell tog sig i oktober in i tre organisationer (ett logistikföretag i USA och ett multinationellt försäkringsbolag) via en oautentiserad injektionssårbarhet i Apereo CAS, stal frön för engångskoder, Kerberos-nycklar och signeringsnycklar för SAML och JWT och nådde huvudmålet på omkring tio minuter. Aktören är inte attribuerad.",
+  "nr": 46,
+  "datum": "2026-12-24"
+ },
+ {
+  "version": "6.12",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R10",
+  "andring": "Utökad: falska lösningar i ärenden för AI-kodverktyg som får utvecklare att köra skadlig kod. Åtgärder tillagda: kör inte kommandon från ärendekommentarer utan granskning, begränsa skriptkörning och behandla datorn som komprometterad om kommandot körts. A.6.3 och CIS 14.2 tillagda. Bedömning oförändrad.",
+  "underlag": "BleepingComputer 2026-12-19, uppdaterad 2026-12-21 (sekundär): 50 kommentarer från 36 konton i 45 kodförråd för AI-kodverktyg som Codex och Claude Code gav falska lösningar med en PowerShell-kommandorad som kör en laddare i minnet; den slutliga nyttolasten är okänd och minst en utvecklare körde kommandot.",
+  "nr": 47,
+  "datum": "2026-12-24"
+ },
+ {
   "version": "6.11",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R09",

@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.12",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R19",
+  "andring": "Étendu : un opérateur assisté par un modèle de langage s'est introduit via un serveur SSO vulnérable exposé sur Internet et a volé des clés de signature, des clés Kerberos et des graines de codes à usage unique. Mesures ajoutées : serveurs SSO au niveau de protection le plus élevé avec correction immédiate, alerte lorsque des applications web et SSO lancent des shells ou des outils de tunnel ou ajoutent des clés SSH, et remplacement de toutes les clés et de tous les codes à usage unique après une intrusion. A.8.24 et CIS 7.7 ajoutés. Appréciation inchangée.",
+  "underlag": "CrowdStrike 2026-12-07 : en octobre, un opérateur utilisant un modèle de langage s'est introduit dans trois organisations (une entreprise de logistique aux États-Unis et un assureur multinational) via une vulnérabilité d'injection sans authentification dans Apereo CAS, a volé des graines de codes à usage unique, des clés Kerberos et des clés de signature SAML et JWT, et a atteint son objectif principal en une dizaine de minutes. L'acteur n'est pas attribué.",
+  "nr": 46,
+  "datum": "2026-12-24"
+ },
+ {
+  "version": "6.12",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R10",
+  "andring": "Étendu : fausses solutions dans des tickets d'outils de codage IA qui amènent des développeurs à exécuter du code malveillant. Mesures ajoutées : ne pas exécuter de commandes tirées de commentaires de tickets sans examen, restreindre l'exécution de scripts et traiter l'ordinateur comme compromis si la commande a été exécutée. A.6.3 et CIS 14.2 ajoutés. Appréciation inchangée.",
+  "underlag": "BleepingComputer 2026-12-19, mis à jour le 2026-12-21 (secondaire) : 50 commentaires de 36 comptes dans 45 dépôts de code d'outils de codage IA comme Codex et Claude Code proposaient de fausses solutions avec une ligne de commande PowerShell qui exécute un chargeur en mémoire ; la charge utile finale est inconnue et au moins un développeur a exécuté la commande.",
+  "nr": 47,
+  "datum": "2026-12-24"
+ },
+ {
   "version": "6.11",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R09",

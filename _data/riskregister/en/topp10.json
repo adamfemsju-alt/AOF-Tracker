@@ -102,14 +102,14 @@
   },
   {
    "plats": 10,
-   "iso27002": "A.8.9",
-   "namn": "Secure configurations",
-   "cis_safeguards": "4.1, 4.2, 4.7",
-   "atgard": "Maintain hardened baseline configurations and check regularly that they are followed. Change default passwords, disable NTLM and debug logging that stores sign-in responses, require HTTPS for certificate services and allow only short-lived keys and tokens in the cloud.",
-   "tillgangar": "Servers, edge devices, AD and certificate services, SSO, cloud configurations, connected devices",
-   "risker": "R04, R01, R19, R15",
-   "antal_hoga": 3,
-   "andel_av_samlad_risk": 25
+   "iso27002": "A.6.3",
+   "namn": "Training and awareness",
+   "cis_safeguards": "14.2, 14.3, 14.6",
+   "atgard": "Train staff to recognise phishing, vishing, smishing, QR codes and ClickFix, and to report suspicious messages immediately. Give the helpdesk and finance staff dedicated training in identity checks and payment verification.",
+   "tillgangar": "Staff, helpdesk, finance function, management",
+   "risker": "R02, R10, R13, R03, R18",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 30
   }
  ],
  "reserv": [
@@ -121,11 +121,11 @@
    "tillgangar": "Backups, business systems, supplier services"
   },
   {
-   "iso27002": "A.6.3",
-   "namn": "Training and awareness",
-   "cis_safeguards": "14.2, 14.3, 14.6",
-   "atgard": "Train staff to recognise phishing, vishing, smishing, QR codes and ClickFix, and to report suspicious messages immediately. Give the helpdesk and finance staff dedicated training in identity checks and payment verification.",
-   "tillgangar": "Staff, helpdesk, finance function, management"
+   "iso27002": "A.8.9",
+   "namn": "Secure configurations",
+   "cis_safeguards": "4.1, 4.2, 4.7",
+   "atgard": "Maintain hardened baseline configurations and check regularly that they are followed. Change default passwords, disable NTLM and debug logging that stores sign-in responses, require HTTPS for certificate services and allow only short-lived keys and tokens in the cloud.",
+   "tillgangar": "Servers, edge devices, AD and certificate services, SSO, cloud configurations, connected devices"
   }
  ]
 }

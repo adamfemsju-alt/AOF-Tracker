@@ -102,14 +102,14 @@
   },
   {
    "plats": 10,
-   "iso27002": "A.8.9",
-   "namn": "Configurations sécurisées",
-   "cis_safeguards": "4.1, 4.2, 4.7",
-   "atgard": "Disposer de configurations de base durcies et vérifier régulièrement qu'elles sont respectées. Changer les mots de passe par défaut, désactiver NTLM et la journalisation de débogage qui conserve des réponses d'authentification, exiger HTTPS pour les services de certificats et n'autoriser dans le cloud que des clés et des jetons à courte durée de vie.",
-   "tillgangar": "Serveurs, équipements de périphérie, AD et services de certificats, SSO, configurations cloud, objets connectés",
-   "risker": "R04, R01, R19, R15",
-   "antal_hoga": 3,
-   "andel_av_samlad_risk": 25
+   "iso27002": "A.6.3",
+   "namn": "Formation et sensibilisation",
+   "cis_safeguards": "14.2, 14.3, 14.6",
+   "atgard": "Entraîner le personnel à reconnaître l'hameçonnage, le vishing, le smishing, les codes QR piégés et ClickFix, et à signaler immédiatement les messages suspects. Former spécifiquement le support technique et la fonction financière à la vérification d'identité et au contrôle des paiements.",
+   "tillgangar": "Collaborateurs, support technique, fonction financière, direction",
+   "risker": "R02, R10, R13, R03, R18",
+   "antal_hoga": 4,
+   "andel_av_samlad_risk": 30
   }
  ],
  "reserv": [
@@ -121,11 +121,11 @@
    "tillgangar": "Sauvegardes, systèmes métier, services des fournisseurs"
   },
   {
-   "iso27002": "A.6.3",
-   "namn": "Formation et sensibilisation",
-   "cis_safeguards": "14.2, 14.3, 14.6",
-   "atgard": "Entraîner le personnel à reconnaître l'hameçonnage, le vishing, le smishing, les codes QR piégés et ClickFix, et à signaler immédiatement les messages suspects. Former spécifiquement le support technique et la fonction financière à la vérification d'identité et au contrôle des paiements.",
-   "tillgangar": "Collaborateurs, support technique, fonction financière, direction"
+   "iso27002": "A.8.9",
+   "namn": "Configurations sécurisées",
+   "cis_safeguards": "4.1, 4.2, 4.7",
+   "atgard": "Disposer de configurations de base durcies et vérifier régulièrement qu'elles sont respectées. Changer les mots de passe par défaut, désactiver NTLM et la journalisation de débogage qui conserve des réponses d'authentification, exiger HTTPS pour les services de certificats et n'autoriser dans le cloud que des clés et des jetons à courte durée de vie.",
+   "tillgangar": "Serveurs, équipements de périphérie, AD et services de certificats, SSO, configurations cloud, objets connectés"
   }
  ]
 }
