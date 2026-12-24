@@ -1,0 +1,22 @@
+{
+ "Attribute": [
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "84.75.40.95",
+   "to_ids": true,
+   "comment": "C2 för omvända skal (BusyBox ssl_client port 8443, openssl s_client port 8444) i LLM-assisterade intrång via Apereo CAS | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-10-04T00:00:00Z",
+   "last_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "type": "sha256",
+   "category": "Payload delivery",
+   "value": "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b",
+   "to_ids": true,
+   "comment": "Hash i CrowdStrikes indikatorlista för Apereo CAS-kampanjen (troligen exploateringsbinären /tmp/poc) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-10-04T00:00:00Z",
+   "last_seen": "2026-12-07T00:00:00Z"
+  }
+ ]
+}

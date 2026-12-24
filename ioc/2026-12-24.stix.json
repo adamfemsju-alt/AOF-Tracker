@@ -1,0 +1,81 @@
+{
+ "type": "bundle",
+ "id": "bundle--7b9eac75-32e1-5c72-9279-7c856eb5fd24",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--61205478-a204-5037-8183-75fec0dcb836",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-24T06:29:21.000Z",
+   "modified": "2026-12-24T06:29:21.000Z",
+   "name": "ip: 84.75.40.95",
+   "description": "C2 för omvända skal (BusyBox ssl_client port 8443, openssl s_client port 8444) i LLM-assisterade intrång via Apereo CAS – okänd (CrowdStrike: ej attribuerad; språkspår tyder på turkisktalande operatör) – C2-adress för omvända skal efter exploatering av Apereo CAS; sök i brandväggs- och proxyloggar efter utgående anslutningar på 8443/8444.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '84.75.40.95']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-10-04T00:00:00Z",
+   "valid_until": "2027-01-06T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--74939100-1fda-56fb-a006-dc1f001a54da",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-24T06:29:21.000Z",
+   "modified": "2026-12-24T06:29:21.000Z",
+   "name": "sha256: a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b",
+   "description": "Hash i CrowdStrikes indikatorlista för Apereo CAS-kampanjen (troligen exploateringsbinären /tmp/poc) – okänd (CrowdStrike: ej attribuerad; språkspår tyder på turkisktalande operatör) – Filhash från CrowdStrikes rapport; sök i EDR-telemetri på Linux-servrar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-256' = 'a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-10-04T00:00:00Z",
+   "valid_until": "2027-03-07T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+    }
+   ]
+  }
+ ]
+}

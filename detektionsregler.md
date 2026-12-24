@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-23
+Senast uppdaterad: 2026-12-24
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,8 @@ Senast uppdaterad: 2026-12-23
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| CrowdStrike "LLM-Assisted Campaign Against Apereo CAS" (2026-12-07) | Inga regler, men jaktledtrådar från tre intrång där en LLM-assisterad operatör tog sig in via Apereo CAS: alla kommandon som barn till Java-processen för CAS, omvända skal via `openssl s_client` och BusyBox `ssl_client`, SSH-nycklar i tjänstekontots `authorized_keys`, uppräkning av EDR-processer och `clear` före varje fasbyte; CrowdStrike bedömer att signatur- och IOC-baserad detektion är "largely ineffective" | MDE för Linux, auditd |
+| Sophos CTU "Pointing a Cursor at evading detection" (dec 2026) | 19 detektionsnamn mot en aktörs AI-agentbyggda (Cursor) laddare och verktyg, bl.a. ATK/ExtC2-A, ATK/Kroast-A/-B, AMSI/BloodH-A, Troj/MeterMem-A/-B, Troj/CobalMem-A/-B/-C, ATK/SecDump-A och ATK/Impacket-A–E | Sophos |
 | Okta Threat Intelligence O-UNC-103 (2026-12-17, via BleepingComputer och ForeThreat, sekundär) | Inga regler, men signaler från ett ARTEX-kluster som tog sig in med stulna privilegierade uppgifter och token där MFA inte krävdes: sessioner som byter operativsystem inom sekunder, upprepade försök att nå appar som kontot inte är tilldelat, registreringar från engångsdomäner, nya användare och återställda lösenord och MFA-faktorer på privilegierade konton. Rekommenderar MFA i policyn även för tjänstekonton, API-tjänsteintegrationer i stället för långlivade tjänstekontouppgifter, IP-begränsade API-token och passkeys | Entra ID, Okta, alla identitetsplattformar |
 | Sophos CTU "Agentic AI framework drives web application attack" (ca dec 2026) | 14 Taegis-motåtgärder från en agentisk attack via Azure App Service mot SQL Server, bl.a. Suspicious MSSQL Server Command via XP_CMDSHELL, Decoding Web Shell on Microsoft Internet Information Server, PowerShell DownloadData Command, Task Scheduled to Execute Content from Public Directory och Enumeration of Domain Admins Group | Sophos Taegis |
 | Zscaler ThreatLabz "China-nexus threat actor weaponizes Cairn" (2026-12-09) | Detektionsnamnen Shell.Downloader.Snowlight och Shell.Downloader.VShell för verktygen som en kinesisktalande Cairn-operatör lade efter fotfäste; ThreatDefence har sedan tidigare Sentinel-regeln för VShell/SNOWLIGHT ("general", 2.13.0) | Zscaler, Sentinel |
@@ -53,6 +55,7 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| Värd (Linux) | LLM-assisterad operatör efter exploatering av Java-SSO | alla kommandon som barn till Java-processen; kluster under en sekund med pauser på 5–21 min; `clear` före varje fasbyte; sju tunnelmetoder i snabb följd; städfas på nästan 80 kommandon; huvudmålet (TOTP-frön, Kerberos-keytabs, SAML-/JWT-nycklar) nått efter ca 10 min – ingen larmgräns i källan (CrowdStrike 2026-12-07) | DeviceProcessEvents (MDE för Linux), auditd/Syslog |
 | Identitet | Session byter operativsystem inom sekunder | en inloggningssession som börjar på ett operativsystem och avslutas på ett annat inom sekunder; upprepade försök att nå appar som kontot inte är tilldelat; efter intrånget nya användare och återställda lösenord och MFA-faktorer på andra privilegierade konton; ingen siffra i källan (Okta, O-UNC-103, via sekundärkällor) | SigninLogs, AADNonInteractiveUserSignInLogs, AuditLogs |
 | Moln | Uppräkning följd av ny eller ändrad uppgift | en identitet från okänd källa räknar upp molnanvändare, grupper, policyer eller nycklar och skapar eller ändrar sedan uppgifter; ingen larmgräns i källan (Rapid7 2026-12-21, via ForeThreat, sekundär) | AuditLogs, AzureActivity, AWSCloudTrail |
 | AI-trafik/värd | Agent och människa jagar API-nycklar på en exponerad AI-gateway | ny Python-fil per kommando (falsk MCP stdio-server), läsning av `/proc/*/environ` och gatewayens konfigfil, förfalskad UI-cookie med huvudnyckeln, bytt root-lösenord; ca 30 proxyadresser i tre /24-nät under ca 10 h; ingen larmgräns i källan (Reworr AI Honeypot 2026-12-18) | DeviceProcessEvents/auditd, Syslog (sshd), proxy- och gatewayloggar |
