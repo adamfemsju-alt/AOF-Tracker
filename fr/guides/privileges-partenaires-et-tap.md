@@ -30,7 +30,7 @@ L'objectif est qu'aucun partenaire n'ait plus de droits dans votre environnement
 4. **Supprimer ce qui n'est pas nécessaire.** Mettez fin à une relation sans contrat ou inutilisée depuis longtemps : sélectionnez le partenaire, **Remove roles**, **Yes**. Les deux parties reçoivent un courriel indiquant que la relation a pris fin. Les membres du groupe de sécurité du partenaire perdent alors leur accès.
 5. **Demander des rôles plus restreints.** Demandez au partenaire de créer une nouvelle relation avec uniquement les rôles nécessaires, par exemple des rôles de support plutôt que d'administrateur, et pour la durée la plus courte possible. Le rôle d'administrateur général ne doit pas en faire partie.
 6. **Désactiver la prolongation automatique.** La prolongation automatique prolonge une relation de six mois à chaque fois jusqu'à ce que quelqu'un la désactive. Demandez au partenaire de la désactiver, afin que la relation doive être approuvée à nouveau.
-7. **Examiner les applications du partenaire.** Sous **Entra ID > Enterprise applications**, examinez les applications que le partenaire a ajoutées ou dont il est propriétaire. La propriété Graph appOwnerOrganizationId indique quel locataire possède une application. Supprimez les applications du partenaire qui ne sont pas utilisées et examinez les autorisations accordées à celles qui sont nécessaires.
+7. **Examiner les applications du partenaire.** Sous **Entra ID > Enterprise applications**, examinez les applications que le partenaire a ajoutées ou dont il est propriétaire. La propriété Graph appOwnerOrganizationId indique quel locataire possède une application. Supprimez les applications du partenaire qui ne sont pas utilisées et examinez les autorisations accordées à celles qui sont nécessaires. Chaque application doit avoir un propriétaire nommé dans votre organisation, et les autorisations Graph à privilèges élevés que l'application n'utilise pas doivent être supprimées.
 8. **Répéter chaque trimestre** et à chaque modification de contrat. Intégrez cet examen à la routine de suivi des fournisseurs.
 
 ## Partie 2 : Restreindre les passes d'accès temporaires
@@ -41,7 +41,7 @@ La stratégie se trouve sous **Entra ID > Authentication methods > Policies > Te
 
 | Paramètre | Par défaut | Recommandation |
 | --- | --- | --- |
-| Activé | Dépend du locataire | Uniquement si vous utilisez le TAP, par exemple pour l'arrivée de nouveaux collaborateurs |
+| Activé | Dépend du locataire | Si vous utilisez le TAP, par exemple pour l'arrivée de nouveaux collaborateurs ou pour la récupération via le service d'assistance |
 | Inclure | Tous les utilisateurs | Un groupe pour les nouveaux arrivants et la récupération, pas tout le monde |
 | Exclure | – | Administrateurs, comptes d'accès d'urgence et comptes de service |
 | Durée de vie minimale | 1 heure | 1 heure |
@@ -55,7 +55,7 @@ La stratégie se trouve sous **Entra ID > Authentication methods > Policies > Te
 1. Attribuez ces rôles à peu de personnes, et uniquement de façon limitée dans le temps via Privileged Identity Management si vous en disposez.
 2. N'accordez pas ces rôles aux partenaires via GDAP s'ils n'en ont pas besoin. C'est précisément la voie utilisée par l'attaquant lors de l'intrusion de décembre.
 3. Exigez que la personne qui crée un passe ait d'abord vérifié l'utilisateur par un autre canal, par exemple un appel vidéo avec pièce d'identité.
-4. Si vous n'utilisez pas du tout le TAP : laissez la stratégie désactivée.
+4. Si vous n'utilisez pas le TAP : laissez la stratégie désactivée. Si le service d'assistance remet aux utilisateurs un passe plutôt qu'un mot de passe temporaire lors d'une récupération, ce qui est préférable, la stratégie doit être activée avec les paramètres ci-dessus, et les alertes de la partie 2b doivent être déployées avant son activation.
 
 Deux points à connaître : un nouveau passe remplace un passe valide, et les jetons émis lors d'une connexion par TAP restent valides au plus jusqu'à l'expiration du passe, mais les sessions existantes ne sont pas révoquées lorsque le passe est supprimé. Révoquez donc les sessions séparément en cas de soupçon d'abus.
 
@@ -96,8 +96,22 @@ SigninLogs
 | Passe depuis un lieu inattendu | Connexion par passe depuis un pays ou un réseau qui n'est pas le vôtre | Moyenne |
 | Nombreux passes | Plus de trois passes créés par la même personne en 24 heures | Moyenne |
 | Chaque passe | Tous les passes créés sont envoyés vers un canal pour un examen quotidien | Faible |
+| Rôle d'administrateur activé | Quelqu'un active ou se voit attribuer un rôle privilégié, y compris via Privileged Identity Management | Moyenne |
+| Activité suspecte signalée | Un utilisateur signale une demande MFA qu'il n'a pas lancée | Élevée |
 
 Microsoft Defender XDR dispose aussi de ses propres alertes sur l'usage suspect des passes d'accès temporaires. Vérifiez qu'elles sont actives et qu'elles arrivent dans la file des incidents. Les noms exacts des alertes n'ont pas pu être confirmés pour ce guide.
+
+## Partie 2c : Protéger les stratégies, les signalements des utilisateurs et l'accès d'urgence
+
+Trois paramètres rendent plus difficile pour un attaquant disposant de droits d'administration d'abaisser la protection, et plus facile pour les utilisateurs de donner l'alerte. Les deux premiers ne sont pas vérifiés par le benchmark CIS pour Microsoft 365.
+
+1. **Actions protégées pour l'accès conditionnel.** Exigez une connexion renforcée de quiconque crée, modifie ou supprime des stratégies d'accès conditionnel et des emplacements nommés. Cela nécessite Entra ID P1.
+    1. Créez un contexte d'authentification sous **Entra ID > Conditional Access > Authentication contexts**.
+    2. Créez une stratégie d'accès conditionnel qui s'applique à ce contexte et exige une MFA résistante à l'hameçonnage. Excluez les comptes d'accès d'urgence et activez la stratégie, pas seulement en mode rapport.
+    3. Sous **Entra ID > Roles & admins > Protected actions**, associez le contexte aux autorisations de création, de modification et de suppression des stratégies d'accès conditionnel et des emplacements nommés.
+    4. Testez avec un second compte administrateur avant de vous déconnecter, afin que personne ne soit bloqué.
+2. **Permettre aux utilisateurs de signaler une activité suspecte.** Sous **Entra ID > Authentication methods > Settings**, réglez **Report suspicious activity** sur **Enabled** pour tous les utilisateurs, et non sur géré par Microsoft. Un utilisateur qui reçoit une demande MFA qu'il n'a pas lancée peut alors la signaler immédiatement.
+3. **Comptes d'accès d'urgence uniquement avec une connexion résistante à l'hameçonnage.** Les comptes d'accès d'urgence ne doivent pouvoir se connecter qu'avec, par exemple, des clés FIDO2, être exclus du TAP et déclencher une alerte à chaque connexion.
 
 ## Partie 3 : Examiner son propre environnement en cas d'incident chez un partenaire
 
@@ -163,6 +177,11 @@ Examinez en particulier les lignes où l'acteur est un compte du partenaire ou e
 - [ ] Alertes Defender XDR sur les passes suspects vérifiées
 - [ ] Procédure en cas d'incident chez un partenaire intégrée au plan d'incident, avec les requêtes de la partie 3
 - [ ] Examen des relations avec les partenaires inscrit comme tâche trimestrielle
+- [ ] Chaque application d'entreprise a un propriétaire et aucune autorisation Graph à privilèges élevés inutilisée
+- [ ] Actions protégées exigées pour les modifications de l'accès conditionnel
+- [ ] Signalement d'activité suspecte activé pour tous les utilisateurs
+- [ ] Comptes d'accès d'urgence connectés uniquement avec une méthode résistante à l'hameçonnage
+- [ ] Locataire vérifié à la fois par rapport au benchmark CIS et aux recommandations de Microsoft, par exemple avec l'outil open source Maester
 
 ## Sources
 
@@ -172,5 +191,6 @@ Examinez en particulier les lignes où l'acteur est un compte du partenaire ou e
 - [Configure Temporary Access Pass](https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass) – Microsoft Learn
 - [Cyber security incident update](https://www.dickerdata.com.au/blog/cyber-security-incident-update) – Dicker Data, 2026-12-21
 - [Hackers breach Microsoft cloud partner environments at Dicker Data](https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/) – BleepingComputer, 2026-12-22 (secondaire)
+- [Microsoft Entra security recommendations vs CIS Benchmark](https://ellisbarrett.com/blog/microsoft-entra-security-recommendations-vs-cis-benchmark/) – ellisbarrett.com, 2026-12-21 (secondaire)
 
 Les noms d'opérations et de champs des requêtes KQL s'appuient sur le schéma des journaux d'Entra ID et n'ont pas été testés sur un espace de travail.

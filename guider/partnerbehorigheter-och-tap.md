@@ -29,7 +29,7 @@ Målet är att ingen partner har mer behörighet i er miljö än avtalet kräver
 4. **Ta bort det som inte behövs.** En relation som saknar avtal eller inte har använts på länge avslutas: välj partnern, **Ta bort roller**, **Ja**. Båda parter får e-post om att relationen avslutats. Den som tillhörde partnerns säkerhetsgrupp förlorar då åtkomsten.
 5. **Be om snävare roller.** Be partnern skapa en ny relation med bara de roller som behövs, t.ex. supportroller i stället för administratörsroller, och med kortast möjliga giltighetstid. Global administratör ska inte ingå.
 6. **Stäng av automatisk förlängning.** Automatisk förlängning förlänger en relation med sex månader i taget tills någon stänger av den. Be partnern stänga av den, så att relationen måste godkännas på nytt.
-7. **Granska partnerns appar.** Under **Entra ID > Företagsprogram** granskar du appar som partnern har lagt till eller äger. Graph-egenskapen appOwnerOrganizationId visar vilken klient som äger en app. Ta bort appar från partnern som inte används, och granska vilka behörigheter de som behövs har fått.
+7. **Granska partnerns appar.** Under **Entra ID > Företagsprogram** granskar du appar som partnern har lagt till eller äger. Graph-egenskapen appOwnerOrganizationId visar vilken klient som äger en app. Ta bort appar från partnern som inte används, och granska vilka behörigheter de som behövs har fått. Varje app ska ha en namngiven ägare hos er, och Graph-behörigheter med hög behörighet som appen inte använder ska tas bort.
 8. **Upprepa kvartalsvis** och vid varje avtalsändring. Lägg in granskningen i rutinen för leverantörsuppföljning.
 
 ## Del 2: Begränsa tillfälliga åtkomstpass
@@ -40,7 +40,7 @@ Policyn finns under **Entra ID > Autentiseringsmetoder > Principer > Temporary A
 
 | Inställning | Standard | Rekommendation |
 | --- | --- | --- |
-| Aktiverad | Beror på klienten | Bara om ni använder TAP, t.ex. vid introduktion av nya medarbetare |
+| Aktiverad | Beror på klienten | Om ni använder TAP, t.ex. vid introduktion av nya medarbetare eller för återställning via servicedesken |
 | Inkludera | Alla användare | En grupp för nyanställda och återställning, inte alla |
 | Exkludera | – | Administratörer, nödåtkomstkonton och tjänstekonton |
 | Minsta livslängd | 1 timme | 1 timme |
@@ -54,7 +54,7 @@ Policyn finns under **Entra ID > Autentiseringsmetoder > Principer > Temporary A
 1. Ge de här rollerna till få personer, och bara tidsbegränsat via Privileged Identity Management om ni har det.
 2. Ge inte partner rollerna via GDAP om de inte behöver dem. Det var just den vägen angriparen använde i decemberintrånget.
 3. Kräv att den som skapar ett pass först har verifierat användaren via en annan kanal, t.ex. ett videosamtal med legitimation.
-4. Om ni inte använder TAP alls: låt policyn vara avstängd.
+4. Om ni inte använder TAP: låt policyn vara avstängd. Om servicedesken ger användare ett pass i stället för ett tillfälligt lösenord vid återställning, vilket är att föredra, ska policyn vara påslagen med inställningarna ovan och larmen i del 2b driftsatta innan den slås på.
 
 Två saker att känna till: ett nytt pass ersätter ett giltigt, och token som utfärdats vid en TAP-inloggning gäller som längst till passets slutdatum, men befintliga sessioner återkallas inte när passet tas bort. Återkalla därför sessioner separat vid misstanke om missbruk.
 
@@ -95,8 +95,22 @@ SigninLogs
 | Pass från oväntad plats | Inloggning med pass från ett land eller nät som inte är ert | Medel |
 | Många pass | Fler än tre pass skapade av samma person inom ett dygn | Medel |
 | Varje pass | Alla skapade pass skickas till en kanal för daglig genomgång | Låg |
+| Aktiverad adminroll | Någon aktiverar eller tilldelas en privilegierad roll, även via Privileged Identity Management | Medel |
+| Rapporterad misstänkt aktivitet | En användare rapporterar en MFA-begäran som hen inte startat | Hög |
 
 Microsoft Defender XDR har även egna larm för misstänkt användning av tillfälliga åtkomstpass. Kontrollera att de är aktiva och att de når incidentkön. De exakta larmnamnen har inte kunnat bekräftas för den här guiden.
+
+## Del 2c: Skydda policyer, användarnas varningar och nödåtkomst
+
+Tre inställningar gör det svårare för en angripare med adminbehörighet att sänka skyddet, och lättare för användarna att slå larm. De två första kontrolleras inte av CIS-benchmarken för Microsoft 365.
+
+1. **Skyddade åtgärder för villkorlig åtkomst.** Kräv extra stark inloggning av den som skapar, ändrar eller tar bort policyer för villkorlig åtkomst och namngivna platser. Det kräver Entra ID P1.
+    1. Skapa en autentiseringskontext under **Entra ID > Villkorlig åtkomst > Autentiseringskontexter**.
+    2. Skapa en policy för villkorlig åtkomst som gäller den kontexten och kräver nätfiskeresistent MFA. Undanta nödåtkomstkontona och slå på policyn, inte bara i rapportläge.
+    3. Under **Entra ID > Roller och administratörer > Skyddade åtgärder** kopplar du kontexten till behörigheterna för att skapa, ändra och ta bort policyer för villkorlig åtkomst och namngivna platser.
+    4. Testa med ett andra administratörskonto innan du loggar ut, så att ingen låses ute.
+2. **Låt användarna rapportera misstänkt aktivitet.** Under **Entra ID > Autentiseringsmetoder > Inställningar** sätter du **Rapportera misstänkt aktivitet** till **Aktiverad** för alla användare, inte Microsoft-hanterat. En användare som får en MFA-begäran hen inte själv har startat kan då rapportera den direkt.
+3. **Nödåtkomstkonton bara med nätfiskeresistent inloggning.** Nödåtkomstkontona ska bara kunna logga in med t.ex. FIDO2-nycklar, vara undantagna från TAP och ge larm vid varje inloggning.
 
 ## Del 3: Granska den egna miljön vid incident hos en partner
 
@@ -162,6 +176,11 @@ Kontrollera särskilt rader där utföraren är ett partnerkonto eller saknas he
 - [ ] Defender XDR-larm för misstänkta pass kontrollerade
 - [ ] Rutin för incident hos partner inlagd i incidentplanen, med frågorna i del 3
 - [ ] Granskning av partnerrelationer inlagd som kvartalsuppgift
+- [ ] Varje företagsprogram har en ägare och inga oanvända Graph-behörigheter med hög behörighet
+- [ ] Skyddade åtgärder krävs för ändringar i villkorlig åtkomst
+- [ ] Rapportera misstänkt aktivitet påslaget för alla användare
+- [ ] Nödåtkomstkonton loggar bara in med nätfiskeresistent metod
+- [ ] Klienten kontrollerad mot både CIS-benchmarken och Microsofts egna rekommendationer, t.ex. med det öppna verktyget Maester
 
 ## Källor
 
@@ -171,5 +190,6 @@ Kontrollera särskilt rader där utföraren är ett partnerkonto eller saknas he
 - [Configure Temporary Access Pass](https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass) – Microsoft Learn
 - [Cyber security incident update](https://www.dickerdata.com.au/blog/cyber-security-incident-update) – Dicker Data, 2026-12-21
 - [Hackers breach Microsoft cloud partner environments at Dicker Data](https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/) – BleepingComputer, 2026-12-22 (sekundär)
+- [Microsoft Entra security recommendations vs CIS Benchmark](https://ellisbarrett.com/blog/microsoft-entra-security-recommendations-vs-cis-benchmark/) – ellisbarrett.com, 2026-12-21 (sekundär)
 
 KQL-frågornas operations- och fältnamn bygger på Entra ID:s loggschema och har inte provkörts mot en arbetsyta.
