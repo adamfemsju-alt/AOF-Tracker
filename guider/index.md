@@ -10,3 +10,6 @@ Steg-för-steg-guider för att genomföra åtgärder ur [riskregistret]({{ '/ris
 | Guide | Risk | Plattform | Uppdaterad |
 |---|---|---|---|
 | [Partners delegerade behörigheter och tillfälliga åtkomstpass]({{ '/guider/partnerbehorigheter-och-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-25 |
+| [Kontrollera din egen perimeter]({{ '/perimeter-tips.html' | relative_url }}) | R04, R19 | Internetexponerade system och söktjänster | Löpande |
+| [Perimeterkontroll med Censys]({{ '/perimeter/censys.html' | relative_url }}) | R04, R19 | Censys | 2026-12-05 |
+| [Kontrollera ditt hemnät]({{ '/perimeter/hemma.html' | relative_url }}) | R15 | Hemrouter och uppkopplade enheter | 2026-12-20 |
