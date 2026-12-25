@@ -1,0 +1,15 @@
+{
+ "type": "bundle",
+ "id": "bundle--6ccd8830-faf8-5239-a20d-d4490019f77f",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  }
+ ]
+}

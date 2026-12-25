@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-24
+Senast uppdaterad: 2026-12-25
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,8 @@ Senast uppdaterad: 2026-12-24
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| Unit 42 "Breaking the Agentic Attack Lifecycle" (2026-12-21) | Inga regelfiler, men konkreta detektioner med trösklar för Active Directory: lösenordssprejning (4625 typ 3, NGFW-larmet "SMB User Password Brute Force Attempt"), Kerberoasting och AS-REP-roasting (4768/4769/4738), pass-the-hash (4624 + 4672), SMB-svep (5140) och BloodHound/SharpHound (5145 mot srvsvc, lsarpc, samr); dessutom PowerShell-loggning 4103/4104/400, AD CS-granskning, larm på EDR-manipulation och kostnadstoppar för LLM, och automatisk inneslutning vid pass-the-hash och vid 4720/4732 utan ärende | Windows-säkerhetslogg (Sentinel, Defender XDR), Palo Alto Networks NGFW, Cortex XDR |
+| Microsoft "Behind the prompts" (2026-12-23) | Inga regler eller indikatorer; råd att utreda appar som plötsligt hämtar miljontals kundposter tillsammans med identitets-, ändpunkts- och molnaktivitet, och att låta automatisk attackavbrytning i Defender vara påslagen | Defender XDR |
 | CrowdStrike "LLM-Assisted Campaign Against Apereo CAS" (2026-12-07) | Inga regler, men jaktledtrådar från tre intrång där en LLM-assisterad operatör tog sig in via Apereo CAS: alla kommandon som barn till Java-processen för CAS, omvända skal via `openssl s_client` och BusyBox `ssl_client`, SSH-nycklar i tjänstekontots `authorized_keys`, uppräkning av EDR-processer och `clear` före varje fasbyte; CrowdStrike bedömer att signatur- och IOC-baserad detektion är "largely ineffective" | MDE för Linux, auditd |
 | Sophos CTU "Pointing a Cursor at evading detection" (dec 2026) | 19 detektionsnamn mot en aktörs AI-agentbyggda (Cursor) laddare och verktyg, bl.a. ATK/ExtC2-A, ATK/Kroast-A/-B, AMSI/BloodH-A, Troj/MeterMem-A/-B, Troj/CobalMem-A/-B/-C, ATK/SecDump-A och ATK/Impacket-A–E | Sophos |
 | Okta Threat Intelligence O-UNC-103 (2026-12-17, via BleepingComputer och ForeThreat, sekundär) | Inga regler, men signaler från ett ARTEX-kluster som tog sig in med stulna privilegierade uppgifter och token där MFA inte krävdes: sessioner som byter operativsystem inom sekunder, upprepade försök att nå appar som kontot inte är tilldelat, registreringar från engångsdomäner, nya användare och återställda lösenord och MFA-faktorer på privilegierade konton. Rekommenderar MFA i policyn även för tjänstekonton, API-tjänsteintegrationer i stället för långlivade tjänstekontouppgifter, IP-begränsade API-token och passkeys | Entra ID, Okta, alla identitetsplattformar |
@@ -55,6 +57,12 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| AD | Lösenordssprejning över nätverksinloggning | 4625 (inloggningstyp 3) mot >10 unika konton från en IP inom 1 h, plus >100 försök per 24 h för långsam sprejning; >2 NGFW-larm "SMB User Password Brute Force Attempt" per användare inom 1–2 h (Unit 42 2026-12-21) | SecurityEvent, CommonSecurityLog |
+| AD | Kerberoasting från en enhet | RC4-biljetter för ≥4 användarbaserade tjänstekonton från samma enhet inom 12 h (4769) (Unit 42 2026-12-21) | SecurityEvent |
+| AD | Pass-the-hash | 4624 (typ 3) och 4672 inom 1 min på målvärden; 4624 (typ 9) med 4672 på källvärden (Unit 42 2026-12-21) | SecurityEvent |
+| AD | SMB- och BloodHound-uppräkning | 5140 mot >30 unika mål inom 5 min eller mot adminresurser; 5145 mot srvsvc, lsarpc och samr från samma källa på under en minut (Unit 42 2026-12-21) | SecurityEvent |
+| Allmänt | Komprimerade faser och långa pauser | en domän kan falla på under 3 h; skurar kan ligga timmar eller dagar isär – spara minst 90 dagars identitets- och kataloglogg; molntoken kan leva 60–90 min efter avstängt konto (Unit 42 2026-12-21) | SigninLogs, AuditLogs, SecurityEvent |
+| Databas | Massexport av kunddata | ca 19,25 miljoner poster ur sex tabeller exporterade på nio minuter av en ARTEX-operatör – utred appar som plötsligt hämtar miljontals poster; ingen larmgräns i källan (Microsoft 2026-12-23) | databasgranskning, applikationsloggar |
 | Värd (Linux) | LLM-assisterad operatör efter exploatering av Java-SSO | alla kommandon som barn till Java-processen; kluster under en sekund med pauser på 5–21 min; `clear` före varje fasbyte; sju tunnelmetoder i snabb följd; städfas på nästan 80 kommandon; huvudmålet (TOTP-frön, Kerberos-keytabs, SAML-/JWT-nycklar) nått efter ca 10 min – ingen larmgräns i källan (CrowdStrike 2026-12-07) | DeviceProcessEvents (MDE för Linux), auditd/Syslog |
 | Identitet | Session byter operativsystem inom sekunder | en inloggningssession som börjar på ett operativsystem och avslutas på ett annat inom sekunder; upprepade försök att nå appar som kontot inte är tilldelat; efter intrånget nya användare och återställda lösenord och MFA-faktorer på andra privilegierade konton; ingen siffra i källan (Okta, O-UNC-103, via sekundärkällor) | SigninLogs, AADNonInteractiveUserSignInLogs, AuditLogs |
 | Moln | Uppräkning följd av ny eller ändrad uppgift | en identitet från okänd källa räknar upp molnanvändare, grupper, policyer eller nycklar och skapar eller ändrar sedan uppgifter; ingen larmgräns i källan (Rapid7 2026-12-21, via ForeThreat, sekundär) | AuditLogs, AzureActivity, AWSCloudTrail |
@@ -216,6 +224,8 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 - **Fler namn på samma ramverk.** Trellix (2026-12-09) ser ARTEX även under namnen CORVID och TEST, och ThreatDefence (2026-12-12) beskriver Mergen som en omdöpt CyberStrike. Namnbaserade regler och titeljakt behöver kompletteras med beteende och kodsignaler.
 - **Fillösa laddare överlever patchen.** En NemesIIS-operatör som använde ARTEX lade en .NET-laddare i minnet hos IIS-arbetaren; den skriver inget till disk, så filsökning hittar den inte, och den lever kvar tills programpoolen återvinns (SOCRadar 2026-12-12).
 - **Agenter som håller sig under trösklarna.** En kinesisktalande Cairn-operatör gav agenten regler som högst 2 anrop per sekund och värd, högst 3 standardlösenord per konto och en enda liten uppladdning efter HEAD/OPTIONS (Zscaler 2026-12-09). Volymtrösklar missar sådana körningar – leta efter bredd, systematik och verktyg som SNOWLIGHT/VSHELL efter fotfäste.
+- **Billiga modeller och agentteam.** Operatörer på exponerade servrar använde billiga flashmodeller med hög cachning och växlade mellan leverantörer; en CyberStrikeAI-kampanj mot 25 mål kostade cirka 30 USD (Microsoft 2026-12-23). Kostnad stoppar inte angriparna, och larm på modelltrafik behöver täcka flera leverantörer.
+- **Namn, user-agents och käll-IP roterar hela tiden.** Unit 42 (2026-12-21) spårar 38 plattformar och rekommenderar att jaga på beteendetakt och sekvenser i stället för statiska indikatorer.
 - **Konsoler bakom webbutiker.** En ARTEX-panel dold bakom en webbutik med hemlig gateway-sökväg syns inte för internetskannrar, så exponeringssiffrorna kan vara för låga (NorForge via GBHackers, sekundär).
 
 ## 6. Jaga med en AI-agent – utan att lita blint på den

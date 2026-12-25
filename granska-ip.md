@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-24
+datum: 2026-12-25
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-24</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-25</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -21,7 +21,7 @@ datum: 2026-12-24
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
 - **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). "(jakt)" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
 - **Nät (AS, land):** nätägaren enligt [IPtoASN](https://iptoasn.com/) (via sapics/ip-location-db, PDDL). Landet är där nätet är registrerat – operatören kan sitta någon annanstans. Många adresser i samma AS kan tyda på ett hostingkluster.
-- **I dag:** 101 adresser från myndighetsvarningar, 130 från leverantörer och forskning, 13 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 126 från leverantörer och forskning, 13 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -291,10 +291,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `172[.]86[.]84[.]225` | aktiv | 65 (jakt) | AS14956 ROUTERHOSTING - RouterHosting LLC (US) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | ftp.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `103[.]229[.]52[.]185` | aktiv | 65 (jakt) | AS135918 DVS-AS-VN - VIET DIGITAL TECHNOLOGY LIABILITY COMPANY (VN) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | www.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `66[.]42[.]81[.]86` | aktiv | 70 | AS20473 AS-VULTR - The Constant Company, LLC (US) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: LiteLLM gateway, default admin key | AI-agent (artex, modell deepseek/v4.1-flash) | 2026-11-25 | 2026-12-25 |
-| `38[.]253[.]224[.]12` | aktiv | 70 | AS139952 TRIDATA-AS-ID - PT Trisari Data Indonusa (ID) | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Relä för GSocket- och SSH-tunnlar | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
-| `206[.]123[.]152[.]217` | aktiv | 70 | AS9009 M247 M247 Europe SRL (RO) | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | C2 för omvänt skal | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
-| `204[.]194[.]54[.]240` | aktiv | 70 | AS140869 TGL-AS-AP - Turing Group Limited (NZ) | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | C2 och nedladdningsserver; körde även CyberStrikeAI | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
-| `150[.]242[.]254[.]199` | aktiv | 70 | AS133469 MULTINET-IN - Multinet (Udaipur) Private Limited (IN) | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Mål för omvänt skal | Okänd, AI-agent (Unit 42) | 2026-11-24 | 2026-12-24 |
 
 </div>
 

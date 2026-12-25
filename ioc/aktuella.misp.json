@@ -2622,15 +2622,6 @@
   {
    "type": "filename",
    "category": "Artifacts dropped",
-   "value": "Pentest_raw_outputs.txt",
-   "to_ids": false,
-   "comment": "[AutoPentester] AutoPentester raw log in its log folder (default logs/): every task, proposed step, command and tool output, with PROPOSED STEPS FOR THE CURRENT ITTERATION: markers | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-09-25T00:00:00Z",
-   "last_seen": "2026-09-25T00:00:00Z"
-  },
-  {
-   "type": "filename",
-   "category": "Artifacts dropped",
    "value": "recon-output.txt",
    "to_ids": false,
    "comment": "[Cain] Model's recon answer after credential redaction, written to <workspace>/recon/ (src/cain_agent/handlers.py:68,370-371). Secrets in it are replaced by <REDACTED:<type>:<8 hex>> | konfidens 60 | endast jakt | status aktiv | AOF-Tracker",
@@ -4013,42 +4004,6 @@
    "comment": "DNS-rebinding mot 169.254.170.2 (ECS-metadata) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-02T00:00:00Z",
    "last_seen": "2026-12-02T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "204.194.54.240",
-   "to_ids": true,
-   "comment": "C2 och nedladdningsserver; körde även CyberStrikeAI | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-24T00:00:00Z",
-   "last_seen": "2026-11-24T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "150.242.254.199",
-   "to_ids": true,
-   "comment": "Mål för omvänt skal | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-24T00:00:00Z",
-   "last_seen": "2026-11-24T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "206.123.152.217",
-   "to_ids": true,
-   "comment": "C2 för omvänt skal | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-24T00:00:00Z",
-   "last_seen": "2026-11-24T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "38.253.224.12",
-   "to_ids": true,
-   "comment": "Relä för GSocket- och SSH-tunnlar | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-24T00:00:00Z",
-   "last_seen": "2026-11-24T00:00:00Z"
   },
   {
    "type": "url",
