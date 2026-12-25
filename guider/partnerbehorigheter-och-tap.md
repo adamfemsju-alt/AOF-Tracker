@@ -3,6 +3,8 @@ title: "Guide: partners delegerade behörigheter och tillfälliga åtkomstpass i
 ---
 # Guide: partners delegerade behörigheter och tillfälliga åtkomstpass i Microsoft Entra
 
+[In English]({{ '/en/guides/partner-privileges-and-tap.html' | relative_url }}) · [En français]({{ '/fr/guides/privileges-partenaires-et-tap.html' | relative_url }})
+
 [← Guider för åtgärder]({{ '/guider/' | relative_url }}) · Senast uppdaterad: 2026-12-25
 
 ## Syfte och förutsättningar

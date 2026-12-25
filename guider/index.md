@@ -3,6 +3,8 @@ title: Guider för åtgärder
 ---
 # Guider för åtgärder
 
+[In English]({{ '/en/guides/' | relative_url }}) · [En français]({{ '/fr/guides/' | relative_url }})
+
 Steg-för-steg-guider för att genomföra åtgärder ur [riskregistret]({{ '/riskregister.html' | relative_url }}). Varje guide anger vilken risk den hör till och vilka källor den bygger på. Kontrollera alltid mot källan och prova i en testmiljö innan du ändrar i produktion.
 
 | Guide | Risk | Plattform | Uppdaterad |
