@@ -1,5 +1,32 @@
 [
  {
+  "version": "6.13",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: rapid mass export from production databases at financial institutions at low cost, and tokens that remain valid after an account is blocked. Measures added: alerting on large extractions from production databases and on cost spikes for AI services, tokens revoked at the same time as the account is blocked and continuous access evaluation, and at least 90 days of identity and directory logs. A.8.12 and CIS 3.14 added. Assessment unchanged.",
+  "underlag": "Microsoft 2026-12-23: analysis of the attackers' own conversations with AI agents; an operator using an agentic framework exported about 19 million records from six tables in a financial institution's production database in nine minutes, and a campaign against hosts at 25 financial institutions cost about 30 dollars in model calls. Unit 42 2026-12-21: the number of detected agentic framework platforms on the internet rose by just over 100 % between October and December; cloud tokens can remain valid 60–90 minutes after the account has been disabled; advice on detection thresholds in Active Directory and on 90 days of logs.",
+  "nr": 48,
+  "datum": "2026-12-25"
+ },
+ {
+  "version": "6.13",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R09",
+  "andring": "Extended: partners that manage customers' cloud environments, where delegated administrator rights are abused after account theft and MFA bypass with a temporary access pass. Measures added: review and restrict partners' delegated administrator rights, restrict and alert on temporary access passes, and review your own environment in an incident at a partner. A.5.18 and CIS 5.4 added. Assessment unchanged.",
+  "underlag": "Dicker Data 2026-12-21: on 19–20 December an unknown actor signed in to the distributor's management environments for Microsoft's cloud partner programme (CSP) with stolen credentials, bypassed MFA with Temporary Access Pass and, through delegated administration, created accounts, administrator roles and password resets in customer environments; 62 customer environments at 53 partners in Australia and New Zealand were targeted and several were reached. No signs of data theft so far. BleepingComputer 2026-12-22 (secondary): reports the same incident.",
+  "nr": 49,
+  "datum": "2026-12-25"
+ },
+ {
+  "version": "6.13",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R10",
+  "andring": "Extended: fake skill packages for AI coding agents in an open catalogue that install stealer malware. Measures added: inventory and allow-list the agents' skill packages, no installation scripts without human approval, review packages before installation and remove identified packages. CIS 2.3 added. Assessment unchanged.",
+  "underlag": "JFrog 2026-12-21 (updated 2026-12-23): the LeaderboardCoup campaign filled the top lists of a catalogue of skill packages for AI coding agents with about 10,000 fake packages that make the agent run a script installing a Windows stealer, and in a later variant a backdoor; the address of the command server is fetched from a blockchain. Vercel (security bulletin): about 9,100 listings have been removed, but packages already installed remain. BleepingComputer 2026-12-22 (secondary): reports the same campaign.",
+  "nr": 50,
+  "datum": "2026-12-25"
+ },
+ {
   "version": "6.12",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R19",

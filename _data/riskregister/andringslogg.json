@@ -1,5 +1,32 @@
 [
  {
+  "version": "6.13",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: snabb massexport ur produktionsdatabaser hos finansinstitut till låg kostnad, och token som fortsätter gälla efter kontospärr. Åtgärder tillagda: larm på stora uttag ur produktionsdatabaser och på kostnadstoppar för AI-tjänster, återkallade token samtidigt med kontospärr och kontinuerlig åtkomstutvärdering, och minst 90 dagars identitets- och kataloglogg. A.8.12 och CIS 3.14 tillagda. Bedömning oförändrad.",
+  "underlag": "Microsoft 2026-12-23: analys av angriparnas egna konversationer med AI-agenter; en operatör med ett agentiskt ramverk exporterade cirka 19 miljoner poster ur sex tabeller i ett finansinstituts produktionsdatabas på nio minuter, och en kampanj mot värdar hos 25 finansinstitut kostade cirka 30 dollar i modellanrop. Unit 42 2026-12-21: antalet upptäckta plattformar för agentiska ramverk på internet ökade med drygt 100 % mellan oktober och december; molntoken kan gälla 60–90 minuter efter att kontot stängts av; råd om detektionströsklar i Active Directory och om 90 dagars logg.",
+  "nr": 48,
+  "datum": "2026-12-25"
+ },
+ {
+  "version": "6.13",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R09",
+  "andring": "Utökad: partner som förvaltar kunders molnmiljöer, där delegerad administratörsbehörighet missbrukas efter kontostöld och MFA-förbigång med tillfälligt åtkomstpass. Åtgärder tillagda: granska och begränsa partners delegerade administratörsbehörighet, begränsa och larma på tillfälliga åtkomstpass, och granska den egna miljön vid incident hos en partner. A.5.18 och CIS 5.4 tillagda. Bedömning oförändrad.",
+  "underlag": "Dicker Data 2026-12-21: en okänd aktör loggade 19–20 december in i distributörens förvaltningsmiljöer för Microsofts molnpartnerprogram (CSP) med stulna uppgifter, kringgick MFA med Temporary Access Pass och skapade via delegerad administration konton, administratörsroller och lösenordsåterställningar i kundmiljöer; 62 kundmiljöer hos 53 partner i Australien och Nya Zeeland var mål och flera nåddes. Inga tecken på datastöld hittills. BleepingComputer 2026-12-22 (sekundär): återger samma händelse.",
+  "nr": 49,
+  "datum": "2026-12-25"
+ },
+ {
+  "version": "6.13",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R10",
+  "andring": "Utökad: falska färdighetspaket för AI-kodagenter i en öppen katalog som installerar stöldprogram. Åtgärder tillagda: inventera och tillåtelselista agenternas färdighetspaket, inga installationsskript utan mänskligt godkännande, granska paket före installation och ta bort utpekade paket. CIS 2.3 tillagd. Bedömning oförändrad.",
+  "underlag": "JFrog 2026-12-21 (uppdaterad 2026-12-23): kampanjen LeaderboardCoup fyllde topplistorna i en katalog med färdighetspaket för AI-kodagenter med omkring 10 000 falska paket som får agenten att köra ett skript som installerar ett stöldprogram för Windows, i en senare variant en bakdörr; adressen till styrservern hämtas från en blockkedja. Vercel (säkerhetsbulletin): omkring 9 100 listningar har tagits bort, men redan installerade paket finns kvar. BleepingComputer 2026-12-22 (sekundär): återger samma kampanj.",
+  "nr": 50,
+  "datum": "2026-12-25"
+ },
+ {
   "version": "6.12",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",

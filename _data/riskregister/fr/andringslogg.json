@@ -1,5 +1,32 @@
 [
  {
+  "version": "6.13",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R19",
+  "andring": "Étendu : exportation massive et rapide depuis des bases de données de production d'établissements financiers à faible coût, et jetons qui restent valides après le blocage d'un compte. Mesures ajoutées : alerte sur les extractions massives depuis les bases de données de production et sur les pics de coût des services d'IA, révocation des jetons en même temps que le blocage du compte et évaluation continue de l'accès, et au moins 90 jours de journaux d'identité et d'annuaire. A.8.12 et CIS 3.14 ajoutés. Appréciation inchangée.",
+  "underlag": "Microsoft 2026-12-23 : analyse des propres conversations des attaquants avec des agents IA ; un opérateur utilisant un framework agentique a exporté environ 19 millions d'enregistrements de six tables de la base de données de production d'un établissement financier en neuf minutes, et une campagne contre des hôtes de 25 établissements financiers a coûté environ 30 dollars en appels de modèle. Unit 42 2026-12-21 : le nombre de plateformes de frameworks agentiques détectées sur Internet a augmenté d'un peu plus de 100 % entre octobre et décembre ; des jetons cloud peuvent rester valides 60 à 90 minutes après la désactivation du compte ; conseils sur les seuils de détection dans Active Directory et sur 90 jours de journaux.",
+  "nr": 48,
+  "datum": "2026-12-25"
+ },
+ {
+  "version": "6.13",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R09",
+  "andring": "Étendu : partenaires qui gèrent les environnements cloud de clients, dont les droits d'administration délégués sont détournés après un vol de compte et un contournement de la MFA par passe d'accès temporaire. Mesures ajoutées : examiner et restreindre les droits d'administration délégués des partenaires, restreindre les passes d'accès temporaires et alerter sur leur usage, et examiner son propre environnement en cas d'incident chez un partenaire. A.5.18 et CIS 5.4 ajoutés. Appréciation inchangée.",
+  "underlag": "Dicker Data 2026-12-21 : les 19 et 20 décembre, un acteur inconnu s'est connecté aux environnements de gestion du distributeur pour le programme de partenaires cloud de Microsoft (CSP) avec des identifiants volés, a contourné la MFA avec Temporary Access Pass et, via l'administration déléguée, a créé des comptes, des rôles d'administrateur et des réinitialisations de mots de passe dans des environnements clients ; 62 environnements clients de 53 partenaires en Australie et en Nouvelle-Zélande étaient visés et plusieurs ont été atteints. Aucun signe de vol de données à ce stade. BleepingComputer 2026-12-22 (secondaire) : relate le même incident.",
+  "nr": 49,
+  "datum": "2026-12-25"
+ },
+ {
+  "version": "6.13",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R10",
+  "andring": "Étendu : faux paquets de compétences pour agents de codage IA dans un catalogue ouvert qui installent un logiciel voleur. Mesures ajoutées : inventorier les paquets de compétences des agents et établir une liste d'autorisation, pas de scripts d'installation sans approbation humaine, examiner les paquets avant l'installation et supprimer les paquets signalés. CIS 2.3 ajouté. Appréciation inchangée.",
+  "underlag": "JFrog 2026-12-21 (mis à jour le 2026-12-23) : la campagne LeaderboardCoup a rempli les classements d'un catalogue de paquets de compétences pour agents de codage IA avec environ 10 000 faux paquets qui amènent l'agent à exécuter un script installant un voleur pour Windows, et dans une variante ultérieure une porte dérobée ; l'adresse du serveur de commande est récupérée sur une blockchain. Vercel (bulletin de sécurité) : environ 9 100 annonces ont été retirées, mais les paquets déjà installés restent. BleepingComputer 2026-12-22 (secondaire) : relate la même campagne.",
+  "nr": 50,
+  "datum": "2026-12-25"
+ },
+ {
   "version": "6.12",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R19",
