@@ -8,6 +8,24 @@ original: guider/index.md
 
 Step-by-step guides for implementing measures from the [risk register]({{ '/en/risk-register.html' | relative_url }}). Each guide states which risk it belongs to and which sources it is based on. Always check against the source and try changes in a test environment before changing production.
 
+## The series: five measures that give the most protection per euro
+
+Over the holidays we are producing a series of five guides that turn the risk register into concrete measures. The starting point is where measures do the most good relative to what they cost.
+
+Antwerp Management School describes how security investments can be prioritised as a pyramid with three tiers. At the base is basic cyber hygiene: MFA, patching, hardening, least privilege, segmentation and logging. It is judged by what it costs to implement and maintain. Only when the base and compliance are in place do more targeted, risk-based investments pay off ([source](https://www.antwerpmanagementschool.be/en/blog/from-gut-feel-to-gains-the-cybersecurity-roi-pyramid)).
+
+This matches what the risk register shows. A few basic controls cover most of the total risk, and most of them require no new licences, only settings and routines in what you already have.
+
+1. **Ten alerts that cover most attacks.** Monitoring and alerting covers 70 % of the register's total risk value. Published on 26 December.
+2. **Protect sign-in.** Phishing-resistant MFA and closed back doors, against account theft and extortion.
+3. **Exposed systems.** From vulnerability list to action within 24 hours, against the register's highest-rated risk.
+4. **Privileged access.** Separate admin accounts and protection of what matters most: AD, backup and virtualisation.
+5. **Backups that survive a ransomware attack.**
+
+Each guide states which risks in the register it reduces and contains concrete steps, queries to run and a checklist.
+
+## All guides
+
 | Guide | Risk | Platform | Updated |
 |---|---|---|---|
 | [Partners' delegated privileges and Temporary Access Pass]({{ '/en/guides/partner-privileges-and-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-25 |
