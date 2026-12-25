@@ -16,18 +16,19 @@ L'Antwerp Management School décrit comment hiérarchiser les investissements de
 
 Cela correspond à ce que montre le registre des risques. Quelques mesures élémentaires couvrent l'essentiel du risque total, et la plupart ne nécessitent aucune nouvelle licence, seulement des paramètres et des procédures dans ce dont on dispose déjà.
 
-1. **Dix alertes qui couvrent l'essentiel.** La surveillance et les alertes couvrent 70 % de la valeur de risque totale du registre. Publication le 26 décembre.
+1. **[Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}).** La surveillance et les alertes couvrent 70 % de la valeur de risque totale du registre. Publication le 26 décembre.
 2. **Protéger la connexion.** MFA résistante à l'hameçonnage et portes dérobées fermées, contre le vol de comptes et l'extorsion.
 3. **Systèmes exposés.** De la liste de vulnérabilités à l'action en 24 heures, contre le risque le plus élevé du registre.
 4. **Accès privilégiés.** Comptes d'administration séparés et protection de ce qui compte le plus : AD, sauvegardes et virtualisation.
 5. **Des sauvegardes qui résistent à un rançongiciel.**
 
-Chaque guide indique les risques du registre qu'il réduit et contient des étapes concrètes, des requêtes à exécuter et une liste de contrôle.
+Chaque guide indique les risques du registre qu'il réduit et contient des étapes concrètes, des requêtes à exécuter et une liste de contrôle. Lisez [l'article sur la série et le premier guide]({{ '/fr/guides/serie-partie-1.html' | relative_url }}).
 
 ## Tous les guides
 
 | Guide | Risque | Plateforme | Mise à jour |
 |---|---|---|---|
+| [Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
 | [Droits délégués des partenaires et passes d'accès temporaires]({{ '/fr/guides/privileges-partenaires-et-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-25 |
 | [Contrôlez votre propre périmètre]({{ '/fr/perimeter.html' | relative_url }}) | R04, R19 | Systèmes exposés sur Internet et services de recherche | En continu |
 | [Contrôle du périmètre avec Censys]({{ '/fr/perimeter/censys.html' | relative_url }}) | R04, R19 | Censys | 2026-12-05 |

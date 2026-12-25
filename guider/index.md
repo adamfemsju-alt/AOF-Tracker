@@ -5,6 +5,8 @@ title: Guider för åtgärder
 
 [In English]({{ '/en/guides/' | relative_url }}) · [En français]({{ '/fr/guides/' | relative_url }})
 
+<img src="{{ '/assets/guider/serien.png' | relative_url }}" alt="Pyramid i tre nivåer: riskbaserade satsningar överst, regelefterlevnad i mitten och grundläggande cyberhygien som bas med seriens fem guider." width="1200" height="630" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--ram);margin:8px 0 4px">
+
 Steg-för-steg-guider för att genomföra åtgärder ur [riskregistret]({{ '/riskregister.html' | relative_url }}). Varje guide anger vilken risk den hör till och vilka källor den bygger på. Kontrollera alltid mot källan och prova i en testmiljö innan du ändrar i produktion.
 
 ## Serien: fem åtgärder som ger mest skydd per krona
@@ -15,18 +17,19 @@ Antwerp Management School beskriver hur säkerhetsinvesteringar kan prioriteras 
 
 Det stämmer med vad riskregistret visar. Ett fåtal grundläggande kontroller berör huvuddelen av den samlade risken, och de flesta kräver inga nya licenser, bara inställningar och rutiner i det man redan har.
 
-1. **Tio larm som täcker det mesta.** Övervakning och larm berör 70 % av registrets samlade riskvärde. Publiceras 26 december.
+1. **[Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}).** Övervakning och larm berör 70 % av registrets samlade riskvärde. Publiceras 26 december.
 2. **Skydda inloggningen.** Nätfiskeresistent MFA och stängda bakvägar, mot kontostöld och utpressning.
 3. **Exponerade system.** Från sårbarhetslista till åtgärd inom ett dygn, mot registrets högst värderade risk.
 4. **Privilegierad åtkomst.** Separata adminkonton och skydd av det mest skyddsvärda: AD, backup och virtualisering.
 5. **Säkerhetskopior som klarar ett utpressningsangrepp.**
 
-Varje guide anger vilka risker i registret den minskar och har konkreta steg, frågor att köra och en checklista.
+Varje guide anger vilka risker i registret den minskar och har konkreta steg, frågor att köra och en checklista. Läs [inlägget om serien och den första guiden]({{ '/guider/serien-del-1.html' | relative_url }}).
 
 ## Alla guider
 
 | Guide | Risk | Plattform | Uppdaterad |
 |---|---|---|---|
+| [Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
 | [Partners delegerade behörigheter och tillfälliga åtkomstpass]({{ '/guider/partnerbehorigheter-och-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-25 |
 | [Kontrollera din egen perimeter]({{ '/perimeter-tips.html' | relative_url }}) | R04, R19 | Internetexponerade system och söktjänster | Löpande |
 | [Perimeterkontroll med Censys]({{ '/perimeter/censys.html' | relative_url }}) | R04, R19 | Censys | 2026-12-05 |
