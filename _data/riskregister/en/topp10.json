@@ -25,6 +25,17 @@
   },
   {
    "plats": 3,
+   "iso27002": "A.5.7",
+   "namn": "Threat intelligence",
+   "cis_safeguards": "No direct equivalent (closest 7.1)",
+   "atgard": "Follow CERT-SE/NCSC, CISA KEV and ENISA EU KEV every day. Turn this into patching, blocks and new alerts within a set time, and have one person responsible for the prioritisation.",
+   "tillgangar": "Internet-facing systems, industrial control systems, public services",
+   "risker": "R04, R02, R19, R06, R07, R05, R11",
+   "antal_hoga": 5,
+   "andel_av_samlad_risk": 42
+  },
+  {
+   "plats": 4,
    "iso27002": "A.8.8",
    "namn": "Vulnerability management",
    "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
@@ -35,7 +46,7 @@
    "andel_av_samlad_risk": 38
   },
   {
-   "plats": 4,
+   "plats": 5,
    "iso27002": "A.8.5",
    "namn": "Secure authentication",
    "cis_safeguards": "6.3, 6.4, 6.5",
@@ -46,7 +57,7 @@
    "andel_av_samlad_risk": 37
   },
   {
-   "plats": 5,
+   "plats": 6,
    "iso27002": "A.8.2",
    "namn": "Privileged access",
    "cis_safeguards": "5.4, 6.5, 6.8",
@@ -57,24 +68,13 @@
    "andel_av_samlad_risk": 35
   },
   {
-   "plats": 6,
+   "plats": 7,
    "iso27002": "A.5.17",
    "namn": "Management of credentials",
    "cis_safeguards": "5.2, 5.5, 3.11",
    "atgard": "Rotate and restrict API keys, machine keys and other secrets, and replace all secrets that an exploited server or a compromised account had access to. Replace long-lived service account secrets with short-lived integrations, give every service account an owner and use long unique passwords in a password manager.",
    "tillgangar": "API keys and access tokens, service accounts, machine keys for web applications, user accounts",
    "risker": "R04, R02, R09, R19, R14",
-   "antal_hoga": 4,
-   "andel_av_samlad_risk": 34
-  },
-  {
-   "plats": 7,
-   "iso27002": "A.5.7",
-   "namn": "Threat intelligence",
-   "cis_safeguards": "No direct equivalent (closest 7.1)",
-   "atgard": "Follow CERT-SE/NCSC, CISA KEV and ENISA EU KEV every day. Turn this into patching, blocks and new alerts within a set time, and have one person responsible for the prioritisation.",
-   "tillgangar": "Internet-facing systems, industrial control systems, public services",
-   "risker": "R04, R19, R06, R07, R05, R11",
    "antal_hoga": 4,
    "andel_av_samlad_risk": 34
   },

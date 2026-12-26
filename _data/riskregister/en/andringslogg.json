@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.14",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R02",
+  "andring": "Extended: agentic frameworks that automatically test stolen infostealer credentials against mail servers' SMTP login at scale, and self-registered accounts claiming government or military affiliation that obtain MFA and tokens. Measures added: monitor your own accounts in leaked infostealer logs and investigate the infected computer, disable legacy authentication such as SMTP AUTH and require phishing-resistant MFA on webmail and federation, and review self-registered accounts before they are allowed to register MFA. A.5.7 and CIS 4.8 added. Assessment unchanged.",
+  "underlag": "Hudson Rock 2026-12-25: two servers running an agentic framework tested about 182,000 infostealer credentials against SMTP at about 53 attempts per minute and succeeded for 344 email domains; when the model refused, the planner created a new task and the run continued (report read via a summary). SOCRadar 2026-12-23: agents from five exposed attacker servers attacked or probed 51 US government agencies; fake self-registrations claiming military affiliation obtained MFA and tokens on a defence sector platform, and one campaign tested leaked credentials against mail servers without finding valid accounts. No targets in the Nordics or the EU are mentioned.",
+  "nr": 51,
+  "datum": "2026-12-26"
+ },
+ {
   "version": "6.13",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R19",

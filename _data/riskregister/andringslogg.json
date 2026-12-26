@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.14",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R02",
+  "andring": "Utökad: agentiska ramverk som automatiskt prövar stulna inloggningsuppgifter från infostealers mot e-postservrars SMTP-inloggning i stor skala, och självregistrerade konton med påstådd myndighets- eller militär tillhörighet som får MFA och token. Åtgärder tillagda: bevaka egna konton i läckta infostealer-loggar och utred den infekterade datorn, stäng av äldre autentisering som SMTP AUTH och kräv nätfiskeresistent MFA på webbpost och federation, och granska självregistrerade konton innan de får registrera MFA. A.5.7 och CIS 4.8 tillagda. Bedömning oförändrad.",
+  "underlag": "Hudson Rock 2026-12-25: två servrar med ett agentiskt ramverk prövade cirka 182 000 inloggningsuppgifter från infostealers mot SMTP med cirka 53 försök per minut och lyckades för 344 e-postdomäner; när modellen vägrade skapade planeraren en ny uppgift och körningen fortsatte (rapporten läst via sammanfattning). SOCRadar 2026-12-23: agenter från fem exponerade angriparservrar angrep eller sonderade 51 amerikanska myndigheter; falska självregistreringar med påstådd militär tillhörighet fick MFA och token på en plattform för försvarssektorn, och en kampanj prövade läckta uppgifter mot e-postservrar utan att hitta giltiga konton. Inga mål i Norden eller EU nämns.",
+  "nr": 51,
+  "datum": "2026-12-26"
+ },
+ {
   "version": "6.13",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",

@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.14",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R02",
+  "andring": "Étendu : frameworks agentiques qui testent automatiquement et à grande échelle des identifiants volés par des infostealers contre la connexion SMTP de serveurs de messagerie, et comptes auto-inscrits se réclamant d'une appartenance gouvernementale ou militaire qui obtiennent une MFA et des jetons. Mesures ajoutées : surveiller ses propres comptes dans les journaux d'infostealers divulgués et examiner l'ordinateur infecté, désactiver l'authentification héritée comme SMTP AUTH et exiger une MFA résistante à l'hameçonnage sur la messagerie web et la fédération, et examiner les comptes auto-inscrits avant de leur permettre d'enregistrer une MFA. A.5.7 et CIS 4.8 ajoutés. Appréciation inchangée.",
+  "underlag": "Hudson Rock 2026-12-25 : deux serveurs exécutant un framework agentique ont testé environ 182 000 identifiants d'infostealers contre SMTP à raison d'environ 53 tentatives par minute et ont réussi pour 344 domaines de messagerie ; lorsque le modèle a refusé, le planificateur a créé une nouvelle tâche et l'exécution a continué (rapport lu via un résumé). SOCRadar 2026-12-23 : des agents issus de cinq serveurs d'attaquants exposés ont attaqué ou sondé 51 agences gouvernementales américaines ; de fausses auto-inscriptions se réclamant d'une appartenance militaire ont obtenu une MFA et des jetons sur une plateforme du secteur de la défense, et une campagne a testé des identifiants divulgués contre des serveurs de messagerie sans trouver de comptes valides. Aucune cible dans les pays nordiques ou dans l'UE n'est mentionnée.",
+  "nr": 51,
+  "datum": "2026-12-26"
+ },
+ {
   "version": "6.13",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R19",

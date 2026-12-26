@@ -25,6 +25,17 @@
   },
   {
    "plats": 3,
+   "iso27002": "A.5.7",
+   "namn": "Hotunderrättelser",
+   "cis_safeguards": "Ingen direkt motsvarighet (närmast 7.1)",
+   "atgard": "Följ CERT-SE/NCSC, CISA KEV och ENISA EU KEV varje dag. Omsätt det i patchning, spärrar och nya larm inom en bestämd tid, och ha en ansvarig som gör prioriteringen.",
+   "tillgangar": "Internetexponerade system, styrsystem, publika tjänster",
+   "risker": "R04, R02, R19, R06, R07, R05, R11",
+   "antal_hoga": 5,
+   "andel_av_samlad_risk": 42
+  },
+  {
+   "plats": 4,
    "iso27002": "A.8.8",
    "namn": "Hantering av sårbarheter",
    "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
@@ -35,7 +46,7 @@
    "andel_av_samlad_risk": 38
   },
   {
-   "plats": 4,
+   "plats": 5,
    "iso27002": "A.8.5",
    "namn": "Säker autentisering",
    "cis_safeguards": "6.3, 6.4, 6.5",
@@ -46,7 +57,7 @@
    "andel_av_samlad_risk": 37
   },
   {
-   "plats": 5,
+   "plats": 6,
    "iso27002": "A.8.2",
    "namn": "Privilegierad åtkomst",
    "cis_safeguards": "5.4, 6.5, 6.8",
@@ -57,24 +68,13 @@
    "andel_av_samlad_risk": 35
   },
   {
-   "plats": 6,
+   "plats": 7,
    "iso27002": "A.5.17",
    "namn": "Hantering av inloggningsuppgifter",
    "cis_safeguards": "5.2, 5.5, 3.11",
    "atgard": "Rotera och begränsa API-nycklar, maskinnycklar och andra hemligheter, och byt alla hemligheter som en utnyttjad server eller ett röjt konto har haft tillgång till. Ersätt långlivade hemligheter för tjänstekonton med kortlivade integrationer, ge varje tjänstekonto en ägare och använd långa unika lösenord i en lösenordshanterare.",
    "tillgangar": "API-nycklar och åtkomsttoken, tjänstekonton, maskinnycklar för webbapplikationer, användarkonton",
    "risker": "R04, R02, R09, R19, R14",
-   "antal_hoga": 4,
-   "andel_av_samlad_risk": 34
-  },
-  {
-   "plats": 7,
-   "iso27002": "A.5.7",
-   "namn": "Hotunderrättelser",
-   "cis_safeguards": "Ingen direkt motsvarighet (närmast 7.1)",
-   "atgard": "Följ CERT-SE/NCSC, CISA KEV och ENISA EU KEV varje dag. Omsätt det i patchning, spärrar och nya larm inom en bestämd tid, och ha en ansvarig som gör prioriteringen.",
-   "tillgangar": "Internetexponerade system, styrsystem, publika tjänster",
-   "risker": "R04, R19, R06, R07, R05, R11",
    "antal_hoga": 4,
    "andel_av_samlad_risk": 34
   },

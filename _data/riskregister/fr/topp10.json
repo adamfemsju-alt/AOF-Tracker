@@ -25,6 +25,17 @@
   },
   {
    "plats": 3,
+   "iso27002": "A.5.7",
+   "namn": "Renseignement sur les menaces",
+   "cis_safeguards": "Aucun équivalent direct (le plus proche : 7.1)",
+   "atgard": "Suivre chaque jour le CERT-SE/NCSC, CISA KEV et ENISA EU KEV. Traduire ces informations en correctifs, blocages et nouvelles alertes dans un délai fixé, et désigner un responsable chargé de la priorisation.",
+   "tillgangar": "Systèmes exposés sur Internet, systèmes de contrôle-commande, services ouverts au public",
+   "risker": "R04, R02, R19, R06, R07, R05, R11",
+   "antal_hoga": 5,
+   "andel_av_samlad_risk": 42
+  },
+  {
+   "plats": 4,
    "iso27002": "A.8.8",
    "namn": "Gestion des vulnérabilités",
    "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
@@ -35,7 +46,7 @@
    "andel_av_samlad_risk": 38
   },
   {
-   "plats": 4,
+   "plats": 5,
    "iso27002": "A.8.5",
    "namn": "Authentification sécurisée",
    "cis_safeguards": "6.3, 6.4, 6.5",
@@ -46,7 +57,7 @@
    "andel_av_samlad_risk": 37
   },
   {
-   "plats": 5,
+   "plats": 6,
    "iso27002": "A.8.2",
    "namn": "Droits d'accès privilégiés",
    "cis_safeguards": "5.4, 6.5, 6.8",
@@ -57,24 +68,13 @@
    "andel_av_samlad_risk": 35
   },
   {
-   "plats": 6,
+   "plats": 7,
    "iso27002": "A.5.17",
    "namn": "Gestion des identifiants",
    "cis_safeguards": "5.2, 5.5, 3.11",
    "atgard": "Renouveler et limiter les clés d'API, les clés machine et les autres secrets, et changer tous les secrets auxquels un serveur exploité ou un compte compromis avait accès. Remplacer les secrets de longue durée des comptes de service par des intégrations de courte durée, attribuer un propriétaire à chaque compte de service et utiliser des mots de passe longs et uniques dans un gestionnaire de mots de passe.",
    "tillgangar": "Clés d'API et jetons d'accès, comptes de service, clés machine des applications web, comptes utilisateurs",
    "risker": "R04, R02, R09, R19, R14",
-   "antal_hoga": 4,
-   "andel_av_samlad_risk": 34
-  },
-  {
-   "plats": 7,
-   "iso27002": "A.5.7",
-   "namn": "Renseignement sur les menaces",
-   "cis_safeguards": "Aucun équivalent direct (le plus proche : 7.1)",
-   "atgard": "Suivre chaque jour le CERT-SE/NCSC, CISA KEV et ENISA EU KEV. Traduire ces informations en correctifs, blocages et nouvelles alertes dans un délai fixé, et désigner un responsable chargé de la priorisation.",
-   "tillgangar": "Systèmes exposés sur Internet, systèmes de contrôle-commande, services ouverts au public",
-   "risker": "R04, R19, R06, R07, R05, R11",
    "antal_hoga": 4,
    "andel_av_samlad_risk": 34
   },
