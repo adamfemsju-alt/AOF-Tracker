@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-25
+Senast uppdaterad: 2026-12-26
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,9 @@ Senast uppdaterad: 2026-12-25
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| SOCRadar "ARTEX Agents Against U.S. Government Networks" (2026-12-23) | Inga regler, men jaktmål från fem exponerade angriparservrar: UA `artex-shodan-skill/1.0` och `artex-fofa-skill/1.0`, webbskal `artx877*.aspx/.ashx`, konton `pentest-i<n>`, `zzpentest<n>`, `artexi<n>`, rollen `ROLE_ZZPENTEST<n>`, WordPress-pluginet `artexrune8437f3`, inloggning från Cloudflare WARP; råd att granska självregistreringar med myndighets- eller militär tillhörighet och larma på nya administratörer, roller och utgående webhookar | Entra ID, webbloggar, WordPress, alla |
+| Hudson Rock "How Infostealer Credentials Fuel ARTEX Attacks" (2026-12-25) | Inga regler; ARTEX prövade infostealer-uppgifter mot SMTP i cirka 53 kontroller per minut. Råd: börja vid den infekterade datorn, granska autentiseringsloggar i alla tjänster som godtar samma uppgifter och prioritera konton utan andra faktor | Exchange Online (SigninLogs, Authenticated SMTP), e-postservrar |
+| ThreatDefence CLPZ-uppdatering (#148/#155, 2026-12-23–26) | Analysregeln "CLPZ kit user agent or route markers reached a web server" 1.2.0 och jakt 02 matchar nya planterade rutter (`/zqwscnh`, `/zqx86`, `/pwn-lua`, `/pwn-scan`, `/pwn-tcp`, `/pwn-log`) och reläfrågan `h=` + `&p=` + `&breq=`; Sigma-regeln för URI-markörer utökad; tre nya adresser i Suricata/Zeek/WAF; indikatorsvepningen matchar domäner bara som värd eller namn under den; Zeek matchar ARTEX-UA bara som egen token; nio AWS-regler i Elastic läser `aws.cloudtrail.request_parameters` | Sentinel, Sigma, Suricata, Zeek, Elastic, WAF |
 | Unit 42 "Breaking the Agentic Attack Lifecycle" (2026-12-21) | Inga regelfiler, men konkreta detektioner med trösklar för Active Directory: lösenordssprejning (4625 typ 3, NGFW-larmet "SMB User Password Brute Force Attempt"), Kerberoasting och AS-REP-roasting (4768/4769/4738), pass-the-hash (4624 + 4672), SMB-svep (5140) och BloodHound/SharpHound (5145 mot srvsvc, lsarpc, samr); dessutom PowerShell-loggning 4103/4104/400, AD CS-granskning, larm på EDR-manipulation och kostnadstoppar för LLM, och automatisk inneslutning vid pass-the-hash och vid 4720/4732 utan ärende | Windows-säkerhetslogg (Sentinel, Defender XDR), Palo Alto Networks NGFW, Cortex XDR |
 | Microsoft "Behind the prompts" (2026-12-23) | Inga regler eller indikatorer; råd att utreda appar som plötsligt hämtar miljontals kundposter tillsammans med identitets-, ändpunkts- och molnaktivitet, och att låta automatisk attackavbrytning i Defender vara påslagen | Defender XDR |
 | CrowdStrike "LLM-Assisted Campaign Against Apereo CAS" (2026-12-07) | Inga regler, men jaktledtrådar från tre intrång där en LLM-assisterad operatör tog sig in via Apereo CAS: alla kommandon som barn till Java-processen för CAS, omvända skal via `openssl s_client` och BusyBox `ssl_client`, SSH-nycklar i tjänstekontots `authorized_keys`, uppräkning av EDR-processer och `clear` före varje fasbyte; CrowdStrike bedömer att signatur- och IOC-baserad detektion är "largely ineffective" | MDE för Linux, auditd |
@@ -57,6 +60,9 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| Identitet | Självregistrering och konton med agentens namnmönster | självregistreringar som påstår myndighets- eller militär tillhörighet följda av MFA-registrering och token; användarnamn med "pentest", "artex" eller "zzpentest" följt av siffror; nya administratörer, roller och utgående webhookar på innehållsplattformar – ingen siffra i källan (SOCRadar 2026-12-23) | AuditLogs, SigninLogs, applikationsloggar |
+| E-post | Infostealer-uppgifter prövas mot SMTP | cirka 53 SMTP AUTH-kontroller per minut (6 343 på två timmar) över 344 domäner – takten över alla mål, inte en larmgräns för en organisation (Hudson Rock 2026-12-25) | SigninLogs (Authenticated SMTP), e-postserverns autentiseringsloggar |
+| Webb/Linux | Planterade gateway-rutter och sudoers-persistens | en enda träff räcker: rutter som `/clpz-s6-raw`, `/zqwscnh`, `/pwn-log`, frågan `h=`+`&p=`+`&breq=`, svarshuvudet `X-Clpz-Up` eller `/etc/sudoers.d/zz-clpz` (ThreatDefence, CLPZ) | W3CIISLog, CommonSecurityLog, auditd/Syslog |
 | AD | Lösenordssprejning över nätverksinloggning | 4625 (inloggningstyp 3) mot >10 unika konton från en IP inom 1 h, plus >100 försök per 24 h för långsam sprejning; >2 NGFW-larm "SMB User Password Brute Force Attempt" per användare inom 1–2 h (Unit 42 2026-12-21) | SecurityEvent, CommonSecurityLog |
 | AD | Kerberoasting från en enhet | RC4-biljetter för ≥4 användarbaserade tjänstekonton från samma enhet inom 12 h (4769) (Unit 42 2026-12-21) | SecurityEvent |
 | AD | Pass-the-hash | 4624 (typ 3) och 4672 inom 1 min på målvärden; 4624 (typ 9) med 4672 på källvärden (Unit 42 2026-12-21) | SecurityEvent |
@@ -206,6 +212,7 @@ Se även [perimeter-tips](perimeter-tips.html). På egna Linux- och Docker-värd
 
 ## 5. Kända luckor
 
+- **Modellens vägran stoppar inte agenten.** I ett ARTEX-fall försökte planeraren avbryta två gånger när behörigheten inte kunde verifieras, men skapade en ny uppgift inom ungefär en minut, och separata processer fortsatte (Hudson Rock 2026-12-25). Lita inte på att modellernas spärrar bromsar angrepp.
 - **Strängregler räcker inte.** När ThreatDefence körde ARTEX mot en labbapplikation larmade bara en av 867 Suricata-regler (ffuf-user-agenten). `norma/0.4` skrivs inte om av den konfigurerbara mål-UA:n och är därför kvar som signal – men kombinera alltid med beteende.
 - **TLS-fingeravtryck (JA3/JA4) pekar ut biblioteket, inte ramverket.** Python-klienter, OpenAI- och Anthropic-SDK:erna skickar samma handskakning som vanlig `httpx`; regler på dem ger mest falsklarm.
 

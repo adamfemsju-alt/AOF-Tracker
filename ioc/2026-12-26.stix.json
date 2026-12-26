@@ -1,0 +1,352 @@
+{
+ "type": "bundle",
+ "id": "bundle--0d506f2d-f6f6-5c71-a0ab-cfd032568b7b",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fdfac4de-4f1d-5dd9-a883-77a72f4eaec9",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "user-agent: clpz-s6-tools",
+   "description": "[CLPZ] Automated gateway and proxy interaction agent of the CLPZ kit – CLPZ operators – User agent i webb-, proxy- och gatewayloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'clpz-s6-tools']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--922ab4b3-2337-5cf4-a3a8-15b900c7a2de",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "user-agent: clpz-s9",
+   "description": "[CLPZ] Targeted administrative interface probe agent of the CLPZ kit – CLPZ operators – User agent i webb-, proxy- och gatewayloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'clpz-s9']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--86608b69-cff0-5c51-ba3c-115709603df6",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "ip: 191.5.126.28",
+   "description": "[CLPZ] High-volume source of automated proxy traffic and mTLS authentication attempts (Claro Brasil) – CLPZ operators – Adress som setts i CLPZ-intrånget enligt ThreatDefence; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '191.5.126.28']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-01-22T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6637a0f0-b7b2-53be-8d20-76754c639635",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "ip: 176.111.37.5",
+   "description": "[CLPZ] Source of automated proxy requests and gateway routing probes (HostRoyale) – CLPZ operators – Adress som setts i CLPZ-intrånget enligt ThreatDefence; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '176.111.37.5']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-01-22T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--aff39613-8513-5d9b-852c-1c8c601aae00",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "ip: 192.111.129.145",
+   "description": "[CLPZ] Source of automated API documentation and data source discovery probes (ColoCrossing) – CLPZ operators – Adress som setts i CLPZ-intrånget enligt ThreatDefence; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '192.111.129.145']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-01-22T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b761f654-51ef-575e-a9aa-0fbe032c24a8",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "user-agent: artex-shodan-skill/1.0",
+   "description": "ARTEX-färdighet som söker mål i Shodan (rekognosering) – ARTEX-operatörer (SOCRadar, kampanj 1–5) – User agent i webb-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'artex-shodan-skill/1.0']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c03ea9c0-9c31-524c-bfdd-e6e324a6c375",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "user-agent: artex-fofa-skill/1.0",
+   "description": "ARTEX-färdighet som söker mål i FOFA (rekognosering) – ARTEX-operatörer (SOCRadar, kampanj 1–5) – User agent i webb-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'artex-fofa-skill/1.0']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0a4b1a89-da54-5944-a4d1-f121bd70b377",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "filnamn: artx877v.ashx",
+   "description": "ARTEX-webbskal (intent-ID 877) mot amerikanska myndigheter – ARTEX-operatörer (SOCRadar) – Webbskal på IIS- och webbservrar; sök efter filen i webbroten.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'artx877v.ashx']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3141ef32-f945-5a0c-a6ee-81e4daa2361d",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "filnamn: artx877.aspx",
+   "description": "ARTEX-webbskal (variant) – ARTEX-operatörer (SOCRadar) – Webbskal på IIS- och webbservrar; sök efter filen i webbroten.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'artx877.aspx']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fb5153d8-6b1f-5b32-9f53-215783c9527f",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-26T06:30:30.000Z",
+   "modified": "2026-12-26T06:30:30.000Z",
+   "name": "filnamn: artx877s.aspx",
+   "description": "ARTEX-webbskal (variant) – ARTEX-operatörer (SOCRadar) – Webbskal på IIS- och webbservrar; sök efter filen i webbroten.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'artx877s.aspx']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "valid_until": "2027-03-23T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+    }
+   ]
+  }
+ ]
+}

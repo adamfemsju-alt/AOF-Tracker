@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-25
+datum: 2026-12-26
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-25</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-26</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -21,7 +21,7 @@ datum: 2026-12-25
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
 - **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). "(jakt)" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
 - **Nät (AS, land):** nätägaren enligt [IPtoASN](https://iptoasn.com/) (via sapics/ip-location-db, PDDL). Landet är där nätet är registrerat – operatören kan sitta någon annanstans. Många adresser i samma AS kan tyda på ett hostingkluster.
-- **I dag:** 101 adresser från myndighetsvarningar, 126 från leverantörer och forskning, 13 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 128 från leverantörer och forskning, 12 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -165,6 +165,9 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 
 | IP | Status | Konfidens | Nät (AS, land) | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|---|---|
+| `192[.]111[.]129[.]145` | aktiv | 80 | AS46562 PERFORMIVE - Performive LLC (US) | GitHub | [CLPZ] Source of automated API documentation and data source discovery probes (ColoCrossing) | CLPZ operators | 2026-12-23 | 2027-01-22 |
+| `191[.]5[.]126[.]28` | aktiv | 80 | AS263537 AS263537 - Via Fibra Internet Banda Larga EIRELI (BR) | GitHub | [CLPZ] High-volume source of automated proxy traffic and mTLS authentication attempts (Claro Brasil) | CLPZ operators | 2026-12-23 | 2027-01-22 |
+| `176[.]111[.]37[.]5` | aktiv | 80 | AS214743 COGENTO-AS Cogento Backbone Limited (HK) | GitHub | [CLPZ] Source of automated proxy requests and gateway routing probes (HostRoyale) | CLPZ operators | 2026-12-23 | 2027-01-22 |
 | `43[.]162[.]217[.]241` | aktiv | 70 (jakt) | AS132203 TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue (CN) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | Storm-3429 | 2026-12-22 | 2027-01-21 (molnadress) |
 | `43[.]162[.]133[.]89` | aktiv | 70 (jakt) | AS132203 TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue (CN) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | Storm-3429 | 2026-12-22 | 2027-01-21 (molnadress) |
 | `43[.]162[.]132[.]81` | aktiv | 70 (jakt) | AS132203 TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue (CN) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | App-only-inloggningar med läckta Ivanti-klienthemligheter (Entra ID) | Storm-3429 | 2026-12-22 | 2027-01-21 (molnadress) |
@@ -290,7 +293,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `45[.]198[.]224[.]217` | aktiv | 70 | AS215925 VPSVAULTHOST VPSVAULT.HOST LTD (GB) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-26 | 2026-12-26 |
 | `172[.]86[.]84[.]225` | aktiv | 65 (jakt) | AS14956 ROUTERHOSTING - RouterHosting LLC (US) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | ftp.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 | `103[.]229[.]52[.]185` | aktiv | 65 (jakt) | AS135918 DVS-AS-VN - VIET DIGITAL TECHNOLOGY LIABILITY COMPANY (VN) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | www.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
-| `66[.]42[.]81[.]86` | aktiv | 70 | AS20473 AS-VULTR - The Constant Company, LLC (US) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: LiteLLM gateway, default admin key | AI-agent (artex, modell deepseek/v4.1-flash) | 2026-11-25 | 2026-12-25 |
 
 </div>
 
@@ -314,7 +316,6 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 | `45[.]12[.]3[.]80` | falsklarmrisk | 10 (jakt) | AS6698 virtualsystems Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Tor-utgång i intrånget | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
 | `4[.]152[.]9[.]111` | falsklarmrisk | 10 (jakt) | AS8075 MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation (US) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar (molnvärd) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
 | `20[.]44[.]210[.]140` | falsklarmrisk | 10 (jakt) | AS8075 MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation (US) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar (molnvärd) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
-| `194[.]15[.]38[.]249` | falsklarmrisk | 10 (jakt) | AS48314 IP-PROJECTS Michael Sebastian Schinzel trading as IP-Projects GmbH & Co. KG (DE) | [intezer.com](https://intezer.com/blog/artex-self-sealing-security) | ARTEX-konsol (engelsk build), nåbar i 46 dagar | Okänd, Kina-baserad operatör (Intezer, medelhög säkerhet) | 2026-11-25 | 2026-12-25 |
 
 </div>
 
