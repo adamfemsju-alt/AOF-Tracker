@@ -6,11 +6,11 @@ original: guider/partnerbehorigheter-och-tap.md
 ---
 # Guide: partners' delegated privileges and Temporary Access Pass in Microsoft Entra
 
-[← Guides for measures]({{ '/en/guides/' | relative_url }}) · Last updated: 2026-12-25
+[← Guides for measures]({{ '/en/guides/' | relative_url }}) · **Version 2** · Last updated: 2026-12-27
 
 ## Purpose and prerequisites
 
-This guide implements three measures that were added to risk R09 (compromise of a supplier or MSP) in version 6.13 of the [risk register]({{ '/en/risk-register.html' | relative_url }}). They are based on the compromise of a Microsoft partner on 19–20 December 2026: an attacker signed in with stolen credentials, bypassed MFA with a Temporary Access Pass (TAP) and used the partner's delegated administrator rights in its customers' environments.
+This guide implements three measures that were added to risk R09 (compromise of a supplier or MSP) in version 6.13 of the [risk register]({{ '/en/risk-register.html' | relative_url }}). They are based on the compromise of a Microsoft partner on 19–20 December 2026: an attacker signed in with stolen credentials, bypassed MFA with a Temporary Access Pass (TAP) and used the partner's delegated administrator rights in its customers' environments. The partner, the distributor Dicker Data, states that 62 Microsoft tenants managed by 53 resellers were targeted and that several of them were accessed. The investigation is still ongoing.
 
 The guide is written for Microsoft Entra ID and Microsoft 365. It is intended for those who administer the identity platform and those who monitor security logs.
 
@@ -31,7 +31,9 @@ The goal is that no partner has more privileges in your environment than the agr
 5. **Ask for narrower roles.** Ask the partner to create a new relationship with only the roles needed, e.g. support roles instead of administrator roles, and with the shortest possible duration. Global Administrator should not be included.
 6. **Turn off auto extend.** Auto extend prolongs a relationship by six months at a time until someone turns it off. Ask the partner to turn it off, so that the relationship has to be approved again.
 7. **Review the partner's apps.** Under **Entra ID > Enterprise applications**, review apps that the partner has added or owns. The Graph property appOwnerOrganizationId shows which tenant owns an app. Remove apps from the partner that are not in use, and review the permissions granted to those that are needed. Every app should have a named owner in your organisation, and high-privilege Graph permissions that the app does not use should be removed.
-8. **Repeat quarterly** and whenever an agreement changes. Add the review to your supplier follow-up routine.
+8. **Review the partner's Azure permissions.** They are managed separately from GDAP. Check **Access control (IAM)** on every subscription. If the partner's Foreign Principal has the Owner role, replace it with Reader and Support Request Contributor unless the partner needs more. Do not choose Reader and Data Access, which can expose storage keys.
+9. **Control partner sign-ins with Conditional Access.** Create a policy for the user type **Service provider users** under guest or external users, and specify the partner's tenant. Allow only the partner's known network addresses if possible, since the attacker in December had already got past MFA at the partner. Start in report-only mode: policies for external users can interfere with GDAP access.
+10. **Repeat quarterly** and whenever an agreement changes. Add the review to your supplier follow-up routine.
 
 ## Part 2: Restrict Temporary Access Pass
 
@@ -53,11 +55,11 @@ The policy is under **Entra ID > Authentication methods > Policies > Temporary A
 **Who can create passes.** A Privileged Authentication Administrator can create passes for administrators and regular users. An Authentication Administrator can create passes for regular users. No one can create a pass for themselves.
 
 1. Give these roles to few people, and only on a time-limited basis through Privileged Identity Management if you have it.
-2. Do not give partners these roles through GDAP unless they need them. That was exactly the path the attacker used in the December compromise.
+2. Do not give partners these roles through GDAP unless they need them. Otherwise an attacker who takes over the partner can create passes in your environment.
 3. Require whoever creates a pass to first verify the user through another channel, e.g. a video call with identification.
 4. If you do not use TAP: leave the policy turned off. If the service desk gives users a pass instead of a temporary password during recovery, which is preferable, the policy should be on with the settings above, and the alerts in part 2b should be deployed before it is turned on.
 
-Two things to know: a new pass replaces a valid one, and tokens issued at a TAP sign-in are valid at most until the pass expires, but existing sessions are not revoked when the pass is deleted. Revoke sessions separately if you suspect misuse.
+Three things to know: a new pass replaces a valid one, and tokens issued at a TAP sign-in are valid at most until the pass expires, but existing sessions are not revoked when the pass is deleted. Revoke sessions separately if you suspect misuse. With one-time passes, the user must also register the new method, e.g. a FIDO2 key, within 10 minutes of signing in.
 
 ## Part 2b: Alert on Temporary Access Pass
 
@@ -99,7 +101,7 @@ SigninLogs
 | Admin role activated | Someone activates or is assigned a privileged role, including through Privileged Identity Management | Medium |
 | Suspicious activity reported | A user reports an MFA request they did not start | High |
 
-Microsoft Defender XDR also has its own alerts for suspicious use of Temporary Access Pass. Check that they are active and reach the incident queue. The exact alert names could not be confirmed for this guide.
+Microsoft Defender for Identity has its own alerts for Temporary Access Pass. **Suspicious sign-in via Temporary Access Pass** (medium) fires when the person who created the pass had suspicious sign-ins beforehand. **Reciprocal Temporary Access Pass creation between users** was added in June 2026. Check that the alerts are active and reach the incident queue.
 
 ## Part 2c: Protect policies, users' warnings and emergency access
 
@@ -115,9 +117,9 @@ Three settings make it harder for an attacker with admin privileges to lower pro
 
 ## Part 3: Review your own environment after an incident at a partner
 
-Start reviewing on the day you learn of the incident, even if the partner has not been in touch. In the December compromise the attacker reached several customer environments within two days, and not all customers were contacted straight away.
+Start reviewing on the day you learn of the incident, even if the partner has not been in touch. In the December compromise the attacker reached several customer environments within two days. The partner states that everyone confirmed as affected has been contacted, but the investigation is ongoing.
 
-1. **Preserve the logs.** Export audit and sign-in logs from at least one week before the partner's first known day of attack. Entra ID keeps them for only 30 days unless they are forwarded.
+1. **Preserve the logs.** Export audit and sign-in logs from at least one week before the partner's first known day of attack. Unless the logs are forwarded, Entra ID keeps them for 30 days with P1 or P2, but only 7 days in the free edition. Also export the Azure activity log, which is kept for 90 days.
 2. **Restrict the partner temporarily.** If the partner cannot confirm that the attacker is out: remove the roles in the partner relationship (part 1, step 4). This cannot be undone; the partner has to request a new relationship afterwards.
 3. **Run the queries below** and go through everything done by partner accounts and by unknown actors since the start date.
 4. **Look for persistent access:**
@@ -126,15 +128,17 @@ Start reviewing on the day you learn of the incident, even if the partner has no
     - password resets and new MFA methods or passes that no one requested
     - new app registrations, enterprise applications, secrets, certificates and consents
     - changes to Conditional Access, trusted locations and domain federation
-5. **Clean up.** Remove unknown accounts, roles and apps. Revoke sessions for all affected accounts, change their passwords and re-register their MFA methods.
+    - new role assignments, Run Command on virtual machines and listed keys in the Azure activity log
+    - users that were created and then deleted (the list of deleted users)
+5. **Clean up.** Preserve evidence before you change anything. Disable unknown accounts and apps rather than deleting them straight away, and remove unknown role assignments, secrets and sign-in methods. Revoke sessions for all affected accounts, change their passwords and re-register their MFA methods.
 6. **Monitor for 30 days.** Keep the alerts in part 2b at high priority and review partner sign-ins weekly.
 7. **Assess reporting obligations.** A compromise of the identity platform may be a reportable incident under the Swedish Cybersecurity Act or the GDPR.
 
 **Sign-ins from the partner's tenant** (change the start date):
 
 ```kusto
-let start = datetime(2026-12-19);
-SigninLogs
+let start = datetime(2026-12-18);
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
 | where TimeGenerated >= start
 | where CrossTenantAccessType == "serviceProvider"
 | summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated),
@@ -145,15 +149,18 @@ SigninLogs
 **Changes that can give persistent access:**
 
 ```kusto
-let start = datetime(2026-12-19);
+let start = datetime(2026-12-18);
 AuditLogs
 | where TimeGenerated >= start
-| where OperationName in ("Add user", "Add member to role", "Reset password (by admin)",
+| where OperationName in~ ("Add user", "Add member to role", "Add eligible member to role",
+    "Reset password", "Reset user password", "Reset password (by admin)",
     "Admin registered security info", "Add application", "Add service principal",
     "Add service principal credentials", "Consent to application",
     "Add owner to application", "Add owner to service principal",
     "Add app role assignment to service principal", "Add delegated permission grant",
-    "Update conditional access policy", "Set domain authentication",
+    "Add Conditional Access policy", "Update Conditional Access policy",
+    "Delete Conditional Access policy", "Add named location", "Update named location",
+    "Add partner to company", "Set domain authentication",
     "Set federation settings on domain")
     or OperationName has "Certificates and secrets"
 | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName),
@@ -165,11 +172,38 @@ AuditLogs
 
 Pay particular attention to rows where the actor is a partner account or is missing altogether.
 
+### Indicators from the December compromise
+
+Dicker Data published the indicators on 22 December 2026. They apply to this incident only and may change. A match on a tool is not proof, since the tools are common in legitimate administration.
+
+| Type | Indicator |
+| --- | --- |
+| IP ranges | 38.179.74[.]0/24, 149.126.93[.]0/24, 154.64.155[.]0/24 |
+| User names | Start with zz, zed or gdapops, usually followed by 4–5 digits |
+| Apps | App registrations and enterprise applications starting with zz |
+| Tools | Microsoft Azure CLI, python-requests, Python-urllib and curl that no one at your organisation or the partner has used |
+
+**Sign-ins matching the indicators:**
+
+```kusto
+let start = datetime(2026-12-18);
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated >= start
+| where ipv4_is_in_any_range(IPAddress, "38.179.74.0/24", "149.126.93.0/24", "154.64.155.0/24")
+    or UserPrincipalName matches regex @"(?i)^(zz|zed|gdapops)"
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, ResultType, CrossTenantAccessType
+| order by TimeGenerated desc
+```
+
+Treat a successful sign-in (ResultType 0) from these ranges as a compromise. A failed one only shows an attempt.
+
 ## Checklist
 
 - [ ] All DAP relationships removed
 - [ ] Every GDAP relationship has an agreement, narrow roles, an end date and no auto extend
 - [ ] The partner's apps reviewed and unused ones removed
+- [ ] The partner's Azure permissions reviewed and the Owner role removed where it is not needed
+- [ ] Conditional Access policy for service provider users tested in report-only mode and turned on
 - [ ] TAP policy turned off, or limited to a group with one-time use and a maximum lifetime of 8 hours
 - [ ] Administrators and emergency access accounts excluded from TAP
 - [ ] The roles that can create passes restricted and time-limited
@@ -183,6 +217,15 @@ Pay particular attention to rows where the actor is a partner account or is miss
 - [ ] Emergency access accounts sign in only with a phishing-resistant method
 - [ ] Tenant checked against both the CIS benchmark and Microsoft's own recommendations, e.g. with the open-source tool Maester
 
+## Changes in version 2
+
+- New steps in part 1: the partner's Azure permissions and Conditional Access for partner sign-ins.
+- New in part 3: indicators from the December compromise with a query of their own, and checks in Azure.
+- Corrected: how long logs are kept (7 days in the free edition), how the passes were used in the compromise and who was contacted.
+- Corrected in KQL: the queries start on 18 December, the partner query covers non-interactive sign-ins and the change query is no longer case-sensitive.
+- Clean-up starts with preserving evidence and disabling, not deleting.
+- The names of Microsoft Defender's alerts for Temporary Access Pass have been added.
+
 ## Sources
 
 - [Review partner administrative privileges](https://learn.microsoft.com/en-us/microsoft-365/commerce/review-partner-admin-privileges) – Microsoft Learn
@@ -190,6 +233,11 @@ Pay particular attention to rows where the actor is a partner account or is miss
 - [GDAP frequently asked questions](https://learn.microsoft.com/partner-center/gdap-faq) – Microsoft Learn
 - [Configure Temporary Access Pass](https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass) – Microsoft Learn
 - [Cyber security incident update](https://www.dickerdata.com.au/blog/cyber-security-incident-update) – Dicker Data, 2026-12-21
+- [Check your Microsoft tenancy](https://www.dickerdata.com.au/blog/check-your-microsoft-tenancy) – Dicker Data, 2026-12-22
+- [Key updates to GDAP and Azure permissions](https://www.dickerdata.com.au/blog/key-updates-to-gdap-and-azure-permissions) – Dicker Data, 2026-12-24
+- [Conditional Access: users and groups](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-users-groups) – Microsoft Learn
+- [Microsoft Entra audit log activities](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities) – Microsoft Learn
+- [Defender for Identity XDR alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr) and [What's new](https://learn.microsoft.com/en-us/defender-for-identity/whats-new) – Microsoft Learn
 - [Hackers breach Microsoft cloud partner environments at Dicker Data](https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/) – BleepingComputer, 2026-12-22 (secondary)
 - [Microsoft Entra security recommendations vs CIS Benchmark](https://ellisbarrett.com/blog/microsoft-entra-security-recommendations-vs-cis-benchmark/) – ellisbarrett.com, 2026-12-21 (secondary)
 

@@ -30,7 +30,7 @@ Varje guide anger vilka risker i registret den minskar och har konkreta steg, fr
 | Guide | Risk | Plattform | Uppdaterad |
 |---|---|---|---|
 | [Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
-| [Partners delegerade behörigheter och tillfälliga åtkomstpass]({{ '/guider/partnerbehorigheter-och-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-25 |
+| [Partners delegerade behörigheter och tillfälliga åtkomstpass]({{ '/guider/partnerbehorigheter-och-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-27 (version 2) |
 | [Kontrollera din egen perimeter]({{ '/perimeter-tips.html' | relative_url }}) | R04, R19 | Internetexponerade system och söktjänster | Löpande |
 | [Perimeterkontroll med Censys]({{ '/perimeter/censys.html' | relative_url }}) | R04, R19 | Censys | 2026-12-05 |
 | [Kontrollera ditt hemnät]({{ '/perimeter/hemma.html' | relative_url }}) | R15 | Hemrouter och uppkopplade enheter | 2026-12-20 |

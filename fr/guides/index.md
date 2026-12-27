@@ -29,7 +29,7 @@ Chaque guide indique les risques du registre qu'il réduit et contient des étap
 | Guide | Risque | Plateforme | Mise à jour |
 |---|---|---|---|
 | [Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
-| [Droits délégués des partenaires et passes d'accès temporaires]({{ '/fr/guides/privileges-partenaires-et-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-25 |
+| [Droits délégués des partenaires et passes d'accès temporaires]({{ '/fr/guides/privileges-partenaires-et-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-27 (version 2) |
 | [Contrôlez votre propre périmètre]({{ '/fr/perimeter.html' | relative_url }}) | R04, R19 | Systèmes exposés sur Internet et services de recherche | En continu |
 | [Contrôle du périmètre avec Censys]({{ '/fr/perimeter/censys.html' | relative_url }}) | R04, R19 | Censys | 2026-12-05 |
 | [Contrôlez votre réseau domestique]({{ '/fr/perimeter/domicile.html' | relative_url }}) | R15 | Routeur domestique et objets connectés | 2026-12-20 |
