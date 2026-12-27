@@ -121,8 +121,6 @@ sträng,list_findings,Tool function name in ARTEX model requests (cleartext insi
 sträng,record_fact,Tool function name in ARTEX model requests,ARTEX operators,,2026-11-15,https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework,aktiv,,60,ja
 sträng,shell_send,Tool function name in ARTEX model requests,ARTEX operators,,2026-11-15,https://www.extrahop.com/blog/artext-inside-an-agentic-attack-framework,aktiv,,60,ja
 ip,177.104.169.18,Address active in ARTEX operator toolkits,ARTEX operators,,2026-12-17,https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting,aktiv,,70,nej
-ip,103.229.52.185,"www.zhzy999.net, payload host active in ARTEX operator toolkits",ARTEX operators,,2026-11-26,https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting,aktiv,,65,ja
-ip,172.86.84.225,"ftp.zhzy999.net, payload host active in ARTEX operator toolkits",ARTEX operators,,2026-11-26,https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting,aktiv,,65,ja
 domän,ftp.vietnam852.com,"Payload host active in ARTEX operator toolkits (ThreatDefence, November 20, 2026). Fortinet reports it serving Gh0st RAT and an XMRig miner to brute-forced Microsoft SQL Servers",ARTEX operators,,2026-11-12,https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers,aktiv,,80,nej
 domän,site.vietnam852.com,"Payload host active in ARTEX operator toolkits (ThreatDefence, November 20, 2026). Fortinet reports it serving Gh0st RAT and an XMRig miner to brute-forced Microsoft SQL Servers",ARTEX operators,,2026-11-12,https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers,aktiv,,80,nej
 domän,down.zhzy999.net,"Payload host active in ARTEX operator toolkits (ThreatDefence, November 20, 2026)",ARTEX operators,,2026-11-20,https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting,aktiv,,80,nej
@@ -1586,7 +1584,6 @@ github-repo,Isobek777/Artex-Uncensored-,"ARTEX-variant med namn som antyder bort
 github-repo,Elsfa7-110/ARTEX-PRO,"ARTEX-kopia med kopierad BaaRai-beskrivning (""ARTEX PRO""), skapad 2026-12-19 – möjligt lockbete/spegel (ej granskat)",okänd,2026-12-19,2026-12-20,GitHub,overifierad,,30,ja
 github-repo,daniuzi2333/artex-sandbox,"Tredjepartsspegel av ARTEX sandlådeavbild (uppströms RuoJi6/ARTEX), skapad 2026-12-19 – möjligt lockbete (ej granskat)",okänd,2026-12-19,2026-12-20,GitHub,overifierad,,30,ja
 github-repo,2561769445/yueluo,"月落 v0.4.0 – ARTEX 0.3.23-derivat med validering av Alibaba Cloud AK/SK och ECS/OSS-uppräkning, headless-webbläsare och APK-analys, skapat 2026-12-19 – ej granskat",okänd (samma ägare som ycode),2026-12-19,2026-12-20,GitHub,overifierad,,30,ja
-ip,45.198.224.217,"Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987","AI-agent (codado, modell unknown)",2026-11-13,2026-11-26,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
 ip,184.174.96.175,"Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987","AI-agent (codado, modell unknown)",2026-11-22,2026-11-27,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
 ip,154.80.128.149,"Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987","AI-agent (codado, modell unknown)",2026-11-28,2026-11-29,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
 ip,152.249.0.135,"Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password","AI-agent (dsh, modell deepseek-v4.1-flash-abliterated)",2026-11-30,2026-12-01,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
@@ -1753,3 +1750,17 @@ github-repo,akbar9696/oyen-artex,Lättviktsvariant av ARTEX med Hermes-arbetare 
 github-repo,ohackercego/blackex,"Autonom pentestagent byggd på Hermes, ARTEX och Decepticon",,2026-12-26,2026-12-26,GitHub,overifierad,,30,ja
 github-repo,KepomPong2816/ARTEX-plugin-agy,ARTEX-plugin utan beskrivning,,2026-12-26,2026-12-26,GitHub,overifierad,,30,ja
 github-repo,Ulreg/hugin,"""artex-like framework""",,2026-12-26,2026-12-26,GitHub,overifierad,,30,ja
+github-repo,Feng-Kali/ARTEX,"ARTEX-kopia utan beskrivning, skapad 2026-12-27 samtidigt som en kopia av ARTEX-Ultra – möjlig spegel eller lockbete",,2026-12-27,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,Feng-Kali/markmini1234-ARTEX-Ultra,"Kopia av markmini1234/ARTEX-Ultra med ägarnamnet i reponamnet, skapad 2026-12-27 – möjlig spegel eller lockbete",,2026-12-27,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,ohackercego/blacktex,"Blacktex – autonom pentestagent (ARTEX- och Decepticon-doktrin, Windows/Linux); samma ägare som blackex",,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,ohackercego/blacktex-security,Blacktex-plugin för kodagent (ARTEX- och Decepticon-doktrin),,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,NaustudentX18/artex-pocket,Operatörskonsol och fältklient för ARTEX på handhållen Cardputer Zero,,2026-12-24,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,shamimwhois/artex-autopilot,"Plugin, MCP-server och CLI som automatiserar ARTEX-körningar mot live-mål",,2026-12-27,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,coronito1337/artex-zephyrrt,ARTEX-uppdragskonsol med projekt per företag och OOB-funktion,,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,Serguiales16/ARTEX,Kopia av BaaRai/ARTEX med kopierad beskrivning – möjlig spegel,,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,mreyesc/ARTEX,Kopia av BaaRai/ARTEX med kopierad beskrivning – möjlig spegel,,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,AaronSaikovski/ARTEX,Kopia av BaaRai/ARTEX med kopierad beskrivning – möjlig spegel,,2026-12-25,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,yangzifun/ARTEX,"""Actively maintained ARTEX"" – kopia av BaaRai/ARTEX som påstår sig vara underhållen",,2026-11-27,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,Ali-Connor/artex-global,Koreansk utgåva av ARTEX (anger Autumn-27/ARTEX som uppströms),,2026-10-20,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,P1u5cu4mP3rf3ct0/ARTEX,Spanskspråkig ARTEX-variant (autonom pentestplattform),,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,170195/Artex-pro,"""Programa de seguridad ofensiva"" med ARTEX-namn, utan kod beskriven",,2026-12-27,2026-12-27,GitHub,overifierad,,30,ja

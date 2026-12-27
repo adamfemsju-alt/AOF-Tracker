@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-26
+datum: 2026-12-27
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-26</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-27</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -21,7 +21,7 @@ datum: 2026-12-26
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
 - **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). "(jakt)" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
 - **Nät (AS, land):** nätägaren enligt [IPtoASN](https://iptoasn.com/) (via sapics/ip-location-db, PDDL). Landet är där nätet är registrerat – operatören kan sitta någon annanstans. Många adresser i samma AS kan tyda på ett hostingkluster.
-- **I dag:** 101 adresser från myndighetsvarningar, 128 från leverantörer och forskning, 12 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 125 från leverantörer och forskning, 12 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -290,9 +290,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `152[.]249[.]0[.]135` | aktiv | 70 | AS27699 AS27699 - TELEFONICA BRASIL S.A (BR) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password | AI-agent (dsh, modell deepseek-v4.1-flash-abliterated) | 2026-12-01 | 2026-12-31 |
 | `154[.]80[.]128[.]149` | aktiv | 70 | AS17561 LCS-AS-AP - LARUS Limited (HK) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-29 | 2026-12-29 |
 | `184[.]174[.]96[.]175` | aktiv | 70 | AS16276 OVH OVH SAS (FR) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-27 | 2026-12-27 |
-| `45[.]198[.]224[.]217` | aktiv | 70 | AS215925 VPSVAULTHOST VPSVAULT.HOST LTD (GB) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-26 | 2026-12-26 |
-| `172[.]86[.]84[.]225` | aktiv | 65 (jakt) | AS14956 ROUTERHOSTING - RouterHosting LLC (US) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | ftp.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
-| `103[.]229[.]52[.]185` | aktiv | 65 (jakt) | AS135918 DVS-AS-VN - VIET DIGITAL TECHNOLOGY LIABILITY COMPANY (VN) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +1 | www.zhzy999.net, payload host active in ARTEX operator toolkits | ARTEX operators | 2026-11-26 | 2026-12-26 |
 
 </div>
 

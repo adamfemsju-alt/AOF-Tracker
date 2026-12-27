@@ -604,24 +604,6 @@
    "last_seen": "2026-12-17T00:00:00Z"
   },
   {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "103.229.52.185",
-   "to_ids": false,
-   "comment": "www.zhzy999.net, payload host active in ARTEX operator toolkits | konfidens 65 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-26T00:00:00Z",
-   "last_seen": "2026-11-26T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "172.86.84.225",
-   "to_ids": false,
-   "comment": "ftp.zhzy999.net, payload host active in ARTEX operator toolkits | konfidens 65 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-26T00:00:00Z",
-   "last_seen": "2026-11-26T00:00:00Z"
-  },
-  {
    "type": "domain",
    "category": "Network activity",
    "value": "ftp.vietnam852.com",
@@ -5435,15 +5417,6 @@
    "comment": "ASPX-webbskal som agenten försökte lägga ut | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-19T00:00:00Z",
    "last_seen": "2026-12-19T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "45.198.224.217",
-   "to_ids": true,
-   "comment": "Nedladdningsserver; initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-13T00:00:00Z",
-   "last_seen": "2026-11-26T00:00:00Z"
   },
   {
    "type": "ip-dst",
