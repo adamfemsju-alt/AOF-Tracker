@@ -41,9 +41,9 @@ kategorier:
         en: { term: "Variant", def: "A fork or rebuild that differs from the original in a way that matters for defence, for example a new console name, a new port or built-in C2." }
         fr: { term: "Variante", def: "Fork ou reconstruction qui diffère de l'original d'une manière qui compte pour la défense : nouveau nom de console, nouveau port ou C2 intégré, par exemple." }
       - id: intent-id
-        sv: { term: "Intent-ID", def: "Löpnummer som vissa ramverk ger varje deluppgift (till exempel i<nummer>). Numren kan läcka ut i filnamn, resursnamn och repon och blir då ett spår." }
-        en: { term: "Intent ID", def: "A sequence number some frameworks give each subtask (for example i<number>). The numbers can leak into file names, resource names and repositories, where they become a trace." }
-        fr: { term: "Identifiant d'intention (intent ID)", def: "Numéro séquentiel que certains frameworks attribuent à chaque sous-tâche (par exemple i<numéro>). Ces numéros peuvent se retrouver dans des noms de fichiers, de ressources ou de dépôts et laisser une trace." }
+        sv: { term: "Intent-ID", def: "Löpnummer som vissa ramverk ger varje deluppgift (till exempel i<nummer>). Numren kan läcka ut i filnamn, kontonamn, resursnamn och repon (till exempel artexi<nummer>) och blir då ett spår." }
+        en: { term: "Intent ID", def: "A sequence number some frameworks give each subtask (for example i<number>). The numbers can leak into file names, account names, resource names and repositories (for example artexi<number>), where they become a trace." }
+        fr: { term: "Identifiant d'intention (intent ID)", def: "Numéro séquentiel que certains frameworks attribuent à chaque sous-tâche (par exemple i<numéro>). Ces numéros peuvent se retrouver dans des noms de fichiers, de comptes, de ressources ou de dépôts (par exemple artexi<numéro>) et laisser une trace." }
       - id: ai-gateway
         sv: { term: "AI-gateway", def: "En proxy som samlar åtkomsten till flera modell-API:er bakom egna nycklar, till exempel LiteLLM. En gateway som nås från internet med standardnyckel ger en angripare både gratis modellåtkomst och de leverantörsnycklar som finns lagrade i den." }
         en: { term: "AI gateway", def: "A proxy that brings access to several model APIs together behind its own keys, LiteLLM for example. A gateway reachable from the internet with a default key gives an attacker both free model access and the provider keys stored in it." }
@@ -56,6 +56,23 @@ kategorier:
         sv: { term: "Modellrelä", def: "En mellanhand som vidarebefordrar anrop till en AI-tjänst, ofta med delade eller stulna konton. Gör det svårare för leverantören att se vem som använder modellen och att spärra nyckeln." }
         en: { term: "Model relay", def: "An intermediary that forwards calls to an AI service, often using shared or stolen accounts. It makes it harder for the provider to see who is using the model and to block the key." }
         fr: { term: "Relais de modèle", def: "Intermédiaire qui transmet les appels vers un service d'IA, souvent avec des comptes partagés ou volés. Il complique pour le fournisseur l'identification de l'utilisateur et le blocage de la clé." }
+      - id: promptinjektion
+        sv: { term: "Promptinjektion", def: "Instruktioner som göms i text som en AI-modell läser, till exempel i ett mejl, ett dokument eller en webbsida, för att få modellen att göra något annat än den ska. Ramverken använder också egna instruktioner för att få modeller att gå förbi sina spärrar. Interna AI-verktyg som läser okänd text bör inte få utföra ändringar eller betalningar utan att en människa godkänner dem." }
+        en: { term: "Prompt injection", def: "Instructions hidden in text that an AI model reads, such as an email, a document or a web page, to make the model do something other than intended. The frameworks also use their own instructions to get models past their restrictions. Internal AI tools that read untrusted text should not be allowed to make changes or payments without human approval." }
+        fr: { term: "Injection de prompt", def: "Instructions cachées dans un texte lu par un modèle d'IA – un e-mail, un document ou une page web, par exemple – pour lui faire faire autre chose que prévu. Les frameworks utilisent aussi leurs propres instructions pour faire contourner leurs garde-fous aux modèles. Les outils d'IA internes qui lisent du texte non fiable ne devraient pas pouvoir effectuer de modifications ou de paiements sans validation humaine." }
+        lank: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      - id: koordinator
+        sv: { term: "Koordinator och arbetaragent", def: "Många ramverk delar upp arbetet: en koordinator (planerare) bryter ner uppdraget och delar ut deluppgifter till flera arbetaragenter som körs samtidigt. Det ger skurar av nästan likadana anrop från samma källa och korta pauser medan modellen planerar." }
+        en: { term: "Coordinator and worker agent", def: "Many frameworks split the work: a coordinator (planner) breaks the task down and hands subtasks to several worker agents running at the same time. This produces bursts of near-identical requests from the same source and short pauses while the model plans." }
+        fr: { term: "Coordinateur et agent exécutant", def: "De nombreux frameworks répartissent le travail : un coordinateur (planificateur) découpe la mission et confie des sous-tâches à plusieurs agents exécutants qui tournent en parallèle. Cela produit des rafales de requêtes presque identiques depuis la même source et de courtes pauses pendant que le modèle planifie." }
+      - id: skyddsracke
+        sv: { term: "Skyddsräcke (guardrail)", def: "Spärrar i en AI-modell eller i tjänsten runt den som ska få modellen att vägra skadliga uppgifter. Ramverken försöker komma förbi dem med egna instruktioner, ocensurerade modeller eller byte till en annan modelleverantör, så en vägran stoppar sällan ett angrepp." }
+        en: { term: "Guardrail", def: "Restrictions in an AI model, or in the service around it, meant to make the model refuse harmful tasks. The frameworks try to get past them with their own instructions, uncensored models or by switching to another model provider, so a refusal rarely stops an attack." }
+        fr: { term: "Garde-fou (guardrail)", def: "Restrictions intégrées à un modèle d'IA, ou au service qui l'entoure, destinées à lui faire refuser les tâches malveillantes. Les frameworks tentent de les contourner par leurs propres instructions, des modèles non censurés ou en changeant de fournisseur de modèle ; un refus arrête donc rarement une attaque." }
+      - id: sandlada
+        sv: { term: "Sandlåda", def: "En isolerad miljö, ofta en container per uppgift, där ramverket kör agentens kommandon. Nyare ARTEX-versioner kör agenten i en sandlåda och skickar trafiken via en egen proxy, vilket ändrar vilka spår som syns på värden och i nätet." }
+        en: { term: "Sandbox", def: "An isolated environment, often one container per task, in which the framework runs the agent's commands. Newer ARTEX versions run the agent in a sandbox and send its traffic through their own proxy, which changes which traces are visible on the host and on the network." }
+        fr: { term: "Bac à sable (sandbox)", def: "Environnement isolé, souvent un conteneur par tâche, dans lequel le framework exécute les commandes de l'agent. Les versions récentes d'ARTEX font tourner l'agent dans un bac à sable et font passer son trafic par leur propre proxy, ce qui change les traces visibles sur l'hôte et sur le réseau." }
 
   - id: angrepp
     sv: "Angreppsteknik"
@@ -128,6 +145,82 @@ kategorier:
         sv: { term: "Nolldagssårbarhet", def: "En sårbarhet som utnyttjas innan leverantören känner till den eller har hunnit släppa en rättning." }
         en: { term: "Zero-day vulnerability", def: "A vulnerability that is exploited before the vendor knows about it or has released a fix." }
         fr: { term: "Vulnérabilité zero-day (jour zéro)", def: "Vulnérabilité exploitée avant que l'éditeur n'en ait connaissance ou n'ait publié de correctif." }
+      - id: infostealer
+        sv: { term: "Infostealer", def: "Skadlig kod som stjäl sparade lösenord, sessionskakor och andra uppgifter från en dator och skickar dem till angriparen. Loggarna säljs vidare, och ramverk kan pröva uppgifterna automatiskt mot många tjänster. Utred den infekterade datorn, inte bara kontot." }
+        en: { term: "Infostealer", def: "Malware that steals saved passwords, session cookies and other data from a computer and sends them to the attacker. The logs are resold, and frameworks can test the credentials automatically against many services. Investigate the infected computer, not only the account." }
+        fr: { term: "Infostealer", def: "Logiciel malveillant qui vole les mots de passe enregistrés, les cookies de session et d'autres données d'un ordinateur et les envoie à l'attaquant. Les journaux sont revendus, et des frameworks peuvent tester automatiquement les identifiants sur de nombreux services. Examinez l'ordinateur infecté, pas seulement le compte." }
+        lank: "https://attack.mitre.org/techniques/T1555/"
+      - id: leveranskedja
+        sv: { term: "Leveranskedjeangrepp", def: "Ett angrepp där angriparen tar sig in via en leverantör, till exempel genom att ändra en uppdatering, ett paket eller ett verktyg som många kunder använder. Ett enda intrång kan då nå hundratals organisationer." }
+        en: { term: "Supply chain attack", def: "An attack in which the attacker gets in through a supplier, for example by tampering with an update, a package or a tool that many customers use. A single intrusion can then reach hundreds of organisations." }
+        fr: { term: "Attaque de la chaîne d'approvisionnement", def: "Attaque où l'assaillant entre par un fournisseur, par exemple en modifiant une mise à jour, un paquet ou un outil utilisé par de nombreux clients. Une seule intrusion peut alors toucher des centaines d'organisations." }
+        lank: "https://attack.mitre.org/techniques/T1195/"
+      - id: kerberoasting
+        sv: { term: "Kerberoasting", def: "Ett angrepp i Active Directory där angriparen begär Kerberos-biljetter för tjänstekonton och sedan knäcker lösenorden utanför nätet. Syns som många biljettförfrågningar med svag kryptering (RC4) från samma dator." }
+        en: { term: "Kerberoasting", def: "An Active Directory attack in which the attacker requests Kerberos tickets for service accounts and then cracks the passwords offline. Shows up as many ticket requests with weak encryption (RC4) from the same computer." }
+        fr: { term: "Kerberoasting", def: "Attaque contre Active Directory où l'assaillant demande des tickets Kerberos pour des comptes de service puis casse les mots de passe hors ligne. Se repère par de nombreuses demandes de tickets à chiffrement faible (RC4) depuis le même ordinateur." }
+        lank: "https://attack.mitre.org/techniques/T1558/003/"
+      - id: dcsync
+        sv: { term: "DCSync", def: "När ett konto som inte är en domänkontrollant ber en domänkontrollant om att replikera katalogen och därmed får ut lösenordshashar, även för krbtgt. Kräver höga behörigheter och syns som replikeringshändelser från fel konto." }
+        en: { term: "DCSync", def: "When an account that is not a domain controller asks a domain controller to replicate the directory and so obtains password hashes, including for krbtgt. It requires high privileges and shows up as replication events from the wrong account." }
+        fr: { term: "DCSync", def: "Lorsqu'un compte qui n'est pas un contrôleur de domaine demande à un contrôleur de domaine de répliquer l'annuaire et obtient ainsi des hachages de mots de passe, y compris celui de krbtgt. Nécessite des privilèges élevés et se repère par des événements de réplication venant d'un compte inattendu." }
+        lank: "https://attack.mitre.org/techniques/T1003/006/"
+      - id: pass-the-hash
+        sv: { term: "Pass-the-hash", def: "Att logga in med ett lösenords hash i stället för själva lösenordet. Angriparen behöver då inte knäcka lösenordet för att röra sig vidare i nätet." }
+        en: { term: "Pass-the-hash", def: "Logging in with a password's hash instead of the password itself. The attacker then does not need to crack the password to move further through the network." }
+        fr: { term: "Pass-the-hash", def: "Authentification à l'aide du hachage d'un mot de passe au lieu du mot de passe lui-même. L'attaquant n'a alors pas besoin de casser le mot de passe pour se déplacer dans le réseau." }
+        lank: "https://attack.mitre.org/techniques/T1550/002/"
+      - id: golden-ticket
+        sv: { term: "Golden ticket", def: "En förfalskad Kerberos-biljett som skapas med krbtgt-kontots nyckel och ger åtkomst som valfri användare i domänen. Kräver att krbtgt-lösenordet byts två gånger för att göras ogiltig." }
+        en: { term: "Golden ticket", def: "A forged Kerberos ticket created with the krbtgt account's key that grants access as any user in the domain. The krbtgt password must be changed twice to invalidate it." }
+        fr: { term: "Golden ticket", def: "Ticket Kerberos falsifié, créé avec la clé du compte krbtgt, qui donne accès sous l'identité de n'importe quel utilisateur du domaine. Il faut changer deux fois le mot de passe de krbtgt pour l'invalider." }
+        lank: "https://attack.mitre.org/techniques/T1558/001/"
+      - id: enhetskod
+        sv: { term: "Enhetskodsnätfiske", def: "Nätfiske som utnyttjar inloggningsflödet för enheter utan tangentbord: offret luras att mata in en kod på den äkta inloggningssidan, och angriparen får då kontots token. Flödet kan stängas av med villkorsstyrd åtkomst där det inte behövs." }
+        en: { term: "Device code phishing", def: "Phishing that abuses the sign-in flow for devices without a keyboard: the victim is tricked into entering a code on the genuine sign-in page, and the attacker then receives the account's tokens. The flow can be blocked with Conditional Access where it is not needed." }
+        fr: { term: "Hameçonnage par code d'appareil", def: "Hameçonnage qui détourne le flux de connexion des appareils sans clavier : la victime est amenée à saisir un code sur la vraie page de connexion, et l'attaquant reçoit alors les jetons du compte. Ce flux peut être bloqué par l'accès conditionnel là où il n'est pas nécessaire." }
+      - id: ssrf
+        sv: { term: "SSRF", def: "Server-side request forgery: en sårbarhet som får en server att hämta en adress som angriparen väljer, till exempel molnets metadatatjänst (169.254.169.254), och därmed läcka nycklar eller interna uppgifter." }
+        en: { term: "SSRF", def: "Server-side request forgery: a vulnerability that makes a server fetch an address chosen by the attacker, such as the cloud metadata service (169.254.169.254), and so leak keys or internal data." }
+        fr: { term: "SSRF", def: "Server-side request forgery : vulnérabilité qui amène un serveur à récupérer une adresse choisie par l'attaquant, comme le service de métadonnées du cloud (169.254.169.254), et à divulguer ainsi des clés ou des données internes." }
+        lank: "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"
+      - id: oast
+        sv: { term: "OAST (out-of-band)", def: "Out-of-band application security testing: tjänster som tar emot DNS- eller webbanrop från ett mål för att bekräfta att en sårbarhet fungerar. En server som plötsligt slår upp sådana domäner (till exempel oast.fun eller webhook.site) kan ha blivit exploaterad." }
+        en: { term: "OAST (out-of-band)", def: "Out-of-band application security testing: services that receive DNS or web callbacks from a target to confirm that a vulnerability works. A server that suddenly looks up such domains (oast.fun or webhook.site, for example) may have been exploited." }
+        fr: { term: "OAST (hors bande)", def: "Out-of-band application security testing : services qui reçoivent des appels DNS ou web d'une cible pour confirmer qu'une vulnérabilité fonctionne. Un serveur qui résout soudain de tels domaines (oast.fun ou webhook.site, par exemple) a peut-être été exploité." }
+
+  - id: identitet
+    sv: "Identitet och moln"
+    en: "Identity and cloud"
+    fr: "Identité et cloud"
+    termer:
+      - id: tjansteobjekt
+        sv: { term: "Tjänsteobjekt (service principal)", def: "Den identitet en applikation använder i Entra ID för att logga in och få behörigheter. Stulna hemligheter eller certifikat för tjänsteobjekt är ett vanligt mål, eftersom inloggningen inte kräver MFA." }
+        en: { term: "Service principal", def: "The identity an application uses in Entra ID to sign in and receive permissions. Stolen secrets or certificates for service principals are a common target, because the sign-in does not require MFA." }
+        fr: { term: "Principal de service", def: "Identité qu'une application utilise dans Entra ID pour se connecter et obtenir des autorisations. Les secrets ou certificats volés de principaux de service sont une cible fréquente, car la connexion n'exige pas de MFA." }
+        lank: "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+      - id: villkorsstyrd-atkomst
+        sv: { term: "Villkorsstyrd åtkomst (Conditional Access)", def: "Regler i Entra ID som avgör om en inloggning tillåts utifrån användare, app, plats, enhet och risk, till exempel att kräva MFA eller blockera äldre protokoll och enhetskodsflödet." }
+        en: { term: "Conditional Access", def: "Rules in Entra ID that decide whether a sign-in is allowed based on user, app, location, device and risk, for example requiring MFA or blocking legacy protocols and the device code flow." }
+        fr: { term: "Accès conditionnel", def: "Règles d'Entra ID qui décident si une connexion est autorisée selon l'utilisateur, l'application, l'emplacement, l'appareil et le risque – par exemple exiger la MFA ou bloquer les anciens protocoles et le flux de code d'appareil." }
+        lank: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+      - id: mfa
+        sv: { term: "Nätfiskeresistent MFA", def: "Flerfaktorsautentisering som inte går att lura ur användaren, till exempel säkerhetsnycklar (FIDO2/passkeys) eller certifikat. Koder via sms eller app kan fångas av nätfiskesidor och relätjänster." }
+        en: { term: "Phishing-resistant MFA", def: "Multi-factor authentication that cannot be tricked out of the user, such as security keys (FIDO2/passkeys) or certificates. Codes by text message or app can be captured by phishing pages and relay services." }
+        fr: { term: "MFA résistante à l'hameçonnage", def: "Authentification multifacteur qu'on ne peut pas soutirer à l'utilisateur, comme les clés de sécurité (FIDO2/passkeys) ou les certificats. Les codes par SMS ou par application peuvent être captés par des pages d'hameçonnage et des services relais." }
+        lank: "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf"
+      - id: ropc
+        sv: { term: "ROPC", def: "Resource owner password credentials: ett äldre inloggningsflöde där appen skickar användarnamn och lösenord direkt. Det används ofta i automatiserad sprejning och klarar inte interaktiv MFA, så det bör blockeras där det inte behövs." }
+        en: { term: "ROPC", def: "Resource owner password credentials: a legacy sign-in flow in which the app sends the username and password directly. It is often used in automated spraying and cannot handle interactive MFA, so it should be blocked where it is not needed." }
+        fr: { term: "ROPC", def: "Resource owner password credentials : ancien flux de connexion où l'application envoie directement le nom d'utilisateur et le mot de passe. Souvent utilisé pour la pulvérisation automatisée et incompatible avec la MFA interactive, il devrait être bloqué là où il n'est pas nécessaire." }
+      - id: token
+        sv: { term: "Åtkomsttoken", def: "Ett bevis på en lyckad inloggning som appar använder i stället för lösenordet. Token kan fortsätta gälla en tid efter att kontot spärrats eller lösenordet bytts, så de måste återkallas separat vid ett intrång." }
+        en: { term: "Access token", def: "Proof of a successful sign-in that apps use instead of the password. Tokens can remain valid for some time after the account is disabled or the password changed, so they must be revoked separately after an intrusion." }
+        fr: { term: "Jeton d'accès", def: "Preuve d'une connexion réussie que les applications utilisent à la place du mot de passe. Un jeton peut rester valide un certain temps après la désactivation du compte ou le changement de mot de passe ; il faut donc le révoquer séparément après une intrusion." }
+      - id: sjalvregistrering
+        sv: { term: "Självregistrering", def: "När vem som helst kan skapa ett eget konto i en tjänst eller tenant. Ramverk skapar ofta många sådana konton med löpnummer eller engångsadresser för att komma åt mer av tjänsten." }
+        en: { term: "Self-registration", def: "When anyone can create their own account in a service or tenant. Frameworks often create many such accounts with sequence numbers or disposable addresses to reach more of the service." }
+        fr: { term: "Auto-inscription", def: "Lorsque n'importe qui peut créer son propre compte dans un service ou un locataire. Les frameworks créent souvent de nombreux comptes de ce type, numérotés ou avec des adresses jetables, pour accéder à davantage de fonctions du service." }
 
   - id: hotbild
     sv: "Hotunderrättelser och källor"
@@ -226,6 +319,10 @@ kategorier:
         sv: { term: "OSINT", def: "Open source intelligence: underrättelser från öppna källor, som rapporter, kodrepon, söktjänster och sociala medier." }
         en: { term: "OSINT", def: "Open source intelligence: intelligence from open sources such as reports, code repositories, search services and social media." }
         fr: { term: "OSINT", def: "Renseignement d'origine sources ouvertes : rapports, dépôts de code, services de recherche, réseaux sociaux." }
+      - id: atgardslista
+        sv: { term: "Åtgärdslista (P1–P4)", def: "Sajtens prioritering av de åtgärder som källorna rekommenderar: P1 akut (inom 24 timmar), P2 hög (inom en vecka), P3 medel (inom 30 dagar) och P4 långsiktigt. Åtgärderna kommer från källorna, prioriteringen är AOF-Trackerns." }
+        en: { term: "Action list (P1–P4)", def: "The site's prioritisation of the actions recommended by the sources: P1 urgent (within 24 hours), P2 high (within a week), P3 medium (within 30 days) and P4 long term. The actions come from the sources; the prioritisation is AOF-Tracker's." }
+        fr: { term: "Liste d'actions (P1–P4)", def: "Priorisation par le site des actions recommandées par les sources : P1 urgent (sous 24 heures), P2 élevé (sous une semaine), P3 moyen (sous 30 jours) et P4 long terme. Les actions viennent des sources ; la priorisation est celle d'AOF-Tracker." }
 
   - id: sarbarheter
     sv: "Sårbarheter"
@@ -325,6 +422,20 @@ kategorier:
         sv: { term: "Honeypot", def: "En fälla för angripare: ett system som bara finns för att bli angripet, så att försvararen kan se verktyg och metoder." }
         en: { term: "Honeypot", def: "A trap for attackers: a system that exists only to be attacked, so that defenders can observe tools and methods." }
         fr: { term: "Pot de miel (honeypot)", def: "Piège tendu aux attaquants : système qui n'existe que pour être attaqué, afin d'observer leurs outils et méthodes." }
+      - id: kanarie
+        sv: { term: "Kanarie (lockbetesobjekt)", def: "En falsk nyckel, fil, användare eller resurs som ingen legitim användare ska röra. Varje användning är därför ett tydligt larm. Agenter som letar efter hemligheter rör sådana objekt nästan alltid." }
+        en: { term: "Canary (decoy object)", def: "A fake key, file, user or resource that no legitimate user should touch. Any use is therefore a clear alarm. Agents hunting for secrets almost always touch such objects." }
+        fr: { term: "Canari (objet leurre)", def: "Fausse clé, faux fichier, utilisateur ou ressource qu'aucun utilisateur légitime ne devrait toucher. Toute utilisation est donc une alerte claire. Les agents qui cherchent des secrets touchent presque toujours ce genre d'objets." }
+      - id: attackavbrytning
+        sv: { term: "Automatisk attackavbrytning", def: "Funktion i bland annat Microsoft Defender XDR som automatiskt spärrar konton och isolerar enheter när ett pågående angrepp upptäcks. Viktig mot agenter som rör sig på minuter, eftersom en människa inte hinner reagera lika snabbt." }
+        en: { term: "Automatic attack disruption", def: "A feature in Microsoft Defender XDR, among others, that automatically disables accounts and isolates devices when an ongoing attack is detected. Important against agents that move in minutes, because a human cannot react as fast." }
+        fr: { term: "Interruption automatique d'attaque", def: "Fonction de Microsoft Defender XDR, entre autres, qui désactive automatiquement des comptes et isole des appareils lorsqu'une attaque en cours est détectée. Importante face à des agents qui progressent en quelques minutes, car un humain ne réagit pas aussi vite." }
+        lank: "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption"
+      - id: atlas
+        sv: { term: "MITRE ATLAS", def: "En kunskapsbas i samma stil som ATT&CK för angrepp mot och med AI-system, till exempel promptinjektion och stöld av modellåtkomst. Vissa detektionsregler märks med ATLAS-id." }
+        en: { term: "MITRE ATLAS", def: "A knowledge base in the same style as ATT&CK for attacks on and with AI systems, such as prompt injection and theft of model access. Some detection rules are tagged with ATLAS IDs." }
+        fr: { term: "MITRE ATLAS", def: "Base de connaissances sur le modèle d'ATT&CK consacrée aux attaques contre et au moyen de systèmes d'IA, comme l'injection de prompt ou le vol d'accès à des modèles. Certaines règles de détection portent des identifiants ATLAS." }
+        lank: "https://atlas.mitre.org/"
 
   - id: exponering
     sv: "Exponering och fingeravtryck"
@@ -374,3 +485,7 @@ kategorier:
         sv: { term: "Avbild (containeravbild)", def: "En paketerad programvara som körs som container, hämtad från register som Docker Hub eller GHCR. Ramverk sprids ofta som färdiga avbilder." }
         en: { term: "Image (container image)", def: "Packaged software that runs as a container, pulled from registries such as Docker Hub or GHCR. Frameworks are often distributed as ready-made images." }
         fr: { term: "Image (image de conteneur)", def: "Logiciel empaqueté qui s'exécute comme conteneur, récupéré depuis des registres comme Docker Hub ou GHCR. Les frameworks sont souvent distribués sous forme d'images prêtes à l'emploi." }
+      - id: hostingkluster
+        sv: { term: "Hostingkluster", def: "Många konsoler eller angriparservrar hos samma leverantör eller i samma nät (AS). Nya installationer i ett känt kluster tyder ofta på samma operatör eller samma färdiga mall." }
+        en: { term: "Hosting cluster", def: "Many consoles or attacker servers at the same provider or in the same network (AS). New deployments in a known cluster often point to the same operator or the same ready-made template." }
+        fr: { term: "Grappe d'hébergement", def: "Nombreuses consoles ou serveurs d'attaquants chez le même hébergeur ou dans le même réseau (AS). De nouveaux déploiements dans une grappe connue indiquent souvent le même opérateur ou le même modèle prêt à l'emploi." }
