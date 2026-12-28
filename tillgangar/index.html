@@ -1,0 +1,370 @@
+---
+utan_fot: true
+title: Tillgångsförteckning med leverantörskedja
+---
+<header class="utgava-huvud" markdown="0">
+<div class="meta"><span>AOF-Tracker · <a href="{{ '/riskregister.html' | relative_url }}">Riskregister</a></span><span>Verktyg · TLP:CLEAR</span></div>
+<h1>Tillgångsförteckning med leverantörskedja</h1>
+<p class="ingress">Utgå från <a href="{{ '/riskregister.html' | relative_url }}">riskregistrets</a> tillgångar, bocka av vad ni har och notera vad som nås från internet och var driften ligger hos någon annan, i vilket led som helst. Verktyget visar vilka uppgifter och avtalskrav som saknas och vad som ska följas upp.</p>
+<p class="ingress"><strong>Era uppgifter stannar i er webbläsare.</strong> Inget skickas till AOF-Tracker eller någon annan. Verktyget hämtar inget automatiskt: ni fyller i det för hand.</p>
+</header>
+{% raw %}
+<style>
+/* Tillgångsförteckning: sajtens färger och typsnitt, något bredare spalt */
+.spalt{max-width:1080px;padding:32px clamp(16px,4vw,40px) 72px}
+</style>
+<style>
+.tf{--red:#B83227;--redbg:#F9E9E9;--yel:#8A6200;--yelbg:#FBF1DA;--grn:#24774A;--grnbg:#E4F2EA;font-size:16px;line-height:1.5;color:var(--text);margin-top:24px}
+.tf[data-m],.mork .tf{--red:#F0948C;--redbg:#3A2022;--yel:#E3BC55;--yelbg:#352C16;--grn:#6FCF97;--grnbg:#1A3326}
+@media screen and (prefers-color-scheme:dark){:root:not([data-tema="light"]):not([data-theme="light"]) .tf{--red:#F0948C;--redbg:#3A2022;--yel:#E3BC55;--yelbg:#352C16;--grn:#6FCF97;--grnbg:#1A3326}}
+:root[data-tema="dark"] .tf,:root[data-theme="dark"] .tf{--red:#F0948C;--redbg:#3A2022;--yel:#E3BC55;--yelbg:#352C16;--grn:#6FCF97;--grnbg:#1A3326}
+.tf *{box-sizing:border-box;min-width:0}.tf [hidden]{display:none!important}
+.tf h2{font-size:22px;margin:28px 0 6px}.tf h3{font-size:17px;margin:26px 0 8px}.tf p{margin:0 0 10px;max-width:68ch}
+.tf button,.tf select,.tf input,.tf textarea{font:inherit;color:var(--text)}
+.tf button{cursor:pointer;border:1px solid var(--ram);background:var(--yta);border-radius:8px;padding:8px 14px;min-height:44px}
+.tf button:hover{border-color:var(--accent)}
+.tf button.pri{background:var(--accent);border-color:var(--accent);color:var(--bakgrund);font-weight:600}
+.tf button.lank{border:0;background:none;color:var(--accent);padding:8px 0;text-align:left;font-weight:500}
+.tf select,.tf input:not([type=file]),.tf textarea{width:100%;border:1px solid var(--dampad);background:var(--yta);border-radius:7px;padding:9px 10px;min-height:44px}
+.tf textarea{min-height:76px;resize:vertical}
+.tf :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tf .mute{color:var(--dampad)}.tf .sm{font-size:14px}
+.tf .rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tf .m{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;background:var(--platta);color:var(--sekundar)}
+.tf .m.r{background:var(--redbg);color:var(--red)}.tf .m.y{background:var(--yelbg);color:var(--yel)}.tf .m.g{background:var(--grnbg);color:var(--grn)}
+@media print{.tf .flik,.tf .verk,.tf button{display:none!important}}
+</style>
+<div class="tf" id="tf">
+
+<style>
+.tf .tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0 24px;border-block:1px solid var(--linje);padding:14px 0}
+.tf .tal div{padding:6px 0}.tf .tal b{display:block;font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tf .flik{display:flex;gap:4px;border-bottom:1px solid var(--linje);margin-top:18px;overflow-x:auto}
+.tf .flik button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;padding:10px 12px;color:var(--sekundar)}
+.tf .flik button[aria-selected=true]{border-color:var(--accent);color:var(--text);font-weight:600}
+</style>
+<div class="tal" id="tal"></div>
+<div class="flik" role="tablist" aria-label="Vyer">
+<button role="tab" id="f-t" data-flik="t">Tillgångar</button>
+<button role="tab" id="f-l" data-flik="l">Leverantörer</button>
+<button role="tab" id="f-u" data-flik="u">Följ upp</button>
+</div>
+
+<style>
+.tf .kat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-top:1px solid var(--rad)}
+.tf .kat h4{margin:0;font-size:16px}.tf .kat p{margin:2px 0 4px;font-size:15px}
+.tf .seg{display:flex;align-self:start}.tf .seg button{border-radius:0;margin-left:-1px;padding:8px 13px}
+.tf .seg button:first-child{border-radius:8px 0 0 8px}.tf .seg button:last-child{border-radius:0 8px 8px 0}
+.tf .seg button[aria-pressed=true]{background:var(--text);color:var(--bakgrund);border-color:var(--text)}
+.tf .poster{grid-column:1/-1;display:grid;gap:6px}
+.tf .post{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;width:100%;text-align:left;background:var(--yta)}
+.tf .post b{flex:1 1 200px}
+.tf .filt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;margin:14px 0}
+@media(max-width:640px){.tf .kat{grid-template-columns:minmax(0,1fr)}.tf .filt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-t" role="tabpanel" aria-labelledby="f-t">
+<h2>Vad har ni i er miljö?</h2>
+<p class="mute">Listan bygger på de tillgångar som riskregistrets scenarier pekar ut. Svara Ja, och ange sedan ägare och vem som sköter driften. ”Vet inte” hamnar på uppföljningslistan.</p>
+<div class="filt"><input type="search" id="sok" aria-label="Sök tillgång" placeholder="Sök tillgång, risk eller leverantör">
+<select id="visa" aria-label="Visa"><option value="">Visa alla</option><option value="obes">Obesvarade</option><option value="ja">Finns hos oss</option><option value="ut">Utkontrakterade</option><option value="net">Nås från internet</option></select></div>
+<div id="lista"></div>
+<p id="nyrisk" class="sm mute"></p>
+</section>
+
+<style>
+.tf .kedja{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;padding:12px 0;border-top:1px solid var(--rad)}
+.tf .kedja>button.lank{flex:1 0 100%;font-weight:600;min-height:36px;padding:0}
+.tf .led{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tf .led>span:first-child{font-size:13px;color:var(--dampad);margin-right:2px}
+.tf .nod{padding:5px 10px;border-radius:6px;background:var(--platta);font-size:14px}.tf .nod.okand{background:var(--redbg);color:var(--red);font-weight:600}
+.tf .nod.nej{background:var(--yelbg);color:var(--yel)}
+.tf .pil{color:var(--dampad)}
+.tf .lev{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:4px 16px;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px}
+.tf .stapel{height:8px;background:var(--rad);border-radius:4px;overflow:hidden;margin-top:6px}.tf .stapel i{display:block;height:100%;background:var(--accent)}
+@media(max-width:560px){.tf .lev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-l" role="tabpanel" aria-labelledby="f-l" hidden>
+<h2>Leveranskedjor</h2>
+<p class="mute">Led 1 är den ni har avtal med. Led 2 och framåt är deras underleverantörer.</p>
+<div id="kedjor"></div>
+<h2>Leverantörer</h2>
+<div id="levlista"></div>
+</section>
+
+<style>
+.tf .fynd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--rad)}
+.tf .fynd p{margin:0;font-size:15px}
+.tf .verk{margin-top:36px;padding:20px;background:var(--platta);border-radius:10px}.tf .verk h2{margin-top:0}
+.tf .toast{position:fixed;inset:auto 12px 16px;margin:auto;max-width:460px;background:var(--text);color:var(--bakgrund);border-radius:10px;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}
+.tf .toast button{flex:none;background:none;color:inherit;border-color:currentColor}
+</style>
+<section id="v-u" role="tabpanel" aria-labelledby="f-u" hidden>
+<h2>Att följa upp</h2>
+<p class="mute">Luckor i förteckningen, i kedjan och i avtalen. Punkter som rör en kritisk tillgång kommer först.</p>
+<div id="fynd"></div>
+</section>
+
+<section class="verk" aria-labelledby="h-spara">
+<h2 id="h-spara">Spara och ta med</h2>
+<p class="sm">Uppgifterna finns bara i den här webbläsaren och försvinner om lagringen rensas. Ta en säkerhetskopia för att spara, flytta eller dela. Förteckningen visar hur ni är beroende och var ni är svaga: lägg inte in säkerhetsskyddsklassificerade uppgifter och hantera exporterade filer därefter.</p>
+<div class="rad">
+<button class="pri" data-g="json">Säkerhetskopia (JSON)</button><button data-g="csva">Tillgångar (CSV)</button><button data-g="csvl">Avtalsuppföljning (CSV)</button>
+<button data-g="las">Läs in säkerhetskopia</button><button data-g="ex">Visa ett exempel</button><button data-g="rensa">Rensa allt</button>
+<input type="file" id="fil" accept=".json,application/json" hidden>
+</div>
+<div id="kopia" hidden><p class="sm">Nedladdning går inte här. Kopiera texten i stället:</p><textarea id="koptext" readonly></textarea></div>
+</section>
+
+<style>
+.tf dialog{width:min(720px,100vw - 16px);max-height:calc(100dvh - 24px);border:1px solid var(--ram);border-radius:12px;padding:0;background:var(--bakgrund);color:var(--text);overflow:auto}
+.tf dialog::backdrop{background:rgb(8 16 24/.55)}
+.tf .dh{position:sticky;top:0;background:var(--bakgrund);display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--linje);z-index:2}
+.tf .dh h2{margin:0;font-size:19px}.tf .db{padding:16px 20px 24px}
+.tf .falt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}
+.tf label{display:block;font-size:14px;font-weight:600}.tf label>input,.tf label>select,.tf label>textarea{margin-top:4px;font-weight:400;font-size:16px}
+.tf .full{grid-column:1/-1}
+.tf .lank2{border:1px solid var(--ram);border-radius:10px;background:var(--yta);padding:14px;margin-bottom:10px}
+.tf .krav{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:4px 16px;padding:12px 0;border-top:1px solid var(--rad);align-items:start}
+.tf .krav p{margin:0;font-size:15px}
+@media(max-width:560px){.tf .krav{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button class="pri" id="stang">Klar</button></div><div class="db" id="db"></div></dialog>
+<datalist id="levnamn"></datalist>
+<div class="toast" id="toast" role="status" hidden><span></span><button id="angra">Ångra</button></div>
+</div>
+<script>
+{
+// Katalog: tillgångstyper härledda ur fältet "tillgangar" i riskregistret. Nycklarna (k) sparas hos användaren: byt dem inte.
+const KAT=[
+['Identitet och åtkomst',[
+['idp','Identitetsplattform och SSO','Var loggar användarna in, och vem kan ändra inställningarna?','R02 R19'],
+['ad','Katalogtjänst, domänkontrollanter och certifikattjänst','Till exempel Active Directory och AD CS.','R01 R19'],
+['konto','Användarkonton och konton med höga behörigheter','Vem lägger upp, granskar och avslutar konton?','R02 R12'],
+['tjkonto','Tjänstekonton, API-nycklar och appregistreringar','Även de nycklar som en leverantör förvarar åt er.','R04 R09 R19'],
+['krypt','Certifikat och krypteringsnycklar','Vem förnyar dem, och var förvaras de?','R16 R19']]],
+['Nät och exponering',[
+['kant','Vpn, brandväggar och kantenheter','Vem patchar, och hur fort?','R04'],
+['nat','Nätverksutrustning','Switchar, routrar och trådlöst nät.','R15'],
+['webb','Webbplatser och e-tjänster','Även kampanjsidor och tjänster hos en webbyrå.','R04 R05 R11'],
+['api','Publika API:er','Integrationer som kan nås utifrån.','R04 R05']]],
+['Servrar, data och drift',[
+['vsys','Verksamhetssystem och affärsapplikationer','Lägg till en post per system.','R01 R19'],
+['db','Databaser med kund- eller personuppgifter','Produktionsdatabaser, även hos leverantör.','R03 R19'],
+['filsrv','Filservrar och dokumentlagring','','R01'],
+['virt','Virtualiseringsplattform','Angrips för att slå ut alla servrar samtidigt.','R01'],
+['bak','Säkerhetskopior','Är de skilda från den ordinarie miljön, och vem kan radera dem?','R01 R08'],
+['moln','Molnmiljö och molnlagring','Lägg till en post per molnleverantör eller miljö.','R04 R09 R19'],
+['logg','Loggning och säkerhetsövervakning','Till exempel SIEM, EDR eller en SOC-tjänst.','R07 R19']]],
+['Arbetsplats och samarbete',[
+['klient','Klienter och webbläsare','','R02 R10 R14'],
+['mobil','Mobiltelefoner och meddelandetjänster','','R18'],
+['epost','E-post','','R02 R09'],
+['saas','SaaS-tjänster','Lägg till en post per tjänst. Glöm inte sådana som en avdelning har skaffat själv.','R02 R09 R13'],
+['ai','AI-tjänster och AI-agenter','Även AI-funktioner som är inbyggda i andra system.','R13 R14']]],
+['Utveckling',[
+['dev','Källkod, utvecklingsmiljö och CI/CD','Även när konsulter utvecklar åt er.','R10']]],
+['Styrsystem och uppkopplade enheter',[
+['ot','Styr- och kontrollsystem (OT)','El, vatten, värme och andra fysiska processer.','R06 R08'],
+['fast','Fastighetsautomation','Ventilation, kyla, passersystem. Sköts ofta av en fastighetsägare eller installatör.','R06'],
+['iot','Kameror och andra uppkopplade enheter','','R15']]],
+['Information och verksamhet',[
+['kans','Känslig information','Till exempel forskning, avtal och skyddsvärda uppgifter. Var finns den?','R07 R12 R13 R19'],
+['pu','Personuppgifter','Vilka leverantörer behandlar dem åt er?','R01 R13'],
+['bet','Betalningar och ekonomi','Även lön och fakturahantering hos en extern byrå.','R03'],
+['ledn','Ledningens kommunikation','','R07 R18'],
+['soc','Sociala medier och externa kanaler','Vem har inloggningen?','R11'],
+['samh','Samhällsviktiga tjänster','Tjänster där ett avbrott drabbar samhället.','R08']]],
+['Tjänster från leverantörer',[
+['msp','Utkontrakterad it-drift eller support','Driftpartner, servicedesk och konsulter.','R09'],
+['rmm','Leverantörers fjärråtkomst','Fjärrstyrningsverktyg och delegerad administration i er miljö.','R06 R09']]]];
+const T={};KAT.forEach(([g,l])=>l.forEach(([k,n,d,r])=>T[k]={k,g,n,d,r:r.split(' ')}));
+// Kortnamn på registrets scenarier; riskvärdena hämtas ur registret när sajten byggs.
+const RN={R01:'Utpressningsangrepp',R02:'Kontostöld',R03:'Bedrägerier',R04:'Sårbara exponerade system',R05:'Överbelastning',R06:'Angrepp mot OT',R07:'Statligt spionage',R08:'Statligt sabotage',R09:'Intrång via leverantör',R10:'Skadlig kod i beroenden',R11:'Webbintrång och påverkan',R12:'Insider',R13:'Skugg-it och skugg-AI',R14:'AI som angreppsyta',R15:'Infekterade enheter',R16:'Kvantdatorer',R17:'Bristande styrning',R18:'Angrepp via mobilen',R19:'Autonoma AI-angrepp'};
+{% endraw %}let RV={ {% for r in site.data.riskregister.risker %}{{ r.id | jsonify }}:{{ r.riskvarde }}{% unless forloop.last %},{% endunless %}{% endfor %} };{% raw %}
+// Avtalskrav. Paragrafer: MCFFS 2026:11 (AR = allmänna råd), åtgärder: ISO/IEC 27002:2022.
+const KRAV=[
+['klass','Säkerhetskrav','Avtalet anger vilka säkerhetskrav som gäller, utifrån hur känslig och viktig tillgången är.','4 kap. 1 och 4 §§','5.20'],
+['kont','Kontaktvägar','Namngivna kontakter hos båda parter, även till systemägaren.','4 kap. 4 § AR','5.20'],
+['inc','Incidentrapportering','Leverantören meddelar incidenter inom en bestämd tid, även sådana som inträffar hos underleverantörer.','4 kap. 4 § AR','5.20, 5.24'],
+['patch','Säkerhetsuppdateringar','Tidsgräns för uppdateringar och skyldighet att berätta om sårbarheter.','4 kap. 31 §','8.8'],
+['kod','Skydd mot skadlig kod','Kontroll av skadlig kod i leveranser och i den miljö som leverantören sköter.','4 kap. 4 § AR, 24 §','8.7'],
+['atk','Leverantörens åtkomst','Flerfaktorsautentisering, minsta behörighet och tidsbegränsad åtkomst.','4 kap. 16 och 17 §§','8.2, 8.5'],
+['logg','Loggar','Ni får ta del av säkerhetsloggar, och det står hur länge de sparas.','4 kap. 21 §','8.15'],
+['under','Underleverantörer','Ni får veta vilka de är och när de byts ut, och kraven förs vidare till dem.','4 kap. 2 §','5.21'],
+['land','Var informationen finns','Land för lagring och åtkomst, och vad som gäller vid ändring.','4 kap. 2 § AR','5.23'],
+['gransk','Rätt att granska','Ni får följa upp och granska under hela avtalstiden.','4 kap. 1 §','5.22'],
+['andr','Ändringar i tjänsten','Leverantören meddelar i förväg ändringar som påverkar säkerheten.','–','5.22'],
+['kontin','Kontinuitet och övning','Återställningstider, säkerhetskopior och deltagande i övningar.','4 kap. 2, 4 (AR) och 28 §§','5.30, 8.13'],
+['exit','Uppsägning och överlämning','Villkor för uppsägning och hjälp att flytta tjänsten.','4 kap. 4 § AR','5.20, 5.23'],
+['ater','Återlämning och förstöring','Information och utrustning lämnas tillbaka eller förstörs när avtalet upphör.','4 kap. 4 § AR','5.11, 8.10'],
+['pub','Personuppgiftsbiträdesavtal','Behövs när leverantören behandlar personuppgifter åt er.','GDPR artikel 28','5.34']];
+const DR={'':'Inte angivet',egen:'Egen regi',delvis:'Delvis utkontrakterad',helt:'Helt utkontrakterad',vet:'Vet inte'},
+JN={'':'Välj',ja:'Ja',nej:'Nej',vet:'Vet inte'},SV={'':'Inte kontrollerat',ja:'Ja',delvis:'Delvis',nej:'Nej',et:'Ej tillämpligt'},
+SL={'':'Inte angivet',ja:'Nej, kedjan är komplett',nej:'Ja, men vi vet inte vilka',vet:'Vet inte'};
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+NYCKEL='aof-tillgangar-v1',nyid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+dag=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+okd=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),
+plus=(s,m,n=0)=>{const[y,a,b]=s.split('-').map(Number),d=new Date(y,a-1+m,1);d.setDate(Math.min(b,new Date(d.getFullYear(),d.getMonth()+1,0).getDate())+n);return dag(d)};
+const tom=()=>({v:1,svar:{},a:[],l:[]});
+// Allt som läses in (lagring, fil) formas om till känd struktur.
+const st=x=>typeof x==='string'?x.slice(0,4000):typeof x==='number'?String(x):'',en=(x,o)=>Object.hasOwn(o,st(x))?st(x):'';
+function forma(o){const s=tom();if(!o||typeof o!=='object'||!Array.isArray(o.a)||!Array.isArray(o.l))return null;
+ const lid=new Set;for(const l of o.l){if(!l||!/^\w{1,24}$/.test(l.id)||lid.has(l.id))continue;lid.add(l.id);const kr={};KRAV.forEach(([k])=>{const v=en(l.krav?.[k],SV);if(v)kr[k]=v});
+  s.l.push({id:l.id,namn:st(l.namn)||'Namnlös leverantör',kontakt:st(l.kontakt),avtal:st(l.avtal),start:okd(l.start)?l.start:'',slut:okd(l.slut)?l.slut:'',upps:/^\d{1,3}$/.test(l.upps)?st(l.upps):'',kompl:en(l.kompl,JN),upf:okd(l.upf)?l.upf:'',int:['6','12','24','36'].includes(st(l.int))?st(l.int):'12',enkat:en(l.enkat,JN),not:st(l.not),krav:kr})}
+ const aid=new Set;for(const a of o.a){if(!a||!T[a.k]||!/^\w{1,24}$/.test(a.id)||aid.has(a.id))continue;aid.add(a.id);
+  s.a.push({id:a.id,k:a.k,namn:st(a.namn),agare:st(a.agare),krit:en(a.krit,JN),prod:st(a.prod),stod:okd(a.stod)?a.stod:'',net:en(a.net,JN),pu:en(a.pu,JN),drift:en(a.drift,DR),slut:en(a.slut,SL),not:st(a.not),dep:(Array.isArray(a.dep)?a.dep:[]).map(st),
+   led:(Array.isArray(a.led)?a.led:[]).filter(x=>x&&typeof x==='object').slice(0,30).map(x=>({n:Math.min(5,Math.max(1,+x.n||1)),l:lid.has(x.l)?x.l:'',roll:st(x.roll),land:st(x.land),vid:en(x.vid,JN)}))})}
+ s.a.forEach(a=>a.dep=a.dep.filter(d=>aid.has(d)&&d!==a.id));
+ if(o.svar&&typeof o.svar==='object')for(const k in T)if(['nej','vet'].includes(o.svar[k])&&!s.a.some(a=>a.k===k))s.svar[k]=o.svar[k];
+ return s}
+let S=tom(),fore=null,flik='t',oppen=null,dl=null,lagrar=true;
+try{S=forma(JSON.parse(localStorage.getItem(NYCKEL)))||S}catch(e){}
+const spara=()=>{try{localStorage.setItem(NYCKEL,JSON.stringify(S))}catch(e){lagrar=false}window.claude?.hot?.snapshot?.(()=>S)};
+const lev=i=>S.l.find(l=>l.id===i),namn=a=>a.namn||T[a.k].n,ute=a=>a.drift==='delvis'||a.drift==='helt',
+avLev=(i,n)=>S.a.filter(a=>ute(a)&&a.led.some(x=>x.l===i&&(!n||x.n===n))),direkt=l=>avLev(l.id,1).length>0,
+// PuB räknas bara när någon tillgång hos leverantören har personuppgifter
+kravFor=l=>KRAV.filter(([k])=>l.krav[k]!=='et'&&(k!=='pub'||l.krav.pub||avLev(l.id).some(a=>a.pu==='ja'))),
+grad=l=>{const k=kravFor(l);return[k.filter(([x])=>l.krav[x]==='ja').length,k.length]},
+beroende=ids=>{const s=new Set(ids);let n;do{n=s.size;S.a.forEach(a=>a.dep.some(d=>s.has(d))&&s.add(a.id))}while(s.size>n);return[...s].filter(i=>!ids.includes(i)).map(i=>S.a.find(a=>a.id===i))};
+// Exponering: obesvarat räknas som lucka för tekniska tillgångar, inte för information och leverantörstjänster
+const netOklar=a=>a.net==='vet'||!a.net&&!['Information och verksamhet','Tjänster från leverantörer'].includes(T[a.k].g);
+const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');
+const rchip=r=>{const v=RV[r],c=v>=12?'r':v>=5?'y':'g';return`<span class="m ${v?c:''}">${r} ${RN[r]||''}</span>`};
+
+function fynd(){const F=[],t=dag(),f=(p,o,id,x)=>F.push({p,o,id,x});
+ for(const k in S.svar)if(S.svar[k]==='vet')f(2,'k',k,`Ta reda på om ni har: ${T[k].n}.`);
+ for(const a of S.a){const p=a.krit==='ja'?1:2,n=namn(a),g=x=>f(p,'a',a.id,`${n}: ${x}`);
+  if(!a.agare)g('saknar ägare.');
+  if(!a.drift||a.drift==='vet')g('ange vem som sköter driften.');
+  if(!a.krit||a.krit==='vet')g('avgör om tillgången är kritisk.');
+  if(netOklar(a))g('ta reda på om den nås från internet.');
+  if(a.net==='ja'&&!a.prod.trim())g(a.drift==='helt'?'nås från internet, men produkten är inte angiven. Fråga leverantören, så att ni vet när en ny sårbarhet berör er.':'nås från internet, men produkt och version saknas. Utan dem kan ni inte se om en ny sårbarhet berör er.');
+  if(a.stod&&a.stod<t)g(`supporten upphörde ${a.stod}. Planera utbyte.`);else if(a.stod&&a.stod<=plus(t,6))g(`supporten upphör ${a.stod}.`);
+  if(ute(a)){const u=a.led.filter(x=>x.l);
+   if(!u.some(x=>x.n===1))g('utkontrakterad, men leverantören i led 1 är inte angiven.');
+   if(a.slut==='nej')g('det finns underleverantörer som ni inte känner till. Begär en förteckning.');else if(a.slut!=='ja')g('fråga leverantören om det finns fler led.');
+   for(const x of u)if(x.n>1&&x.vid!=='ja')g(x.vid==='nej'?`kraven förs inte vidare till ${lev(x.l).namn} (led ${x.n}).`:`kontrollera att kraven förs vidare till ${lev(x.l).namn} (led ${x.n}).`)}}
+ for(const l of S.l){if(!direkt(l))continue;const p=avLev(l.id).some(a=>a.krit==='ja')?1:2,g=x=>f(p,'l',l.id,`${l.namn}: ${x}`),k=kravFor(l),
+   nej=k.filter(([x])=>['nej','delvis'].includes(l.krav[x])),ej=k.filter(([x])=>!l.krav[x]);
+  if(nej.length)g(`avtalet täcker inte helt ${nej.map(x=>x[1].toLowerCase()).join(', ').replace('personuppgiftsbiträdesavtal','personuppgiftsbiträde')}.`);
+  if(ej.length)g(ej.length===k.length?'avtalet är inte granskat mot kraven.':`${ej.length} avtalskrav är inte kontrollerade.`);
+  if(l.start&&l.start<'2026-10-01'&&l.kompl!=='ja')g('avtalet ingicks före 2026-10-01. Kontrollera om det måste kompletteras.');
+  if(!l.start&&!l.slut)g('avtalstid saknas.');
+  if(l.slut){const s=l.upps?plus(l.slut,-Number(l.upps)):l.slut;if(l.slut<t)g(`avtalet löpte ut ${l.slut}.`);else if(s<=plus(t,3))g(s<t?`sista dag för uppsägning var ${s}. Avtalet går ut ${l.slut}.`:`ta ställning till avtalet senast ${s}.`)}
+  if(!l.upf)g('ingen uppföljning är gjord.');else{const n=plus(l.upf,Number(l.int));if(n<t)g(`uppföljningen skulle ha gjorts ${n}.`);else if(n<=plus(t,1))g(`nästa uppföljning ska göras senast ${n}.`)}}
+ return F.sort((a,b)=>a.p-b.p)}
+
+function rita(){const F=fynd(),ut=S.a.filter(ute),dir=S.l.filter(direkt);let ja=0,tot=0;dir.forEach(l=>{const[a,b]=grad(l);ja+=a;tot+=b});
+ const oklar=ut.filter(a=>a.slut!=='ja').length,besv=new Set([...S.a.map(a=>a.k),...Object.keys(S.svar)]).size;
+ $('tal').innerHTML=[[S.a.length,`tillgångar. ${besv} av ${Object.keys(T).length} typer besvarade`],[ut.length,'helt eller delvis utkontrakterade'],[oklar,'av dem med oklar leveranskedja'],[tot?Math.round(100*ja/tot)+' %':'–','av avtalskraven uppfyllda i led 1']].map(([a,b])=>`<div><b>${a}</b><span class="sm mute">${b}</span></div>`).join('');
+ for(const x of'tlu'){$('v-'+x).hidden=x!==flik;$('f-'+x).setAttribute('aria-selected',x===flik)}
+ $('f-u').textContent=`Följ upp (${F.length})`;
+ // Tillgångar
+ const q=$('sok').value.trim().toLowerCase(),vis=$('visa').value;let h='';
+ for(const[g,l]of KAT){let r='';for(const[k]of l){const t=T[k];let p=S.a.filter(a=>a.k===k);const sv=p.length?'ja':S.svar[k]||'';
+   if(vis==='obes'&&sv||vis==='ja'&&!p.length||vis==='ut'&&!(p=p.filter(ute)).length||vis==='net'&&!(p=p.filter(a=>a.net==='ja')).length)continue;
+   if(q&&![t.n,t.d,g,...t.r,...t.r.map(x=>RN[x]),...p.flatMap(a=>[a.namn,a.prod,a.agare,...a.led.map(x=>lev(x.l)?.namn)])].join(' ').toLowerCase().includes(q))continue;
+   r+=`<div class="kat"><div><h4>${t.n}</h4>${t.d?`<p class="mute">${t.d}</p>`:''}<div class="rad" style="gap:4px">${t.r.map(rchip).join('')}</div></div>
+   <div class="seg" role="group" aria-label="Har ni ${t.n}?">${['ja','nej','vet'].map(v=>`<button id="s-${k}-${v}" data-svar="${v}" data-k="${k}" aria-pressed="${sv===v}">${JN[v]}</button>`).join('')}</div>
+   ${p.length?`<div class="poster">${p.map(a=>`<button class="post" id="p-${a.id}" data-a="${a.id}"><b>${E(namn(a))}</b>${a.krit==='ja'?'<span class="m r">Kritisk</span>':''}${a.net==='ja'?'<span class="m">Nås från internet</span>':''}<span class="m ${ute(a)?'y':a.drift==='egen'?'g':''}">${a.drift?DR[a.drift]:'Fyll i uppgifter'}</span>${ute(a)&&a.led.some(x=>x.l)?`<span class="sm mute">${E([...new Set(a.led.filter(x=>x.l).map(x=>lev(x.l).namn))].join(', '))}</span>`:''}</button>`).join('')}<button class="lank" id="n-${k}" data-ny="${k}">Lägg till en till</button></div>`:''}</div>`}
+  if(r)h+=`<h3>${g}</h3>${r}`}
+ const oklart=S.a.filter(netOklar).length;
+ $('lista').innerHTML=(h||`<p>${vis==='net'&&!q?'Ingen tillgång är markerad som nåbar från internet.':'Inga tillgångar matchar.'}</p>`)+(vis==='net'&&oklart?`<p class="mute">För ${oklart} ${oklart===1?'tillgång':'tillgångar'} är det inte klarlagt om den nås från internet. Se Följ upp.</p>`:'');
+ const kopp=new Set(Object.values(T).flatMap(t=>t.r)),utan=Object.keys(RV).filter(r=>!kopp.has(r));
+ $('nyrisk').textContent=utan.length?`Utan koppling till en viss tillgång i registret: ${utan.map(r=>r+(RN[r]?' '+RN[r]:'')).join(', ')}.`:'';
+ // Kedjor
+ $('kedjor').innerHTML=ut.map(a=>{const d=[...new Set(a.led.filter(x=>x.l).map(x=>x.n))].sort();let s=`<span class="nod">${E('Ni')}</span>`;
+  if(d[0]!==1)s+='<span class="pil" aria-hidden="true">→</span><span class="led"><span>Led 1</span><span class="nod okand">Inte angiven</span></span>';
+  s+=d.map(n=>`<span class="pil" aria-hidden="true">→</span><span class="led"><span>Led ${n}</span>${a.led.filter(x=>x.l&&x.n===n).map(x=>`<span class="nod${n>1&&x.vid!=='ja'?' nej':''}">${E(lev(x.l).namn)}${x.land?', '+E(x.land):''}</span>`).join('')}</span>`).join('');
+  if(a.slut!=='ja')s+=`<span class="pil" aria-hidden="true">→</span><span class="nod okand">${a.slut==='nej'?'Okända led':'Fler led?'}</span>`;
+  return`<div class="kedja"><button class="lank" id="k-${a.id}" data-a="${a.id}">${E(namn(a))}</button>${s}</div>`}).join('')+(ut.some(a=>a.led.some(x=>x.l&&x.n>1&&x.vid!=='ja'))?'<p class="sm mute">Gul underleverantör: det är inte bekräftat att era krav förs vidare dit.</p>':'')||'<p>Inga utkontrakterade tillgångar än. Ange driftform på en tillgång, eller <button class="lank" data-g="ex">visa ett exempel</button>.</p>';
+ $('levlista').innerHTML=S.l.map(l=>{const[a,b]=grad(l),d=direkt(l),n=avLev(l.id).length;return`<button class="lev" id="l-${l.id}" data-l="${l.id}"><span><b>${E(l.namn)}</b><br><span class="sm mute">${n} ${n===1?'tillgång':'tillgångar'} · ${d?(l.upf?'följdes upp '+l.upf:'aldrig uppföljd'):n?'underleverantör':'används inte'}</span></span>${d?`<span class="sm">${a} av ${b} krav uppfyllda<span class="stapel" style="display:block"><i style="width:${b?100*a/b:0}%"></i></span></span>`:''}</button>`}).join('')||'<p>Leverantörerna hamnar här när ni anger dem på en tillgång.</p>';
+ $('fynd').innerHTML=[1,2].map(p=>{const x=F.filter(y=>y.p===p);return x.length?`<h3>${p===1?'Rör kritiska tillgångar':'Övrigt'} (${x.length})</h3>`+x.map((y,i)=>`<div class="fynd"><p>${E(y.x)}</p><button id="o-${p}-${i}" ${y.o==='k'?`data-visa="${y.id}"`:`data-${y.o}="${y.id}"`}>Öppna</button></div>`).join(''):''}).join('')||(S.a.length?'<p>Inga öppna punkter.</p>':'<p>Inget att följa upp än. Börja under Tillgångar.</p>');
+ $('levnamn').innerHTML=S.l.map(l=>`<option value="${E(l.namn)}">`).join('')}
+
+const fa=(l,inn,full)=>`<label${full?' class="full"':''}>${l}${inn}</label>`,
+inp=(f,v,typ='text',x='')=>`<input id="d-${f}" data-f="${f}" type="${typ}" value="${E(v)}" ${x}>`,sel=(f,o,v)=>`<select id="d-${f}" data-f="${f}">${opt(o,v)}</select>`;
+function dialog(){const[t,id]=oppen,b=$('db');if(t==='a'){const a=S.a.find(x=>x.id===id);$('dt').textContent=T[a.k].n;
+ b.innerHTML=`<div class="falt">${fa('Namn hos er',inp('namn',a.namn,'text',`placeholder="${E(T[a.k].n)}"`))}${fa('Ägare (roll eller namn)',inp('agare',a.agare))}
+ ${fa('Kritisk för verksamheten?',sel('krit',JN,a.krit))}${fa('Personuppgifter?',sel('pu',JN,a.pu))}${fa('Nås från internet?',sel('net',JN,a.net))}${fa('Produkt och version',inp('prod',a.prod))}${fa('Supporten upphör',inp('stod',a.stod,'date'))}${fa('Vem sköter driften?',sel('drift',DR,a.drift))}</div>
+ <p class="sm mute" style="margin-top:8px">Delvis utkontrakterad är den även om en leverantör bara har support, underhåll eller fjärråtkomst.</p>
+ ${ute(a)?`<h3>Leverantörer i kedjan</h3>${a.led.map((x,i)=>`<div class="lank2"><div class="falt">${fa('Leverantör',`<input id="d-led-${i}-l" data-i="${i}" data-lf="l" list="levnamn" value="${E(lev(x.l)?.namn)}" placeholder="Skriv namn eller välj">`)}${fa('Led',`<select id="d-led-${i}-n" data-i="${i}" data-lf="n">${[1,2,3,4,5].map(n=>`<option value="${n}"${x.n===n?' selected':''}>${n===1?'Led 1, vår avtalspart':'Led '+n+', underleverantör'}</option>`).join('')}</select>`)}
+  ${fa('Vad gör de?',`<input id="d-led-${i}-r" data-i="${i}" data-lf="roll" value="${E(x.roll)}" placeholder="T.ex. drift, support, datahall">`)}${fa('Land',`<input id="d-led-${i}-c" data-i="${i}" data-lf="land" value="${E(x.land)}">`)}
+  ${x.n>1?fa('Förs era krav vidare hit i avtal?',`<select id="d-led-${i}-v" data-i="${i}" data-lf="vid">${opt(JN,x.vid)}</select>`):''}</div><div class="rad"><button class="lank" id="d-led-${i}-o" data-avtal="${i}"${x.l?'':' style="visibility:hidden"'}>Öppna leverantören</button><button class="lank" data-bort="${i}" style="color:var(--red)">Ta bort från kedjan</button></div></div>`).join('')}
+  <div class="rad"><button id="d-plus1" data-led="1">Lägg till leverantör</button>${a.led.length?'<button id="d-plus2" data-led="+">Lägg till underleverantör</button>':''}</div>
+  <div class="falt" style="margin-top:14px">${fa('Finns det fler led efter dessa?',sel('slut',SL,a.slut),1)}</div>`:''}
+ ${S.a.length>1?`<h3>Fungerar inte utan</h3><div class="rad">${a.dep.map(d=>`<button data-dep="${d}" aria-label="Ta bort beroendet ${E(namn(S.a.find(x=>x.id===d)))}">${E(namn(S.a.find(x=>x.id===d)))} ✕</button>`).join('')}<select id="d-dep" aria-label="Lägg till beroende" style="width:auto;max-width:100%"><option value="">Lägg till beroende</option>${S.a.filter(x=>x.id!==id&&!a.dep.includes(x.id)).map(x=>`<option value="${x.id}">${E(namn(x))}</option>`).join('')}</select></div>`:''}
+ <h3>Risker i registret</h3><div class="rad">${T[a.k].r.map(rchip).join('')}</div>
+ <div style="margin-top:16px">${fa('Anteckning',`<textarea id="d-not" data-f="not">${E(a.not)}</textarea>`)}</div><button class="lank" data-radera style="color:var(--red)">Ta bort tillgången</button>`}
+ else{const l=lev(id),mina=avLev(id),d=direkt(l),foljd=beroende(mina.map(a=>a.id)),puKrav=l.krav.pub||mina.some(a=>a.pu==='ja');$('dt').textContent=l.namn;
+ b.innerHTML=`<h3 style="margin-top:0">Om leverantören drabbas</h3><p>${mina.length?`Berör direkt: ${E(mina.map(namn).join(', '))}.`:'Ingen tillgång är kopplad till leverantören.'}${foljd.length?` Berör indirekt: ${E(foljd.map(namn).join(', '))}.`:''}</p>
+ <div class="falt">${fa('Leverantör',inp('namn',l.namn))}${fa('Kontakt vid incident',inp('kontakt',l.kontakt))}${d?`${fa('Avtal (nummer eller länk)',inp('avtal',l.avtal))}${fa('Avtalet ingicks',inp('start',l.start,'date'))}${fa('Avtalet går ut',inp('slut',l.slut,'date'))}${fa('Uppsägningstid (månader)',inp('upps',l.upps,'number','min="0" max="120" inputmode="numeric"'))}
+ ${l.start&&l.start<'2026-10-01'?fa('Kompletterat enligt MCFFS 2026:11?',sel('kompl',JN,l.kompl)):''}${fa('Senast uppföljt',inp('upf',l.upf,'date'))}${fa('Följs upp var',sel('int',{6:'6:e månad',12:'12:e månad',24:'24:e månad',36:'36:e månad'},l.int))}${fa('Leverantörsenkäten besvarad?',sel('enkat',JN,l.enkat))}`:''}</div>
+ ${d?`<h3>Vad säger avtalet?</h3><p class="sm mute">Frågor att ställa finns i <a href="../leverantorsenkat/">leverantörsenkäten</a>. Paragraferna är från <a href="../mcffs-2026-11.html">MCFFS 2026:11</a>, siffrorna från ISO/IEC 27002:2022.</p>${KRAV.filter(([k])=>k!=='pub'||puKrav).map(([k,n,x,p,i])=>`<div class="krav"><div><label for="d-k-${k}" style="font-size:16px">${n}</label><p>${x}</p><span class="sm mute">${p==='–'?'':p+' · '}${i}</span></div><select id="d-k-${k}" data-krav="${k}">${opt(SV,l.krav[k]||'')}</select></div>`).join('')}`:mina.length?'<p style="margin-top:14px">Underleverantör. Kraven ställs genom avtalet med leverantören i led 1, så det är där ni följer upp dem.</p>':''}
+ <div style="margin-top:16px">${fa('Anteckning',`<textarea id="d-not" data-f="not">${E(l.not)}</textarea>`)}</div><button class="lank" data-radera style="color:var(--red)">Ta bort leverantören</button>`}
+ if(!$('dlg').open)$('dlg').showModal()}
+const oppna=(t,id)=>{oppen=[t,id];dialog();$('dlg').scrollTop=0};
+const om=f=>{const i=document.activeElement?.id;f();if(i)$(i)?.focus()};
+function sag(x,ang){$('toast').firstElementChild.textContent=x;$('angra').hidden=!ang;$('toast').hidden=false;clearTimeout(sag.t);sag.t=setTimeout(()=>$('toast').hidden=true,9000)}
+const byt=(ny,x)=>{fore=JSON.stringify(S);S=ny;spara();rita();sag(x,true)};
+const nyA=k=>{const a={id:nyid(),k,namn:'',agare:'',krit:'',prod:'',stod:'',net:'',pu:'',drift:'',slut:'',not:'',dep:[],led:[]};delete S.svar[k];S.a.push(a);spara();rita();oppna('a',a.id)};
+const nyL=n=>({id:nyid(),namn:n,kontakt:'',avtal:'',start:'',slut:'',upps:'',kompl:'',upf:'',int:'12',enkat:'',not:'',krav:{}});
+async function fil(filename,data,mime){if(window.claude?.use){if(dl)try{await dl.save({filename,data});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}
+  $('kopia').hidden=false;$('koptext').value=data;$('koptext').select();return}
+ const u=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+// Semikolon och BOM för svensk Excel; citattecken före = + - @ så att text inte blir formler
+const csv=r=>'\ufeff'+r.map(x=>x.map(c=>{c=String(c??'');if(/^[=+\-@\t\r]/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+function exempel(){const t=dag(),L=(id,namn,o)=>({...nyL(namn),id,...o}),A=(id,k,o)=>({id,k,...o}),kr=(ja,rest={})=>({...Object.fromEntries(ja.split(' ').map(k=>[k,'ja'])),...rest});
+ return forma({svar:{ot:'nej',dev:'nej',ai:'vet'},l:[
+ L('ex1','Exempeldrift AB',{kontakt:'Jour, dygnet runt',avtal:'2024-118',start:'2024-03-01',slut:plus(t,5),upps:'3',kompl:'nej',upf:plus(t,-14),krav:kr('klass kont patch kod atk gransk exit',{inc:'delvis',under:'nej',logg:'nej',kontin:'delvis'})}),
+ L('ex2','Exempelmoln',{}),L('ex3','Exempel Datahall AB',{}),
+ L('ex4','Journalsystem Exempel AB',{avtal:'2026-201',start:'2026-11-01',slut:plus(t,34),upps:'6',upf:plus(t,-2),enkat:'ja',krav:kr('klass kont inc patch kod atk logg under land gransk andr kontin exit ater pub')})],
+ a:[A('exa','vsys',{namn:'Journalsystem',agare:'Verksamhetschef',krit:'ja',pu:'ja',net:'ja',drift:'helt',slut:'ja',dep:['exb'],led:[{n:1,l:'ex4',roll:'System och förvaltning',land:'Sverige'},{n:2,l:'ex2',roll:'Molnplattform',land:'Irland',vid:'ja'}]}),
+ A('exb','idp',{agare:'IT-chef',krit:'ja',pu:'ja',net:'ja',drift:'delvis',slut:'nej',led:[{n:1,l:'ex1',roll:'Administration',land:'Sverige'}]}),
+ A('exc','bak',{agare:'IT-chef',krit:'ja',pu:'ja',net:'nej',drift:'helt',slut:'vet',led:[{n:1,l:'ex1',roll:'Drift',land:'Sverige'},{n:2,l:'ex3',roll:'Datahall',land:'Sverige',vid:'vet'}]}),
+ A('exd','kant',{namn:'Brandvägg, huvudkontoret',krit:'ja',pu:'nej',net:'ja',drift:'egen',stod:plus(t,4)})]})}
+
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.flik){flik=d.flik;om(rita)}
+ else if(d.svar){const har=S.a.filter(a=>a.k===d.k);if(d.svar==='ja'){if(!har.length)nyA(d.k)}
+  else{const n=JSON.parse(JSON.stringify(S));if(n.svar[d.k]===d.svar)delete n.svar[d.k];else n.svar[d.k]=d.svar;
+   if(har.length){n.a=n.a.filter(a=>a.k!==d.k);om(()=>byt(forma(n),`${T[d.k].n}: ${har.length} ${har.length===1?'post':'poster'} borttagna.`))}else{S=n;spara();om(rita)}}}
+ else if(d.ny)nyA(d.ny);
+ else if(d.a)oppna('a',d.a);else if(d.l)oppna('l',d.l);
+ else if(d.visa){flik='t';$('visa').value='';$('sok').value=T[d.visa].n;rita();scrollTo({top:$('tf').offsetTop})}
+ else if(d.avtal)oppna('l',S.a.find(a=>a.id===oppen[1]).led[+d.avtal].l);
+ else if(d.bort){S.a.find(a=>a.id===oppen[1]).led.splice(+d.bort,1);spara();dialog()}
+ else if(d.led){const a=S.a.find(a=>a.id===oppen[1]);a.led.push({n:d.led==='1'?1:Math.min(5,Math.max(...a.led.map(x=>x.n))+1),l:'',roll:'',land:'',vid:''});spara();dialog();$(`d-led-${a.led.length-1}-l`).focus()}
+ else if(d.dep){const a=S.a.find(a=>a.id===oppen[1]);a.dep=a.dep.filter(x=>x!==d.dep);spara();dialog()}
+ else if('radera'in d){const[t,i]=oppen,n=JSON.parse(JSON.stringify(S));n[t]=n[t].filter(x=>x.id!==i);$('dlg').close();byt(forma(n),t==='a'?'Tillgången är borttagen.':'Leverantören är borttagen.')}
+ else if(b.id==='stang')$('dlg').close();
+ else if(b.id==='angra'&&fore){S=forma(JSON.parse(fore));fore=null;spara();rita();$('toast').hidden=true}
+ else if(d.g==='json')fil(`tillgangar-${dag()}.json`,JSON.stringify(S,null,1),'application/json');
+ else if(d.g==='csva')fil(`tillgangar-${dag()}.csv`,csv([['Typ','Namn','Ägare','Kritisk','Personuppgifter','Nås från internet','Produkt och version','Support upphör','Drift','Led','Leverantör','Uppgift','Land','Krav förs vidare','Fler led efter dessa','Beroende av','Risker','Anteckning'],
+  ...S.a.flatMap(a=>(ute(a)&&a.led.length?a.led:[null]).map(x=>[T[a.k].n,namn(a),a.agare,a.krit&&JN[a.krit],a.pu&&JN[a.pu],a.net&&JN[a.net],a.prod,a.stod,DR[a.drift],x?.n,x&&lev(x.l)?.namn,x?.roll,x?.land,x?.vid&&JN[x.vid],ute(a)?SL[a.slut]:'',a.dep.map(i=>namn(S.a.find(y=>y.id===i))).join(', '),T[a.k].r.join(', '),a.not])),
+  ...Object.entries(S.svar).map(([k,v])=>[T[k].n,v==='nej'?'Finns inte':'Vet inte'])]),'text/csv');
+ else if(d.g==='csvl')fil(`avtalsuppfoljning-${dag()}.csv`,csv([['Leverantör','Kontakt vid incident','Avtal','Ingicks','Går ut','Uppsägningstid (mån)','Kompletterat enligt MCFFS 2026:11','Senast uppföljt','Nästa uppföljning','Enkät besvarad','Tillgångar',...KRAV.map(k=>k[1]),'Anteckning'],
+  ...S.l.filter(direkt).map(l=>[l.namn,l.kontakt,l.avtal,l.start,l.slut,l.upps,l.kompl&&JN[l.kompl],l.upf,l.upf&&plus(l.upf,+l.int),l.enkat&&JN[l.enkat],avLev(l.id).map(namn).join(', '),...KRAV.map(([k])=>SV[l.krav[k]||'']),l.not])]),'text/csv');
+ else if(d.g==='las')$('fil').click();
+ else if(d.g==='ex'){flik='l';byt(exempel(),'Exemplet är påhittat. Ångra för att få tillbaka era uppgifter.');scrollTo({top:$('tf').offsetTop})}
+ else if(d.g==='rensa')byt(tom(),'Allt är rensat.')});
+$('dlg').addEventListener('input',e=>{const d=e.target.dataset,o=oppen&&(oppen[0]==='a'?S.a:S.l).find(x=>x.id===oppen[1]);if(!o)return;
+ if(d.f&&!(d.f==='namn'&&oppen[0]==='l'&&!e.target.value.trim()))o[d.f]=e.target.value;
+ else if(d.krav){if(e.target.value)o.krav[d.krav]=e.target.value;else delete o.krav[d.krav]}
+ else if(d.lf&&d.lf!=='l')o.led[+d.i][d.lf]=d.lf==='n'?+e.target.value:e.target.value;else return;spara()});
+$('dlg').addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.lf==='l'){const x=S.a.find(a=>a.id===oppen[1]).led[+d.i],n=t.value.trim();let l=n&&S.l.find(y=>y.namn.toLowerCase()===n.toLowerCase());if(n&&!l){l=nyL(n);S.l.push(l)}x.l=l?l.id:'';$(`d-led-${d.i}-o`).style.visibility=l?'':'hidden';spara();rita()}
+ else if(t.id==='d-dep'&&t.value){S.a.find(a=>a.id===oppen[1]).dep.push(t.value);spara();om(dialog)}
+ else if(d.f==='drift'||d.lf==='n')om(dialog)});
+$('dlg').addEventListener('close',()=>{const o=oppen;oppen=null;rita();if(o)($((o[0]==='a'?flik==='l'?'k-':'p-':'l-')+o[1])||$('f-'+flik)).focus()});
+$('sok').addEventListener('input',rita);$('visa').addEventListener('change',rita);
+$('fil').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n=null;try{n=forma(JSON.parse(await f.text()))}catch(x){}
+ if(n)byt(n,`${n.a.length} tillgångar och ${n.l.length} leverantörer inlästa.`);else sag('Filen är inte en säkerhetskopia från verktyget.')});
+window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{});
+const start=d=>{if(!S.a.length&&!S.l.length&&d?.a)S=forma(d)||S;spara();rita();if(!lagrar)sag('Webbläsaren sparar inte här. Ta en säkerhetskopia innan ni stänger.')};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start();
+
+}
+</script>
+{% endraw %}
