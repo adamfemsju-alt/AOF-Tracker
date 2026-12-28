@@ -17,7 +17,7 @@ Antwerp Management School describes how security investments can be prioritised 
 This matches what the risk register shows. A few basic controls cover most of the total risk, and most of them require no new licences, only settings and routines in what you already have.
 
 1. **[Ten alerts that cover most attacks]({{ '/en/guides/ten-alerts.html' | relative_url }}).** Monitoring and alerting covers 70 % of the register's total risk value. Published on 26 December.
-2. **Protect sign-in.** Phishing-resistant MFA and closed back doors, against account theft and extortion.
+2. **[Protect sign-in]({{ '/en/guides/protect-sign-in.html' | relative_url }}).** Phishing-resistant MFA and closed back doors, against account theft and extortion. Published on 28 December.
 3. **Exposed systems.** From vulnerability list to action within 24 hours, against the register's highest-rated risk.
 4. **Privileged access.** Separate admin accounts and protection of what matters most: AD, backup and virtualisation.
 5. **Backups that survive a ransomware attack.**
@@ -28,6 +28,7 @@ Each guide states which risks in the register it reduces and contains concrete s
 
 | Guide | Risk | Platform | Updated |
 |---|---|---|---|
+| [Protect sign-in]({{ '/en/guides/protect-sign-in.html' | relative_url }}) | R01, R02, R07, R18, R19 | Microsoft Entra ID | 2026-12-28 |
 | [Ten alerts that cover most attacks]({{ '/en/guides/ten-alerts.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
 | [Partners' delegated privileges and Temporary Access Pass]({{ '/en/guides/partner-privileges-and-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-27 (version 2) |
 | [Check your own perimeter]({{ '/en/perimeter.html' | relative_url }}) | R04, R19 | Internet-facing systems and search services | Ongoing |

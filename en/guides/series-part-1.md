@@ -46,7 +46,7 @@ Five questions top management should ask:
 ## The series is published every other day
 
 1. [Ten alerts that cover most attacks]({{ '/en/guides/ten-alerts.html' | relative_url }}) (26 December)
-2. Protect sign-in (28 December)
+2. [Protect sign-in]({{ '/en/guides/protect-sign-in.html' | relative_url }}) (28 December)
 3. Exposed systems (30 December)
 4. Privileged access (1 January)
 5. Backups that survive a ransomware attack (3 January)
