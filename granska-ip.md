@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-27
+datum: 2026-12-28
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-27</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-28</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -17,16 +17,16 @@ datum: 2026-12-27
 ## Så fungerar listan
 
 - **Med:** IP-adresser med status aktiv (primärkälla) eller overifierad (bara sekundärkälla).
-- **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. "(molnadress)" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
-- **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
-- **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). "(jakt)" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
+- **Giltighet:** en adress gäller i 30 dagar efter att en källa senast nämnde den, samma åldring som på [IOC-sidan]({{ '/ioc.html' | relative_url }}). Utgångna adresser försvinner automatiskt. \"(molnadress)\" betyder att källan själv säger att adressen kan ha återanvänts och ska granskas före blockering.
+- **Källa:** \"+N\" betyder att ytterligare N källor nämner samma adress.
+- **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). \"(jakt)\" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
 - **Nät (AS, land):** nätägaren enligt [IPtoASN](https://iptoasn.com/) (via sapics/ip-location-db, PDDL). Landet är där nätet är registrerat – operatören kan sitta någon annanstans. Många adresser i samma AS kan tyda på ett hostingkluster.
-- **I dag:** 101 adresser från myndighetsvarningar, 125 från leverantörer och forskning, 12 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 124 från leverantörer och forskning, 12 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
 
-Frågan läser den aktuella listan direkt från sajten, så du behöver inte kopiera in adresser. Avsnittet "blockera inte" är borträknat.
+Frågan läser den aktuella listan direkt från sajten, så du behöver inte kopiera in adresser. Avsnittet \"blockera inte\" är borträknat.
 
 ```
 let granska = externaldata(ip:string, status:string, kalltyp:string, kalla:string, kalla_url:string, roll:string, aktor:string, forst_sedd:string, senast_namnd:string, giltig_till:string, antal_kallor:int, granska_fore_blockering:string, konfidens:int, endast_jakt:string, as_nummer:string, as_namn:string, as_land:string)
@@ -289,7 +289,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `185[.]254[.]196[.]141` | aktiv | 70 | AS30860 YURTEH-AS Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
 | `152[.]249[.]0[.]135` | aktiv | 70 | AS27699 AS27699 - TELEFONICA BRASIL S.A (BR) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password | AI-agent (dsh, modell deepseek-v4.1-flash-abliterated) | 2026-12-01 | 2026-12-31 |
 | `154[.]80[.]128[.]149` | aktiv | 70 | AS17561 LCS-AS-AP - LARUS Limited (HK) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-29 | 2026-12-29 |
-| `184[.]174[.]96[.]175` | aktiv | 70 | AS16276 OVH OVH SAS (FR) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-11-27 | 2026-12-27 |
 
 </div>
 

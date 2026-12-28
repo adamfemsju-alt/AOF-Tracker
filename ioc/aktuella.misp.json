@@ -5421,15 +5421,6 @@
   {
    "type": "ip-dst",
    "category": "Network activity",
-   "value": "184.174.96.175",
-   "to_ids": true,
-   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-22T00:00:00Z",
-   "last_seen": "2026-11-27T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
    "value": "154.80.128.149",
    "to_ids": true,
    "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",

@@ -1584,7 +1584,6 @@ github-repo,Isobek777/Artex-Uncensored-,"ARTEX-variant med namn som antyder bort
 github-repo,Elsfa7-110/ARTEX-PRO,"ARTEX-kopia med kopierad BaaRai-beskrivning (""ARTEX PRO""), skapad 2026-12-19 – möjligt lockbete/spegel (ej granskat)",okänd,2026-12-19,2026-12-20,GitHub,overifierad,,30,ja
 github-repo,daniuzi2333/artex-sandbox,"Tredjepartsspegel av ARTEX sandlådeavbild (uppströms RuoJi6/ARTEX), skapad 2026-12-19 – möjligt lockbete (ej granskat)",okänd,2026-12-19,2026-12-20,GitHub,overifierad,,30,ja
 github-repo,2561769445/yueluo,"月落 v0.4.0 – ARTEX 0.3.23-derivat med validering av Alibaba Cloud AK/SK och ECS/OSS-uppräkning, headless-webbläsare och APK-analys, skapat 2026-12-19 – ej granskat",okänd (samma ägare som ycode),2026-12-19,2026-12-20,GitHub,overifierad,,30,ja
-ip,184.174.96.175,"Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987","AI-agent (codado, modell unknown)",2026-11-22,2026-11-27,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
 ip,154.80.128.149,"Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987","AI-agent (codado, modell unknown)",2026-11-28,2026-11-29,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
 ip,152.249.0.135,"Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password","AI-agent (dsh, modell deepseek-v4.1-flash-abliterated)",2026-11-30,2026-12-01,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
 ip,193.187.110.182,"Källadress för AI-agent (honeypot); initial åtkomst: Webmin backdoor, CVE-2019-15107","AI-agent (pi, modell cairn/deepseek-v4.1-flash-1017-abliterated)",2026-11-30,2026-12-03,https://ai-honeypot.reworr.com/ai-agent-ips.csv,aktiv,,70,nej
@@ -1764,3 +1763,12 @@ github-repo,yangzifun/ARTEX,"""Actively maintained ARTEX"" – kopia av BaaRai/A
 github-repo,Ali-Connor/artex-global,Koreansk utgåva av ARTEX (anger Autumn-27/ARTEX som uppströms),,2026-10-20,2026-12-27,GitHub,overifierad,,30,ja
 github-repo,P1u5cu4mP3rf3ct0/ARTEX,Spanskspråkig ARTEX-variant (autonom pentestplattform),,2026-12-26,2026-12-27,GitHub,overifierad,,30,ja
 github-repo,170195/Artex-pro,"""Programa de seguridad ofensiva"" med ARTEX-namn, utan kod beskriven",,2026-12-27,2026-12-27,GitHub,overifierad,,30,ja
+github-repo,mrchen1225/artex-abliterated,ARTEX-variant som kör mot ocensurerade (abliterated) modeller via AbliteratedAI,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,agentx0x/ARTEX-OG,Påstådd originalversion av ARTEX översatt till engelska,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,levomm/artex-red-team,ARTEX-färdighet för OpenClaw (agentorkestrering),,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,laodijituan/ARTEX-LLM-V0.6.5-Linux-amd64,Tomt repo med binärliknande ARTEX-namn – möjligt lockbete,,2026-12-28,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,chenurag/artex,"ARTEX-kopia (""Autonomous Penetration Testing Console"")",,2026-12-28,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,Tolivier/ARTEX,ARTEX-kopia med kopierad beskrivning,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,jparaujo45/ARTEX,ARTEX-kopia med kopierad beskrivning,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,liamstonestreet/JARTEX,Omdöpt ARTEX-kopia med kopierad beskrivning,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
+github-repo,uctcftcdycdr/artex-replica,ARTEX-kopia (replica),,2026-12-28,2026-12-28,GitHub,overifierad,,30,ja
