@@ -43,7 +43,7 @@ A system that is not in the inventory does not get patched. Start with what can 
 
 With our [asset inventory]({{ '/tillgangar/' | relative_url }}) (in Swedish only) you can check your own inventory against 33 types of assets, or start from scratch. For each asset, state whether it can be reached from the internet, product and version, owner and supplier. Write the options from the emergency routine in part 3 as a note.
 
-Include the whole supplier chain, not only the supplier you have a contract with. An intrusion at a subcontractor can also affect your data.
+Include the whole supplier chain, not only the supplier you have a contract with. Under the Swedish regulation [MCFFS 2026:11]({{ '/mcffs-2026-11.html' | relative_url }}) (in Swedish), the entity must manage the need for the supplier to provide information about its subcontractors (chapter 4, section 2). The general advice adds that you should assess risks arising from subcontractors (chapter 4, section 1) and include outsourced information processing and supplier contact details in the inventory (chapter 4, section 9). The regulation applies to essential and important entities under the Swedish Cybersecurity Act, with exceptions for certain sectors.
 
 The filter "Nås från internet" (reachable from the internet) then shows what is exposed, and the tab "Följ upp" (follow up) shows which details are missing. You fill in the tool by hand; it does not scan your addresses. The information is stored only in your browser, so take a backup and treat it as sensitive. Do not enter classified information.
 
@@ -211,6 +211,7 @@ Configurations drift. Check against the baseline automatically, for example with
 - [Security considerations for edge devices](https://www.cyber.gov.au/publication/security-considerations-for-edge-devices) and [Mitigation strategies for edge devices: practitioner guidance](https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance) – ASD's ACSC with partners
 - [Security Compliance Toolkit](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) – Microsoft Learn: Microsoft's security baselines
 - NCSC (Sweden), in Swedish: [the Swedish cyber threat landscape, with ten recommended security measures](https://www.ncsc.se/cyberhotlandskapet) and [in-depth advice on protecting OT environments](https://www.ncsc.se/sv/cybersakerhet/operativ-teknik/fordjupade-rad-och-rekommendationer/)
+- [MCFFS 2026:11](https://www.mcf.se/contentassets/5bf554ffb4404abc99467124edead886/mcffs-2026-11.pdf) – Myndigheten för civilt försvar, in Swedish: chapter 4, sections 1, 2 and 9 on subcontractors, supply chains and the inventory
 - CERT-SE: [ANTS](https://www.cert.se/tjanster/ants/), free of charge for all Swedish organisations (in Swedish)
 - [BOD 26-02: Mitigating Risk From End-of-Support Edge Devices](https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices) – CISA, 2026-02-05
 - Hardening baselines: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks), [DISA STIG](https://public.cyber.mil/stigs/downloads/) and [TLSRef Configurator](https://configurator.tlsref.org/), which has replaced Mozilla's TLS tool

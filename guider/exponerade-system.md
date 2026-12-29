@@ -44,7 +44,7 @@ Ett system som inte finns i förteckningen blir inte patchat. Börja med det som
 
 Med vår [tillgångsförteckning]({{ '/tillgangar/' | relative_url }}) kan ni stämma av er inventering mot 33 typer av tillgångar, eller börja från noll. Ange för varje tillgång om den nås från internet, produkt och version, ägare och leverantör. Skriv alternativen från nödrutinen i del 3 som en anteckning.
 
-Ta med hela leverantörskedjan, inte bara den ni har avtal med. Ett intrång hos en underleverantör kan också beröra era uppgifter.
+Ta med hela leverantörskedjan, inte bara den ni har avtal med. Enligt [MCFFS 2026:11]({{ '/mcffs-2026-11.html' | relative_url }}) ska verksamhetsutövaren hantera behovet av att leverantören ger information om sina underleverantörer (4 kap. 2 §). Enligt de allmänna råden bör ni också värdera risker som kommer från underleverantörer (4 kap. 1 §) och ta med utkontrakterad informationsbehandling och leverantörernas kontaktuppgifter i förteckningen (4 kap. 9 §). Föreskriften gäller väsentliga och viktiga verksamhetsutövare enligt cybersäkerhetslagen, med undantag för vissa sektorer.
 
 <img src="{{ '/assets/guider/tre-led-av-leverantorer.png' | relative_url }}" alt="Kedja med fyra steg: er verksamhet, systemleverantör i led 1, driftleverantör i led 2 och datahall eller moln i led 3. Krav förs vidare i varje avtal och incidenter rapporteras hela vägen tillbaka." width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--ram);margin:8px 0 4px">
 
@@ -214,6 +214,7 @@ Konfigurationer glider. Kontrollera mot baslinjen automatiskt, t.ex. med CIS-CAT
 - [Security considerations for edge devices](https://www.cyber.gov.au/publication/security-considerations-for-edge-devices) och [Mitigation strategies for edge devices: practitioner guidance](https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance) – ASD:s ACSC med partner
 - [Security Compliance Toolkit](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) – Microsoft Learn: Microsofts säkerhetsbaslinjer
 - NCSC: [Det svenska cyberhotlandskapet, med tio rekommenderade säkerhetsåtgärder](https://www.ncsc.se/cyberhotlandskapet) och [fördjupade råd för skydd av OT-miljöer](https://www.ncsc.se/sv/cybersakerhet/operativ-teknik/fordjupade-rad-och-rekommendationer/)
+- [MCFFS 2026:11](https://www.mcf.se/contentassets/5bf554ffb4404abc99467124edead886/mcffs-2026-11.pdf) – Myndigheten för civilt försvar: 4 kap. 1, 2 och 9 §§ om underleverantörer, leveranskedjor och förteckning
 - CERT-SE: [ANTS](https://www.cert.se/tjanster/ants/), kostnadsfri för alla svenska verksamheter
 - [BOD 26-02: Mitigating Risk From End-of-Support Edge Devices](https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices) – CISA, 2026-02-05
 - Härdningsbaslinjer: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks), [DISA STIG](https://public.cyber.mil/stigs/downloads/) och [TLSRef Configurator](https://configurator.tlsref.org/), som har ersatt Mozillas TLS-verktyg
