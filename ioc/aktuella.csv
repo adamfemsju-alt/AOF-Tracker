@@ -1772,3 +1772,24 @@ github-repo,Tolivier/ARTEX,ARTEX-kopia med kopierad beskrivning,,2026-12-27,2026
 github-repo,jparaujo45/ARTEX,ARTEX-kopia med kopierad beskrivning,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
 github-repo,liamstonestreet/JARTEX,Omdöpt ARTEX-kopia med kopierad beskrivning,,2026-12-27,2026-12-28,GitHub,overifierad,,30,ja
 github-repo,uctcftcdycdr/artex-replica,ARTEX-kopia (replica),,2026-12-28,2026-12-28,GitHub,overifierad,,30,ja
+sha256-cert,90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e,Självsignerat TLS-certifikat på ARTEX-konsoler (klusterbindning),Okänd (konsoloperatörer),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+sha256-cert,b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358,Självsignerat TLS-certifikat på ARTEX-konsoler (klusterbindning),Okänd (konsoloperatörer),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+sha256-cert,ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f,Självsignerat TLS-certifikat på ARTEX-konsoler (klusterbindning),Okänd (konsoloperatörer),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+sträng,d284c4c4797bf94e,Byggfingeravtryck för ARTEX-konsol (661 värdar i USA; versionerna sco-fix2 och dev),Okänd (PEG TECH-klustret),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+cidr,103.48.132.0/24,"Kluster C3 (RedLuff/Yancy, AS138415) med ARTEX-konsoler som delar certifikat",Okänd (konsoloperatörer),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+cidr,23.248.203.0/24,"Kluster C3 (RedLuff/Yancy, AS138415) med ARTEX-konsoler som delar certifikat",Okänd (konsoloperatörer),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+cidr,107.149.90.0/24,Kluster C2 (202 ARTEX-konsoler i nio /24 bundna av ett självsignerat certifikat),Okänd (konsoloperatörer),,2026-11-12,https://socradar.io/blog/artex-ai-pentest-consoles-us/,aktiv,,70,ja
+github-repo,JoasASantos/NeuroArtex,"""Autonomous Red Team and Penetration Testing Platform"" (14 stjärnor, 6 forkar första dygnet)",,2026-12-28,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,hicode0101/ARTEX,Källkodsbackup av Autumn-27/ARTEX v0.3.15 med originalhistorik – spegel,,2026-12-29,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,hicode0101/ARTEX-Study,"""ARTEX 分析学习版"" – kopia",,2026-12-29,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,A-Al-Tamimi/ARTEX,ARTEX-kopia med kopierad beskrivning,,2026-12-28,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,francize/ARTEX,ARTEX-kopia med kopierad beskrivning (Baidu-tävlingsprojektet),,2026-12-28,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,wzg2311/ARTEX,ARTEX-kopia (Go-backend + Next.js),,2026-12-26,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,luckaajaya177/ARTEX,"ARTEX-variant: Go-backend, färdigheter och webbläsartillägg",,2026-12-28,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,heirdei/juevei,"Kinesiskt AI-autonomt pentestsystem (Go + Next.js + PostgreSQL), ARTEX-lik arkitektur",,2026-12-18,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,piratesshield/X-IT,Självhostad red team-orkestreringskonsol med autonoma AI-agenter,,2026-12-28,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,abed545/ARTEXPRO,"""artex-pro"" – möjlig kommersiell ARTEX PRO-kopia",,2026-12-29,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,abed545/ARTEX-PRO,Möjlig ARTEX PRO-kopia (tom beskrivning),,2026-12-29,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,johnsleonel544-bit/Artex,Nytt ARTEX-repo utan beskrivning – möjligt lockbete,,2026-12-29,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,Samuel-Ziger/Artex,Nytt ARTEX-repo utan beskrivning – möjligt lockbete,,2026-12-27,2026-12-29,GitHub,overifierad,,30,ja
+github-repo,AhmedElkadeem0/artex-capstone,Fork av BaaRai/ARTEX (kursprojekt),,2026-12-26,2026-12-29,GitHub,overifierad,,30,ja

@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-26 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2026-12-29 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -55,6 +55,7 @@ An open port without a fingerprint is something to check – not a finding. 8080
 
 **Certificates**
 - Issuer "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX certificates for `artex.local`, `CN=dc-https-443` (AdaptixC2 on an ARTEX server), self-signed `CN=oob` with no SAN and 2–5 days' validity (callback listeners in a Cairn campaign).
+- Self-signed TLS certificates that link clusters of ARTEX consoles, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, and the build fingerprint `d284c4c4797bf94e` in the scanner data's version or build field (SOCRadar).
 
 **Consoles behind Basic auth**
 - A realm starting with "ARTEX" (e.g. "ARTEX Gateway", "ARTEX Console"), "Cairn" or "CyberStrikeAI", or the response header `X-Artex-Auth`. Title and favicon searches do not see such consoles. "Artex" is also a company name, so realm hits are probable, not certain.
@@ -80,6 +81,7 @@ Some forks hide the title and favicon entirely before sign-in (e.g. Qisha), and 
 - Linux servers running a Java-based sign-in service (Apereo CAS on Tomcat) after an LLM-assisted operator (CrowdStrike 2026-12-07): shells, `openssl s_client` or BusyBox `ssl_client` as children of the Java process, the FIFO `/tmp/.x2`, `/tmp/poc` and `/tmp/poc.log`, an unknown key with the comment `root@blackfyre` in `/home/tomcat/.ssh/authorized_keys` and commands that echo `KEYON_`
 - ARTEX agents against government bodies and defence suppliers (SOCRadar 2026-12-23): the web shells `artx877v.ashx`, `artx877.aspx` and `artx877s.aspx`, files starting with `artex4954-` or `artex29282`, the WordPress plugin `artexrune8437f3` and accounts or roles such as `pentest-i<digits>`, `zzpentest<digits>`, `artexi<digits>` and `ROLE_ZZPENTEST<digits>`
 - Linux hosts and API gateways after the CLPZ kit (ThreatDefence 2026-12-23): `/etc/sudoers.d/zz-clpz` (postgres without a password), `ip netns exec` in auditd, planted gateway routes such as `/clpz-s6-raw`, `/clpz-ajp-91`, `/zqwscnh` and `/pwn-log` and the response header `X-Clpz-Up`
+- backdoored ARTEX images (SOCRadar 2026-11-12): `tomicdd/artex` and `congdonglinux/artex` among your own images and manifests; the Sub2API AI gateway on a second port next to an ARTEX console
 
 ## 5. Interpret hits correctly
 - Port without a fingerprint: check which service it is and who owns it.

@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-26
+Senast uppdaterad: 2026-12-29
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,8 @@ Senast uppdaterad: 2026-12-26
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| ThreatDefence Kubernetes-regler (#165–#167, 2026-12-29) | Första reglerna för Kubernetes-granskningsloggar, för en operatör som stjäl en podds tjänstekontotoken: Sentinel general hunt 22 över `AKSAudit` (tjänstekonto utanför kube-system med minst två av sju beteenden per dygn), sju Sigma-regler i `general/sigma/cloud/kubernetes/` och två korrelationer (hemligheter i ≥2 namnrymder, nekad på ≥3 resurstyper, inom 5 min); Splunk-makrot `aad_kubernetes_audit`. Samtidigt: ARTEX-roll-UA bara som egen token i Suricata (3800001 rev 3) och WAF, och Elastic-korrelationerna för skörd av EC2 user data och Secrets Manager larmar nu (räknade 0 tidigare) – importera NDJSON-paketet igen. CI-konton som kör exec i poddar ska undantas | Sentinel (AKS), Sigma, Splunk, Elastic, Suricata, WAF |
+| SOCRadar "ARTEX: 916 Exposed AI Pentest Consoles Mapped in the U.S." (2026-11-12) | Inga regler, men perimetersignaler: port 8787/8790, favicon `-576220750`, titeln `<varumärke> – 自主渗透测试控制台`, byggfingeravtrycket `d284c4c4797bf94e`, tre klusterbindande TLS-certifikat och bakdörrade avbilder `tomicdd/artex` och `congdonglinux/artex` | Perimeter, containerregister |
 | SOCRadar "ARTEX Agents Against U.S. Government Networks" (2026-12-23) | Inga regler, men jaktmål från fem exponerade angriparservrar: UA `artex-shodan-skill/1.0` och `artex-fofa-skill/1.0`, webbskal `artx877*.aspx/.ashx`, konton `pentest-i<n>`, `zzpentest<n>`, `artexi<n>`, rollen `ROLE_ZZPENTEST<n>`, WordPress-pluginet `artexrune8437f3`, inloggning från Cloudflare WARP; råd att granska självregistreringar med myndighets- eller militär tillhörighet och larma på nya administratörer, roller och utgående webhookar | Entra ID, webbloggar, WordPress, alla |
 | Hudson Rock "How Infostealer Credentials Fuel ARTEX Attacks" (2026-12-25) | Inga regler; ARTEX prövade infostealer-uppgifter mot SMTP i cirka 53 kontroller per minut. Råd: börja vid den infekterade datorn, granska autentiseringsloggar i alla tjänster som godtar samma uppgifter och prioritera konton utan andra faktor | Exchange Online (SigninLogs, Authenticated SMTP), e-postservrar |
 | ThreatDefence CLPZ-uppdatering (#148/#155, 2026-12-23–26) | Analysregeln "CLPZ kit user agent or route markers reached a web server" 1.2.0 och jakt 02 matchar nya planterade rutter (`/zqwscnh`, `/zqx86`, `/pwn-lua`, `/pwn-scan`, `/pwn-tcp`, `/pwn-log`) och reläfrågan `h=` + `&p=` + `&breq=`; Sigma-regeln för URI-markörer utökad; tre nya adresser i Suricata/Zeek/WAF; indikatorsvepningen matchar domäner bara som värd eller namn under den; Zeek matchar ARTEX-UA bara som egen token; nio AWS-regler i Elastic läser `aws.cloudtrail.request_parameters` | Sentinel, Sigma, Suricata, Zeek, Elastic, WAF |
@@ -60,6 +62,7 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| Moln/container | Stulen tjänstekontotoken i Kubernetes | tjänstekonto utanför kube-system med ≥2 av sju beteenden per dygn (egen rättighetsgranskning, hemligheter i ≥2 namnrymder, token för annat konto, exec/attach i podd, privilegierad eller värdpodd, bindning till cluster-admin/admin/edit, 403 på ≥3 resurstyper); en privilegierad podd eller admin-bindning räcker ensam; hemligheter i ≥2 namnrymder eller nekad på ≥3 resurstyper inom 5 min (ThreatDefence #165) | AKSAudit, Kubernetes-granskningslogg |
 | Identitet | Självregistrering och konton med agentens namnmönster | självregistreringar som påstår myndighets- eller militär tillhörighet följda av MFA-registrering och token; användarnamn med "pentest", "artex" eller "zzpentest" följt av siffror; nya administratörer, roller och utgående webhookar på innehållsplattformar – ingen siffra i källan (SOCRadar 2026-12-23) | AuditLogs, SigninLogs, applikationsloggar |
 | E-post | Infostealer-uppgifter prövas mot SMTP | cirka 53 SMTP AUTH-kontroller per minut (6 343 på två timmar) över 344 domäner – takten över alla mål, inte en larmgräns för en organisation (Hudson Rock 2026-12-25) | SigninLogs (Authenticated SMTP), e-postserverns autentiseringsloggar |
 | Webb/Linux | Planterade gateway-rutter och sudoers-persistens | en enda träff räcker: rutter som `/clpz-s6-raw`, `/zqwscnh`, `/pwn-log`, frågan `h=`+`&p=`+`&breq=`, svarshuvudet `X-Clpz-Up` eller `/etc/sudoers.d/zz-clpz` (ThreatDefence, CLPZ) | W3CIISLog, CommonSecurityLog, auditd/Syslog |

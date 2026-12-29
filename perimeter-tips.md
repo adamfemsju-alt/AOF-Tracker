@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-26
+Senast uppdaterad: 2026-12-29
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -54,6 +54,7 @@ En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 
 
 **Certifikat**
 - Utfärdare "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX-certifikat för `artex.local`, `CN=dc-https-443` (AdaptixC2 på ARTEX-server), självsignerat `CN=oob` utan SAN med 2–5 dagars giltighet (callback-lyssnare i Cairn-kampanj).
+- Självsignerade TLS-certifikat som binder ihop kluster av ARTEX-konsoler, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, och byggfingeravtrycket `d284c4c4797bf94e` i skannerdatans versions- eller byggfält (SOCRadar).
 
 **Konsoler bakom Basic auth**
 - Realm som börjar på "ARTEX" (t.ex. "ARTEX Gateway", "ARTEX Console"), "Cairn" eller "CyberStrikeAI", eller svarshuvudet `X-Artex-Auth`. Titel- och faviconsökningar ser inte sådana konsoler. "Artex" är också ett företagsnamn, så realm-träffar är troliga, inte säkra.
@@ -79,6 +80,7 @@ Vissa forkar döljer titel och favicon helt före inloggning (t.ex. Qisha), och 
 - Linux-servrar med Java-baserad inloggningstjänst (Apereo CAS på Tomcat) efter en LLM-assisterad operatör (CrowdStrike 2026-12-07): skal, `openssl s_client` eller BusyBox `ssl_client` som barn till Java-processen, FIFO:n `/tmp/.x2`, `/tmp/poc` och `/tmp/poc.log`, en okänd nyckel med kommentaren `root@blackfyre` i `/home/tomcat/.ssh/authorized_keys` och kommandon som ekar `KEYON_`
 - ARTEX-agenter mot myndigheter och försvarsleverantörer (SOCRadar 2026-12-23): webbskalen `artx877v.ashx`, `artx877.aspx` och `artx877s.aspx`, filer som börjar med `artex4954-` eller `artex29282`, WordPress-pluginet `artexrune8437f3` och konton eller roller som `pentest-i<siffror>`, `zzpentest<siffror>`, `artexi<siffror>` och `ROLE_ZZPENTEST<siffror>`
 - Linux-värdar och API-gateways efter CLPZ-kitet (ThreatDefence 2026-12-23): `/etc/sudoers.d/zz-clpz` (postgres utan lösenord), `ip netns exec` i auditd, planterade gateway-rutter som `/clpz-s6-raw`, `/clpz-ajp-91`, `/zqwscnh` och `/pwn-log` och svarshuvudet `X-Clpz-Up`
+- bakdörrade ARTEX-avbilder (SOCRadar 2026-11-12): `tomicdd/artex` och `congdonglinux/artex` bland egna avbilder och manifest; AI-gatewayen Sub2API på en andra port bredvid en ARTEX-konsol
 
 ## 5. Tolka träffarna rätt
 - Port utan fingeravtryck: kontrollera vilken tjänst det är och vem som äger den.

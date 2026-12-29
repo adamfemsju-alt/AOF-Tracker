@@ -1,0 +1,246 @@
+{
+ "type": "bundle",
+ "id": "bundle--3d854c31-1bdb-53bc-aa24-52f7dc2a2154",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b38f9f38-1756-57c8-a067-00e873edfd9b",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 154.12.86.207",
+   "description": "ARTEX-värd med öppen katalog på port 18080 (offline vid mätningen) – Okänd – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '154.12.86.207']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--004b572b-1739-5b2c-84f1-9ae247fd0e68",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 181.41.194.136",
+   "description": "ARTEX-värd med öppen katalog på port 8081 (ca 18 HTA-droppare och batch-laddare) – Okänd – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '181.41.194.136']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--911efae9-1075-56e2-9a0f-9727b9dfd8b1",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 192.238.245.116",
+   "description": "Värd som kör ARTEX tillsammans med andra AOF-/AI-gateway-konsoler (CyberStrikeAI, LunaFox, ScopeSentry, New API, Sub2API) – Okänd (konsoloperatörer) – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '192.238.245.116']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d503b5bf-5118-5eed-882d-72d073744af1",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 104.250.149.210",
+   "description": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) – Okänd (konsoloperatörer) – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '104.250.149.210']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ac2abe32-debd-5dec-90af-df70de51bfea",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 104.250.149.211",
+   "description": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) – Okänd (konsoloperatörer) – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '104.250.149.211']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--38fe41f0-cc12-5790-bf2a-d753cddb4368",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 104.250.149.212",
+   "description": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) – Okänd (konsoloperatörer) – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '104.250.149.212']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0f8a7a35-ccb1-546d-811d-efdf1c43e365",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-29T06:28:57.000Z",
+   "modified": "2026-12-29T06:28:57.000Z",
+   "name": "ip: 104.250.149.213",
+   "description": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) – Okänd (konsoloperatörer) – Adress kopplad till ARTEX-infrastruktur; sök i brandväggs-, proxy- och inloggningsloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '104.250.149.213']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-12T00:00:00Z",
+   "valid_until": "2026-12-12T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://socradar.io/blog/artex-ai-pentest-consoles-us/"
+    }
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-26 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2026-12-29 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -55,6 +55,7 @@ Un port ouvert sans empreinte est un point à vérifier – pas une découverte.
 
 **Certificats**
 - Émetteur « PentAGI CA », `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, certificats ARTEX pour `artex.local`, `CN=dc-https-443` (AdaptixC2 sur un serveur ARTEX), `CN=oob` auto-signé sans SAN et valable 2 à 5 jours (écouteurs de rappel dans une campagne Cairn).
+- Certificats TLS auto-signés reliant des clusters de consoles ARTEX, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, et l'empreinte de build `d284c4c4797bf94e` dans le champ de version ou de build des données de scanner (SOCRadar).
 
 **Consoles derrière une authentification Basic**
 - Un realm commençant par « ARTEX » (p. ex. « ARTEX Gateway », « ARTEX Console »), « Cairn » ou « CyberStrikeAI », ou l'en-tête de réponse `X-Artex-Auth`. Les recherches par titre et favicon ne voient pas ces consoles. « Artex » est aussi un nom d'entreprise : les correspondances de realm sont probables, pas certaines.
@@ -80,6 +81,7 @@ Certains forks masquent entièrement le titre et la favicon avant la connexion (
 - les serveurs Linux exécutant un service d'authentification en Java (Apereo CAS sur Tomcat) après un opérateur assisté par LLM (CrowdStrike 2026-12-07) : des shells, `openssl s_client` ou BusyBox `ssl_client` lancés par le processus Java, le FIFO `/tmp/.x2`, `/tmp/poc` et `/tmp/poc.log`, une clé inconnue avec le commentaire `root@blackfyre` dans `/home/tomcat/.ssh/authorized_keys` et des commandes qui affichent `KEYON_`
 - agents ARTEX contre des organismes publics et des fournisseurs de la défense (SOCRadar 2026-12-23) : les web shells `artx877v.ashx`, `artx877.aspx` et `artx877s.aspx`, les fichiers commençant par `artex4954-` ou `artex29282`, le plugin WordPress `artexrune8437f3` et des comptes ou rôles comme `pentest-i<chiffres>`, `zzpentest<chiffres>`, `artexi<chiffres>` et `ROLE_ZZPENTEST<chiffres>`
 - les hôtes Linux et passerelles API après le kit CLPZ (ThreatDefence 2026-12-23) : `/etc/sudoers.d/zz-clpz` (postgres sans mot de passe), `ip netns exec` dans auditd, des routes implantées sur la passerelle comme `/clpz-s6-raw`, `/clpz-ajp-91`, `/zqwscnh` et `/pwn-log` et l'en-tête de réponse `X-Clpz-Up`
+- les images ARTEX piégées (SOCRadar 2026-11-12) : `tomicdd/artex` et `congdonglinux/artex` parmi vos propres images et manifestes ; la passerelle IA Sub2API sur un second port à côté d'une console ARTEX
 
 ## 5. Bien interpréter les résultats
 - Port sans empreinte : vérifiez de quel service il s'agit et à qui il appartient.

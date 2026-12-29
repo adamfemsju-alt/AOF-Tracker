@@ -1,0 +1,67 @@
+{
+ "Attribute": [
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "154.12.86.207",
+   "to_ids": true,
+   "comment": "ARTEX-värd med öppen katalog på port 18080 (offline vid mätningen) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "181.41.194.136",
+   "to_ids": true,
+   "comment": "ARTEX-värd med öppen katalog på port 8081 (ca 18 HTA-droppare och batch-laddare) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "192.238.245.116",
+   "to_ids": true,
+   "comment": "Värd som kör ARTEX tillsammans med andra AOF-/AI-gateway-konsoler (CyberStrikeAI, LunaFox, ScopeSentry, New API, Sub2API) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "104.250.149.210",
+   "to_ids": true,
+   "comment": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "104.250.149.211",
+   "to_ids": true,
+   "comment": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "104.250.149.212",
+   "to_ids": true,
+   "comment": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "104.250.149.213",
+   "to_ids": true,
+   "comment": "Exponerad ARTEX-konsol (SOCRadars IOC-lista) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-11-12T00:00:00Z",
+   "last_seen": "2026-11-12T00:00:00Z"
+  }
+ ]
+}
