@@ -19,7 +19,7 @@ Det stämmer med vad riskregistret visar. Ett fåtal grundläggande kontroller b
 
 1. **[Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}).** Övervakning och larm berör 70 % av registrets samlade riskvärde. Publiceras 26 december.
 2. **[Skydda inloggningen]({{ '/guider/skydda-inloggningen.html' | relative_url }}).** Nätfiskeresistent MFA och stängda bakvägar, mot kontostöld och utpressning. Publicerad 28 december.
-3. **Exponerade system.** Från sårbarhetslista till åtgärd inom ett dygn, mot registrets högst värderade risk.
+3. **[Exponerade system]({{ '/guider/exponerade-system.html' | relative_url }}).** Från sårbarhetslista till åtgärd inom ett dygn, mot registrets högst värderade risk. Publicerad 29 december.
 4. **Privilegierad åtkomst.** Separata adminkonton och skydd av det mest skyddsvärda: AD, backup och virtualisering.
 5. **Säkerhetskopior som klarar ett utpressningsangrepp.**
 
@@ -29,6 +29,7 @@ Varje guide anger vilka risker i registret den minskar och har konkreta steg, fr
 
 | Guide | Risk | Plattform | Uppdaterad |
 |---|---|---|---|
+| [Exponerade system]({{ '/guider/exponerade-system.html' | relative_url }}) | R01, R04, R06, R07, R09, R19 | Internetexponerade system, kantenheter och webbservrar | 2026-12-29 |
 | [Skydda inloggningen]({{ '/guider/skydda-inloggningen.html' | relative_url }}) | R01, R02, R07, R18, R19 | Microsoft Entra ID | 2026-12-28 |
 | [Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
 | [Partners delegerade behörigheter och tillfälliga åtkomstpass]({{ '/guider/partnerbehorigheter-och-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-27 (version 2) |

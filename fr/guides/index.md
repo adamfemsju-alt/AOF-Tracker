@@ -18,7 +18,7 @@ Cela correspond à ce que montre le registre des risques. Quelques mesures élé
 
 1. **[Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}).** La surveillance et les alertes couvrent 70 % de la valeur de risque totale du registre. Publication le 26 décembre.
 2. **[Protéger la connexion]({{ '/fr/guides/proteger-la-connexion.html' | relative_url }}).** MFA résistante à l'hameçonnage et portes dérobées fermées, contre le vol de comptes et l'extorsion. Publication le 28 décembre.
-3. **Systèmes exposés.** De la liste de vulnérabilités à l'action en 24 heures, contre le risque le plus élevé du registre.
+3. **[Systèmes exposés]({{ '/fr/guides/systemes-exposes.html' | relative_url }}).** De la liste de vulnérabilités à l'action en 24 heures, contre le risque le plus élevé du registre. Publication le 29 décembre.
 4. **Accès privilégiés.** Comptes d'administration séparés et protection de ce qui compte le plus : AD, sauvegardes et virtualisation.
 5. **Des sauvegardes qui résistent à un rançongiciel.**
 
@@ -28,6 +28,7 @@ Chaque guide indique les risques du registre qu'il réduit et contient des étap
 
 | Guide | Risque | Plateforme | Mise à jour |
 |---|---|---|---|
+| [Systèmes exposés]({{ '/fr/guides/systemes-exposes.html' | relative_url }}) | R01, R04, R06, R07, R09, R19 | Systèmes exposés sur Internet, équipements de périphérie et serveurs web | 2026-12-29 |
 | [Protéger la connexion]({{ '/fr/guides/proteger-la-connexion.html' | relative_url }}) | R01, R02, R07, R18, R19 | Microsoft Entra ID | 2026-12-28 |
 | [Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |
 | [Droits délégués des partenaires et passes d'accès temporaires]({{ '/fr/guides/privileges-partenaires-et-tap.html' | relative_url }}) | R09 | Microsoft Entra ID, Microsoft 365 | 2026-12-27 (version 2) |

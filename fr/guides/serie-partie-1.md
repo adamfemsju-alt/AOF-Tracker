@@ -47,7 +47,7 @@ Cinq questions que la direction devrait poser :
 
 1. [Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}) (26 décembre)
 2. [Protéger la connexion]({{ '/fr/guides/proteger-la-connexion.html' | relative_url }}) (28 décembre)
-3. Systèmes exposés (30 décembre)
+3. [Systèmes exposés]({{ '/fr/guides/systemes-exposes.html' | relative_url }}) (29 décembre)
 4. Accès privilégiés (1er janvier)
 5. Des sauvegardes qui résistent à un rançongiciel (3 janvier)
 
