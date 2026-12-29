@@ -44,6 +44,10 @@ Ett system som inte finns i förteckningen blir inte patchat. Börja med det som
 
 Med vår [tillgångsförteckning]({{ '/tillgangar/' | relative_url }}) kan ni stämma av er inventering mot 33 typer av tillgångar, eller börja från noll. Ange för varje tillgång om den nås från internet, produkt och version, ägare och leverantör. Skriv alternativen från nödrutinen i del 3 som en anteckning.
 
+Ta med hela leverantörskedjan, inte bara den ni har avtal med. Ett intrång hos en underleverantör kan också beröra era uppgifter.
+
+<img src="{{ '/assets/guider/tre-led-av-leverantorer.png' | relative_url }}" alt="Kedja med fyra steg: er verksamhet, systemleverantör i led 1, driftleverantör i led 2 och datahall eller moln i led 3. Krav förs vidare i varje avtal och incidenter rapporteras hela vägen tillbaka." width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--ram);margin:8px 0 4px">
+
 Filtret ”Nås från internet” visar sedan det exponerade, och fliken Följ upp visar vilka uppgifter som saknas. Ni fyller i verktyget för hand; det söker inte av era adresser. Uppgifterna sparas bara i er webbläsare, så ta en säkerhetskopia och hantera den som känslig. Lägg inte in säkerhetsskyddsklassificerade uppgifter.
 
 ## Del 2: Prioritera efter risk, inte efter poäng

@@ -43,6 +43,8 @@ Un système absent de l'inventaire ne reçoit pas de correctifs. Commencez par c
 
 Avec notre [inventaire des actifs]({{ '/tillgangar/' | relative_url }}) (en suédois uniquement), vous pouvez comparer votre inventaire à 33 types d'actifs, ou partir de zéro. Indiquez pour chaque actif s'il est accessible depuis Internet, le produit et la version, le responsable et le fournisseur. Notez les options de la procédure d'urgence de la partie 3 en commentaire.
 
+Incluez toute la chaîne de fournisseurs, pas seulement celui avec lequel vous avez un contrat. Une intrusion chez un sous-traitant peut aussi toucher vos données.
+
 Le filtre « Nås från internet » (accessible depuis Internet) montre ensuite ce qui est exposé, et l'onglet « Följ upp » (à suivre) les informations manquantes. L'outil se remplit à la main ; il n'analyse pas vos adresses. Les informations sont enregistrées uniquement dans votre navigateur : faites une sauvegarde et traitez-la comme sensible. N'y saisissez pas d'informations classifiées.
 
 ## Partie 2 : Prioriser selon le risque, pas selon le score

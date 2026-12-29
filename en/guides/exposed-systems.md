@@ -43,6 +43,8 @@ A system that is not in the inventory does not get patched. Start with what can 
 
 With our [asset inventory]({{ '/tillgangar/' | relative_url }}) (in Swedish only) you can check your own inventory against 33 types of assets, or start from scratch. For each asset, state whether it can be reached from the internet, product and version, owner and supplier. Write the options from the emergency routine in part 3 as a note.
 
+Include the whole supplier chain, not only the supplier you have a contract with. An intrusion at a subcontractor can also affect your data.
+
 The filter "Nås från internet" (reachable from the internet) then shows what is exposed, and the tab "Följ upp" (follow up) shows which details are missing. You fill in the tool by hand; it does not scan your addresses. The information is stored only in your browser, so take a backup and treat it as sensitive. Do not enter classified information.
 
 ## Part 2: Prioritise by risk, not by score
