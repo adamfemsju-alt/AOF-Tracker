@@ -14,6 +14,17 @@
   },
   {
    "plats": 2,
+   "iso27002": "A.8.8",
+   "namn": "Gestion des vulnérabilités",
+   "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
+   "atgard": "Corriger en priorité les systèmes exposés sur Internet et les équipements de périphérie, en s'appuyant sur KEV et EU KEV. Disposer d'une procédure d'urgence pour isoler ou arrêter un service en quelques heures en l'absence de correctif, et rechercher des traces d'intrusion lorsque la vulnérabilité a déjà été exploitée.",
+   "tillgangar": "VPN, pare-feu, serveurs web, passerelles de messagerie, systèmes de contrôle-commande",
+   "risker": "R04, R09, R10, R19, R06, R07, R11, R15",
+   "antal_hoga": 6,
+   "andel_av_samlad_risk": 44
+  },
+  {
+   "plats": 3,
    "iso27002": "A.8.7",
    "namn": "Protection contre les logiciels malveillants",
    "cis_safeguards": "10.1, 10.2, 10.7",
@@ -24,7 +35,7 @@
    "andel_av_samlad_risk": 42
   },
   {
-   "plats": 3,
+   "plats": 4,
    "iso27002": "A.5.7",
    "namn": "Renseignement sur les menaces",
    "cis_safeguards": "Aucun équivalent direct (le plus proche : 7.1)",
@@ -33,17 +44,6 @@
    "risker": "R04, R02, R19, R06, R07, R05, R11",
    "antal_hoga": 5,
    "andel_av_samlad_risk": 42
-  },
-  {
-   "plats": 4,
-   "iso27002": "A.8.8",
-   "namn": "Gestion des vulnérabilités",
-   "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
-   "atgard": "Corriger en priorité les systèmes exposés sur Internet et les équipements de périphérie, en s'appuyant sur KEV et EU KEV. Disposer d'une procédure d'urgence pour isoler ou arrêter un service en quelques heures en l'absence de correctif, et rechercher des traces d'intrusion lorsque la vulnérabilité a déjà été exploitée.",
-   "tillgangar": "VPN, pare-feu, serveurs web, passerelles de messagerie, systèmes de contrôle-commande",
-   "risker": "R04, R10, R19, R06, R07, R11, R15",
-   "antal_hoga": 5,
-   "andel_av_samlad_risk": 38
   },
   {
    "plats": 5,

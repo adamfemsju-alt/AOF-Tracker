@@ -14,6 +14,17 @@
   },
   {
    "plats": 2,
+   "iso27002": "A.8.8",
+   "namn": "Hantering av sårbarheter",
+   "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
+   "atgard": "Patcha internetexponerade system och kantenheter först, efter KEV och EU KEV. Ha en nödrutin för att isolera eller stänga en tjänst inom timmar när patch saknas, och leta efter spår av intrång när sårbarheten redan utnyttjats.",
+   "tillgangar": "Vpn, brandväggar, webbservrar, e-postgateways, styrsystem",
+   "risker": "R04, R09, R10, R19, R06, R07, R11, R15",
+   "antal_hoga": 6,
+   "andel_av_samlad_risk": 44
+  },
+  {
+   "plats": 3,
    "iso27002": "A.8.7",
    "namn": "Skydd mot skadlig kod",
    "cis_safeguards": "10.1, 10.2, 10.7",
@@ -24,7 +35,7 @@
    "andel_av_samlad_risk": 42
   },
   {
-   "plats": 3,
+   "plats": 4,
    "iso27002": "A.5.7",
    "namn": "Hotunderrättelser",
    "cis_safeguards": "Ingen direkt motsvarighet (närmast 7.1)",
@@ -33,17 +44,6 @@
    "risker": "R04, R02, R19, R06, R07, R05, R11",
    "antal_hoga": 5,
    "andel_av_samlad_risk": 42
-  },
-  {
-   "plats": 4,
-   "iso27002": "A.8.8",
-   "namn": "Hantering av sårbarheter",
-   "cis_safeguards": "7.1, 7.3, 7.4, 7.6, 7.7",
-   "atgard": "Patcha internetexponerade system och kantenheter först, efter KEV och EU KEV. Ha en nödrutin för att isolera eller stänga en tjänst inom timmar när patch saknas, och leta efter spår av intrång när sårbarheten redan utnyttjats.",
-   "tillgangar": "Vpn, brandväggar, webbservrar, e-postgateways, styrsystem",
-   "risker": "R04, R10, R19, R06, R07, R11, R15",
-   "antal_hoga": 5,
-   "andel_av_samlad_risk": 38
   },
   {
    "plats": 5,

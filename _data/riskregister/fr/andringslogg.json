@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.15",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R09",
+  "andring": "Étendu : vulnérabilités dans les propres systèmes de gestion des tickets et des clients des fournisseurs, où sont stockés les secrets des clients. Mesures ajoutées : demander au fournisseur comment le système est protégé et quels secrets y sont stockés, protéger et corriger ses propres systèmes de tickets et restreindre leur compte de base de données, vérifier par un autre canal les demandes inhabituelles du fournisseur et changer les secrets stockés en cas d'intrusion chez le fournisseur. A.8.8 et CIS 7.7 ajoutés. Appréciation inchangée.",
+  "underlag": "Halo 2026-12-28 : une chaîne de vulnérabilités publiée (Halo2Shell) dans la version auto-hébergée du système de tickets HaloPSA, utilisé par des prestataires de services informatiques, permet l'exécution de code avec les privilèges les plus élevés sans authentification ; Halo confirme une exploitation limitée et conseille aux clients de déconnecter les serveurs, de les mettre à niveau, de changer tous les secrets stockés dans le système et de vérifier par un autre canal les demandes inhabituelles de leur prestataire. Huntress 2026-12-28 : une exploitation a été observée dans une organisation moins d'une journée après la publication et a été stoppée avant que l'attaquant n'aille plus loin. BleepingComputer 2026-12-28 (secondaire) : relate le même incident. Aucune cible dans les pays nordiques ou dans l'UE n'est mentionnée.",
+  "nr": 52,
+  "datum": "2026-12-29"
+ },
+ {
   "version": "6.14",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R02",

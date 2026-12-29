@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.15",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R09",
+  "andring": "Utökad: sårbarheter i leverantörers egna ärende- och kundhanteringssystem, där kundernas hemligheter lagras. Åtgärder tillagda: fråga leverantören hur systemet skyddas och vilka hemligheter som lagras där, skydda och patcha egna ärendesystem och begränsa deras databaskonto, kontrollera ovanliga förfrågningar från leverantören via annan kanal och byt lagrade hemligheter vid intrång hos leverantören. A.8.8 och CIS 7.7 tillagda. Bedömning oförändrad.",
+  "underlag": "Halo 2026-12-28: en publicerad sårbarhetskedja (Halo2Shell) i den egendriftade versionen av ärendesystemet HaloPSA, som används av it-tjänsteleverantörer, ger kodkörning med högsta behörighet utan inloggning; Halo bekräftar begränsat utnyttjande och råder kunderna att koppla bort servrarna, uppgradera, byta alla hemligheter som lagrats i systemet och kontrollera ovanliga förfrågningar från sin leverantör via annan kanal. Huntress 2026-12-28: utnyttjande sågs hos en organisation inom ett dygn efter publiceringen och stoppades innan angriparen tog sig vidare. BleepingComputer 2026-12-28 (sekundär): återger samma händelse. Inga mål i Norden eller EU nämns.",
+  "nr": 52,
+  "datum": "2026-12-29"
+ },
+ {
   "version": "6.14",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R02",

@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.15",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R09",
+  "andring": "Extended: vulnerabilities in suppliers' own ticketing and customer management systems, where customers' secrets are stored. Measures added: ask the supplier how the system is protected and which secrets are stored there, protect and patch your own ticketing systems and restrict their database account, check unusual requests from the supplier through another channel and change stored secrets in an intrusion at the supplier. A.8.8 and CIS 7.7 added. Assessment unchanged.",
+  "underlag": "Halo 2026-12-28: a published vulnerability chain (Halo2Shell) in the self-hosted version of the HaloPSA ticketing system, used by IT service providers, gives code execution with the highest privileges without a login; Halo confirms limited exploitation and advises customers to take the servers offline, upgrade, change all secrets stored in the system and check unusual requests from their provider through another channel. Huntress 2026-12-28: exploitation was seen at one organisation within a day of publication and was stopped before the attacker moved further. BleepingComputer 2026-12-28 (secondary): reports the same incident. No targets in the Nordics or the EU are mentioned.",
+  "nr": 52,
+  "datum": "2026-12-29"
+ },
+ {
   "version": "6.14",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R02",
