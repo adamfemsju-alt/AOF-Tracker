@@ -12,6 +12,8 @@ original: guider/exponerade-system.md
 
 A decided routine that takes an exploited vulnerability in an internet-facing system to action within 24 hours reduces the highest-rated risk in the [risk register]({{ '/en/risk-register.html' | relative_url }}). Vulnerability management (A.8.8) covers 44 % of the register's total risk value. The information you need is free; what is usually missing is the decision on who may shut down what, and how quickly.
 
+<div class="tabell">
+
 | Risk | Value | What the guide does about it |
 | --- | --- | --- |
 | R04 Vulnerabilities and misconfigurations in exposed systems | 25 | Faster patching, an emergency routine and follow-up checks |
@@ -20,6 +22,8 @@ A decided routine that takes an exploited vulnerability in an internet-facing sy
 | R19 Autonomous AI-driven attacks | 16 | Shortens the time agents have to exploit new vulnerabilities |
 | R06 OT and industrial control systems | 15 | Takes OT off the internet |
 | R07 State espionage | 15 | Rapid patching and integrity checks of edge devices |
+
+</div>
 
 AI has shortened the time from published vulnerability to exploitation. The register has examples of mass exploitation the day after the fix was released, and of agentic tools being put to use within a few hours of the first attacks.
 
@@ -45,6 +49,8 @@ The filter "Nås från internet" (reachable from the internet) then shows what i
 
 CISA's directive BOD 26-04 from June 2026 lets four questions guide prioritisation instead of CVSS scores. The directive is binding for federal agencies in the United States, but CISA writes that the method works for all organisations. It directs resources at the small share of vulnerabilities that are truly dangerous.
 
+<div class="tabell">
+
 | Question | A yes means | Where to find the answer |
 | --- | --- | --- |
 | Is the asset exposed to the internet? | Anyone can try to exploit it | Your own inventory (part 1) |
@@ -52,7 +58,11 @@ CISA's directive BOD 26-04 from June 2026 lets four questions guide prioritisati
 | Can exploitation be automated? | It can be mass-exploited by scripts and AI agents | CISA's enriched vulnerability data (Vulnrichment) and the vendor |
 | Does the attacker gain full control? | The attacker can take over the system, not just read or disrupt | CISA's enriched vulnerability data and the vendor |
 
+</div>
+
 **Deadlines.** CISA's decision tree gives the deadlines below. They are maximum times.
+
+<div class="tabell">
 
 | Exposed | In KEV | Automatable | Full control | Partial control |
 | --- | --- | --- | --- | --- |
@@ -64,6 +74,8 @@ CISA's directive BOD 26-04 from June 2026 lets four questions guide prioritisati
 | No | Yes | No | 14 days | 14 days |
 | No | No | Yes | 60 days | 60 days |
 | No | No | No | At the next system upgrade | At the next system upgrade |
+
+</div>
 
 **Our recommendation for the most serious cases:** for exposed systems with a vulnerability in KEV, isolation or a virtual patch within 24 hours and a full patch within 72 hours (Unit 42). The patching deadline is as long as the directive's three days, but the protection should be in place within the first 24 hours. Unsupported software has no deadline in the directive; plan to retire or isolate it.
 
@@ -79,6 +91,8 @@ Subscribe to the KEV lists and to vendors' security advisories for the products 
 
 ### Sources to monitor for vulnerabilities
 
+<div class="tabell">
+
 | Source | What it gives | Use |
 | --- | --- | --- |
 | CISA KEV | Vulnerabilities proven to be exploited, with dates | First priority; subscribe to updates |
@@ -87,6 +101,8 @@ Subscribe to the KEV lists and to vendors' security advisories for the products 
 | Vendors' security advisories (PSIRT) | Fixes, temporary measures and indicators of exploitation | Subscribe for every product in the inventory |
 | EPSS (FIRST) | Probability that a vulnerability is exploited within 30 days | Prioritise among vulnerabilities not in KEV |
 | NVD and CVSS | Description and severity | Basic data, not sufficient on its own for prioritisation |
+
+</div>
 
 ## Part 3: Emergency routine when there is no patch
 
@@ -118,6 +134,8 @@ Hardening means turning off everything that is not needed and configuring the re
 
 Do not write your own hardening lists from scratch. Choose a baseline for each type of system, document deviations and check against it. The ten recommended security measures from Sweden's NCSC are a good starting point for what to do first.
 
+<div class="tabell">
+
 | Type of system | Baseline to start from | Comment |
 | --- | --- | --- |
 | Edge devices (VPNs, firewalls, load balancers) | The vendor's hardening guide and the joint guidance on edge devices from ASD, CISA, NCSC-UK and others (February 2025) | The vendor's guide governs the settings; the joint guidance governs logging, management and life cycle |
@@ -126,6 +144,8 @@ Do not write your own hardening lists from scratch. Choose a baseline for each t
 | Web servers (IIS, Apache, nginx) | CIS Benchmarks for the web server in question | Add TLS settings from a well-known template, such as TLSRef (formerly Mozilla's tool) |
 | Your own web applications and APIs | OWASP ASVS and OWASP API Security Top 10 | Requirements for development and procurement |
 | Cloud environments | CIS Benchmarks for Microsoft 365, Azure, AWS or Google Cloud | The cloud provider's own security recommendations often cover more |
+
+</div>
 
 ### Harden edge devices
 

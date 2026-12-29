@@ -13,6 +13,8 @@ title: "Guide: exponerade system"
 
 En beslutad rutin som tar en utnyttjad sårbarhet i ett internetexponerat system till åtgärd inom ett dygn minskar den högst värderade risken i [riskregistret]({{ '/riskregister.html' | relative_url }}). Hantering av sårbarheter (A.8.8) berör 44 % av registrets samlade riskvärde. Underlaget är gratis; det som oftast saknas är beslutet om vem som får stänga av vad, och hur snabbt.
 
+<div class="tabell">
+
 | Risk | Värde | Vad guiden gör mot den |
 | --- | --- | --- |
 | R04 Sårbarheter och felkonfigurationer i exponerade system | 25 | Snabbare patchning, nödrutin och efterkontroll |
@@ -21,6 +23,8 @@ En beslutad rutin som tar en utnyttjad sårbarhet i ett internetexponerat system
 | R19 Autonoma AI-drivna angrepp | 16 | Kortar tiden som agenter hinner utnyttja nya sårbarheter |
 | R06 OT-/styrsystem | 15 | Tar bort OT från internet |
 | R07 Statligt spionage | 15 | Snabb patchning och integritetskontroll av kantenheter |
+
+</div>
 
 AI har kortat tiden från publicerad sårbarhet till utnyttjande. I registret finns exempel på massutnyttjande dagen efter att rättningen kom, och på agentiska verktyg som togs i bruk inom några timmar efter de första angreppen.
 
@@ -46,6 +50,8 @@ Filtret ”Nås från internet” visar sedan det exponerade, och fliken Följ u
 
 CISA:s direktiv BOD 26-04 från juni 2026 låter fyra frågor styra prioriteringen i stället för CVSS-poäng. Direktivet är bindande för federala myndigheter i USA, men CISA skriver att metoden fungerar för alla organisationer. Den riktar resurserna mot den lilla del av sårbarheterna som verkligen är farlig.
 
+<div class="tabell">
+
 | Fråga | Ett ja betyder | Var svaret finns |
 | --- | --- | --- |
 | Är tillgången exponerad mot internet? | Vem som helst kan försöka utnyttja den | Er egen förteckning (del 1) |
@@ -53,7 +59,11 @@ CISA:s direktiv BOD 26-04 från juni 2026 låter fyra frågor styra prioritering
 | Kan utnyttjandet automatiseras? | Den kan massutnyttjas av skript och AI-agenter | CISA:s berikade sårbarhetsdata (Vulnrichment) och leverantören |
 | Får angriparen full kontroll? | Angriparen kan ta över systemet, inte bara läsa eller störa | CISA:s berikade sårbarhetsdata och leverantören |
 
+</div>
+
 **Frister.** CISA:s beslutsträd ger fristerna nedan. De är maxtider.
+
+<div class="tabell">
 
 | Exponerad | I KEV | Automatiserbar | Full kontroll | Delvis kontroll |
 | --- | --- | --- | --- | --- |
@@ -65,6 +75,8 @@ CISA:s direktiv BOD 26-04 från juni 2026 låter fyra frågor styra prioritering
 | Nej | Ja | Nej | 14 dagar | 14 dagar |
 | Nej | Nej | Ja | 60 dagar | 60 dagar |
 | Nej | Nej | Nej | Vid nästa systemuppgradering | Vid nästa systemuppgradering |
+
+</div>
 
 **Vår rekommendation för de allvarligaste fallen:** för exponerade system med en sårbarhet i KEV, isolering eller virtuell patch inom 24 timmar och full patch inom 72 timmar (Unit 42). Patchfristen är lika lång som direktivets tre dagar, men skyddet ska vara på plats redan första dygnet. Programvara utan support saknar frist i direktivet; planera för avveckling eller isolering.
 
@@ -80,6 +92,8 @@ Prenumerera på KEV-listorna och leverantörernas säkerhetsmeddelanden för de 
 
 ### Källor att bevaka för sårbarheter
 
+<div class="tabell">
+
 | Källa | Vad den ger | Användning |
 | --- | --- | --- |
 | CISA KEV | Sårbarheter som bevisat utnyttjas, med datum | Första prioritet; prenumerera på uppdateringar |
@@ -88,6 +102,8 @@ Prenumerera på KEV-listorna och leverantörernas säkerhetsmeddelanden för de 
 | Leverantörernas säkerhetsmeddelanden (PSIRT) | Rättningar, tillfälliga åtgärder och indikatorer för utnyttjande | Prenumerera för varje produkt i förteckningen |
 | EPSS (FIRST) | Sannolikhet att en sårbarhet utnyttjas inom 30 dagar | Prioritera bland sårbarheter som inte finns i KEV |
 | NVD och CVSS | Beskrivning och allvarlighetsgrad | Grunddata, inte ensam grund för prioritering |
+
+</div>
 
 ## Del 3: Nödrutin när patch saknas
 
@@ -119,6 +135,8 @@ Härdning betyder att stänga av allt som inte behövs och ställa in resten sä
 
 Skriv inte egna härdningslistor från början. Välj en baslinje per typ av system, dokumentera avsteg och kontrollera mot den. NCSC:s tio rekommenderade säkerhetsåtgärder är en bra svensk utgångspunkt för vad som ska göras först.
 
+<div class="tabell">
+
 | Typ av system | Baslinje att utgå från | Kommentar |
 | --- | --- | --- |
 | Kantenheter (vpn, brandväggar, lastbalanserare) | Leverantörens härdningsguide och den gemensamma vägledningen om kantenheter från ASD, CISA, NCSC-UK med flera (februari 2025) | Leverantörens guide styr inställningarna; den gemensamma vägledningen styr loggning, hantering och livscykel |
@@ -127,6 +145,8 @@ Skriv inte egna härdningslistor från början. Välj en baslinje per typ av sys
 | Webbservrar (IIS, Apache, nginx) | CIS Benchmarks för respektive webbserver | Komplettera med TLS-inställningar enligt en välkänd mall, t.ex. TLSRef (tidigare Mozillas verktyg) |
 | Egna webbapplikationer och API:er | OWASP ASVS och OWASP API Security Top 10 | Krav vid utveckling och upphandling |
 | Molnmiljöer | CIS Benchmarks för Microsoft 365, Azure, AWS eller Google Cloud | Molnleverantörens egna säkerhetsrekommendationer täcker ofta mer |
+
+</div>
 
 ### Härda kantenheter
 

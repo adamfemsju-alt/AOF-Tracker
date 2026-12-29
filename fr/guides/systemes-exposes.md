@@ -12,6 +12,8 @@ original: guider/exponerade-system.md
 
 Une procédure décidée à l'avance, qui mène d'une vulnérabilité exploitée dans un système exposé sur Internet à une action en 24 heures, réduit le risque le plus élevé du [registre des risques]({{ '/fr/registre-des-risques.html' | relative_url }}). La gestion des vulnérabilités (A.8.8) couvre 44 % de la valeur de risque totale du registre. Les informations nécessaires sont gratuites ; ce qui manque le plus souvent, c'est la décision sur qui peut arrêter quoi, et dans quel délai.
 
+<div class="tabell">
+
 | Risque | Valeur | Ce que fait le guide |
 | --- | --- | --- |
 | R04 Vulnérabilités et erreurs de configuration dans les systèmes exposés | 25 | Correctifs plus rapides, procédure d'urgence et contrôle après correction |
@@ -20,6 +22,8 @@ Une procédure décidée à l'avance, qui mène d'une vulnérabilité exploitée
 | R19 Attaques autonomes pilotées par l'IA | 16 | Réduit le temps dont disposent les agents pour exploiter de nouvelles vulnérabilités |
 | R06 Systèmes OT et de contrôle-commande | 15 | Retire l'OT d'Internet |
 | R07 Espionnage étatique | 15 | Correctifs rapides et contrôle d'intégrité des équipements de périphérie |
+
+</div>
 
 L'IA a réduit le délai entre la publication d'une vulnérabilité et son exploitation. Le registre contient des exemples d'exploitation massive le lendemain de la sortie du correctif, et d'outils agentiques mis en service quelques heures après les premières attaques.
 
@@ -45,6 +49,8 @@ Le filtre « Nås från internet » (accessible depuis Internet) montre ensuite 
 
 La directive BOD 26-04 de la CISA, de juin 2026, fonde la priorisation sur quatre questions plutôt que sur les scores CVSS. Elle est contraignante pour les agences fédérales des États-Unis, mais la CISA écrit que la méthode convient à toutes les organisations. Elle concentre les ressources sur la petite part des vulnérabilités qui est réellement dangereuse.
 
+<div class="tabell">
+
 | Question | Un oui signifie | Où trouver la réponse |
 | --- | --- | --- |
 | L'actif est-il exposé sur Internet ? | N'importe qui peut tenter de l'exploiter | Votre propre inventaire (partie 1) |
@@ -52,7 +58,11 @@ La directive BOD 26-04 de la CISA, de juin 2026, fonde la priorisation sur quatr
 | L'exploitation peut-elle être automatisée ? | Elle peut être exploitée massivement par des scripts et des agents IA | Les données de vulnérabilité enrichies de la CISA (Vulnrichment) et l'éditeur |
 | L'attaquant obtient-il le contrôle total ? | L'attaquant peut prendre le contrôle du système, pas seulement lire ou perturber | Les données de vulnérabilité enrichies de la CISA et l'éditeur |
 
+</div>
+
 **Délais.** L'arbre de décision de la CISA donne les délais ci-dessous. Ce sont des durées maximales.
+
+<div class="tabell">
 
 | Exposé | Dans KEV | Automatisable | Contrôle total | Contrôle partiel |
 | --- | --- | --- | --- | --- |
@@ -64,6 +74,8 @@ La directive BOD 26-04 de la CISA, de juin 2026, fonde la priorisation sur quatr
 | Non | Oui | Non | 14 jours | 14 jours |
 | Non | Non | Oui | 60 jours | 60 jours |
 | Non | Non | Non | À la prochaine mise à niveau du système | À la prochaine mise à niveau du système |
+
+</div>
 
 **Notre recommandation pour les cas les plus graves :** pour les systèmes exposés dont une vulnérabilité figure dans KEV, isolement ou correctif virtuel en 24 heures et correctif complet en 72 heures (Unit 42). Le délai de correction est aussi long que les trois jours de la directive, mais la protection doit être en place dès les premières 24 heures. Les logiciels sans support n'ont pas de délai dans la directive ; prévoyez de les retirer ou de les isoler.
 
@@ -79,6 +91,8 @@ Abonnez-vous aux listes KEV et aux avis de sécurité des éditeurs pour les pro
 
 ### Sources à surveiller pour les vulnérabilités
 
+<div class="tabell">
+
 | Source | Ce qu'elle apporte | Utilisation |
 | --- | --- | --- |
 | CISA KEV | Vulnérabilités dont l'exploitation est avérée, avec dates | Première priorité ; abonnez-vous aux mises à jour |
@@ -87,6 +101,8 @@ Abonnez-vous aux listes KEV et aux avis de sécurité des éditeurs pour les pro
 | Avis de sécurité des éditeurs (PSIRT) | Correctifs, mesures temporaires et indicateurs d'exploitation | Abonnez-vous pour chaque produit de l'inventaire |
 | EPSS (FIRST) | Probabilité qu'une vulnérabilité soit exploitée dans les 30 jours | Prioriser parmi les vulnérabilités absentes de KEV |
 | NVD et CVSS | Description et gravité | Données de base, insuffisantes à elles seules pour prioriser |
+
+</div>
 
 ## Partie 3 : Procédure d'urgence en l'absence de correctif
 
@@ -118,6 +134,8 @@ Durcir signifie désactiver tout ce qui n'est pas nécessaire et configurer le r
 
 N'écrivez pas vos propres listes de durcissement à partir de zéro. Choisissez une référence par type de système, documentez les écarts et contrôlez par rapport à elle. Les dix mesures de sécurité recommandées par le NCSC suédois sont un bon point de départ pour savoir par quoi commencer.
 
+<div class="tabell">
+
 | Type de système | Référence de départ | Commentaire |
 | --- | --- | --- |
 | Équipements de périphérie (VPN, pare-feu, répartiteurs de charge) | Le guide de durcissement de l'éditeur et les recommandations communes sur les équipements de périphérie de l'ASD, de la CISA, du NCSC-UK et d'autres (février 2025) | Le guide de l'éditeur régit les paramètres ; les recommandations communes régissent la journalisation, l'administration et le cycle de vie |
@@ -126,6 +144,8 @@ N'écrivez pas vos propres listes de durcissement à partir de zéro. Choisissez
 | Serveurs web (IIS, Apache, nginx) | Les CIS Benchmarks du serveur web concerné | Ajoutez des paramètres TLS issus d'un modèle reconnu, par exemple TLSRef (anciennement l'outil de Mozilla) |
 | Vos propres applications web et API | OWASP ASVS et OWASP API Security Top 10 | Exigences pour le développement et les achats |
 | Environnements cloud | Les CIS Benchmarks pour Microsoft 365, Azure, AWS ou Google Cloud | Les recommandations de sécurité du fournisseur cloud vont souvent plus loin |
+
+</div>
 
 ### Durcir les équipements de périphérie
 
