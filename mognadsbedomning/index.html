@@ -166,6 +166,8 @@ button.mini{min-height:34px;padding:3px 10px;font-size:14px}
 </style>
 <aside id="dr" aria-label="Åtgärdsdetaljer"></aside>
 
+<main id="v-bevis" class="view" hidden></main>
+
 <main id="v-resultat" class="view" hidden>
 <style>
 .grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
@@ -526,6 +528,9 @@ function renderTrend(){const el=$('#trd');const L=S.list.filter(m=>m.last&&m.sum
 const nvOf=id=>S.nv?.c[BYID[id]?.nr]||null;
 const common=t=>(S.nv?.common||[]).find(x=>x[0]===String(t))?.[1]||'';
 function nextStep(id){const g=nvOf(id),r=row(id);if(!g||!r.t||r.n==null||r.n>=r.b)return null;const t=Math.min(5,Math.max(1,r.n+1));return{lv:t,tx:g.lv[t]||'',ev:g.ev[t]||'',cm:common(t)}}
+// Fristående vy, #bevis-8.16: länkas från avtalskraven i tillgångsförteckningen och kräver ingen bedömning
+function renderBevis(){const el=$('#v-bevis'),c=S.bv;if(!c)return;const g=nvOf(c.id);
+ el.innerHTML=`<div class="band"><section class="blk"><h2>Bevis att be om: ${esc(c.nr)} ${esc(c.nm)}</h2>${g?`<p>${esc(g.ds)}</p><p class="sm mute">Exempel på vad en leverantör bör kunna visa. Nivåerna bygger på varandra, så nivå 4 förutsätter även bevisen på nivå 3.</p><table class="lvt"><tbody>${[3,4,5].map(t=>`<tr><th style="white-space:nowrap">Nivå ${t}</th><td><b>${esc(g.ev[t]||'')}</b><br><span class="sm mute">Generellt: ${esc(common(t))}</span></td></tr>`).join('')}</tbody></table><p class="sm mute">Exemplen är inte normativa och är skrivna för den egna verksamheten. Anpassa dem efter tjänsten och risken, och kontrollera att bevisen gäller just den tjänst ni köper.</p>`:`<p>${S.nvErr?'Bevisexemplen kunde inte läsas in. Försök ladda om sidan.':'Läser in…'}</p>`}<p><a href="../tillgangar/">Till tillgångsförteckningen</a> · <a href="#bedomning">Bedöm er egen mognad</a></p></section></div>`}
 function renderGuide(){const el=$('#dGd');if(!el||!S.sel)return;const g=nvOf(S.sel),r=row(S.sel);const op=el.dataset.id===S.sel?[...el.querySelectorAll('details')].map(d=>d.open):null;el.dataset.id=S.sel;
  if(!g){el.innerHTML=S.nvErr?'<p class="sm mute">Nivåexemplen kunde inte läsas in.</p>':'';return}
  const st=nextStep(S.sel),L=locked(),inP=st&&(r.atg||'').includes(st.tx);
@@ -568,10 +573,10 @@ function rsRes(items){if(!rsOn())return'';const sel=rsSel();const rows=S.rr.s.fi
  return`<section class="blk"><h3>Täckning per riskscenario</h3><p class="sm mute">Hur väl åtgärderna bakom varje valt scenario i riskregistret (version ${esc(S.rr.v)}) når sitt börläge. Sorterat efter riskvärde.</p><div class="scroll"><table class="stack"><thead><tr><th>Scenario</th><th class="n">Riskvärde</th><th class="n">Bedömda</th><th class="n">På mål</th><th class="n">Mål&shy;uppfyllnad</th><th>Röda åtgärder</th></tr></thead><tbody>${rows.map(z=>`<tr><td><b>${esc(z.x.id)}</b> ${esc(z.x.t)}</td><td class="n"><span class="rv rv-${esc(z.x.n[0]||'')}">${z.x.v}</span></td><td class="n">${z.n}/${z.x.c.length}</td><td class="n">${z.n?pc(z.on/z.n):'–'}</td><td class="n">${pc(z.M)}</td><td>${z.red.map(i=>`<span class="tag" data-go="${i.c.id}">${i.c.nr}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div></section>`}
 
 /* ---------- routing och val ---------- */
-function route(){const v=(location.hash||'#bedomning').slice(1);S.view=['bedomning','resultat','trend','modell'].includes(v)?v:'bedomning';
+function route(){const v=(location.hash||'#bedomning').slice(1),bv=/^bevis-(\d\.\d{1,2})$/.exec(v);S.bv=bv?CTRL.find(c=>c.nr===bv[1]):null;S.view=S.bv?'bevis':['bedomning','resultat','trend','modell'].includes(v)?v:'bedomning';
  for(const m of $$('.view'))m.hidden=m.id!=='v-'+S.view;for(const a of $$('#tabs a'))a.classList.toggle('on',a.dataset.v===S.view);
- if(S.view!=='bedomning')closeDr();renderAll()}
-function renderAll(){renderPick();renderStrip();renderMeta();if(S.view==='bedomning')renderList();if(S.view==='resultat')renderRes();if(S.view==='trend')renderTrend()}
+ $('#strip').style.display=S.bv?'none':'';if(S.view!=='bedomning')closeDr();renderAll();if(S.bv)$('#v-bevis').scrollIntoView()}
+function renderAll(){renderPick();renderStrip();renderMeta();if(S.view==='bedomning')renderList();if(S.view==='resultat')renderRes();if(S.view==='trend')renderTrend();if(S.view==='bevis')renderBevis()}
 function closeDr(){S.sel=null;$('#dr').classList.remove('open');if(S.view==='bedomning')renderList()}
 function selectA(aid){if(S.unsub){S.unsub();S.unsub=null}S.aid=aid;S.rows={};S.dirty.clear();closeDr();ls.set(LSK+':sel',aid||'');renderAll();if(!aid)return;
  S.unsub=S.store.subRows(aid,(rs)=>{if(aid!==S.aid)return;for(const id of S.dirty)if(S.rows[id])rs[id]=S.rows[id];S.rows=rs;renderStrip();if(S.view==='bedomning')renderList();if(S.view==='resultat')renderRes();
@@ -650,7 +655,7 @@ function start(store){S.store=store;let first=true;const to=setTimeout(()=>{if(f
   if(S.aid&&!l.find(m=>m.aid===S.aid)&&!first){selectA(null)}renderPick();renderStrip();renderMeta();if(S.view==='trend')renderTrend()},e=>{clearTimeout(to);setSave('Kunde inte läsa bedömningar: '+(e?.message||e),true)})}
 route();
 if(!window.claude)fetch('risker.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{const x=rrNorm(j);if(x&&x.s.length){S.rr=x;renderAll()}}).catch(()=>{});
-fetch('niv.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{S.nv=j;if(!S.rr)S.rr=rrNorm(j.rr);for(const c of CTRL){const g=j.c[c.nr];if(g&&g.nm)c.nm=g.nm}renderAll();if(S.sel)renderDrawer()}).catch(()=>{S.nvErr=true;renderGuide()});
+fetch('niv.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{S.nv=j;if(!S.rr)S.rr=rrNorm(j.rr);for(const c of CTRL){const g=j.c[c.nr];if(g&&g.nm)c.nm=g.nm}renderAll();if(S.bv)$('#v-bevis').scrollIntoView();if(S.sel)renderDrawer()}).catch(()=>{S.nvErr=true;renderGuide();if(S.view==='bevis')renderBevis()});
 const cl=window.claude;let started=false;
 if(cl&&cl.use){cl.use('downloads').then(d=>{S.dl=d}).catch(()=>{});
  const fb=setTimeout(()=>{if(!started){started=true;start(LocalStore())}},15000);
