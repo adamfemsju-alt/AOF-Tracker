@@ -1,0 +1,116 @@
+{
+ "type": "bundle",
+ "id": "bundle--29fded46-cdae-559e-a47f-8a6ba820c63d",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--34f65897-2681-5b29-b9d5-7670f99879fe",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-30T06:27:43.000Z",
+   "modified": "2026-12-30T06:27:43.000Z",
+   "name": "ip: 82.29.53.133",
+   "description": "Exponerad stagingserver med Xalgorix och CyberStrikeAI (operatörens AOF-server) – Cinnabar Starling – Exponerad AOF-server (CyberStrikeAI och Xalgorix) i en AI-förstärkt intrångskampanj; sök efter in- och utgående trafik.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '82.29.53.133']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-07-22T00:00:00Z",
+   "valid_until": "2027-01-29T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fe3748d4-963a-585e-90a1-acf4dc3e53dd",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-30T06:27:43.000Z",
+   "modified": "2026-12-30T06:27:43.000Z",
+   "name": "filnamn: xalgorix-linux-amd64",
+   "description": "Xalgorix-binären (körd som Docker-container) på operatörens server – Cinnabar Starling – Värdartefakt: Xalgorix-binären, körd som Docker-container. Sök i process- och filhändelser på egna Linux-värdar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'xalgorix-linux-amd64']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00Z",
+   "valid_until": "2027-03-30T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--44945a32-0a94-52d7-ae8b-597d36d0d049",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-30T06:27:43.000Z",
+   "modified": "2026-12-30T06:27:43.000Z",
+   "name": "filnamn: runcode2.py",
+   "description": "Operatörsskript som läste WordPress-konfiguration i en staging-miljö – Cinnabar Starling – Operatörsskript; generiskt namn – granska sammanhanget i process- och filhändelser.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[file:name = 'runcode2.py']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-30T00:00:00Z",
+   "valid_until": "2027-03-30T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"
+    }
+   ]
+  }
+ ]
+}

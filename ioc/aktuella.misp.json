@@ -5421,15 +5421,6 @@
   {
    "type": "ip-dst",
    "category": "Network activity",
-   "value": "154.80.128.149",
-   "to_ids": true,
-   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Marimo notebook, CVE-2026-39987 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-28T00:00:00Z",
-   "last_seen": "2026-11-29T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
    "value": "152.249.0.135",
    "to_ids": true,
    "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
@@ -6227,6 +6218,33 @@
    "comment": "ARTEX-webbskal (variant) | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-23T00:00:00Z",
    "last_seen": "2026-12-23T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "82.29.53.133",
+   "to_ids": true,
+   "comment": "Exponerad stagingserver med Xalgorix och CyberStrikeAI (operatörens AOF-server) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-07-22T00:00:00Z",
+   "last_seen": "2026-12-30T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "xalgorix-linux-amd64",
+   "to_ids": false,
+   "comment": "Xalgorix-binären (körd som Docker-container) på operatörens server | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-30T00:00:00Z",
+   "last_seen": "2026-12-30T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "runcode2.py",
+   "to_ids": false,
+   "comment": "Operatörsskript som läste WordPress-konfiguration i en staging-miljö | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-30T00:00:00Z",
+   "last_seen": "2026-12-30T00:00:00Z"
   }
  ]
 }

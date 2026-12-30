@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-29
+Senast uppdaterad: 2026-12-30
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -13,6 +13,7 @@ Senast uppdaterad: 2026-12-29
 
 | Paket | Innehåll | Plattform |
 |---|---|---|
+| Acronis TRU "Cinnabar Starling" (2026-12-21) | Inga regler, men jaktmål från en kampanj med CyberStrikeAI och Xalgorix: lösenordssprejning mot WordPress `xmlrpc.php` med multicall, förbigång av Cloudflare via huvuddomänen när bara www har Managed Challenge, många 429-svar mot samma domän under veckor, och värdartefakterna `xalgorix-linux-amd64`, `xalgorix.env`, `.supervise.env` och `/root/taskout/`. Råd: patcha i tid, kartlägg attackytan kontinuerligt och detektera på beteende | Webbloggar, WAF/CDN, Linux/Docker |
 | ThreatDefence Kubernetes-regler (#165–#167, 2026-12-29) | Första reglerna för Kubernetes-granskningsloggar, för en operatör som stjäl en podds tjänstekontotoken: Sentinel general hunt 22 över `AKSAudit` (tjänstekonto utanför kube-system med minst två av sju beteenden per dygn), sju Sigma-regler i `general/sigma/cloud/kubernetes/` och två korrelationer (hemligheter i ≥2 namnrymder, nekad på ≥3 resurstyper, inom 5 min); Splunk-makrot `aad_kubernetes_audit`. Samtidigt: ARTEX-roll-UA bara som egen token i Suricata (3800001 rev 3) och WAF, och Elastic-korrelationerna för skörd av EC2 user data och Secrets Manager larmar nu (räknade 0 tidigare) – importera NDJSON-paketet igen. CI-konton som kör exec i poddar ska undantas | Sentinel (AKS), Sigma, Splunk, Elastic, Suricata, WAF |
 | SOCRadar "ARTEX: 916 Exposed AI Pentest Consoles Mapped in the U.S." (2026-11-12) | Inga regler, men perimetersignaler: port 8787/8790, favicon `-576220750`, titeln `<varumärke> – 自主渗透测试控制台`, byggfingeravtrycket `d284c4c4797bf94e`, tre klusterbindande TLS-certifikat och bakdörrade avbilder `tomicdd/artex` och `congdonglinux/artex` | Perimeter, containerregister |
 | SOCRadar "ARTEX Agents Against U.S. Government Networks" (2026-12-23) | Inga regler, men jaktmål från fem exponerade angriparservrar: UA `artex-shodan-skill/1.0` och `artex-fofa-skill/1.0`, webbskal `artx877*.aspx/.ashx`, konton `pentest-i<n>`, `zzpentest<n>`, `artexi<n>`, rollen `ROLE_ZZPENTEST<n>`, WordPress-pluginet `artexrune8437f3`, inloggning från Cloudflare WARP; råd att granska självregistreringar med myndighets- eller militär tillhörighet och larma på nya administratörer, roller och utgående webhookar | Entra ID, webbloggar, WordPress, alla |
@@ -62,6 +63,7 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 
 | Område | Beteende | Tröskel / mönster | Loggkälla |
 |---|---|---|---|
+| Webb | WordPress-sprejning via xmlrpc och förbigången Cloudflare | lösenordssprejning mot `xmlrpc.php` med multicall, därefter direkt mot huvuddomänen när bara www skyddas av Cloudflare Managed Challenge; många misslyckade försök och 429-svar mot samma domän under veckor – ingen siffra i källan (Acronis TRU 2026-12-21) | webbloggar, WAF/CDN-loggar |
 | Moln/container | Stulen tjänstekontotoken i Kubernetes | tjänstekonto utanför kube-system med ≥2 av sju beteenden per dygn (egen rättighetsgranskning, hemligheter i ≥2 namnrymder, token för annat konto, exec/attach i podd, privilegierad eller värdpodd, bindning till cluster-admin/admin/edit, 403 på ≥3 resurstyper); en privilegierad podd eller admin-bindning räcker ensam; hemligheter i ≥2 namnrymder eller nekad på ≥3 resurstyper inom 5 min (ThreatDefence #165) | AKSAudit, Kubernetes-granskningslogg |
 | Identitet | Självregistrering och konton med agentens namnmönster | självregistreringar som påstår myndighets- eller militär tillhörighet följda av MFA-registrering och token; användarnamn med "pentest", "artex" eller "zzpentest" följt av siffror; nya administratörer, roller och utgående webhookar på innehållsplattformar – ingen siffra i källan (SOCRadar 2026-12-23) | AuditLogs, SigninLogs, applikationsloggar |
 | E-post | Infostealer-uppgifter prövas mot SMTP | cirka 53 SMTP AUTH-kontroller per minut (6 343 på två timmar) över 344 domäner – takten över alla mål, inte en larmgräns för en organisation (Hudson Rock 2026-12-25) | SigninLogs (Authenticated SMTP), e-postserverns autentiseringsloggar |

@@ -1,0 +1,31 @@
+{
+ "Attribute": [
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "82.29.53.133",
+   "to_ids": true,
+   "comment": "Exponerad stagingserver med Xalgorix och CyberStrikeAI (operatörens AOF-server) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-07-22T00:00:00Z",
+   "last_seen": "2026-12-30T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "xalgorix-linux-amd64",
+   "to_ids": false,
+   "comment": "Xalgorix-binären (körd som Docker-container) på operatörens server | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-30T00:00:00Z",
+   "last_seen": "2026-12-30T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "runcode2.py",
+   "to_ids": false,
+   "comment": "Operatörsskript som läste WordPress-konfiguration i en staging-miljö | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-30T00:00:00Z",
+   "last_seen": "2026-12-30T00:00:00Z"
+  }
+ ]
+}
