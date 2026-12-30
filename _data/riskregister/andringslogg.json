@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.16",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: agentiska ramverk i en kampanj mot policyorganisationer, tankesmedjor, universitet och medier, med lösenordssprejning mot publiceringssystems fjärrgränssnitt och förbigång av webbskydd via huvuddomänen. Åtgärder tillagda: samma webbskydd för alla värdnamn och ingen direkt åtkomst till ursprungsservern, stäng av onödiga fjärrgränssnitt i publiceringssystem och räkna varje inloggningsförsök, och behandla långvarigt nekade anrop på grund av hastighetsbegränsning som tecken på agentangrepp. CIS 13.10 tillagd. Bedömning oförändrad.",
+  "underlag": "Acronis TRU 2026-12-21: AI-förstärkt intrångskampanj juli–oktober 2026 (Cinnabar Starling) där operatören från en exponerad server körde två agentiska ramverk mot över 160 domäner, främst amerikanska policyorganisationer och tankesmedjor samt universitet och australiska medier; första kända användningen av det ena ramverket i angrepp. Acronis bedömer med låg till måttlig säkerhet att målvalet stämmer med kinesiska underrättelseintressen; inga bekräftade intrång. Inga mål i Norden eller EU nämns.",
+  "nr": 53,
+  "datum": "2026-12-30"
+ },
+ {
   "version": "6.15",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R09",

@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.16",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: agentic frameworks in a campaign against policy organisations, think tanks, universities and media, with password spraying against publishing systems' remote interfaces and bypassing of web protection via the main domain. Measures added: the same web protection for all host names and no direct access to the origin server, disable unneeded remote interfaces in publishing systems and count every sign-in attempt, and treat requests denied by rate limiting over a long period as a sign of an agent attack. CIS 13.10 added. Assessment unchanged.",
+  "underlag": "Acronis TRU 2026-12-21: AI-augmented intrusion campaign July–October 2026 (Cinnabar Starling) in which the operator ran two agentic frameworks from an exposed server against more than 160 domains, mainly US policy organisations and think tanks as well as universities and Australian media; first known use of one of the frameworks in attacks. Acronis assesses with low to moderate confidence that the targeting matches Chinese intelligence interests; no confirmed intrusions. No targets in the Nordics or the EU are mentioned.",
+  "nr": 53,
+  "datum": "2026-12-30"
+ },
+ {
   "version": "6.15",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R09",

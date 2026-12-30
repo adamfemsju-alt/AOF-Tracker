@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.16",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R19",
+  "andring": "Étendu : frameworks agentiques dans une campagne contre des organisations de politique publique, des groupes de réflexion, des universités et des médias, avec pulvérisation de mots de passe contre les interfaces distantes des systèmes de publication et contournement de la protection web via le domaine principal. Mesures ajoutées : même protection web pour tous les noms d'hôte et pas d'accès direct au serveur d'origine, désactiver les interfaces distantes inutiles des systèmes de publication et compter chaque tentative de connexion, et traiter les refus prolongés de requêtes par limitation de débit comme le signe d'une attaque par agent. CIS 13.10 ajouté. Appréciation inchangée.",
+  "underlag": "Acronis TRU 2026-12-21 : campagne d'intrusion augmentée par l'IA de juillet à octobre 2026 (Cinnabar Starling) dans laquelle l'opérateur a utilisé, depuis un serveur exposé, deux frameworks agentiques contre plus de 160 domaines, principalement des organisations de politique publique et des groupes de réflexion américains ainsi que des universités et des médias australiens ; première utilisation connue de l'un des frameworks dans des attaques. Acronis estime avec un degré de confiance faible à modéré que le choix des cibles correspond aux intérêts du renseignement chinois ; aucune intrusion confirmée. Aucune cible dans les pays nordiques ou dans l'UE n'est mentionnée.",
+  "nr": 53,
+  "datum": "2026-12-30"
+ },
+ {
   "version": "6.15",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R09",
