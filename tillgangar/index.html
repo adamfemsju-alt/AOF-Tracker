@@ -190,6 +190,7 @@ const KRAV=[
 ['kod','Skydd mot skadlig kod','Kontroll av skadlig kod i leveranser och i den miljö som leverantören sköter.','4 kap. 4 § AR, 24 §','8.7'],
 ['atk','Leverantörens åtkomst','Flerfaktorsautentisering, minsta behörighet och tidsbegränsad åtkomst.','4 kap. 16 och 17 §§','8.2, 8.5'],
 ['logg','Loggar','Ni får ta del av säkerhetsloggar, och det står hur länge de sparas.','4 kap. 21 §','8.15'],
+['overv','Övervakning','Leverantören övervakar miljön i realtid, även utanför kontorstid, och agerar på larm om intrång.','4 kap. 20 och 29 §§','8.16'],
 ['under','Underleverantörer','Ni får veta vilka de är och när de byts ut, och kraven förs vidare till dem.','4 kap. 2 §','5.21'],
 ['land','Var informationen finns','Land för lagring och åtkomst, och vad som gäller vid ändring.','4 kap. 2 § AR','5.23'],
 ['gransk','Rätt att granska','Ni får följa upp och granska under hela avtalstiden.','4 kap. 1 §','5.22'],
@@ -248,7 +249,7 @@ function fynd(){const F=[],t=dag(),f=(p,o,id,x)=>F.push({p,o,id,x});
  for(const l of S.l){if(!direkt(l))continue;const p=avLev(l.id).some(a=>a.krit==='ja')?1:2,g=x=>f(p,'l',l.id,`${l.namn}: ${x}`),k=kravFor(l),
    nej=k.filter(([x])=>['nej','delvis'].includes(l.krav[x])),ej=k.filter(([x])=>!l.krav[x]);
   if(nej.length)g(`avtalet täcker inte helt ${nej.map(x=>x[1].toLowerCase()).join(', ').replace('personuppgiftsbiträdesavtal','personuppgiftsbiträde')}.`);
-  if(ej.length)g(ej.length===k.length?'avtalet är inte granskat mot kraven.':`${ej.length} avtalskrav är inte kontrollerade.`);
+  if(ej.length)g(ej.length===k.length?'avtalet är inte granskat mot kraven.':`${ej.length} avtalskrav är inte ${ej.length===1?'kontrollerat':'kontrollerade'}.`);
   if(l.start&&l.start<'2026-10-01'&&l.kompl!=='ja')g('avtalet ingicks före 2026-10-01. Kontrollera om det måste kompletteras.');
   if(!l.start&&!l.slut)g('avtalstid saknas.');
   if(l.slut){const s=l.upps?plus(l.slut,-Number(l.upps)):l.slut;if(l.slut<t)g(`avtalet löpte ut ${l.slut}.`);else if(s<=plus(t,3))g(s<t?`sista dag för uppsägning var ${s}. Avtalet går ut ${l.slut}.`:`ta ställning till avtalet senast ${s}.`)}
@@ -317,9 +318,9 @@ async function fil(filename,data,mime){if(window.claude?.use){if(dl)try{await dl
 const csv=r=>'\ufeff'+r.map(x=>x.map(c=>{c=String(c??'');if(/^[=+\-@\t\r]/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
 function exempel(){const t=dag(),L=(id,namn,o)=>({...nyL(namn),id,...o}),A=(id,k,o)=>({id,k,...o}),kr=(ja,rest={})=>({...Object.fromEntries(ja.split(' ').map(k=>[k,'ja'])),...rest});
  return forma({svar:{ot:'nej',dev:'nej',ai:'vet'},l:[
- L('ex1','Exempeldrift AB',{kontakt:'Jour, dygnet runt',avtal:'2024-118',start:'2024-03-01',slut:plus(t,5),upps:'3',kompl:'nej',upf:plus(t,-14),krav:kr('klass kont patch kod atk gransk exit',{inc:'delvis',under:'nej',logg:'nej',kontin:'delvis'})}),
+ L('ex1','Exempeldrift AB',{kontakt:'Jour, dygnet runt',avtal:'2024-118',start:'2024-03-01',slut:plus(t,5),upps:'3',kompl:'nej',upf:plus(t,-14),krav:kr('klass kont patch kod atk gransk exit',{inc:'delvis',under:'nej',logg:'nej',overv:'nej',kontin:'delvis'})}),
  L('ex2','Exempelmoln',{}),L('ex3','Exempel Datahall AB',{}),
- L('ex4','Journalsystem Exempel AB',{avtal:'2026-201',start:'2026-11-01',slut:plus(t,34),upps:'6',upf:plus(t,-2),enkat:'ja',krav:kr('klass kont inc patch kod atk logg under land gransk andr kontin exit ater pub')})],
+ L('ex4','Journalsystem Exempel AB',{avtal:'2026-201',start:'2026-11-01',slut:plus(t,34),upps:'6',upf:plus(t,-2),enkat:'ja',krav:kr('klass kont inc patch kod atk logg overv under land gransk andr kontin exit ater pub')})],
  a:[A('exa','vsys',{namn:'Journalsystem',agare:'Verksamhetschef',krit:'ja',pu:'ja',net:'ja',drift:'helt',slut:'ja',dep:['exb'],led:[{n:1,l:'ex4',roll:'System och förvaltning',land:'Sverige'},{n:2,l:'ex2',roll:'Molnplattform',land:'Irland',vid:'ja'}]}),
  A('exb','idp',{agare:'IT-chef',krit:'ja',pu:'ja',net:'ja',drift:'delvis',slut:'nej',led:[{n:1,l:'ex1',roll:'Administration',land:'Sverige'}]}),
  A('exc','bak',{agare:'IT-chef',krit:'ja',pu:'ja',net:'nej',drift:'helt',slut:'vet',led:[{n:1,l:'ex1',roll:'Drift',land:'Sverige'},{n:2,l:'ex3',roll:'Datahall',land:'Sverige',vid:'vet'}]}),
