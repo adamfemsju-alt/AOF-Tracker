@@ -1,0 +1,202 @@
+{
+ "Attribute": [
+  {
+   "type": "user-agent",
+   "category": "Network activity",
+   "value": "git/strix",
+   "to_ids": false,
+   "comment": "[Strix] User agent of the request Strix releases v0.8.0 to v1.4.0 send to decide whether a target URL is a git repository: GET <target>/info/refs?service=git-upload-pack (strix/interface/utils.py:1055-1057 at v1.3.0). Release v1.5.0 and later send git/2.43.0 there, which a real git client can also send | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-07-22T00:00:00Z",
+   "last_seen": "2026-07-22T00:00:00Z"
+  },
+  {
+   "type": "user-agent",
+   "category": "Network activity",
+   "value": "Mozilla/5.0 (compatible; security-assessment)",
+   "to_ids": false,
+   "comment": "[OpenHack] Exact user agent of the mapping probe in the OpenHack v2 pentest harness (a python-requests session), sent while it crawls and fuzzes a target. Short and generic in shape, so match it exactly | konfidens 80 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-24T00:00:00Z",
+   "last_seen": "2026-12-24T00:00:00Z"
+  },
+  {
+   "type": "user-agent",
+   "category": "Network activity",
+   "value": "BountyForge/2.1",
+   "to_ids": false,
+   "comment": "[BountyForge] Exact user agent of BountyForge's patch-gap, threat-intel and retest tools (urllib). A target sees it on GET / over https and http when patch_gap.py fingerprints it (tools/patch_gap.py:280-281) and on GET /changelog, /releases, /whats-new and /updates (tools/threat_intel.py:321-331). The operator's proxy sees it on requests to NVD, Exploit-DB, Packet Storm, the GitHub API and HackerOne. hunt.py does not send it: it uses curl with a rotated browser user agent | konfidens 80 | endast",
+   "first_seen": "2026-12-20T00:00:00Z",
+   "last_seen": "2026-12-20T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "48.102.161.144",
+   "to_ids": false,
+   "comment": "Operatörens server med agentloggar, uppgiftsposter, attackskript och skadekod (Python SimpleHTTP på TCP 8901; Stockholm, AS219337 PLAY2GO – FZCO) | konfidens 45 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-20T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "moooooooooooops.cv",
+   "to_ids": false,
+   "comment": "C2-domän för fjärrstyrningsboten som laddaren installerar | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "intelij.cv",
+   "to_ids": false,
+   "comment": "C2-domän för fjärrstyrningsboten | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "msicenterservice.com",
+   "to_ids": false,
+   "comment": "C2-domän för fjärrstyrningsboten | konfidens 45 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "mops.to",
+   "to_ids": false,
+   "comment": "C2-domän för fjärrstyrningsboten | konfidens 45 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "setup-instaler.exe",
+   "to_ids": false,
+   "comment": "Windows-laddare (ca 15 MB, packad 64-bit) som ersatte nedladdningar på fem ROM-, spelmods- och programsajter, levererad som .zip med speltitelns namn | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-21T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "Installer-setup.exe",
+   "to_ids": false,
+   "comment": "Laddarens namn i operatörens målposter | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "95.214.181.14",
+   "to_ids": false,
+   "comment": "Angripar-IP i Strix-intrånget mot japanska IIS-servrar (NemesIIS, CVE-2026-142748) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "103.213.248.178",
+   "to_ids": false,
+   "comment": "Angripar-IP i Strix-intrånget mot japanska IIS-servrar (NemesIIS, CVE-2026-142748) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "up.aspx",
+   "to_ids": false,
+   "comment": "Webbskal i IIS-webbrot (även [slumptal].aspx) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "lsshare.bat",
+   "to_ids": false,
+   "comment": "Skript för utforskning av nätverksresurser/NAS | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "pgc.bat",
+   "to_ids": false,
+   "comment": "Skript för PostgreSQL-säkerhetskopior till webbroten | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "chunk.ps1",
+   "to_ids": false,
+   "comment": "Skript som delar upp data för exfiltrering | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "slice.ps1",
+   "to_ids": false,
+   "comment": "Exfiltreringsskript (med Npgsql.dll) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "scram.ps1",
+   "to_ids": false,
+   "comment": "Råstyrka mot PostgreSQL SCRAM | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "cp_rm.bat",
+   "to_ids": false,
+   "comment": "Städskript (spårborttagning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "kill3.bat",
+   "to_ids": false,
+   "comment": "Städskript (spårborttagning) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-10T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "185.28.119.18",
+   "to_ids": false,
+   "comment": "Öppen katalog med CyberStrike-stagingfiler och en Strix-körning | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-16T00:00:00Z",
+   "last_seen": "2026-12-16T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": ".hexstrike_api_key",
+   "to_ids": false,
+   "comment": "Exponerad API-nyckelfil i HexStrike-installationskit (öppen katalog) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-16T00:00:00Z",
+   "last_seen": "2026-12-16T00:00:00Z"
+  }
+ ]
+}

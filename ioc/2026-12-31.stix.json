@@ -1,0 +1,763 @@
+{
+ "type": "bundle",
+ "id": "bundle--a35b478c-4840-5ee2-ae3b-93c650c9333b",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8c5522a9-1cd5-5d7a-b4b1-2de7eb15fd49",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "user-agent: git/strix",
+   "description": "[Strix] User agent of the request Strix releases v0.8.0 to v1.4.0 send to decide whether a target URL is a git repository: GET <target>/info/refs?service=git-upload-pack (strix/interface/utils.py:1055-1057 at v1.3.0). Release v1.5.0 and later send git/2.43.0 there, which a real git client can also send – Strix operators – Från ThreatDefence källkodsgranskning; använd för jakt i webb-, proxy- och värdloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'git/strix']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-07-22T00:00:00Z",
+   "valid_until": "2026-10-20T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "description": "GitHub"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b71308ac-1557-5758-9a85-a75be0cf0747",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "user-agent: Mozilla/5.0 (compatible; security-assessment)",
+   "description": "[OpenHack] Exact user agent of the mapping probe in the OpenHack v2 pentest harness (a python-requests session), sent while it crawls and fuzzes a target. Short and generic in shape, so match it exactly – OpenHack operators – Från ThreatDefence källkodsgranskning; använd för jakt i webb-, proxy- och värdloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'Mozilla/5.0 (compatible; security-assessment)']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-24T00:00:00Z",
+   "valid_until": "2027-03-24T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "description": "GitHub"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5a70f3a7-5cf2-5016-b9c5-bfc13c90ec80",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "user-agent: BountyForge/2.1",
+   "description": "[BountyForge] Exact user agent of BountyForge's patch-gap, threat-intel and retest tools (urllib). A target sees it on GET / over https and http when patch_gap.py fingerprints it (tools/patch_gap.py:280-281) and on GET /changelog, /releases, /whats-new and /updates (tools/threat_intel.py:321-331). The operator's proxy sees it on requests to NVD, Exploit-DB, Packet Storm, the GitHub API and HackerOne. hunt.py does not send it: it uses curl with a rotated browser user agent – BountyForge operators – Från ThreatDefence källkodsgranskning; använd för jakt i webb-, proxy- och värdloggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'BountyForge/2.1']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-20T00:00:00Z",
+   "valid_until": "2027-03-20T00:00:00Z",
+   "confidence": 80,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "description": "GitHub"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c48ebc44-0732-5dc5-9f2e-a88e870280da",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "ip: 48.102.161.144",
+   "description": "Operatörens server med agentloggar, uppgiftsposter, attackskript och skadekod (Python SimpleHTTP på TCP 8901; Stockholm, AS219337 PLAY2GO – FZCO) – Rysktalande operatör (PentestCode) – Sök i brandväggs-, proxy- och inloggningsloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '48.102.161.144']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-20T00:00:00Z",
+   "valid_until": "2027-01-21T00:00:00Z",
+   "confidence": 45,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-download-site-hijack-20261225-csa/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b0aa6197-ade7-5a0c-8cd3-485e6ff66b61",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "domän: moooooooooooops.cv",
+   "description": "C2-domän för fjärrstyrningsboten som laddaren installerar – Rysktalande operatör (PentestCode) – Sök i DNS- och proxyloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[domain-name:value = 'moooooooooooops.cv']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-22T00:00:00Z",
+   "valid_until": "2027-06-20T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1f5608ce-625f-5219-99e2-55584e465fd6",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "domän: intelij.cv",
+   "description": "C2-domän för fjärrstyrningsboten – Rysktalande operatör (PentestCode) – Sök i DNS- och proxyloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[domain-name:value = 'intelij.cv']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-22T00:00:00Z",
+   "valid_until": "2027-06-20T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a0d172c9-9ec3-5b62-bf08-50f986fd37cc",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "domän: msicenterservice.com",
+   "description": "C2-domän för fjärrstyrningsboten – Rysktalande operatör (PentestCode) – Sök i DNS- och proxyloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[domain-name:value = 'msicenterservice.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-22T00:00:00Z",
+   "valid_until": "2027-06-20T00:00:00Z",
+   "confidence": 45,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-download-site-hijack-20261225-csa/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e335195d-753c-5d31-95c9-e5aea7490e58",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "domän: mops.to",
+   "description": "C2-domän för fjärrstyrningsboten – Rysktalande operatör (PentestCode) – Sök i DNS- och proxyloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[domain-name:value = 'mops.to']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-22T00:00:00Z",
+   "valid_until": "2027-06-20T00:00:00Z",
+   "confidence": 45,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-download-site-hijack-20261225-csa/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9b1cffff-b9f1-54ab-8482-bbdc42ec80d2",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: setup-instaler.exe",
+   "description": "Windows-laddare (ca 15 MB, packad 64-bit) som ersatte nedladdningar på fem ROM-, spelmods- och programsajter, levererad som .zip med speltitelns namn – Rysktalande operatör (PentestCode) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'setup-instaler.exe']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-21T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-download-site-hijack-20261225-csa/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c1c56f59-b107-5fd2-a3bf-c1cd304e7cc7",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: Installer-setup.exe",
+   "description": "Laddarens namn i operatörens målposter – Rysktalande operatör (PentestCode) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'Installer-setup.exe']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-22T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-download-site-hijack-20261225-csa/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1a4c44da-615e-5933-a428-fb0a3d041d9e",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "ip: 95.214.181.14",
+   "description": "Angripar-IP i Strix-intrånget mot japanska IIS-servrar (NemesIIS, CVE-2026-142748) – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i brandväggs-, proxy- och inloggningsloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '95.214.181.14']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-01-21T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3895c22b-5f1d-54a9-b146-b5c50d2ad86c",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "ip: 103.213.248.178",
+   "description": "Angripar-IP i Strix-intrånget mot japanska IIS-servrar (NemesIIS, CVE-2026-142748) – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i brandväggs-, proxy- och inloggningsloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '103.213.248.178']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-01-21T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--48860121-935a-578c-b232-0c3df39a553c",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: up.aspx",
+   "description": "Webbskal i IIS-webbrot (även [slumptal].aspx) – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'up.aspx']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d9c50fbc-b0a0-5300-aa42-2f648fbd9329",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: lsshare.bat",
+   "description": "Skript för utforskning av nätverksresurser/NAS – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'lsshare.bat']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1eeae15c-0930-5fc7-b26a-87ae60f601d0",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: pgc.bat",
+   "description": "Skript för PostgreSQL-säkerhetskopior till webbroten – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'pgc.bat']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ae76f8e0-240d-5dc4-9e2b-9b12ab7129f1",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: chunk.ps1",
+   "description": "Skript som delar upp data för exfiltrering – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'chunk.ps1']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--33f04e9a-99aa-58fa-a8f8-3804744a6210",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: slice.ps1",
+   "description": "Exfiltreringsskript (med Npgsql.dll) – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'slice.ps1']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--545c09ee-f57a-5c18-befc-7243862d62f9",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: scram.ps1",
+   "description": "Råstyrka mot PostgreSQL SCRAM – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'scram.ps1']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--323e6c6a-e1a9-5793-b321-90822382f665",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: cp_rm.bat",
+   "description": "Städskript (spårborttagning) – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'cp_rm.bat']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f451b652-8df6-51f1-8c86-5007ab5f84d0",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: kill3.bat",
+   "description": "Städskript (spårborttagning) – okänd (Japan-inriktad, Strix + DeepSeek V4 Pro) – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'kill3.bat']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-10T00:00:00Z",
+   "valid_until": "2027-03-22T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--06bd166f-2762-506a-be0c-0f947a5a22fe",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "ip: 185.28.119.18",
+   "description": "Öppen katalog med CyberStrike-stagingfiler och en Strix-körning – okänd – Sök i brandväggs-, proxy- och inloggningsloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '185.28.119.18']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-16T00:00:00Z",
+   "valid_until": "2027-01-15T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://gbhackers.com/ai-hacking-frameworks/"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8cbad6f5-eb49-5fad-98b4-f324779b9cc8",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-31T06:34:27.000Z",
+   "modified": "2026-12-31T06:34:27.000Z",
+   "name": "filnamn: .hexstrike_api_key",
+   "description": "Exponerad API-nyckelfil i HexStrike-installationskit (öppen katalog) – okänd – Sök i ändpunkts- och webbserverloggar; källan är sekundär.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = '.hexstrike_api_key']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-16T00:00:00Z",
+   "valid_until": "2027-03-16T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://gbhackers.com/ai-hacking-frameworks/"
+    }
+   ]
+  }
+ ]
+}
