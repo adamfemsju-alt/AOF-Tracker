@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.17",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R11",
+  "andring": "Étendu : frameworks agentiques qui prennent le contrôle de sites web et remplacent les téléchargements par des logiciels malveillants, avec des déclencheurs de base de données qui annulent les corrections. Mesures ajoutées : surveiller les liens et les sommes de contrôle de vos propres fichiers de téléchargement, corriger les extensions du système de publication et examiner les déclencheurs, les procédures stockées et les comptes de base de données après une intrusion. Cybercriminels ajoutés comme acteur de la menace. Appréciation inchangée.",
+  "underlag": "Censys 2026-12-22 via Cloud Security Alliance 2026-12-25 et The Hacker News (secondaires) : un opérateur russophone à motivation financière a fait pénétrer un agent d'IA dans cinq sites de téléchargement de jeux, de mods de jeux et de logiciels, notamment par injection SQL et via une extension vulnérable du système de publication, et remplacer les téléchargements par un chargeur de logiciel malveillant en environ 38 heures ; des déclencheurs de base de données annulaient les modifications. Le rapport primaire n'a pas pu être lu, et les sources divergent sur le framework utilisé. Il n'est pas précisé si des cibles dans les pays nordiques ou dans l'UE sont concernées.",
+  "nr": 54,
+  "datum": "2026-12-31"
+ },
+ {
   "version": "6.16",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R19",

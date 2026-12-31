@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.17",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R11",
+  "andring": "Utökad: agentiska ramverk som tar över webbplatser och byter ut nedladdningar mot skadlig kod, med databastriggers som återställer rättningar. Åtgärder tillagda: bevaka länkar och kontrollsummor för egna nedladdningsfiler, patcha tillägg i publiceringssystemet och granska databastriggers, lagrade procedurer och databaskonton efter intrång. Cyberkriminella tillagda som hotaktör. Bedömning oförändrad.",
+  "underlag": "Censys 2026-12-22 via Cloud Security Alliance 2026-12-25 och The Hacker News (sekundära): en rysktalande, ekonomiskt motiverad operatör lät en AI-agent ta sig in på fem nedladdningssajter för spel, spelmoddar och program via bl.a. SQL-injektion och ett sårbart tillägg i publiceringssystemet och byta nedladdningarna mot en laddare för skadlig kod inom cirka 38 timmar; databastriggers återställde ändringarna. Primärrapporten har inte kunnat läsas, och källorna går isär om vilket ramverk som användes. Det framgår inte om mål i Norden eller EU berörs.",
+  "nr": 54,
+  "datum": "2026-12-31"
+ },
+ {
   "version": "6.16",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R19",

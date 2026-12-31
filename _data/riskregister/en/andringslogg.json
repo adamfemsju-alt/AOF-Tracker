@@ -1,5 +1,14 @@
 [
  {
+  "version": "6.17",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R11",
+  "andring": "Extended: agentic frameworks that take over websites and replace downloads with malware, with database triggers that revert corrections. Measures added: monitor links and checksums for your own download files, patch plugins in the publishing system, and review database triggers, stored procedures and database accounts after an intrusion. Cybercriminals added as threat actor. Assessment unchanged.",
+  "underlag": "Censys 2026-12-22 via Cloud Security Alliance 2026-12-25 and The Hacker News (secondary): a Russian-speaking, financially motivated operator had an AI agent break into five download sites for games, game mods and software, among other ways via SQL injection and a vulnerable plugin in the publishing system, and swap the downloads for a malware loader within about 38 hours; database triggers reverted the changes. The primary report could not be read, and the sources disagree on which framework was used. It is not clear whether targets in the Nordics or the EU are affected.",
+  "nr": 54,
+  "datum": "2026-12-31"
+ },
+ {
   "version": "6.16",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R19",
