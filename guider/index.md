@@ -20,7 +20,7 @@ Det stämmer med vad riskregistret visar. Ett fåtal grundläggande kontroller b
 1. **[Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}).** Övervakning och larm berör 70 % av registrets samlade riskvärde. Publiceras 26 december.
 2. **[Skydda inloggningen]({{ '/guider/skydda-inloggningen.html' | relative_url }}).** Nätfiskeresistent MFA och stängda bakvägar, mot kontostöld och utpressning. Publicerad 28 december.
 3. **[Exponerade system]({{ '/guider/exponerade-system.html' | relative_url }}).** Från sårbarhetslista till åtgärd inom ett dygn, mot registrets högst värderade risk. Publicerad 29 december.
-4. **Privilegierad åtkomst.** Separata adminkonton och skydd av det mest skyddsvärda: AD, backup och virtualisering.
+4. **[Privilegierad åtkomst]({{ '/guider/privilegierad-atkomst.html' | relative_url }}).** Separata adminkonton och skydd av det mest skyddsvärda: AD, backup och virtualisering. Publicerad 1 januari.
 5. **Säkerhetskopior som klarar ett utpressningsangrepp.**
 
 Varje guide anger vilka risker i registret den minskar och har konkreta steg, frågor att köra och en checklista. Läs [inlägget om serien och den första guiden]({{ '/guider/serien-del-1.html' | relative_url }}).
@@ -29,6 +29,7 @@ Varje guide anger vilka risker i registret den minskar och har konkreta steg, fr
 
 | Guide | Risk | Plattform | Uppdaterad |
 |---|---|---|---|
+| [Privilegierad åtkomst]({{ '/guider/privilegierad-atkomst.html' | relative_url }}) | R01, R02, R09, R12, R14, R19 | Active Directory, Microsoft Entra ID | 2027-01-01 |
 | [Exponerade system]({{ '/guider/exponerade-system.html' | relative_url }}) | R01, R04, R06, R07, R09, R19 | Internetexponerade system, kantenheter och webbservrar | 2026-12-29 |
 | [Skydda inloggningen]({{ '/guider/skydda-inloggningen.html' | relative_url }}) | R01, R02, R07, R18, R19 | Microsoft Entra ID | 2026-12-28 |
 | [Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}) | R01, R04, R07, R09, R10, R12, R13, R14, R19 | Microsoft Sentinel, Defender XDR | 2026-12-26 |

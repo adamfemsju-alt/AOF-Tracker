@@ -47,7 +47,7 @@ Fem frågor ledningen bör ställa:
 1. [Tio larm som täcker det mesta]({{ '/guider/tio-larm.html' | relative_url }}) (26 december)
 2. [Skydda inloggningen]({{ '/guider/skydda-inloggningen.html' | relative_url }}) (28 december)
 3. [Exponerade system]({{ '/guider/exponerade-system.html' | relative_url }}) (29 december)
-4. Privilegierad åtkomst (1 januari)
+4. [Privilegierad åtkomst]({{ '/guider/privilegierad-atkomst.html' | relative_url }}) (1 januari)
 5. Säkerhetskopior som klarar ett utpressningsangrepp (3 januari)
 
 Guiderna publiceras på svenska, engelska och franska under [Guider för åtgärder]({{ '/guider/' | relative_url }}).

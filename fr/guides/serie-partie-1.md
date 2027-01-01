@@ -48,7 +48,7 @@ Cinq questions que la direction devrait poser :
 1. [Dix alertes qui couvrent l'essentiel]({{ '/fr/guides/dix-alertes.html' | relative_url }}) (26 décembre)
 2. [Protéger la connexion]({{ '/fr/guides/proteger-la-connexion.html' | relative_url }}) (28 décembre)
 3. [Systèmes exposés]({{ '/fr/guides/systemes-exposes.html' | relative_url }}) (29 décembre)
-4. Accès privilégiés (1er janvier)
+4. [Accès privilégiés]({{ '/fr/guides/acces-privilegies.html' | relative_url }}) (1er janvier)
 5. Des sauvegardes qui résistent à un rançongiciel (3 janvier)
 
 Les guides sont publiés en suédois, en anglais et en français sous [Guides de mise en œuvre]({{ '/fr/guides/' | relative_url }}).
