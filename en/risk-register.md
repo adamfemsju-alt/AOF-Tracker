@@ -180,7 +180,7 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 <tr data-niva="{{ r.niva }}" data-agare="{{ r.riskagare | escape }}" data-sok="{{ r.id | append: ' ' | append: r.riskscenario | append: ' ' | append: r.hotaktor | append: ' ' | append: r.atgarder | append: ' ' | append: r.annex_a | strip_html | downcase | escape }}">
 <td class="id">{{ r.id }}</td>
 <td class="bred-cell">{{ r.riskscenario | escape | replace: '&lt;b&gt;', '<mark class="rr-ny">' | replace: '&lt;/b&gt;', '</mark>' }}</td>
-<td class="mellan">{{ r.hotaktor | escape }}</td>
+<td class="mellan">{{ r.hotaktor | escape | replace: '&lt;b&gt;', '<mark class="rr-ny">' | replace: '&lt;/b&gt;', '</mark>' }}</td>
 <td class="c">{{ r.sannolikhet }}</td><td class="c">{{ r.konsekvens }}</td><td class="c">{{ r.riskvarde }}</td>
 <td class="c rr-niva-{{ r.niva }}"><strong>{{ nv }}</strong></td>
 <td>{{ r.behandling | escape }}</td>
