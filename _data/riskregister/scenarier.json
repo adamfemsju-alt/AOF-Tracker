@@ -1,0 +1,173 @@
+[
+ {
+  "id": "R04",
+  "namn": "Sårbara system mot internet",
+  "kort": "Angripare tar sig in genom opatchade eller felinställda system som kan nås från internet, till exempel vpn, brandväggar och webbservrar.",
+  "foljd": "Intrång, stulna nycklar och fortsatt åtkomst även efter att systemet har patchats.",
+  "atgard_1": "Exponera bara det som måste nås utifrån",
+  "atgard_2": "Patcha direkt eller isolera",
+  "atgard_3": "Byt nycklar och undersök servern om hålet redan har utnyttjats"
+ },
+ {
+  "id": "R01",
+  "namn": "Ransomware och utpressning",
+  "kort": "Angripare tar sig in, stjäl information, förstör säkerhetskopior och krypterar systemen för att pressa er på pengar.",
+  "foljd": "Avbrott i dagar och läckt information, även om ni kan återställa.",
+  "atgard_1": "Isolerade och testade säkerhetskopior",
+  "atgard_2": "MFA och segmenterade nät",
+  "atgard_3": "Klientskydd som inte kan stängas av"
+ },
+ {
+  "id": "R02",
+  "namn": "Stulna konton och sessioner",
+  "kort": "Angripare lurar till sig eller köper inloggningar och tar över konton, ibland trots MFA.",
+  "foljd": "Åtkomst till e-post, molntjänster och interna system i en användares namn.",
+  "atgard_1": "Nätfiskeresistent MFA för alla, administratörer först",
+  "atgard_2": "Kontrollera identiteten vid helpdeskärenden och återställning",
+  "atgard_3": "Bevaka läckta konton och stäng av äldre inloggningssätt"
+ },
+ {
+  "id": "R09",
+  "namn": "Intrång hos en leverantör",
+  "kort": "En it-, moln- eller tjänsteleverantör blir hackad och angriparen tar sig vidare till er genom leverantörens åtkomst eller nycklar.",
+  "foljd": "Avbrott, datastöld och obehöriga administratörer i er miljö.",
+  "atgard_1": "Kartlägg kritiska leverantörer och deras åtkomst",
+  "atgard_2": "Begränsa och övervaka leverantörers behörigheter",
+  "atgard_3": "Ha en rutin för att byta nycklar när en leverantör drabbas"
+ },
+ {
+  "id": "R10",
+  "namn": "Skadlig kod i program och utvecklingsverktyg",
+  "kort": "Skadlig kod kommer in via programpaket, tillägg eller uppdateringar som ni litar på.",
+  "foljd": "Stulna nycklar och inloggningar, och spridning till egen kod och egna kunder.",
+  "atgard_1": "Förteckna beroenden och lås versioner",
+  "atgard_2": "Tillåt bara godkända tillägg och paket",
+  "atgard_3": "Förvara inte hemligheter oskyddat på arbetsstationer"
+ },
+ {
+  "id": "R17",
+  "namn": "Bristande styrning och resurser",
+  "kort": "Ledningen saknar överblick, kompetens eller resurser, så att säkerhetsarbetet blir osystematiskt.",
+  "foljd": "Brister som ingen äger och risk att inte uppfylla cybersäkerhetslagen.",
+  "atgard_1": "Utbilda ledningen",
+  "atgard_2": "Besluta om mål, ansvar och resurser",
+  "atgard_3": "Gör regelbundna riskanalyser och övningar"
+ },
+ {
+  "id": "R19",
+  "namn": "AI-drivna angrepp",
+  "kort": "Angripare låter AI-agenter sköta hela intrånget på egen hand, i maskinhastighet och mot många mål samtidigt.",
+  "foljd": "Stora mängder data kan föras ut på minuter, innan någon hinner reagera.",
+  "atgard_1": "Automatisk spärr av konton och isolering av datorer",
+  "atgard_2": "Larma på beteende i stället för IP-adresser",
+  "atgard_3": "Kräv MFA även för tjänstekonton"
+ },
+ {
+  "id": "R13",
+  "namn": "Skugg-it och skugg-AI",
+  "kort": "Medarbetare använder it- och AI-tjänster som inte är godkända och lägger in känslig information.",
+  "foljd": "Information läcker och går inte att få tillbaka.",
+  "atgard_1": "Tydliga regler för AI- och molntjänster",
+  "atgard_2": "Erbjud godkända verktyg",
+  "atgard_3": "Utbilda och inventera vad som används"
+ },
+ {
+  "id": "R03",
+  "namn": "Bedrägerier",
+  "kort": "Falska sms, samtal, mejl eller webbplatser får medarbetare att betala eller lämna ut betalningsuppgifter.",
+  "foljd": "Ekonomisk förlust som sällan går att få tillbaka.",
+  "atgard_1": "Kontrollera ändrade betalningsuppgifter via en annan kanal",
+  "atgard_2": "Attest av två personer",
+  "atgard_3": "Utbilda och gör det lätt att rapportera"
+ },
+ {
+  "id": "R06",
+  "namn": "Angrepp mot styrsystem",
+  "kort": "Angripare tar sig in i styrsystem för el, vatten, värme eller fastigheter som kan nås från internet.",
+  "foljd": "Fysiska konsekvenser och avbrott i drift.",
+  "atgard_1": "Ta bort styrsystem från internet",
+  "atgard_2": "Annars skydd i flera lager med vpn, MFA och segmentering",
+  "atgard_3": "Beredskap för att driva vidare utan systemen"
+ },
+ {
+  "id": "R07",
+  "namn": "Statligt spionage",
+  "kort": "En främmande stat tar sig in och stannar dold länge för att stjäla känslig information.",
+  "foljd": "Information röjs under lång tid utan att det märks.",
+  "atgard_1": "Spara säkerhetsloggar i minst 12 månader",
+  "atgard_2": "Extra skydd för dem som hanterar känslig information",
+  "atgard_3": "Patcha kantenheter snabbt"
+ },
+ {
+  "id": "R08",
+  "namn": "Statligt sabotage",
+  "kort": "En främmande stat slår ut system med förstörande skadlig kod, till exempel i ett skärpt säkerhetsläge.",
+  "foljd": "Långa avbrott i samhällsviktiga tjänster.",
+  "atgard_1": "Säkerhetskopior skilda från den vanliga miljön",
+  "atgard_2": "Segmentering",
+  "atgard_3": "Övade reservrutiner"
+ },
+ {
+  "id": "R14",
+  "namn": "AI som angreppsyta",
+  "kort": "Egna AI-system och AI-agenter manipuleras, missbrukas eller gör saker utanför sitt uppdrag.",
+  "foljd": "Stulna nycklar, läckt information och oönskade ändringar i system.",
+  "atgard_1": "Ge AI-agenter så få behörigheter som möjligt",
+  "atgard_2": "Exponera inte AI-tjänster mot internet",
+  "atgard_3": "Logga och övervaka vad agenterna gör"
+ },
+ {
+  "id": "R18",
+  "namn": "Mobiler och meddelandetjänster",
+  "kort": "Angripare kapar Signal- eller WhatsApp-konton eller får in skadlig kod i mobilen.",
+  "foljd": "Obehöriga kan läsa ledningens och medarbetares kommunikation.",
+  "atgard_1": "Hantera mobilerna centralt",
+  "atgard_2": "Granska länkade enheter och var försiktig med QR-koder",
+  "atgard_3": "Bestäm vilka meddelandetjänster som får användas"
+ },
+ {
+  "id": "R05",
+  "namn": "Överbelastningsangrepp",
+  "kort": "Webbplatser och e-tjänster dränks i trafik, ofta i samband med val eller politiska händelser.",
+  "foljd": "Tjänster ligger nere, oftast i timmar.",
+  "atgard_1": "DDoS-skydd hos leverantören",
+  "atgard_2": "Planera kapacitet",
+  "atgard_3": "Reservplan för publika tjänster"
+ },
+ {
+  "id": "R12",
+  "namn": "Insiderhot",
+  "kort": "En medarbetare eller konsult missbrukar sin åtkomst, eller anställs under falsk identitet.",
+  "foljd": "Stöld av känslig information eller sabotage inifrån.",
+  "atgard_1": "Kontrollera identitet och bakgrund, även på distans",
+  "atgard_2": "Så få behörigheter som möjligt",
+  "atgard_3": "Tydliga rutiner vid anställning och avslut"
+ },
+ {
+  "id": "R11",
+  "namn": "Kapade webbplatser och desinformation",
+  "kort": "Angripare ändrar innehåll på er webbplats eller sprider falska budskap om er.",
+  "foljd": "Skadat förtroende, och besökare som får skadlig kod.",
+  "atgard_1": "MFA för publiceringskonton",
+  "atgard_2": "Patcha publiceringssystem och tillägg",
+  "atgard_3": "Kriskommunikationsplan som omfattar deepfakes"
+ },
+ {
+  "id": "R16",
+  "namn": "Kvantdatorer",
+  "kort": "Framtida kvantdatorer kan knäcka dagens kryptering. Information som avlyssnas i dag kan då läsas.",
+  "foljd": "Hemligheter med långt skyddsvärde röjs i efterhand.",
+  "atgard_1": "Inventera var kryptering används",
+  "atgard_2": "Planera övergången till kvantsäker kryptering",
+  "atgard_3": "Börja med det mest skyddsvärda"
+ },
+ {
+  "id": "R15",
+  "namn": "Kapade uppkopplade enheter",
+  "kort": "Kameror, routrar och andra enheter tas över och används i angrepp mot andra.",
+  "foljd": "Egna enheter bidrar till angrepp. Begränsad skada för er.",
+  "atgard_1": "Byt standardlösenord",
+  "atgard_2": "Uppdatera eller byt ut gamla enheter",
+  "atgard_3": "Placera enheterna i ett eget nät"
+ }
+]

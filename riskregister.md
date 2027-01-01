@@ -47,16 +47,122 @@ title: Generiskt riskregister för cyberhot
 .rr-sok{font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--ram);border-radius:6px;background:var(--yta);color:var(--text);min-width:220px}
 details.rr-det{margin-top:14px;border-top:1px solid var(--linje);padding-top:10px}
 details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
-@media print{.filter{display:none}details.rr-det{display:block}}
+.rr-flikar{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.rr-flikar a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ram);border-radius:8px;background:var(--yta);color:var(--text);font-size:15px;font-weight:600;text-decoration:none}
+.rr-flikar a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--bakgrund)}
+.rr-flikar a:focus-visible,.rr-vy summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rr-vy{scroll-margin-top:16px}
+.rr-kort-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.rr-kort,.rr-fall{background:var(--yta);border:1px solid var(--ram);border-radius:10px;padding:18px 20px}
+.rr-kort p,.rr-fall p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.rr-topp{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rr-topp h4,.rr-fall h4{margin:0;font-size:16px;line-height:1.35;font-weight:600}
+.rr-rid{color:var(--dampad);font-weight:400}
+.rr-pill{flex:none;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--text)}
+.rr-kort details{margin-top:8px;font-size:14px}.rr-kort summary,.rr-risk summary{cursor:pointer;font-weight:600;color:var(--text)}
+.rr-kort summary{padding:6px 0}.rr-kort ul{margin:0;padding-left:20px}
+.rr-kort .rr-till{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600}
+.rr-risk{border:1px solid var(--ram);border-radius:10px;background:var(--platta);margin-top:10px;scroll-margin-top:16px}
+.rr-risk>summary{padding:14px 18px}
+.rr-risk>summary small{display:block;margin:2px 0 0 18px;font-weight:400;font-size:13px;color:var(--dampad)}
+.rr-risk>div{padding:0 18px 18px}
+.rr-risk>div>h3{margin:20px 0 6px;font-size:15px}
+.rr-risk>div>details{margin-top:10px;font-size:14px}
+.rr-fall{margin-top:12px;scroll-margin-top:16px}
+.rr-fall:target{outline:2px solid var(--accent)}
+.rr-fall .rr-anm{margin:2px 0 0;font-size:13px}
+.rr-fall dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:15px;line-height:1.5}
+.rr-fall dt{font-size:13px;color:var(--dampad);padding-top:1px}.rr-fall dd{margin:0;color:var(--brod)}
+@media (max-width:560px){.rr-fall dl{grid-template-columns:minmax(0,1fr);gap:0}.rr-fall dd{margin-bottom:8px}}
+@media print{.filter,.rr-flikar{display:none}details.rr-det{display:block}}
 </style>
 
 <header class="utgava-huvud" markdown="0">
 <div class="meta"><span>AOF-Tracker</span><span>Version {{ senaste.version }} · senast ändrat {{ datum_senaste }} · kontrollerat {{ datum_kontr }} · TLP:CLEAR</span></div>
 <h1>Generiskt riskregister för cyberhot</h1>
 <p class="ingress">Ett riskregister över de cyberhot som bedöms vara mest relevanta för svenska verksamheter, byggt på hotbilden för 2026 och 2027, med bedömningar, föreslagna åtgärder och kvarvarande risk enligt ISO 27001:2022. Det är tänkt som en färdig utgångspunkt för er egen riskanalys och uppdateras automatiskt varje dag utifrån bevakningen på den här sajten.</p>
-<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#topp10">Topp 10 åtgärder</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel) · <a href="{{ '/riskregister-sannolikhet.html' | relative_url }}">Sannolikhetsmodell</a> · <a href="{{ '/en/risk-register.html' | relative_url }}" hreflang="en" lang="en">In English</a> · <a href="{{ '/fr/registre-des-risques.html' | relative_url }}" hreflang="fr" lang="fr">En français</a></p>
+<p class="ingress"><a href="#anvanda">Så använder du registret</a> · <a href="#fordjupad">Verkliga fall</a> · <a href="#topp10">Topp 10 åtgärder</a> · <a href="#register">Till registret</a> · <a href="#andringslogg">Ändringslogg</a> · <a href="{{ '/riskregister.csv' | relative_url }}">Ladda ner som CSV</a> (öppnas direkt i svenska Excel) · <a href="{{ '/riskregister-sannolikhet.html' | relative_url }}">Sannolikhetsmodell</a> · <a href="{{ '/en/risk-register.html' | relative_url }}" hreflang="en" lang="en">In English</a> · <a href="{{ '/fr/registre-des-risques.html' | relative_url }}" hreflang="fr" lang="fr">En français</a></p>
 </header>
 
+<nav class="rr-flikar" aria-label="Välj vy" markdown="0">
+<a href="#forenklad">Förenklad</a>
+<a href="#fordjupad">Fördjupad</a>
+<a href="#hela">Hela registret</a>
+</nav>
+
+{% assign scen = site.data.riskregister.scenarier %}
+{% assign fall = site.data.riskregister.incidenter | sort: "sortering" | reverse %}
+{% assign nivaer = "Hög|Höga risker – ledningen beslutar;Medel|Medelrisker – riskägaren beslutar;Låg|Låga risker – kan accepteras" | split: ";" %}
+<div id="forenklad" class="rr-vy" markdown="0">
+<h2>Riskerna i korthet</h2>
+<p>Vad kan hända, vad blir följden och vad är viktigast att göra? Siffran är riskvärdet före åtgärder, från 1 till 25.</p>
+{%- for n in nivaer -%}
+{%- assign nd = n | split: "|" -%}
+{%- assign grupp = risker | where: "niva", nd[0] -%}
+{%- assign gs = grupp | size -%}
+{%- if gs > 0 -%}
+<h3>{{ nd[1] }}</h3>
+<div class="rr-kort-lista">
+{%- for r in grupp -%}
+{%- assign s = scen | where: "id", r.id | first -%}
+{%- assign a = 0 -%}{%- for f in fall -%}{%- if f.risk == r.id or f.aven contains r.id -%}{%- assign a = a | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<article class="rr-kort">
+<div class="rr-topp"><h4>{{ s.namn | default: r.id | escape }} <span class="rr-rid">{{ r.id }}</span></h4><span class="rr-pill rr-niva-{{ r.niva }}">{{ r.niva }} {{ r.riskvarde }}</span></div>
+<p>{% if s %}{{ s.kort | escape }}{% else %}{{ r.riskscenario | strip_html | truncate: 220 | escape }}{% endif %}</p>
+{%- if s -%}
+<p><strong>Följd:</strong> {{ s.foljd | escape }}</p>
+<details><summary>Viktigast att göra</summary>
+<ul><li>{{ s.atgard_1 | escape }}</li><li>{{ s.atgard_2 | escape }}</li><li>{{ s.atgard_3 | escape }}</li></ul>
+<p class="rr-anm">Med registrets åtgärder: <span class="rr-pill rr-niva-{{ r.efter_atgarder_niva }}">{{ r.efter_atgarder_niva }} {{ r.efter_atgarder_varde }}</span></p>
+<p class="rr-anm">Riskägare: {{ r.riskagare | escape }}</p></details>
+{%- endif -%}
+{%- if a > 0 -%}<a class="rr-till" href="#fall-{{ r.id }}">Se verkliga fall ({{ a }})</a>{%- endif -%}
+</article>
+{%- endfor -%}
+</div>
+{%- endif -%}
+{%- endfor -%}
+</div>
+
+<div id="fordjupad" class="rr-vy" markdown="0">
+<h2>Så har riskerna blivit verklighet</h2>
+<p><strong>{{ fall | size }}</strong> verkliga fall, sorterade under den risk de främst visar. Kopplingen mellan fall och risk är registrets egen bedömning.</p>
+<p class="rr-anm">Fallen kommer från offentliga källor i den dagliga bevakningen. Tester och försök utan känt intrång är inte med. Antalet visar vad bevakningen har fångat, inte hur vanlig en risk är: AI-drivna angrepp är överrepresenterade eftersom de bevakas särskilt. Uppgifter från sekundära källor är märkta.</p>
+<div class="filter">
+<label>Typ <select id="rr-typ"><option value="">Alla</option><option value="Intrång">Enskilda intrång</option><option value="Kampanj">Kampanjer mot många</option></select></label>
+<input class="rr-sok" id="rr-fallsok" type="search" placeholder="Sök bland fallen" aria-label="Sök bland fallen">
+<span id="rr-fallantal" class="rr-anm" role="status"></span>
+</div>
+{%- assign utan = "" -%}
+{%- for r in risker -%}
+{%- assign s = scen | where: "id", r.id | first -%}
+{%- assign e = 0 -%}{%- assign b = 0 -%}{%- for f in fall -%}{%- if f.risk == r.id -%}{%- assign e = e | plus: 1 -%}{%- elsif f.aven contains r.id -%}{%- assign b = b | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign ab = e | plus: b -%}
+{%- if ab == 0 -%}{%- assign utan = utan | append: ", " | append: r.id -%}{%- else -%}
+<details class="rr-risk" id="fall-{{ r.id }}">
+<summary>{{ s.namn | default: r.id | escape }} <span class="rr-rid">{{ r.id }}</span> <span class="rr-pill rr-niva-{{ r.niva }}">{{ r.niva }} {{ r.riskvarde }}</span><small>{{ e }} fall{% if b > 0 %} · {{ b }} till berör risken{% endif %}</small></summary>
+<div>
+{%- if s -%}<p>{{ s.kort | escape }}</p>{%- endif -%}
+<details><summary>Läs hela riskscenariot</summary><p>{{ r.riskscenario | escape | replace: '&lt;b&gt;', '<mark class="rr-ny">' | replace: '&lt;/b&gt;', '</mark>' }}</p></details>
+{%- for f in fall -%}{%- if f.risk == r.id -%}
+<article class="rr-fall" id="fall-{{ f.nr }}" data-typ="{{ f.typ | escape }}">
+<h4>{{ f.rubrik | escape }}</h4>
+<p class="rr-anm">{{ f.nar | escape }} · {{ f.typ | escape }} · {{ f.status | escape }}</p>
+<p>{{ f.handelse | escape }}</p>
+<dl><dt>Drabbade</dt><dd>{{ f.drabbade | escape }}</dd><dt>Följd</dt><dd>{{ f.foljd | escape }}</dd><dt>Lärdom</dt><dd>{{ f.lardom | escape }}</dd>{% if f.aven != "" %}<dt>Berör också</dt><dd>{{ f.aven | escape }}</dd>{% endif %}<dt>Källa</dt><dd>{{ f.kalla | escape }}</dd></dl>
+</article>
+{%- endif -%}{%- endfor -%}
+{%- if b > 0 -%}
+<div class="rr-andra"><h3>Fall under andra risker som också berör den här</h3>
+<ul>{% for f in fall %}{% if f.risk != r.id and f.aven contains r.id %}<li><a href="#fall-{{ f.nr }}">{{ f.rubrik | escape }}</a> ({{ f.risk }})</li>{% endif %}{% endfor %}</ul></div>
+{%- endif -%}
+</div></details>
+{%- endif -%}
+{%- endfor -%}
+{%- if utan != "" -%}<p class="rr-anm">Risker utan enskilda fall i underlaget: {{ utan | remove_first: ", " }}. Det betyder inte att de saknar verkliga fall. I registret bygger de på statistik och lägesbilder.</p>{%- endif -%}
+</div>
+
+<div id="hela" class="rr-vy" markdown="0">
 <div class="rr-tal" markdown="0">
 <div><p>Risker i registret</p><strong>{{ antal }}</strong><p>{% assign nya = risker | where_exp: "r", "r.ny_i_version != nil" | sort: "ny_i_version" %}Tillkomna efter första versionen: {% for r in nya %}{{ r.id }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p></div>
 <div><p>Höga risker – före åtgärder</p><strong>{{ h0 }}</strong><p>Medel {{ m0 }} · Låg {{ l0 }}</p></div>
@@ -281,6 +387,8 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
 </tbody></table></div>
 </details>
 
+</div>
+
 <script>
 (function () {
   var niva = document.getElementById('rr-niva'), agare = document.getElementById('rr-agare'),
@@ -299,5 +407,41 @@ details.rr-det summary{cursor:pointer;font-weight:600;color:var(--text)}
   if (ver) ver.addEventListener('change', function () {
     loggrader.forEach(function (tr) { tr.hidden = !!ver.value && tr.dataset.version !== ver.value; });
   });
+  // Vyer: länkar till delar av sidan öppnar den vy de ligger i. Utan skript visas allt.
+  var vyer = document.querySelectorAll('.rr-vy'), flikar = document.querySelectorAll('.rr-flikar a');
+  function oppna(id, rulla) {
+    var mal = id && document.getElementById(id), vy = mal && mal.closest('.rr-vy');
+    if (id && !vy) return;
+    var namn = vy ? vy.id : 'forenklad';
+    vyer.forEach(function (v) { v.hidden = v.id !== namn; });
+    flikar.forEach(function (a) { if (a.hash === '#' + namn) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (!mal || mal === vy) return;
+    if (mal.hidden || mal.closest('.rr-risk[hidden]')) { typ.value = ''; fsok.value = ''; filtreraFall(); }
+    for (var d = mal.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    if (rulla) mal.scrollIntoView();
+  }
+  var typ = document.getElementById('rr-typ'), fsok = document.getElementById('rr-fallsok'), fantal = document.getElementById('rr-fallantal');
+  function filtreraFall() {
+    var q = fsok.value.trim().toLowerCase(), n = 0, aktivt = !!(q || typ.value);
+    document.querySelectorAll('.rr-risk').forEach(function (d) {
+      var har = 0;
+      d.querySelectorAll('.rr-fall').forEach(function (f) {
+        f.hidden = !((!typ.value || f.dataset.typ === typ.value) && (!q || f.textContent.toLowerCase().indexOf(q) !== -1));
+        if (!f.hidden) { har++; n++; }
+      });
+      d.querySelectorAll('.rr-andra').forEach(function (x) { x.hidden = aktivt; });
+      d.hidden = aktivt && !har; if (q && har) d.open = true;
+    });
+    fantal.textContent = 'Visar ' + n + ' av ' + document.querySelectorAll('.rr-fall').length + ' fall';
+  }
+  typ.addEventListener('change', filtreraFall); fsok.addEventListener('input', filtreraFall); filtreraFall();
+  function franLank() { oppna(decodeURIComponent(location.hash.slice(1)), true); }
+  window.addEventListener('hashchange', franLank);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) franLank();
+  });
+  window.addEventListener('beforeprint', function () { vyer.forEach(function (v) { v.hidden = false; }); });
+  window.addEventListener('afterprint', function () { var a = document.querySelector('.rr-flikar a[aria-current]'); vyer.forEach(function (v) { v.hidden = '#' + v.id !== a.hash; }); });
+  oppna('', false); franLank();
 })();
 </script>
