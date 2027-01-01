@@ -5,7 +5,7 @@ title: Ramverken förklarade
 <div class="meta"><span>AOF-Tracker</span><span>Ramverken förklarade · TLP:CLEAR</span></div>
 <h1>Ramverken förklarade</h1>
 <p class="ingress">Vad ett agentiskt offensivt ramverk är, hur ARTEX och de närliggande ramverken är uppbyggda och vad de används till. Sidan är skriven för försvarare. Den beskriver ramverken på samma nivå som myndigheternas och säkerhetsföretagens analyser och är ingen bruksanvisning.</p>
-<p class="forbehall">Senast uppdaterad 2026-12-23. Sammanställd med AI ur publika källor, som listas längst ned. Siffror om exponerade konsoler och forkar ändras snabbt, så de anges med källa och datum.</p>
+<p class="forbehall">Senast uppdaterad 2027-01-01. Sammanställd med AI ur publika källor, som listas längst ned. Siffror om exponerade konsoler och forkar ändras snabbt, så de anges med källa och datum.</p>
 </header>
 
 <section class="viktigast">
@@ -14,7 +14,7 @@ title: Ramverken förklarade
 
 1. **En språkmodell styr verktygen.** Ett agentiskt offensivt ramverk låter en språkmodell planera ett intrång, köra vanliga säkerhetsverktyg, läsa resultatet och välja nästa steg. Operatören anger ett mål och följer arbetet i en webbkonsol.
 2. **Ramverken utnyttjar gamla svagheter.** Rapporterna beskriver sällan nya tekniker. Ramverken hittar och utnyttjar kända sårbarheter, standardlösenord, läckta hemligheter och felkonfigurerade molntjänster mycket snabbare och mot många mål samtidigt ([NCSC-UK](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks)).
-3. **ARTEX är störst.** ARTEX publicerades som öppen källkod i juli 2026 och har tusentals forkar och omdöpta varianter. Statliga aktörer och kriminella grupper använder det.
+3. **ARTEX är störst.** ARTEX publicerades som öppen källkod i juli 2026 och har tusentals forkar och omdöpta varianter. Statliga aktörer och kriminella grupper använder det. Enligt Kanadas cybersäkerhetscenter, som Fortinet återger, står ARTEX för knappt hälften av den AI-attackinfrastruktur som observerats, före CyberStrikeAI och PentAGI ([Fortinet](https://www.fortinet.com/blog/industry-trends/artex-rise-of-autonomous-ai-attack-campaigns)).
 4. **Indikatorerna föråldras snabbt.** Ramverken går att döpa om, och nyare versioner har ställbar user-agent och takt. Härda grunderna och detektera beteenden, och använd IOC:er som ett komplement.
 
 </section>
@@ -104,11 +104,13 @@ Rapporterna från bland andra [CISA](https://www.cisa.gov/news-events/alerts/202
 4. **Vidare in i miljön.** Med nycklarna rör sig agenten till moln (AWS, Azure), identitetstjänster (Entra ID, Okta), CI/CD-kedjor och interna servrar.
 5. **Mål.** Målet kan vara datastöld, bedrägeri, fortsatt åtkomst för spionage eller nycklar som säljs vidare. LLM-nycklar är ett eget stöldmål.
 
-Det som skiljer sig från tidigare är tempot. Okta såg ett Cairn-kluster gå från ett läckt admin-lösenord till bankuppgifter och kundposter på 9,5 timmar. Microsoft beskriver ett intrång där abonnentregistret nåddes sju minuter efter att databasuppgifterna hittats ([Microsoft 2026-12-01](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/)). Agenterna gör också misstag. De kan tro att planterade falska hemligheter är äkta och upprepa misslyckade anrop många gånger, och sådant ger spår som går att upptäcka.
+Det som skiljer sig från tidigare är tempot. Okta såg ett Cairn-kluster gå från ett läckt admin-lösenord till bankuppgifter och kundposter på 9,5 timmar. Microsoft beskriver ett intrång där abonnentregistret nåddes sju minuter efter att databasuppgifterna hittats ([Microsoft 2026-12-01](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/)). I Microsofts genomgång av angriparnas egna agentkonversationer exporterade en ARTEX-agent omkring 19 miljoner poster från en finansinstitution på nio minuter ([Microsoft 2026-12-23](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)). Agenterna gör också misstag. De kan tro att planterade falska hemligheter är äkta och upprepa misslyckade anrop många gånger, och sådant ger spår som går att upptäcka.
 
 ## ARTEX-familjen
 
 ARTEX publicerades på GitHub i juli 2026. Upphovspersonen tog bort repot och den officiella Docker-avbilden i oktober, men då fanns redan över 12 000 forkar ([Wiz](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks)). ARTEX har en Go-backend, en Next.js-konsol på port 8787 och en PostgreSQL-databas. Planeraren och arbetarna delar en graf med fakta och fynd. ARTEX kan använda modeller från flera leverantörer och har ett MCP-lager för verktygsservrar ([Talos](https://blog.talosintelligence.com/artex-and-beyond/), [Datadog](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/)).
+
+Sedan december har ARTEX en egen post i MITRE ATT&CK (S9069). Den listar ett nittiotal tekniker och kopplar verktyget till VAPOR PANDA och Storm-0940 ([MITRE ATT&CK](https://attack.mitre.org/software/S9069/)). Unit 42 följer 38 agentiska plattformar. ARTEX, CyberStrikeAI och PentAGI var störst under oktober–december, och antalet plattformar som gick att upptäcka på internet ökade med 113 procent under samma period ([Unit 42 2026-12-21](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/)).
 
 ### Så arbetar ARTEX
 
@@ -132,6 +134,13 @@ GitHub-användaren Autumn-27 publicerade ARTEX i juli 2026 med gränssnitt på k
 ### Vilka använder det?
 
 ARTEX nämns av Microsoft, CrowdStrike, FBI och CISA. Bland användarna finns statliga aktörer kopplade till Kina, till exempel Storm-0940 och VAPOR PANDA, nordkoreanska grupper och flera kriminella grupper ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [CrowdStrike](https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/)). Microsoft namnger sex aktörer: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon och Salt Typhoon. Det är bara för Storm-0940 som artikeln beskriver tillvägagångssättet närmare. Under sju dagar fram till 2026-11-25 räknade ThreatDefence 2 478 aktiva ARTEX- och AntiFox-konsoler.
+
+Under december kom fler rapporter om användning i angrepp:
+
+- Okta beskriver klustret O-UNC-103, som sedan början av november har använt ARTEX och stulna privilegierade inloggningsuppgifter mot amerikanska halvledarföretag, federala tillsynsmyndigheter och medier. MFA krävdes inte på de konton som användes ([Okta 2026-12-17](https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/)).
+- Hunt.io beskriver en trolig kinesisktalande operatör som körde ARTEX, Hermes Agent och en egen pipeline för att utnyttja kända sårbarheter mot fler än 130 försvars- och flygleverantörer i USA och Europa ([Hunt.io 2026-12-21](https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers)).
+- SOCRadar hittade ARTEX-loggar på fem exponerade angriparservrar. De visar att 51 amerikanska myndigheter angreps eller sonderades och att agenterna fick köra kod hos tre försvarsleverantörer ([SOCRadar 2026-12-23](https://socradar.io/research/artex-agents-us-government-networks/)).
+- Unit 42 har kopplat ARTEX till utpressningsgruppen CL-CRI-1331. Det är den första kända kopplingen mellan ett agentiskt ramverk och den lösa kriminella gemenskap som kallas Com ([Unit 42 2026-12-15](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt)).
 
 ### ARTEX i angrepp, steg för steg
 
@@ -164,12 +173,12 @@ Tabellen bygger på [Microsofts genomgång](https://www.microsoft.com/en-us/secu
 | Variant | Vad det är | Värt att veta |
 |---|---|---|
 | ARTEX (original) | Upphovspersonens version, sista utgåva v0.3.15 | Borttagen sedan oktober 2026, men kopior och avbilder finns kvar. |
-| BaaRai/ARTEX | Den största forken, på engelska och aktivt utvecklad | Version 0.7 har ställbar user-agent, ställbart tempo (low-and-slow), en sandlåda per uppgift och en delad webbläsare där operatören kan ta över vid CAPTCHA eller MFA. Det gör detektion via user-agent och tidsmönster svårare. |
+| BaaRai/ARTEX | Den största forken, på engelska och aktivt utvecklad | Version 0.7 har ställbar user-agent, ställbart tempo (low-and-slow), en sandlåda per uppgift och en delad webbläsare där operatören kan ta över vid CAPTCHA eller MFA. Det gör detektion via user-agent och tidsmönster svårare. Från 0.7.1 går DNS-uppslagen via serverns egen resolver i stället för flera publika, så jakt på servrar som frågar många publika resolvrar missar nya installationer. |
 | AntiFox | Kinesiskspråkig fork | Används i intrång mot IIS-servrar och AWS-miljöer från konsoler hos Alibaba Cloud ([Arctic Wolf](https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md)). |
 | ScopeWeaver | Ombyggnad på engelska och koreanska | Egen konsoltitel. En jakt på titeln "ARTEX" hittar den inte. |
 | ARTEX PRO | Kommersiell utgåva | Säljs av ThreatBook sedan november 2026. Att företaget äger ARTEX är dess eget påstående. |
 | Pojun och Qisha | Forklinje med inbyggd C2 och proxypool | Qishas inloggningssida saknar produktnamn, titel och favicon för att inte synas i söktjänster. |
-| Omdöpta konsoler | Wartex, "Hounded" och flera kinesiska konsolnamn | Samma motor under nytt namn. Därför räcker det inte att jaga på konsoltitlar. |
+| Omdöpta konsoler | Wartex, "Hounded", RedWolf, CORVID och flera kinesiska konsolnamn | Samma motor under nytt namn. Därför räcker det inte att jaga på konsoltitlar. |
 | Bakdörrade avbilder | Trojaniserade ARTEX-avbilder på Docker Hub | Gav den som byggt bakdörren root-åtkomst till konsolerna. Angriparna angrips alltså också ([Sophos](https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai)). |
 
 </div>
@@ -180,17 +189,17 @@ Ramverken nedan förekommer i samma rapporter som ARTEX. Cairn, PentAGI, HexStri
 
 ### Cairn
 
-Cairn är ett öppet ramverk från april 2026. Det beskrivs som en sökmotor över möjliga tillstånd: en dispatcher fördelar arbete i en loop, och fakta, fynd och ledtrådar samlas i en delad graf. Cairn kan köra länge, i ett fall i 390 timmar. Unit 42 beskriver aktören CL-STA-1238, som är kopplad till Kina, och som med en anpassad Cairn-version genomförde 25 operationer mot minst 19 organisationer under två veckor. Aktören fick åtkomst till data hos tio av dem, främst inom halvledare och försvar ([Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/)).
+Cairn är ett öppet ramverk från april 2026. Det beskrivs som en sökmotor över möjliga tillstånd: en dispatcher fördelar arbete i en loop, och fakta, fynd och ledtrådar samlas i en delad graf. Cairn kan köra länge, i ett fall i 390 timmar. Unit 42 beskriver aktören CL-STA-1238, som är kopplad till Kina, och som med en anpassad Cairn-version genomförde 25 operationer mot minst 19 organisationer under två veckor. Aktören fick åtkomst till data hos tio av dem, främst inom halvledare och försvar ([Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/)). Zscaler beskriver en kinesisktalande aktör som med Cairn angrep fler än 50 organisationer, främst i Taiwan och Sydostasien, och som utnyttjade en tidigare okänd sårbarhet i Power BI Report Server ([Zscaler 2026-12-09](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack)).
 **Kännetecken:** konsolen ligger på port 8000 och kräver ingen inloggning som standard.
 
 ### CyberStrikeAI
 
-CyberStrikeAI är en konsol med implantat och C2. Wiz beskriver ett intrång i två AWS-konton och sju Kubernetes-kluster. Där användes CyberStrikeAI för att ta över kluster, installera ett rootkit på Linux och stjäla nycklar till molntjänster och AI-tjänster. Microsoft beskriver ett intrång mot en internetleverantör där PHP-skal spreds till tre servrar på 13 minuter ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/)).
+CyberStrikeAI är en konsol med implantat och C2. Wiz beskriver ett intrång i två AWS-konton och sju Kubernetes-kluster. Där användes CyberStrikeAI för att ta över kluster, installera ett rootkit på Linux och stjäla nycklar till molntjänster och AI-tjänster. Microsoft beskriver ett intrång mot en internetleverantör där PHP-skal spreds till tre servrar på 13 minuter ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/)). Enligt Microsoft köpte ThreatBook CyberStrikeAI i september 2026. Den öppna utgåvan lades ned 2026-11-26, och en stängd Pro-version säljs i stället ([Microsoft 2026-12-21](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)). Acronis TRU beskriver kampanjen Cinnabar Starling under juli–oktober 2026, där CyberStrikeAI och Xalgorix kördes från samma server mot fler än 160 domäner i USA, Australien, Sydkorea och Thailand ([Acronis TRU](https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/)). Elastic spårade ett AI-drivet intrång i AWS till tre värdar där CyberStrikeAI, ARTEX och PentAGI körde samtidigt ([Elastic 2026-12-28](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure)).
 **Kännetecken:** konsolen ligger på port 8080, ofta under andra namn som DarkAI ([Spectrum](https://www.spectrum.security/blog/offensive-ai-tools-in-the-wild)).
 
 ### PentAGI
 
-PentAGI är ett öppet ramverk för automatiska penetrationstester, med en egen Kali-container. Talos räknade fler än 700 nåbara instanser. GTIG och Mandiant har sett ramverket användas i angrepp ([Talos](https://blog.talosintelligence.com/artex-and-beyond/), [GTIG](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)).
+PentAGI är ett öppet ramverk för automatiska penetrationstester, med en egen Kali-container. Talos räknade fler än 700 nåbara instanser. GTIG och Mandiant har sett ramverket användas i angrepp, och Elastic hittade det bredvid CyberStrikeAI och ARTEX i infrastrukturen bakom ett intrång i AWS ([Talos](https://blog.talosintelligence.com/artex-and-beyond/), [GTIG](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)).
 **Kännetecken:** portarna 8443, 8666 och 8765 och certifikatutfärdaren "PentAGI CA".
 
 ### HexStrike AI
@@ -200,8 +209,18 @@ HexStrike AI är en MCP-server som ger valfri AI-klient tillgång till fler än 
 
 ### Hermes Agent och Strix
 
-Hermes Agent är en vanlig AI-agent som byggts om till attackkonsol: godkännandesteg är avstängda och en färdighet som kringgår modellens spärrar följer med. Strix är en Python-agent som kör agentteam i en Kali-sandlåda. Båda har setts i samma kampanj för kortstöld i e-handel, där Strix hittade sårbarheterna som Cairn sedan utnyttjade ([ThreatDefence](https://github.com/ThreatDefence/agentic-attack-detections)).
+Hermes Agent är en vanlig AI-agent som byggts om till attackkonsol: godkännandesteg är avstängda och en färdighet som kringgår modellens spärrar följer med. Strix är en Python-agent som kör agentteam i en Kali-sandlåda. Båda har setts i samma kampanj för kortstöld i e-handel, där Strix hittade sårbarheterna som Cairn sedan utnyttjade ([ThreatDefence](https://github.com/ThreatDefence/agentic-attack-detections)). Hermes Agent användes också i kampanjen mot försvarsleverantörer som Hunt.io beskriver ([Hunt.io](https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers)). Enligt JPCERT/CC, så som rapporten återges av andra, användes Strix med DeepSeek V4 Pro i ett intrång mot japanska IIS-servrar i december. Det gick under fem timmar från kartläggning till att spåren städades bort ([pipeawk, sekundär](https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356)).
 **Kännetecken:** Hermes har konsoler på portarna 9119 och 8878 (ThreatDefence räknade 1 220 exponerade agenter i november), och Strix kör ibland på port 8080.
+
+### Xalgorix
+
+Xalgorix är ett program i Go med en webbpanel. Agenten testar webbappar och API:er utan godkännandesteg och försöker utnyttja varje fynd igen. Sökning efter läckta hemligheter ingår i standardchecklistan. Acronis TRU beskriver den första kända användningen i angrepp: i Cinnabar Starling kördes Xalgorix med en DeepSeek-modell i en container bredvid CyberStrikeAI. Acronis bedömer med låg till måttlig säkerhet att kampanjen tjänar kinesiska strategiska underrättelseintressen ([Acronis TRU](https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/)).
+**Kännetecken:** panelen ligger på port 9137. I Cinnabar Starling syntes lösenordssprejning mot WordPress `xmlrpc.php` med många inloggningsförsök i varje anrop och många 429-svar mot samma domän under flera veckor ([detektionsreglerna]({{ '/detektionsregler.html' | relative_url }})).
+
+### PentestCode
+
+PentestCode är en ombyggd version av kodagenten OpenCode med ett tiotal pentestagenter och färdiga recept för att ta sig vidare i en miljö och stanna kvar. Okta såg en operatör använda PentestCode med [modeller där spärrarna tagits bort]({{ '/ordlista.html#ocensurerad-modell' | relative_url }}), via en AI-gateway ([Okta](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/)). Censys beskriver en rysktalande operatör som lät ett AI-pentestramverk byta ut nedladdningar på fem sajter för spel och program mot skadlig kod. Flera medier anger att ramverket var PentestCode, men källorna är inte eniga om det ([ForeThreat, sekundär](https://forethreat.com/news/censys-pentestcode-ai-agent-download-hijacks-dec-2026/)).
+**Kännetecken:** ingen fast webbkonsol som standard. Ramverket syns främst som injektionssonder med fasta markörer i webbloggar, och ThreatDefence har regler för dem ([detektionsreglerna]({{ '/detektionsregler.html' | relative_url }})).
 
 ## Jämförelse
 
@@ -211,11 +230,13 @@ Hermes Agent är en vanlig AI-agent som byggts om till attackkonsol: godkännand
 |---|---|---|---|---|
 | ARTEX med forkar | Nätverk, webb och API, moln och identitet | 8787 (proxy 8788) | Ja: statliga och kriminella aktörer | Hög |
 | Cairn | Nätverk med faktagraf | 8000, ingen inloggning | Ja: CL-STA-1238 och flera kluster | Hög |
-| CyberStrikeAI | Konsol, implantat och C2 | 8080 | Ja: AWS, Kubernetes, Linux | Hög |
+| CyberStrikeAI | Konsol, implantat och C2 | 8080 | Ja: AWS, Kubernetes, Linux, Cinnabar Starling | Hög |
 | Hermes Agent | Allmän agent, ombyggd | 9119, 8878 | Ja | Hög |
 | PentAGI | Nätverk | 8443, 8666, 8765 | Ja | Medel |
 | HexStrike AI | Verktygslager (MCP) | 8888, ingen inloggning | Diskuterat | Medel |
 | Strix | Webb och API | ibland 8080 | Ja | Medel |
+| Xalgorix | Webb och API | 9137 | Ja: Cinnabar Starling | Medel |
+| PentestCode | Nätverk, terminalagent | Ingen fast konsol | Ja | Hög |
 
 </div>
 
@@ -233,6 +254,8 @@ Relevansen följer dossierns bedömning. Hög betyder att ramverket setts i verk
 - Öva incidenthanteringen.
 
 Ramverken är snabba men använder sällan nya tekniker. Det de hittar hade en mänsklig angripare också kunnat hitta, bara långsammare.
+
+**Nya råd från EU.** ENISA, EU:s CSIRT-nätverk och Europol konstaterade i december att agentbaserade offensiva ramverk redan har använts i EU och att flera medlemsstater har hanterat sådana incidenter. ENISA har ett utkast till teknisk vägledning om försvar mot AI-drivna hot ute på remiss ([ENISA](https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union), återgivet av [CSA, sekundär](https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-20/)). CERT-EU råder att internetexponerade system patchas inom ett dygn och att jouren har beslutsmandat i förväg, så att den kan agera utan att vänta på godkännande ([CSA, sekundär](https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261218/)).
 
 **Leta efter beteenden.** Konsolnamn, portar och user-agent kan ändras med en inställning. Det som är svårare att dölja:
 
@@ -261,7 +284,7 @@ Ramverken är snabba men använder sällan nya tekniker. Det de hittar hade en m
 
 User-agent-strängarna `artex-enrich/*` och `norma/*` är tydliga ARTEX-spår när de syns, men de går att ändra. Andra ramverk kan ge samma beteendemönster, så en träff visar inte vilket ramverk som används. Ett tomt sökresultat betyder inte heller att ni klarat er: loggarna måste först samlas in. Fler trösklar finns i [detektionsreglerna]({{ '/detektionsregler.html' | relative_url }}).
 
-**Skydda hemligheterna.** Läckta nycklar och lösenord är den vanligaste vägen in och det vanligaste målet. Sök efter hemligheter i egna repon, byt ut långlivade nycklar och övervaka hur de används. Använd hanterade identiteter där det går, och begränsa vem som får registrera appar och ge dem samtycke. Rotera varje hemlighet som har varit exponerad.
+**Skydda hemligheterna.** Läckta nycklar och lösenord är den vanligaste vägen in och det vanligaste målet. Sök efter hemligheter i egna repon, byt ut långlivade nycklar och övervaka hur de används. Använd hanterade identiteter där det går, och begränsa vem som får registrera appar och ge dem samtycke. Rotera varje hemlighet som har varit exponerad. I AWS:s egna incidentärenden med ARTEX började nästan hälften med exponerade långlivade IAM-nycklar och ungefär en tredjedel med uppgifter från metadatatjänsten, oftast via den äldre IMDSv1. Kräv därför IMDSv2 och ersätt långlivade nycklar med tillfälliga ([AWS](https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/)).
 
 **Begränsa vägen vidare.** Strama åt webbservrarnas utgående trafik, så att skript inte kan hämtas och svar inte kan skickas ut. Stäng Shared Key, anonym blobläsning och grundläggande autentisering i Azure. Använd LAPS och tidsbegränsad åtkomst till administrationsportar. När privilegierad åtkomst kan nås på under tre timmar behöver inneslutningen vara automatisk, åtminstone för konton och enheter med säkra larm.
 
@@ -291,6 +314,21 @@ User-agent-strängarna `artex-enrich/*` och `norma/*` är tydliga ARTEX-spår n�
 - Arctic Wolf: [AntiFox](https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md)
 - Spectrum Security: [Offensive AI tools in the wild](https://www.spectrum.security/blog/offensive-ai-tools-in-the-wild)
 - GitGuardian: [AI pentesting tools beyond ARTEX](https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/)
+- MITRE ATT&CK: [ARTEX, S9069](https://attack.mitre.org/software/S9069/) (2026-12-22)
+- Unit 42: [Breaking the Agentic Attack Lifecycle](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/) (2026-12-21) och [ARTEX-användning kopplad till CL-CRI-1331](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt) (2026-12-15)
+- Okta: [State-aligned ARTEX operator targets chipmakers and newsmakers](https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/) (2026-12-17)
+- Hunt.io: [Autonomous AI agents targeted 130+ aerospace and defense suppliers](https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers) (2026-12-21)
+- SOCRadar: [ARTEX agents against U.S. government networks](https://socradar.io/research/artex-agents-us-government-networks/) (2026-12-23)
+- Microsoft: [Beyond ARTEX: CyberStrikeAI](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/) (2026-12-21) och [Behind the prompts](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) (2026-12-23)
+- Acronis TRU: [Cinnabar Starling](https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/) (2026-12-21)
+- Elastic Security Labs: [AWS intrusion traced to three CyberStrikeAI hosts](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure) (2026-12-28)
+- Zscaler ThreatLabz: [China-nexus threat actor weaponizes Cairn](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) (2026-12-09)
+- Fortinet: [ARTEX and the rise of autonomous AI attack campaigns](https://www.fortinet.com/blog/industry-trends/artex-rise-of-autonomous-ai-attack-campaigns) (2026-12-22)
+- AWS Security: [Detect and defend against ARTEX AI agent activity in AWS](https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/) (2026-12-18)
+- ENISA, CSIRTs Network och Europol: [Joint statement on the increased level of cyber threat activities](https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union) (2026-12-18)
+- Cloud Security Alliance: [Frontier Ready Daily 2026-12-18](https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261218/) (om CERT-EU) och [CISO Daily Briefing 2026-12-20](https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-20/) (om ENISA) (sekundär)
+- ForeThreat: [Censys om PentestCode och kapade nedladdningar](https://forethreat.com/news/censys-pentestcode-ai-agent-download-hijacks-dec-2026/) (2026-12-23) (sekundär)
+- pipeawk: [Strix och DeepSeek V4 Pro i NemesIIS-intrång](https://dev.to/mmontuori/inside-the-5-hour-ai-agent-intrusion-how-attackers-wired-strix-and-deepseek-v4-pro-into-3356) (2026-12-22, bygger på JPCERT/CC) (sekundär)
 - ThreatDefence: [agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) (MIT)
 
 </section>
