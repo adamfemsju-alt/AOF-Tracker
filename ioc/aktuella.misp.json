@@ -1153,6 +1153,15 @@
    "last_seen": "2026-11-02T00:00:00Z"
   },
   {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "43.240.29.11",
+   "to_ids": false,
+   "comment": "[CyberStrikeAI] CyberStrikeAI console (CN=CyberStrikeAI certificate, title CyberStrikeAI, port 8080) and source of every AWS API call in an intrusion that used eight AWS identities across four accounts, Sep 30 to Oct 16, 2026 (AS133199, Hong Kong) | konfidens 65 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
    "type": "domain",
    "category": "Network activity",
    "value": "strix.gateway.scarf.sh",
@@ -2881,29 +2890,11 @@
    "last_seen": "2026-12-17T00:00:00Z"
   },
   {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "2.26.80.51",
-   "to_ids": true,
-   "comment": "Konsolkontakt i intrånget; CyberStrikeAI-infrastruktur (senare ombyggd ARTEX \"Hounded\" på samma infrastruktur) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
    "type": "domain",
    "category": "Network activity",
    "value": "internet-money.xyz",
    "to_ids": true,
    "comment": "Domän kopplad till konsol-IP:n 2.26.80.51 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "78.47.123.137",
-   "to_ids": true,
-   "comment": "Nedladdning av körbara filer, anslutningstester och relämål | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
    "first_seen": "2026-12-01T00:00:00Z",
    "last_seen": "2026-12-01T00:00:00Z"
   },
@@ -4022,87 +4013,6 @@
    "comment": "WISP-agent som laddades ner till en server i finanssektorn | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
    "first_seen": "2026-11-05T00:00:00Z",
    "last_seen": "2026-11-18T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "213.111.150.229",
-   "to_ids": true,
-   "comment": "Huvudsaklig källadress i intrånget; värd för ScopeWeaver-konsol på TCP/8787 (okt 2026) och Wartex-konsol (VirusTotal 2026-11-24) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-07-30T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "185.65.133.46",
-   "to_ids": true,
-   "comment": "Skanning, Auth0-test, Nuclei, UNC-referenser i dokumenthantering, 57 POST mot HtmltoPdf | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "185.65.133.136",
-   "to_ids": true,
-   "comment": "Misslyckat client credentials-utbyte | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "85.137.49.10",
-   "to_ids": true,
-   "comment": "Adress i skadliga UNC-filnamn | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "194.36.27.53",
-   "to_ids": true,
-   "comment": "Inloggning och lösenordsåterställning | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "62.101.160.252",
-   "to_ids": true,
-   "comment": "Inloggning och lösenordsåterställning | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "185.254.196.141",
-   "to_ids": true,
-   "comment": "Ytterligare rekognosering och misslyckade inloggningar | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "8.211.12.141",
-   "to_ids": false,
-   "comment": "Ytterligare rekognosering och misslyckade inloggningar | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
-   "value": "2a09:2dc2:0:5e1c::",
-   "to_ids": true,
-   "comment": "Password grant, lösenordsbyte, inloggning och MFA-registrering | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-12-01T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
   },
   {
    "type": "domain",
@@ -5421,15 +5331,6 @@
   {
    "type": "ip-dst",
    "category": "Network activity",
-   "value": "152.249.0.135",
-   "to_ids": true,
-   "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
-   "first_seen": "2026-11-30T00:00:00Z",
-   "last_seen": "2026-12-01T00:00:00Z"
-  },
-  {
-   "type": "ip-dst",
-   "category": "Network activity",
    "value": "193.187.110.182",
    "to_ids": true,
    "comment": "Källadress för AI-agent (honeypot); initial åtkomst: Webmin backdoor, CVE-2019-15107 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
@@ -6434,6 +6335,177 @@
    "comment": "Exponerad API-nyckelfil i HexStrike-installationskit (öppen katalog) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
    "first_seen": "2026-12-16T00:00:00Z",
    "last_seen": "2026-12-16T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "veriloone.com",
+   "to_ids": true,
+   "comment": "Dynadot-domän registrerad i samma sekund som tre andra, sedd på .11 och .28 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "pixoraplus.com",
+   "to_ids": true,
+   "comment": "Dynadot-domän registrerad i samma sekund, sedd på .11 och .28 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "glintlybase.com",
+   "to_ids": true,
+   "comment": "Dynadot-domän registrerad i samma sekund, sedd på .11 och .28 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "urbexahub.com",
+   "to_ids": true,
+   "comment": "Dynadot-domän registrerad i samma sekund, sedd på .11 och .28 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "40616.xyz",
+   "to_ids": true,
+   "comment": "Domän som pekade på poolen .28/.33 (2026-11-02) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "m2mf5ley1t.com",
+   "to_ids": true,
+   "comment": "Domän som pekade på poolen .28/.33 (2026-11-02) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "www.ewlpbynchzx.cc",
+   "to_ids": true,
+   "comment": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "www.1b7jb9ty.cc",
+   "to_ids": true,
+   "comment": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "mmfleyc.w2h4vk8or9.com",
+   "to_ids": true,
+   "comment": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "plcdn.ttsptq.top",
+   "to_ids": true,
+   "comment": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "toloclub-com.net",
+   "to_ids": true,
+   "comment": "Tidigare domän för butiksmallen To Lo Club på .11/.28 | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "domain",
+   "category": "Network activity",
+   "value": "www.toloclub.hk",
+   "to_ids": true,
+   "comment": "Kanonisk URL i butiksmallen To Lo Club på .11/.28 (Cloudflare-DNS) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-28T00:00:00Z",
+   "last_seen": "2026-12-28T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "162.35.103.16",
+   "to_ids": false,
+   "comment": "Exponerad AOF-installation med läckta nycklar/körloggar enligt Hunt.io | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
+  },
+  {
+   "type": "sha1",
+   "category": "Payload delivery",
+   "value": "7ffedec311f851f3b529900a7c840a90fb89456e",
+   "to_ids": false,
+   "comment": "Filhash i Hunt.io-fynden om exponerade AOF-installationer (hashtyp ej angiven, 40 hex) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "agents.db",
+   "to_ids": false,
+   "comment": "Agentens tillståndsdatabas exponerad i öppen katalog (AOF-installation) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "findings.sarif",
+   "to_ids": false,
+   "comment": "Strix fyndrapport exponerad i öppen katalog | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "strix.log",
+   "to_ids": false,
+   "comment": "Strix körlogg exponerad i öppen katalog | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "seq2.py",
+   "to_ids": false,
+   "comment": "Sondskript med UA artexprobe mot en betal-API (port 18080) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "ser.py",
+   "to_ids": false,
+   "comment": "Sondskript med UA artexprobe mot en betal-API (port 18080) | konfidens 40 | endast jakt | status overifierad | AOF-Tracker",
+   "first_seen": "2026-12-17T00:00:00Z",
+   "last_seen": "2026-12-17T00:00:00Z"
   }
  ]
 }

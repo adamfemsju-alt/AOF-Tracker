@@ -5,7 +5,7 @@ title: Detektionsregler
 
 Agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, CyberStrikeAI, Hermes Agent m.fl.) byter IP-adresser inom minuter och nya versioner döljer user-agent, sidtitlar och tidsmönster. Den här sidan samlar det som håller längre: färdiga regelpaket, beteendetrösklar och exempel på jaktfrågor.
 
-Senast uppdaterad: 2026-12-31
+Senast uppdaterad: 2027-01-01
 
 > Frågorna nedan är exempel att utgå från. De är inte körda mot någon produktionsmiljö – testa och justera trösklarna mot din egen baslinje innan du gör larm av dem.
 
@@ -153,6 +153,7 @@ Agenterna arbetar i en takt och bredd som ingen människa har. Det är svårare 
 | Allmänt | Automatisk CVE-exploatering med grindvärden | en egen pipeline (cve-ops) pollade 9 underrättelseflöden var 30:e minut och angrep automatiskt vid poäng ≥ 7,0 och CVSS ≥ 7,5 – 6 359 angrepp mot 6 225 värdar på en månad; nya kritiska CVE:er kan alltså angripas inom en halvtimme (Hunt.io 2026-12-21) | WAF/IDS, webbloggar, DeviceProcessEvents |
 | Nätverk/AI-trafik | Svep efter exponerade AI-tjänster och hanteringsgränssnitt | AI-portsvep med 900 samtidiga anslutningar mot 11434, 7860, 5678, 8188, 8501 och 3001; Actuator/Jolokia-svep med 60 trådar; Artifactory-svep med admin på 138 av ca 320 – hastighetsbegränsa per session och inte bara per käll-IP (Hunt.io 2026-12-21) | brandvägg, DeviceNetworkEvents, gatewayloggar |
 | Moln/container | Appintrång följt av container- och hemlighetsåtkomst | app-intrång följt av privilegierade containrar, rotmontering eller `/var/run/docker.sock`; läsning av n8n:s uppgiftslager; IAM-uppräkning följd av CreateAccessKey och AttachUserPolicy – ingen larmgräns i källan (Rapid7 2026-12-21) | DeviceProcessEvents, auditd, AWSCloudTrail, AuditLogs |
+| Värd/identitet | Buller som ramverken lämnar efter sig | många autentiseringsförsök, ofullständig städning och exponerad infrastruktur; larma på oväntade skrivningar till en filresurs, en tjänst som laddar ett okänt bibliotek och en privilegierad process som kör något den tagit emot över nätet – ingen siffra i källan (TrendAI 2026-12-10) |
 
 ## 3. Exempel på jaktfrågor (KQL)
 

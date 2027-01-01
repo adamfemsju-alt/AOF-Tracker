@@ -7,7 +7,7 @@ title: Kontrollera din egen perimeter
 
 Glömda testinstanser och angripares konsoler på komprometterade servrar syns ofta i publika söktjänster innan någon upptäcker dem internt. Här är en checklista för att leta efter konsoler från agentiska offensiva ramverk (ARTEX och dess forkar, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent m.fl.) på adresser du själv ansvarar för.
 
-Senast uppdaterad: 2026-12-29
+Senast uppdaterad: 2027-01-01
 
 ## 1. Inventera vad som ska kontrolleras
 - Egna publika IP-block och enskilda adresser.
@@ -54,7 +54,7 @@ En öppen port utan fingeravtryck är något att kontrollera – inte ett fynd. 
 
 **Certifikat**
 - Utfärdare "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX-certifikat för `artex.local`, `CN=dc-https-443` (AdaptixC2 på ARTEX-server), självsignerat `CN=oob` utan SAN med 2–5 dagars giltighet (callback-lyssnare i Cairn-kampanj).
-- Självsignerade TLS-certifikat som binder ihop kluster av ARTEX-konsoler, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, och byggfingeravtrycket `d284c4c4797bf94e` i skannerdatans versions- eller byggfält (SOCRadar).
+- Självsignerade TLS-certifikat som binder ihop kluster av ARTEX-konsoler, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, och byggfingeravtrycket `d284c4c4797bf94e` i skannerdatans versions- eller byggfält (SOCRadar). Certifikatet `c49bd35ec9dc0eeadfda744b3eb294743d5d243554cda63d365c203f69e04b4c` på värdar som körde CyberStrikeAI, ARTEX och PentAGI samtidigt (Elastic 2026-12-28); standardcertifikaten `CN=CyberStrikeAI` och `CN=PentAGI CA` finns på hundratals värdar och räcker inte ensamma.
 
 **Konsoler bakom Basic auth**
 - Realm som börjar på "ARTEX" (t.ex. "ARTEX Gateway", "ARTEX Console"), "Cairn" eller "CyberStrikeAI", eller svarshuvudet `X-Artex-Auth`. Titel- och faviconsökningar ser inte sådana konsoler. "Artex" är också ett företagsnamn, så realm-träffar är troliga, inte säkra.

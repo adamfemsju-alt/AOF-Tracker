@@ -1,0 +1,649 @@
+{
+ "type": "bundle",
+ "id": "bundle--3ea1354e-4b35-5560-b4ef-91f4cba3fc39",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2026-12-20T00:00:00.000Z",
+   "modified": "2026-12-20T00:00:00.000Z",
+   "name": "AOF-Tracker",
+   "identity_class": "system"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1b0c294e-dd15-5edb-8753-c9126f83faab",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: veriloone.com",
+   "description": "Dynadot-domän registrerad i samma sekund som tre andra, sedd på .11 och .28 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'veriloone.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--00b1ae38-55cc-5edb-8dcd-093520a0b819",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: pixoraplus.com",
+   "description": "Dynadot-domän registrerad i samma sekund, sedd på .11 och .28 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'pixoraplus.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--930c57d7-8c4f-53ec-991a-43606a311fa8",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: glintlybase.com",
+   "description": "Dynadot-domän registrerad i samma sekund, sedd på .11 och .28 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'glintlybase.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b76eb332-9ff9-5cd5-8b07-eb0dd10d8dc9",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: urbexahub.com",
+   "description": "Dynadot-domän registrerad i samma sekund, sedd på .11 och .28 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'urbexahub.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2282d08a-7305-5164-97af-ccc7d50702ba",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: 40616.xyz",
+   "description": "Domän som pekade på poolen .28/.33 (2026-11-02) – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = '40616.xyz']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ef7ce6e1-b4d5-59a1-a53c-5087a03f2488",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: m2mf5ley1t.com",
+   "description": "Domän som pekade på poolen .28/.33 (2026-11-02) – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'm2mf5ley1t.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0f97a3cc-7d6f-5f76-ad12-d9c85b306373",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: www.ewlpbynchzx.cc",
+   "description": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'www.ewlpbynchzx.cc']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a4a99f2e-b6e4-5cc9-8b5d-e4c253c30a3c",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: www.1b7jb9ty.cc",
+   "description": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'www.1b7jb9ty.cc']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6e9059ce-7baf-5674-af69-1b3b245e2de8",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: mmfleyc.w2h4vk8or9.com",
+   "description": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'mmfleyc.w2h4vk8or9.com']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e8526a14-43ad-54a3-9c64-f93d0f8494c2",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: plcdn.ttsptq.top",
+   "description": "Exempel bland 49 delade passiva DNS-domäner för .28 och .33 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'plcdn.ttsptq.top']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--656e3858-c321-5ccc-b514-7434cb44edf9",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: toloclub-com.net",
+   "description": "Tidigare domän för butiksmallen To Lo Club på .11/.28 – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'toloclub-com.net']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e3dda4a9-5c9a-5ba5-b2a5-72d3d03308a1",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "domän: www.toloclub.hk",
+   "description": "Kanonisk URL i butiksmallen To Lo Club på .11/.28 (Cloudflare-DNS) – AI-run AWS intrusion from a CyberStrikeAI server – Från Elastic Security Labs infrastrukturanalys av ett operatörskluster; indikatorerna är kortlivade enligt källan – använd för jakt och pivotering i egna loggar.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[domain-name:value = 'www.toloclub.hk']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-28T00:00:00Z",
+   "valid_until": "2027-06-26T00:00:00Z",
+   "confidence": 70,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:aktiv"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9bf41db1-3b62-5b89-a1c6-b960783d8a6d",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "ip: 162.35.103.16",
+   "description": "Exponerad AOF-installation med läckta nycklar/körloggar enligt Hunt.io – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '162.35.103.16']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-01-16T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--26b2f6b1-680b-5b95-be12-5da9f66f7b61",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "sha1: 7ffedec311f851f3b529900a7c840a90fb89456e",
+   "description": "Filhash i Hunt.io-fynden om exponerade AOF-installationer (hashtyp ej angiven, 40 hex) – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:hashes.'SHA-1' = '7ffedec311f851f3b529900a7c840a90fb89456e']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-03-17T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7fb325e2-ce5b-5938-81ff-4a9b2931ee74",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "filnamn: agents.db",
+   "description": "Agentens tillståndsdatabas exponerad i öppen katalog (AOF-installation) – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'agents.db']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-03-17T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--aa3d5980-8172-5cc8-bcd1-17541f3a4268",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "filnamn: findings.sarif",
+   "description": "Strix fyndrapport exponerad i öppen katalog – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'findings.sarif']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-03-17T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--570ea6a9-4067-5717-9f00-d6019b49428b",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "filnamn: strix.log",
+   "description": "Strix körlogg exponerad i öppen katalog – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'strix.log']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-03-17T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--74a6b973-12f2-5b45-a0b0-d799badf05ef",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "filnamn: seq2.py",
+   "description": "Sondskript med UA artexprobe mot en betal-API (port 18080) – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'seq2.py']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-03-17T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--56540406-b11d-5c53-98e5-ccde6e100f2a",
+   "created_by_ref": "identity--36b02f98-edc8-5baf-8d91-59866590b260",
+   "created": "2027-01-01T06:27:23.000Z",
+   "modified": "2027-01-01T06:27:23.000Z",
+   "name": "filnamn: ser.py",
+   "description": "Sondskript med UA artexprobe mot en betal-API (port 18080) – okänd – Från en sekundär sammanställning av Hunt.io:s fynd om exponerade AOF-installationer; sök i egna webb-, proxy- och filloggar.",
+   "indicator_types": [
+    "anomalous-activity"
+   ],
+   "pattern": "[file:name = 'ser.py']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-12-17T00:00:00Z",
+   "valid_until": "2027-03-17T00:00:00Z",
+   "confidence": 40,
+   "labels": [
+    "agentic-offensive-framework",
+    "status:overifierad",
+    "hunt-only"
+   ],
+   "external_references": [
+    {
+     "source_name": "AOF-Tracker",
+     "description": "AOF-Tracker publik IOC-export"
+    },
+    {
+     "source_name": "källa",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8691"
+    }
+   ]
+  }
+ ]
+}

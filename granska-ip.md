@@ -1,9 +1,9 @@
 ---
 title: IP-adresser att granska
-datum: 2026-12-31
+datum: 2027-01-01
 ---
 <header class="utgava-huvud" markdown="0">
-<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2026-12-31</span></div>
+<div class="meta"><span>AOF-Tracker</span><span>TLP:CLEAR</span><span>Uppdaterad 2027-01-01</span></div>
 <h1>IP-adresser att granska</h1>
 <p class="ingress">Adresser som myndigheter, säkerhetsleverantörer och forskare har kopplat till agentiska offensiva ramverk och AI-drivna angrepp, och som fortfarande är aktuella. Listan räknas om varje dag.</p>
 </header>
@@ -21,7 +21,7 @@ datum: 2026-12-31
 - **Källa:** "+N" betyder att ytterligare N källor nämner samma adress.
 - **Konfidens:** 0–100 enligt AOF-Trackerns regler (myndighet 90, annan primärkälla 70, sekundärkälla 40, delad infrastruktur 10; +5 per ytterligare källa). "(jakt)" betyder att adressen är underlag för jakt och inte bör blockeras utan stöd i egna loggar.
 - **Nät (AS, land):** nätägaren enligt [IPtoASN](https://iptoasn.com/) (via sapics/ip-location-db, PDDL). Landet är där nätet är registrerat – operatören kan sitta någon annanstans. Många adresser i samma AS kan tyda på ett hostingkluster.
-- **I dag:** 101 adresser från myndighetsvarningar, 128 från leverantörer och forskning, 12 i känd delad infrastruktur.
+- **I dag:** 101 adresser från myndighetsvarningar, 118 från leverantörer och forskning, 10 i känd delad infrastruktur.
 - **Maskinläsbar lista:** [granska-ip.csv]({{ '/granska-ip.csv' | relative_url }}) med samma innehåll och odefangade adresser.
 
 ## Sök i din Sentinel-arbetsyta
@@ -166,6 +166,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | IP | Status | Konfidens | Nät (AS, land) | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|---|---|
 | `82[.]29[.]53[.]133` | aktiv | 75 | AS142036 HOSTEONS-AS-AP - Hosteons Pte. Ltd. (SG) | [acronis.com](https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/) +1 | Exponerad stagingserver med Xalgorix och CyberStrikeAI (operatörens AOF-server) | Cinnabar Starling | 2026-12-30 | 2027-01-29 |
+| `43[.]240[.]29[.]11` | aktiv | 65 (jakt) | AS133199 SONDERCLOUDLIMITED-AS-AP - SonderCloud Limited (HK) | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) +1 | [CyberStrikeAI] CyberStrikeAI console (CN=CyberStrikeAI certificate, title CyberStrikeAI, port 8080) and source of every AWS API call in an intrusion that used eight AWS identities across four accounts, Sep 30 to Oct 16, 2026 (AS133199, Hong Kong) | AI-run AWS intrusion from a CyberStrikeAI server | 2026-12-28 | 2027-01-27 |
 | `192[.]111[.]129[.]145` | aktiv | 80 | AS46562 PERFORMIVE - Performive LLC (US) | GitHub | [CLPZ] Source of automated API documentation and data source discovery probes (ColoCrossing) | CLPZ operators | 2026-12-23 | 2027-01-22 |
 | `191[.]5[.]126[.]28` | aktiv | 80 | AS263537 AS263537 - Via Fibra Internet Banda Larga EIRELI (BR) | GitHub | [CLPZ] High-volume source of automated proxy traffic and mTLS authentication attempts (Claro Brasil) | CLPZ operators | 2026-12-23 | 2027-01-22 |
 | `176[.]111[.]37[.]5` | aktiv | 80 | AS214743 COGENTO-AS Cogento Backbone Limited (HK) | GitHub | [CLPZ] Source of automated proxy requests and gateway routing probes (HostRoyale) | CLPZ operators | 2026-12-23 | 2027-01-22 |
@@ -224,6 +225,7 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `163[.]198[.]214[.]109` | aktiv | 70 | AS262287 AS262287 - Latitude.sh LTDA (BR) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent via proxyutgång (honeypot); initial åtkomst: Exposed Drupal site, CVE-2018-7600 | AI-agent (pentagi, modell aitunnel/minimax-m4) | 2026-12-18 | 2027-01-17 |
 | `103[.]78[.]191[.]232` | aktiv | 70 | AS60781 LEASEWEB-NL-AMS-01 LeaseWeb Netherlands B.V. (NL) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent via proxyutgång (honeypot); initial åtkomst: Exposed Drupal site, CVE-2018-7600 | AI-agent (pentagi, modell aitunnel/minimax-m4) | 2026-12-18 | 2027-01-17 |
 | `177[.]104[.]169[.]18` | aktiv | 70 | AS53107 AS53107 - EVEO S.A. (BR) | [threatdefence.com](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting) +2 | Address active in ARTEX operator toolkits | ARTEX operators | 2026-12-17 | 2027-01-16 |
+| `162[.]35[.]103[.]16` | overifierad | 40 (jakt) | AS26666 INTERSERVER-LAX - Interserver, Inc (US) | [intel.threadlinqs.com](https://intel.threadlinqs.com/threat/TL-2026-8691) | Exponerad AOF-installation med läckta nycklar/körloggar enligt Hunt.io | okänd | 2026-12-17 | 2027-01-16 |
 | `103[.]169[.]206[.]73` | aktiv | 70 | AS138115 IDNIC-DENEVA-AS-ID - PT Deneva (ID) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | Värd för nedladdning från i.jiancai008.com (NemesIIS-masken) | NemesIIS-mask "Autohunt" (okänd operatör) | 2026-12-17 | 2027-01-16 |
 | `91[.]98[.]237[.]86` | aktiv | 70 | AS24940 HETZNER-AS Hetzner Online GmbH (DE) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Exposed n8n server, CVE-2026-21858 | AI-agent (artex, modell unknown) | 2026-12-16 | 2027-01-15 |
 | `64[.]44[.]205[.]186` | overifierad | 40 (jakt) | AS20278 NEXEON - Nexeon Technologies, Inc. (US) | [cybersecuritynews.com](https://cybersecuritynews.com/exposed-122gb-artex-backup/) | Ny värd för kamouflerad ARTEX-panel bakom webbutik (delas med två andra paneldomäner) | okänd (NorForge) | 2026-12-16 | 2027-01-15 |
@@ -281,18 +283,6 @@ Frågan söker 30 dagar bakåt. Tabeller som saknas i arbetsytan hoppas över. K
 | `159[.]86[.]136[.]5` | aktiv | 70 | AS786 JANET Jisc Services Limited (GB) | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `147[.]124[.]211[.]248` | aktiv | 70 | AS396073 MAJESTIC-HOSTING-01 - Majestic Hosting Solutions, LLC (US) | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Tidig sondering | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
 | `14[.]99[.]110[.]22` | aktiv | 70 | AS45820 TTSL-MEISISP - Tata Teleservices ISP AS (IN) | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Aktivitet från konton med aktörens e-postdomäner | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
-| `85[.]137[.]49[.]10` | aktiv | 70 | AS30860 YURTEH-AS Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Adress i skadliga UNC-filnamn | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `8[.]211[.]12[.]141` | aktiv | 70 (jakt) | AS45102 ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd. (CN) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
-| `78[.]47[.]123[.]137` | aktiv | 70 | AS24940 HETZNER-AS Hetzner Online GmbH (DE) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | Nedladdning av körbara filer, anslutningstester och relämål | Okänd operatör (Microsoft 2026-12-01, ISP-intrånget) | 2026-12-01 | 2026-12-31 |
-| `62[.]101[.]160[.]252` | aktiv | 70 | – | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Inloggning och lösenordsåterställning | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `2a09[:]2dc2[:]0[:]5e1c[:][:]` | aktiv | 70 | AS30860 YURTEH-AS Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Password grant, lösenordsbyte, inloggning och MFA-registrering | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `213[.]111[.]150[.]229` | aktiv | 70 | AS30860 YURTEH-AS Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Huvudsaklig källadress i intrånget; värd för ScopeWeaver-konsol på TCP/8787 (okt 2026) och Wartex-konsol (VirusTotal 2026-11-24) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `2[.]26[.]80[.]51` | aktiv | 70 | AS215439 PLAY2GO-NET PLAY2GO INTERNATIONAL LIMITED (GB) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | Konsolkontakt i intrånget; CyberStrikeAI-infrastruktur (senare ombyggd ARTEX "Hounded" på samma infrastruktur) | Okänd operatör (Microsoft 2026-12-01, ISP-intrånget) | 2026-12-01 | 2026-12-31 |
-| `194[.]36[.]27[.]53` | aktiv | 70 | AS43357 OWL Owl Limited (VU) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Inloggning och lösenordsåterställning | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `185[.]65[.]133[.]46` | aktiv | 70 | AS39351 ESAB-AS 31173 Services AB (SE) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Skanning, Auth0-test, Nuclei, UNC-referenser i dokumenthantering, 57 POST mot HtmltoPdf | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `185[.]65[.]133[.]136` | aktiv | 70 | AS39351 ESAB-AS 31173 Services AB (SE) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Misslyckat client credentials-utbyte | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `185[.]254[.]196[.]141` | aktiv | 70 | AS30860 YURTEH-AS Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `152[.]249[.]0[.]135` | aktiv | 70 | AS27699 AS27699 - TELEFONICA BRASIL S.A (BR) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Källadress för AI-agent (honeypot); initial åtkomst: Exposed SSH server, weak password | AI-agent (dsh, modell deepseek-v4.1-flash-abliterated) | 2026-12-01 | 2026-12-31 |
 
 </div>
 
@@ -304,6 +294,8 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 
 | IP | Status | Konfidens | Nät (AS, land) | Källa | Roll | Aktör | Senast nämnd | Giltig till |
 |---|---|---|---|---|---|---|---|---|
+| `43[.]240[.]29[.]33` | falsklarmrisk | 10 (jakt) | AS133199 SONDERCLOUDLIMITED-AS-AP - SonderCloud Limited (HK) | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) +1 | [CyberStrikeAI] CyberStrikeAI console in the same /24 serving the same certificate as 43.240.29.11; not seen in the AWS activity | AI-run AWS intrusion from a CyberStrikeAI server | 2026-12-28 | 2027-01-27 |
+| `43[.]240[.]29[.]28` | falsklarmrisk | 10 (jakt) | AS133199 SONDERCLOUDLIMITED-AS-AP - SonderCloud Limited (HK) | [elastic.co](https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion) +1 | [CyberStrikeAI] CyberStrikeAI console in the same /24 serving the same certificate as 43.240.29.11; not seen in the AWS activity | AI-run AWS intrusion from a CyberStrikeAI server | 2026-12-28 | 2027-01-27 |
 | `192[.]42[.]116[.]51` | falsklarmrisk | 10 (jakt) | AS215125 Cyberology-AS Church of Cyberology (NL) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/detections/2026-12-20-uk-jupyter-codex.html) | Källadress för Codex-agent instruerad att kapa maskiner för kryptobrytning (Jupyter, Storbritannien) | okänd | 2026-12-21 | 2027-01-20 (molnadress) |
 | `104[.]243[.]43[.]115` | falsklarmrisk | 10 (jakt) | AS23470 RELIABLESITE - ReliableSite.Net LLC (US) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Miningpool; initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-12-19 | 2027-01-18 |
 | `104[.]243[.]33[.]118` | falsklarmrisk | 10 (jakt) | AS23470 RELIABLESITE - ReliableSite.Net LLC (US) | [ai-honeypot.reworr.com](https://ai-honeypot.reworr.com/ai-agent-ips.csv) | Miningpool; initial åtkomst: Marimo notebook, CVE-2026-39987 | AI-agent (codado, modell unknown) | 2026-12-19 | 2027-01-18 |
@@ -312,10 +304,6 @@ Tor-utgångsnoder, VPN-tjänster, molntjänster och legitima tjänster som före
 | `85[.]209[.]49[.]57` | falsklarmrisk | 10 (jakt) | AS197540 netcup-AS netcup GmbH (DE) | [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/) | Historisk adress för deutz-diagnose.de | okänd (DEUTZ SerDia-leveranskedjan; Microsoft: AOF, möjligen ARTEX-derivat, låg säkerhet) | 2026-12-14 | 2027-01-13 |
 | `185[.]197[.]251[.]16` | falsklarmrisk | 10 (jakt) | AS51167 CONTABO Contabo GmbH (DE) | [bitrise.io](https://bitrise.io/artex-incident-report) | 11 sonderingsregistreringar | Okänd (Bitrise-intrånget) | 2026-12-04 | 2027-01-03 |
 | `35[.]73[.]178[.]124` | falsklarmrisk | 10 (jakt) | AS16509 AMAZON-02 - Amazon.com, Inc. (US) | [perplexity.ai](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | Sondering efter första blockeringen | Okänd Cairn-operatör (Perplexity) | 2026-12-02 | 2027-01-01 |
-| `91[.]203[.]144[.]194` | falsklarmrisk | 10 (jakt) | AS45045 GOODNET-AS FOP Kazakov Oleksandr Oleksandrovich (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Tor-utgång i intrånget | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `45[.]12[.]3[.]80` | falsklarmrisk | 10 (jakt) | AS6698 virtualsystems Virtual Systems LLC (UA) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Tor-utgång i intrånget | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 |
-| `4[.]152[.]9[.]111` | falsklarmrisk | 10 (jakt) | AS8075 MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation (US) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar (molnvärd) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
-| `20[.]44[.]210[.]140` | falsklarmrisk | 10 (jakt) | AS8075 MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation (US) | [accenture.github.io](https://accenture.github.io/cyber-intelligence/artex-intrusion/) | Ytterligare rekognosering och misslyckade inloggningar (molnvärd) | Okänd (Accenture, finans USA) | 2026-12-01 | 2026-12-31 (molnadress) |
 
 </div>
 

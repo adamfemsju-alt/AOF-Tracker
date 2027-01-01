@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Des instances de test oubliées et des consoles d'attaquants sur des serveurs compromis apparaissent souvent dans les moteurs de recherche publics avant que quiconque ne les remarque en interne. Voici une liste de contrôle pour repérer des consoles de frameworks offensifs agentiques (ARTEX et ses forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent, etc.) sur des adresses dont vous êtes responsable.
 
-Dernière mise à jour : 2026-12-29 (traduction de la liste de contrôle suédoise, qui fait foi)
+Dernière mise à jour : 2027-01-01 (traduction de la liste de contrôle suédoise, qui fait foi)
 
 ## 1. Inventorier ce qu'il faut contrôler
 - Vos propres plages d'adresses IP publiques et adresses individuelles.
@@ -55,7 +55,7 @@ Un port ouvert sans empreinte est un point à vérifier – pas une découverte.
 
 **Certificats**
 - Émetteur « PentAGI CA », `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, certificats ARTEX pour `artex.local`, `CN=dc-https-443` (AdaptixC2 sur un serveur ARTEX), `CN=oob` auto-signé sans SAN et valable 2 à 5 jours (écouteurs de rappel dans une campagne Cairn).
-- Certificats TLS auto-signés reliant des clusters de consoles ARTEX, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, et l'empreinte de build `d284c4c4797bf94e` dans le champ de version ou de build des données de scanner (SOCRadar).
+- Certificats TLS auto-signés reliant des clusters de consoles ARTEX, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, et l'empreinte de build `d284c4c4797bf94e` dans le champ de version ou de build des données de scanner (SOCRadar). Le certificat `c49bd35ec9dc0eeadfda744b3eb294743d5d243554cda63d365c203f69e04b4c` sur des hôtes qui faisaient tourner CyberStrikeAI, ARTEX et PentAGI côte à côte (Elastic 2026-12-28) ; les certificats par défaut `CN=CyberStrikeAI` et `CN=PentAGI CA` se trouvent sur des centaines d'hôtes et ne suffisent pas à eux seuls.
 
 **Consoles derrière une authentification Basic**
 - Un realm commençant par « ARTEX » (p. ex. « ARTEX Gateway », « ARTEX Console »), « Cairn » ou « CyberStrikeAI », ou l'en-tête de réponse `X-Artex-Auth`. Les recherches par titre et favicon ne voient pas ces consoles. « Artex » est aussi un nom d'entreprise : les correspondances de realm sont probables, pas certaines.

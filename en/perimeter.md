@@ -8,7 +8,7 @@ original: perimeter-tips.md
 
 Forgotten test instances and attackers' consoles on compromised servers often show up in public search engines before anyone notices them internally. This is a checklist for finding consoles from agentic offensive frameworks (ARTEX and its forks, Cairn, PentAGI, HexStrike, CyberStrikeAI, Hermes Agent and others) on addresses you are responsible for.
 
-Last updated: 2026-12-29 (translated from the Swedish checklist, which is authoritative)
+Last updated: 2027-01-01 (translated from the Swedish checklist, which is authoritative)
 
 ## 1. Inventory what to check
 - Your own public IP ranges and individual addresses.
@@ -55,7 +55,7 @@ An open port without a fingerprint is something to check – not a finding. 8080
 
 **Certificates**
 - Issuer "PentAGI CA", `O=PentAGI self-hosted`, `O=CodeScan-Artex self-hosted`, `CN=Cairn auto-generated TLS certificate`, ARTEX certificates for `artex.local`, `CN=dc-https-443` (AdaptixC2 on an ARTEX server), self-signed `CN=oob` with no SAN and 2–5 days' validity (callback listeners in a Cairn campaign).
-- Self-signed TLS certificates that link clusters of ARTEX consoles, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, and the build fingerprint `d284c4c4797bf94e` in the scanner data's version or build field (SOCRadar).
+- Self-signed TLS certificates that link clusters of ARTEX consoles, SHA-256 `90532571ef9178c9875ccc4e2048be90f5cfe47c90e6fe025516f7ec019ae48e`, `b90f115d0335385bd9a361822e67b94a640897c9a25f8858744270cd32e61358`, `ddf1b548eea2eb9219396d870aa954e18c85610f9eadf780b0d59e6b6bbeb76f`, and the build fingerprint `d284c4c4797bf94e` in the scanner data's version or build field (SOCRadar). The certificate `c49bd35ec9dc0eeadfda744b3eb294743d5d243554cda63d365c203f69e04b4c` on hosts that ran CyberStrikeAI, ARTEX and PentAGI side by side (Elastic 2026-12-28); the default certificates `CN=CyberStrikeAI` and `CN=PentAGI CA` are on hundreds of hosts and are not enough on their own.
 
 **Consoles behind Basic auth**
 - A realm starting with "ARTEX" (e.g. "ARTEX Gateway", "ARTEX Console"), "Cairn" or "CyberStrikeAI", or the response header `X-Artex-Auth`. Title and favicon searches do not see such consoles. "Artex" is also a company name, so realm hits are probable, not certain.
