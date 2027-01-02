@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.18",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R19",
+  "andring": "Étendu : un outil piloté par l'IA qui a pris le contrôle d'un domaine entier en quelques minutes, et des intrusions passées par des fournisseurs qui exploitent des plateformes d'apprentissage et des sites web pour le compte d'autres. Mesures ajoutées : séparer les applications exposées à Internet de l'infrastructure d'identité et limiter le trafic d'authentification et d'administration vers le réseau interne, inclure une réinitialisation globale de tous les identifiants dans le plan d'incident et disposer d'une aide convenue pour la réponse aux incidents. A.8.22 et CIS 13.4, 17.2 ajoutés. Appréciation inchangée.",
+  "underlag": "ASD (Australie), vers le 2026-12-03 : avis sur les outils offensifs pilotés par l'IA, qui mentionne ARTEX ; lors d'une intrusion, le contrôle de l'ensemble du domaine a été obtenu en quelques minutes et le logiciel de protection a alerté en moins de 20 minutes, et d'autres intrusions sont passées par des plateformes d'apprentissage et des hébergeurs web gérés par des tiers. L'ASD appelle à retirer les interfaces d'administration d'Internet, à mettre en place une MFA résistante à l'hameçonnage et à préparer un confinement en quelques minutes. ABC News et IBTimes 2026-12-23 (secondaires) : le ministre australien de la cybersécurité qualifie ARTEX de principale porte d'entrée des attaques contre au moins 60 organisations australiennes. Aucune cible dans les pays nordiques ou l'UE n'est mentionnée.",
+  "nr": 55,
+  "datum": "2027-01-02"
+ },
+ {
+  "version": "6.18",
+  "underlag_typ": "Veille CTI et AOF-Tracker",
+  "risk": "R04",
+  "andring": "Étendu : instances publiques de démonstration et de test avec des identifiants d'administrateur connus comme porte d'entrée vers des systèmes internes et des sauvegardes. Mesure ajoutée : fermer ou isoler les instances publiques de démonstration et de test, sans identifiants d'administrateur connus et sans modules par défaut inutiles capables d'exécuter des commandes. A.8.31 et CIS 16.8, 4.7 ajoutés. Appréciation inchangée.",
+  "underlag": "Apache Software Foundation 2026-12-21 : accès non autorisé à une partie de l'infrastructure interne, notamment des systèmes internes, des sauvegardes et des identifiants stockés, découvert le 2026-12-08 ; la porte d'entrée était une démo publique d'Apache Syncope avec des identifiants d'administrateur de test et un module par défaut qui permettait aux administrateurs d'exécuter des commandes sur le serveur. Aucun impact sur le code source ni les versions des projets. Apache Syncope 2026-12-21 : la vulnérabilité est corrigée dans 4.1.5 et 4.2.0. BleepingComputer 2026-12-30 (secondaire) : relate le même incident. La vulnérabilité ne figure ni dans le CISA KEV ni dans l'ENISA EU KEV.",
+  "nr": 56,
+  "datum": "2027-01-02"
+ },
+ {
   "version": "6.17",
   "underlag_typ": "Veille CTI et AOF-Tracker",
   "risk": "R11",

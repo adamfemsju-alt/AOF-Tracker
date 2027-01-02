@@ -1,5 +1,21 @@
 [
  {
+  "nr": 39,
+  "sortering": "2026-12-31",
+  "nar": "December 2026",
+  "risk": "R19",
+  "aven": "",
+  "typ": "Intrång",
+  "status": "Sekundär källa",
+  "rubrik": "Undantagstillstånd i Virginia efter AI-drivna angrepp",
+  "handelse": "Delstaten Virginia i USA angreps bland annat i arbetslöshetssystemet, i socialtjänstens system 24–25 december och i åtta system på fyra myndigheter. Artikeln kopplar angreppen till ramverken ARTEX och Cairn, vilket inte är bekräftat.",
+  "drabbade": "Fyra myndigheter och en leverantör i Virginia, och flera andra delstatssystem. Virginia är minst den femte delstaten som angreps i december.",
+  "foljd": "Guvernören utlyste 45 dagars undantagstillstånd med upp till 12 miljoner dollar och aktiverade nationalgardet.",
+  "lardom": "Öva ett scenario med en automatiserad angripare och ha reservrutiner för viktiga e-tjänster.",
+  "kalla": "BleepingComputer 2026-12-31",
+  "logg": null
+ },
+ {
   "nr": 36,
   "sortering": "2026-12-30",
   "nar": "20 november–10 december 2026",
@@ -26,9 +42,9 @@
   "rubrik": "Sårbarhetskedja i ärendesystem för it-leverantörer",
   "handelse": "En publicerad sårbarhetskedja (Halo2Shell) i den egendriftade versionen av ärendesystemet HaloPSA ger full kontroll över servern utan inloggning. Den utnyttjades inom ett dygn.",
   "drabbade": "En organisation enligt Huntress. Leverantören bekräftar begränsat utnyttjande.",
-  "foljd": "Angreppet stoppades innan angriparen tog sig vidare. Leverantören råder kunder att byta alla hemligheter som lagrats i systemet.",
+  "foljd": "Angreppet stoppades innan angriparen tog sig vidare. Leverantören råder kunder att byta alla hemligheter som lagrats i systemet. CISA lade till sårbarheten i sin katalog över utnyttjade sårbarheter 31 december.",
   "lardom": "Fråga leverantören hur ärendesystemet skyddas och vilka av era hemligheter som finns där.",
-  "kalla": "Halo och Huntress 2026-12-28",
+  "kalla": "Halo och Huntress 2026-12-28, CISA 2026-12-31 (läst via sökresultat)",
   "logg": 52
  },
  {
@@ -80,19 +96,35 @@
   "logg": 51
  },
  {
+  "nr": 38,
+  "sortering": "2026-12-23",
+  "nar": "December 2026",
+  "risk": "R19",
+  "aven": "",
+  "typ": "Kampanj",
+  "status": "Sekundär källa",
+  "rubrik": "Våg av angrepp mot Australien",
+  "handelse": "Australiens cybersäkerhetsminister kallar ramverket ARTEX den främsta vägen in i en våg av angrepp mot landet.",
+  "drabbade": "Minst 60 australiska organisationer angreps, bland dem statliga myndigheter. Hur många som drabbades av intrång anges inte.",
+  "foljd": "Följderna för de enskilda organisationerna beskrivs inte i underlaget.",
+  "lardom": "Bygg detektion på beteenden i maskinhastighet i stället för att lita på IP-spärrar.",
+  "kalla": "ABC News och IBTimes 2026-12-23",
+  "logg": 55
+ },
+ {
   "nr": 5,
   "sortering": "2026-12-22",
   "nar": "Censys rapport 22 december 2026",
   "risk": "R11",
   "aven": "R19",
   "typ": "Intrång",
-  "status": "Sekundär källa",
+  "status": "Primärkälla",
   "rubrik": "Nedladdningar utbytta mot skadlig kod",
   "handelse": "En rysktalande operatör lät en AI-agent ta sig in via bland annat SQL-injektion och ett sårbart tillägg, och byta ut filerna. Databastriggers återställde ändringarna när sajterna rättade dem.",
   "drabbade": "Fem nedladdningssajter för spel och program",
   "foljd": "Besökare erbjöds skadlig kod i stället för rätt fil. Allt gjordes på cirka 38 timmar.",
   "lardom": "Bevaka kontrollsummor för egna filer och granska databasen efter ett intrång.",
-  "kalla": "Censys 2026-12-22 via Cloud Security Alliance och The Hacker News",
+  "kalla": "Censys 2026-12-22",
   "logg": 54
  },
  {
@@ -352,6 +384,22 @@
   "logg": 7
  },
  {
+  "nr": 40,
+  "sortering": "2026-12-08",
+  "nar": "Upptäckt 8 december 2026",
+  "risk": "R04",
+  "aven": "",
+  "typ": "Intrång",
+  "status": "Primärkälla",
+  "rubrik": "Publik testdemo gav vägen in hos Apache",
+  "handelse": "En publik demo av identitetshanteringssystemet Apache Syncope hade administratörsuppgifter för test och en standardmodul som kan köra kommandon på servern. Därifrån tog sig angriparen vidare.",
+  "drabbade": "Apache Software Foundation. Det framgår inte när intrånget började.",
+  "foljd": "Angriparen nådde interna system, säkerhetskopior och inloggningsuppgifter som lagrades där. Stiftelsen ser ingen påverkan på projektens källkod eller releaser och har bytt uppgifter som kan ha exponerats.",
+  "lardom": "Stäng publika demo- och testinstanser eller håll dem helt skilda från interna nät.",
+  "kalla": "Apache Software Foundation 2026-12-21",
+  "logg": 56
+ },
+ {
   "nr": 22,
   "sortering": "2026-12-07",
   "nar": "Intrång i oktober 2026",
@@ -382,6 +430,22 @@
   "lardom": "Stäng av kommandokörning från databasservrar.",
   "kalla": "Sophos CTU 2026-12-04",
   "logg": 1
+ },
+ {
+  "nr": 37,
+  "sortering": "2026-12-03",
+  "nar": "Rapporterad omkring 3 december 2026",
+  "risk": "R19",
+  "aven": "R02",
+  "typ": "Intrång",
+  "status": "Primärkälla",
+  "rubrik": "Hela domänen på några minuter",
+  "handelse": "Ett AI-drivet offensivt verktyg tog sig i ett australiskt intrång från första åtkomst till kontroll över hela domänen.",
+  "drabbade": "En organisation i Australien. Den namnges inte.",
+  "foljd": "Skyddsprogrammet larmade inom 20 minuter, men då hade angriparen redan inloggningsuppgifter, hemligheter och två domäner.",
+  "lardom": "Förbered automatisk inneslutning som klarar minuter och inte timmar.",
+  "kalla": "ASD (Australien), omkring 2026-12-03",
+  "logg": 55
  },
  {
   "nr": 24,

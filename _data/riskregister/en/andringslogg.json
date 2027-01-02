@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.18",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R19",
+  "andring": "Extended: an AI-enabled tool that took control of an entire domain in a few minutes, and intrusions through suppliers that run learning platforms and websites for others. Measures added: separate internet-exposed applications from identity infrastructure and restrict sign-in and administration traffic into the internal network, include a combined reset of all credentials in the incident plan, and have agreed incident response support. A.8.22 and CIS 13.4, 17.2 added. Assessment unchanged.",
+  "underlag": "ASD (Australia), around 2026-12-03: advisory on AI-enabled offensive tools in which ARTEX is mentioned; in one intrusion control of the entire domain was reached within minutes and the security software raised an alert within 20 minutes, and other intrusions went through third-party hosted learning platforms and web hosting. ASD urges removing management interfaces from the internet, introducing phishing-resistant MFA and preparing containment within minutes. ABC News and IBTimes 2026-12-23 (secondary): Australia's minister for cyber security calls ARTEX the main way in for attacks against at least 60 Australian organisations. No targets in the Nordics or the EU are mentioned.",
+  "nr": 55,
+  "datum": "2027-01-02"
+ },
+ {
+  "version": "6.18",
+  "underlag_typ": "CTI watch and AOF-Tracker",
+  "risk": "R04",
+  "andring": "Extended: public demo and test instances with known administrator credentials as a way into internal systems and backups. Measure added: shut down or isolate public demo and test instances, without known administrator credentials and without unneeded default modules that can run commands. A.8.31 and CIS 16.8, 4.7 added. Assessment unchanged.",
+  "underlag": "Apache Software Foundation 2026-12-21: unauthorised access to parts of the internal infrastructure, including internal systems, backups and stored credentials, discovered 2026-12-08; the way in was a public demo of Apache Syncope with test administrator credentials and a default module that let administrators run commands on the server. No impact on the projects' source code or releases. Apache Syncope 2026-12-21: the vulnerability is fixed in 4.1.5 and 4.2.0. BleepingComputer 2026-12-30 (secondary): reports the same incident. The vulnerability is not in CISA KEV or ENISA EU KEV.",
+  "nr": 56,
+  "datum": "2027-01-02"
+ },
+ {
   "version": "6.17",
   "underlag_typ": "CTI watch and AOF-Tracker",
   "risk": "R11",

@@ -1,5 +1,23 @@
 [
  {
+  "version": "6.18",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R19",
+  "andring": "Utökad: ett AI-drivet verktyg som tog kontroll över en hel domän på några minuter, och intrång via leverantörer som driver lärplattformar och webbplatser åt andra. Åtgärder tillagda: skilj internetexponerade applikationer från identitetsinfrastruktur och begränsa trafik för inloggning och administration in mot det interna nätet, ta med en samlad återställning av alla inloggningsuppgifter i incidentplanen och ha avtalad hjälp med incidenthantering. A.8.22 och CIS 13.4, 17.2 tillagda. Bedömning oförändrad.",
+  "underlag": "ASD (Australien), omkring 2026-12-03: råd om AI-drivna offensiva verktyg där ARTEX nämns; i ett intrång nåddes kontroll över hela domänen inom minuter och skyddsprogrammet larmade inom 20 minuter, och andra intrång gick via tredjepartsdrivna lärplattformar och webbhotell. ASD uppmanar att ta bort hanteringsgränssnitt från internet, införa nätfiskeresistent MFA och förbereda inneslutning inom minuter. ABC News och IBTimes 2026-12-23 (sekundära): Australiens cybersäkerhetsminister kallar ARTEX den främsta vägen in i angrepp mot minst 60 australiska organisationer. Inga mål i Norden eller EU nämns.",
+  "nr": 55,
+  "datum": "2027-01-02"
+ },
+ {
+  "version": "6.18",
+  "underlag_typ": "CTI-bevakning och AOF-Tracker",
+  "risk": "R04",
+  "andring": "Utökad: publika demo- och testinstanser med kända administratörsuppgifter som väg in till interna system och säkerhetskopior. Åtgärd tillagd: stäng eller isolera publika demo- och testinstanser, utan kända administratörsuppgifter och utan onödiga standardmoduler som kan köra kommandon. A.8.31 och CIS 16.8, 4.7 tillagda. Bedömning oförändrad.",
+  "underlag": "Apache Software Foundation 2026-12-21: obehörig åtkomst till delar av den interna infrastrukturen, bland annat interna system, säkerhetskopior och lagrade inloggningsuppgifter, upptäckt 2026-12-08; vägen in var en publik demo av Apache Syncope med administratörsuppgifter för test och en standardmodul som lät administratörer köra kommandon på servern. Ingen påverkan på projektens källkod eller releaser. Apache Syncope 2026-12-21: sårbarheten är rättad i 4.1.5 och 4.2.0. BleepingComputer 2026-12-30 (sekundär): återger samma händelse. Sårbarheten finns inte i CISA KEV eller ENISA EU KEV.",
+  "nr": 56,
+  "datum": "2027-01-02"
+ },
+ {
   "version": "6.17",
   "underlag_typ": "CTI-bevakning och AOF-Tracker",
   "risk": "R11",
