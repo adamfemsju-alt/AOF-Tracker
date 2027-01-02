@@ -1,0 +1,148 @@
+{
+ "Attribute": [
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "http://48.102.161.144:8901/",
+   "to_ids": true,
+   "comment": "Operatörens Python SimpleHTTP-server med agentloggar och skadekod | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "http://48.102.161.144:8901/setup-instaler.exe",
+   "to_ids": true,
+   "comment": "Laddaren setup-instaler.exe på operatörens server | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "https://www.myrealgames.com/files/setup-file.exe",
+   "to_ids": true,
+   "comment": "Utbytt nedladdning på kapad spelsajt som levererade laddaren | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "https://www.myrealgames.com/files/Installer-setup.exe",
+   "to_ids": true,
+   "comment": "Utbytt nedladdning på kapad spelsajt som levererade laddaren | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "https://www.myrealgames.com/files/setup-installer.exe",
+   "to_ids": true,
+   "comment": "Utbytt nedladdning på kapad spelsajt som levererade laddaren | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "https://www.myrealgames.com/files/setup-instaler.exe",
+   "to_ids": true,
+   "comment": "Utbytt nedladdning på kapad spelsajt som levererade laddaren | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "url",
+   "category": "Network activity",
+   "value": "https://www.myrealgames.com/files/dl.php",
+   "to_ids": true,
+   "comment": "Utbytt nedladdning på kapad spelsajt som levererade laddaren | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "sha256",
+   "category": "Payload delivery",
+   "value": "246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211",
+   "to_ids": true,
+   "comment": "Laddaren setup-instaler.exe (15 150 080 byte; filegenskaper Coho Vineyard/fontcache.exe/Sync Engine Client) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "sha256",
+   "category": "Payload delivery",
+   "value": "989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520",
+   "to_ids": true,
+   "comment": "Boten RuntimeBroker.exe (589 824 byte; filegenskaper MS Windows Platform/svchost.exe/Performance Monitor Agent) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "sha256",
+   "category": "Payload delivery",
+   "value": "00a2f269ee554abe0a844dbae383d1280242723b3a250c8f9c65e849c15cf3ed",
+   "to_ids": true,
+   "comment": "Laddaren setup-file.exe (13 590 016 byte) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "192.162.199.167",
+   "to_ids": true,
+   "comment": "Botens kontrollserver (WebSocket på TCP 406, uppgifter på TCP 408) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "188.137.246.156",
+   "to_ids": true,
+   "comment": "Botens kontrollserver (WebSocket på TCP 406, uppgifter på TCP 408) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "45.91.202.47",
+   "to_ids": true,
+   "comment": "Botens kontrollserver (WebSocket på TCP 406, uppgifter på TCP 408) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "89.105.213.118",
+   "to_ids": true,
+   "comment": "Botens kontrollserver (WebSocket på TCP 406, uppgifter på TCP 408) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "ip-dst",
+   "category": "Network activity",
+   "value": "196.251.122.57",
+   "to_ids": true,
+   "comment": "Botens kontrollserver (WebSocket på TCP 406, uppgifter på TCP 408) | konfidens 70 | blockerbar | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  },
+  {
+   "type": "filename",
+   "category": "Artifacts dropped",
+   "value": "setup-file.exe",
+   "to_ids": false,
+   "comment": "Laddare levererad via kapad nedladdningssajt | konfidens 70 | endast jakt | status aktiv | AOF-Tracker",
+   "first_seen": "2026-12-22T00:00:00Z",
+   "last_seen": "2026-12-22T00:00:00Z"
+  }
+ ]
+}
