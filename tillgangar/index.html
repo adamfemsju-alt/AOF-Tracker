@@ -145,7 +145,7 @@ const KAT=[
 ['Nät och exponering',[
 ['kant','Vpn, brandväggar och kantenheter','Vem patchar, och hur fort?','R04'],
 ['nat','Nätverksutrustning','Switchar, routrar och trådlöst nät.','R15'],
-['webb','Webbplatser och e-tjänster','Även kampanjsidor, filer för nedladdning och tjänster hos en webbyrå. Täcker webbskyddet alla adresser, även huvuddomänen utan www?','R04 R05 R11 R19'],
+['webb','Webbplatser och e-tjänster','Även kampanjsidor, publika demo- och testmiljöer, filer för nedladdning och tjänster hos en webbyrå. Täcker webbskyddet alla adresser, även huvuddomänen utan www?','R04 R05 R11 R19'],
 ['api','Publika API:er','Integrationer som kan nås utifrån.','R04 R05']]],
 ['Servrar, data och drift',[
 ['vsys','Verksamhetssystem och affärsapplikationer','Lägg till en post per system.','R01 R19'],
@@ -175,7 +175,7 @@ const KAT=[
 ['soc','Sociala medier och externa kanaler','Vem har inloggningen?','R11'],
 ['samh','Samhällsviktiga tjänster','Tjänster där ett avbrott drabbar samhället.','R08']]],
 ['Tjänster från leverantörer',[
-['msp','Utkontrakterad it-drift eller support','Driftpartner, servicedesk och konsulter. Fråga också vilka av era hemligheter som ligger i deras ärendesystem.','R09'],
+['msp','Utkontrakterad it-drift eller support','Driftpartner, servicedesk och konsulter. Fråga också vilka av era hemligheter som ligger i deras ärendesystem.','R09 R19'],
 ['rmm','Leverantörers fjärråtkomst','Fjärrstyrningsverktyg och delegerad administration i er miljö.','R06 R09']]]];
 const T={};KAT.forEach(([g,l])=>l.forEach(([k,n,d,r])=>T[k]={k,g,n,d,r:r.split(' ')}));
 // Kortnamn på registrets scenarier; riskvärdena hämtas ur registret när sajten byggs.
